@@ -1,0 +1,104 @@
+{
+  "documents": 10002,
+  "candidate_nodes": 11002,
+  "candidate_edges": 23003,
+  "index_seconds": 3.59,
+  "snapshot_bytes": 50503680,
+  "cohorts": {
+    "controlled_syntax": {
+      "iterative_lexical": {
+        "cases": 50,
+        "mean_document_recall": 1.0,
+        "all_evidence_rate": 1,
+        "mean_document_precision": 0.2273,
+        "mean_search_or_trace_calls": 8,
+        "median_ms": 39.645
+      },
+      "hybrid_assist": {
+        "cases": 50,
+        "mean_document_recall": 1.0,
+        "all_evidence_rate": 1,
+        "mean_document_precision": 1.0,
+        "mean_search_or_trace_calls": 2,
+        "median_ms": 1.67,
+        "all_candidate_routes_found": 1
+      },
+      "lexical_15": {
+        "cases": 50,
+        "mean_document_recall": 0.2,
+        "all_evidence_rate": 0,
+        "mean_document_precision": 0.0667,
+        "mean_search_or_trace_calls": 1,
+        "median_ms": 20.283
+      },
+      "candidate_trace": {
+        "cases": 50,
+        "mean_document_recall": 1.0,
+        "all_evidence_rate": 1,
+        "mean_document_precision": 1.0,
+        "mean_search_or_trace_calls": 2,
+        "median_ms": 1.187,
+        "all_candidate_routes_found": 1
+      },
+      "lexical_5": {
+        "cases": 50,
+        "mean_document_recall": 0.2,
+        "all_evidence_rate": 0,
+        "mean_document_precision": 0.2,
+        "mean_search_or_trace_calls": 1,
+        "median_ms": 19.937
+      }
+    },
+    "paraphrase_shift": {
+      "candidate_trace": {
+        "cases": 50,
+        "mean_document_recall": 0.6,
+        "all_evidence_rate": 0,
+        "mean_document_precision": 1.0,
+        "mean_search_or_trace_calls": 2,
+        "median_ms": 1.042,
+        "all_candidate_routes_found": 0
+      },
+      "hybrid_assist": {
+        "cases": 50,
+        "mean_document_recall": 1.0,
+        "all_evidence_rate": 1,
+        "mean_document_precision": 0.3125,
+        "mean_search_or_trace_calls": 7,
+        "median_ms": 34.401,
+        "all_candidate_routes_found": 0
+      },
+      "lexical_15": {
+        "cases": 50,
+        "mean_document_recall": 0.2,
+        "all_evidence_rate": 0,
+        "mean_document_precision": 0.0667,
+        "mean_search_or_trace_calls": 1,
+        "median_ms": 21.201
+      },
+      "iterative_lexical": {
+        "cases": 50,
+        "mean_document_recall": 1.0,
+        "all_evidence_rate": 1,
+        "mean_document_precision": 0.2275,
+        "mean_search_or_trace_calls": 8,
+        "median_ms": 38.986
+      },
+      "lexical_5": {
+        "cases": 50,
+        "mean_document_recall": 0.2,
+        "all_evidence_rate": 0,
+        "mean_document_precision": 0.2,
+        "mean_search_or_trace_calls": 1,
+        "median_ms": 20.895
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic data and a known pattern family; candidate trace receives the same query and extracts an incident ID; no gold overlay is loaded.",
+    "Controlled syntax aligns with the extractor. Paraphrase shift alters one relation to an unsupported surface form while preserving its intended meaning.",
+    "All methods return candidate evidence only. Iterative lexical method is a deterministic heuristic, not native Copilot.",
+    "Times exclude Copilot, transport, human review and ontology engineering. Calls are algorithm calls, not token or premium-request counts.",
+    "Graph evidence may include incomplete branches; coverage alone does not establish a correct conclusion."
+  ]
+}

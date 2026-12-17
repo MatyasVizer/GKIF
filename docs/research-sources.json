@@ -1,0 +1,281 @@
+[
+  {
+    "id": "R01",
+    "title": "Noy and McGuinness, Ontology Development 101 (2001).",
+    "urls": [
+      "https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html"
+    ],
+    "research_note": "Start with competency questions and explicit scope. Use it to decide what the first schema must express. It is an engineering method, not an automated discovery guarantee.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R02",
+    "title": "Fortuna, Grobelnik and Mladenic, OntoGen (2006).",
+    "urls": [
+      "https://aile3.ijs.si/dunja/SiKDD2006/Papers/Fortuna.pdf"
+    ],
+    "research_note": "A useful precedent for statistical suggestions and user-directed concept editing. Its topic-ontology focus does not establish evidence-backed operational facts.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R03",
+    "title": "Suarez-Figueroa and colleagues, NeOn D5.4.3 (2010).",
+    "urls": [
+      "https://research-archive.stem.open.ac.uk/stemra-data/uploads/sites/136/2025/03/NeOn_2010_D543.pdf"
+    ],
+    "research_note": "Read the scenarios for re-engineering non-ontological resources, reuse and modular development. Use its lifecycle approach for schema configuration and change.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R04",
+    "title": "Zhang and Soh, Extract, Define, Canonicalize (EMNLP 2024).",
+    "urls": [
+      "https://aclanthology.org/2024.emnlp-main.548/"
+    ],
+    "research_note": "The closest design reference for relation definitions and schema canonicalization. Turn automatic canonicalization into review proposals. Its model and retrieval choices are not a drop-in offline implementation.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R05",
+    "title": "Bai and colleagues, AutoSchemaKG (ACL 2026).",
+    "urls": [
+      "https://aclanthology.org/2026.acl-long.942/"
+    ],
+    "research_note": "A current dynamic schema-induction reference with event representations. Read its evaluation method and limitations with the architecture. Use it to design experiments, not to set a trust threshold.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R06",
+    "title": "DOLCE overview and NeOn ontology design patterns (2008).",
+    "urls": [
+      "https://www.loa.istc.cnr.it/dolce/overview.html",
+      "https://research-archive.stem.open.ac.uk/stemra-data/uploads/sites/136/2025/03/NeOn_2008_D2.5.1.pdf"
+    ],
+    "research_note": "Use selected event, information and contextual relation patterns. Avoid importing an entire philosophical commitment without a consumer need.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R07",
+    "title": "ISO/IEC 21838-2:2021, BFO.",
+    "urls": [
+      "https://www.iso.org/standard/74572.html"
+    ],
+    "research_note": "Consider as an optional upper-ontology alignment. The public scope supports interoperability, not a software governance claim.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Public scope page only; no licensed clause assessment."
+  },
+  {
+    "id": "R08",
+    "title": "W3C SKOS Reference (2009).",
+    "urls": [
+      "https://www.w3.org/TR/skos-reference/"
+    ],
+    "research_note": "Keep topic organization separate from factual domain axioms.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R09",
+    "title": "W3C OWL 2 Primer (2012).",
+    "urls": [
+      "https://www.w3.org/TR/owl2-primer/"
+    ],
+    "research_note": "Read open-world and identity semantics before adopting ontology terminology. GKIF's custom constraints do not implement OWL by resemblance.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R10",
+    "title": "W3C SHACL Recommendation (2017).",
+    "urls": [
+      "https://www.w3.org/TR/2017/REC-shacl-20170720/"
+    ],
+    "research_note": "Use the separation of shapes and data as a validation reference. Passing shapes does not prove entailment or truth. This report pins the 2017 Recommendation rather than treating newer drafts as a deployed requirement.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R11",
+    "title": "Ollama Structured Outputs.",
+    "urls": [
+      "https://docs.ollama.com/capabilities/structured-outputs"
+    ],
+    "research_note": "Use schema-constrained output and independent validation.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R12",
+    "title": "Ollama Chat API and List Models API.",
+    "urls": [
+      "https://docs.ollama.com/api/chat",
+      "https://docs.ollama.com/api/tags"
+    ],
+    "research_note": "Use request/completion fields and model digests in attempt provenance. Check the installed runtime rather than assuming the current website matches it.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R13",
+    "title": "Ollama FAQ.",
+    "urls": [
+      "https://docs.ollama.com/faq"
+    ],
+    "research_note": "Read local-only configuration, default binding and platform update behavior before asserting an offline operating profile.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R14",
+    "title": "Geng and colleagues, JSONSchemaBench (2025, v3).",
+    "urls": [
+      "https://arxiv.org/html/2501.10868v3"
+    ],
+    "research_note": "Separates constrained-decoder efficiency, feature coverage and output quality. Use it to test the exact supported schema subset.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R15",
+    "title": "W3C PROV-O (2013).",
+    "urls": [
+      "https://www.w3.org/TR/prov-o/"
+    ],
+    "research_note": "Map source revisions, extraction/review activities and responsible actors. Provenance records origin; it does not certify correctness.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R16",
+    "title": "W3C Web Annotation Data Model (2017).",
+    "urls": [
+      "https://www.w3.org/TR/annotation-model/"
+    ],
+    "research_note": "Combine quote, position and source-state selectors for robust evidence location. Reattachment still needs a meaning/context decision.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R17",
+    "title": "Nanopublication handbook, assertion structure and trust/approval.",
+    "urls": [
+      "https://nanopub.net/docs/handbook/nanopublication/",
+      "https://nanopub.net/docs/handbook/trust-and-approval/"
+    ],
+    "research_note": "Separate assertion provenance from publication/review metadata and preserve immutable versions. Identity trust is distinct from content endorsement.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R18",
+    "title": "OpenRefine reconciliation manual.",
+    "urls": [
+      "https://openrefine.org/docs/manual/reconciling"
+    ],
+    "research_note": "Useful for comparing candidate identities while retaining original strings. Do not adopt automatic matching as authority.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R19",
+    "title": "Wikidata statements guidance.",
+    "urls": [
+      "https://www.wikidata.org/wiki/Help:Statements"
+    ],
+    "research_note": "Useful for qualifiers, references, conflicting values and unknown/no-value distinctions. Its community policies are not a replacement for GKIF's publication policy.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R20",
+    "title": "Tan and colleagues, Revisiting DocRED (EMNLP 2022).",
+    "urls": [
+      "https://aclanthology.org/2022.emnlp-main.580/"
+    ],
+    "research_note": "Read the false-negative problem and revised annotation procedure. It explains why queue-only review can miss important relations.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R21",
+    "title": "OWASP Prompt Injection Prevention Cheat Sheet.",
+    "urls": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+    ],
+    "research_note": "Use its defensive separation of untrusted parsing and privileged operations. Neither a filter nor a second model is an authority oracle.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R22",
+    "title": "GitHub Copilot MCP concepts and Chat application card.",
+    "urls": [
+      "https://docs.github.com/en/copilot/concepts/customizations/mcp",
+      "https://docs.github.com/en/copilot/responsible-use/chat"
+    ],
+    "research_note": "Source for the client/tool and prompt/context boundary.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R23",
+    "title": "ISO/IEC 42001:2023 public scope.",
+    "urls": [
+      "https://www.iso.org/standard/42001"
+    ],
+    "research_note": "Organization-level AI management system context; no licensed clause assessment is claimed.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Public scope page only; no licensed clause assessment."
+  },
+  {
+    "id": "R24",
+    "title": "Regulation (EU) 2022/2554, DORA.",
+    "urls": [
+      "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+    ],
+    "research_note": "Articles 5 and 8 are relevant context for institutional governance and inventories.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Relevant methods, documentation or sections reviewed; not a claim that every cited long document was read in full."
+  },
+  {
+    "id": "R25",
+    "title": "ASD-STE100, Issue 9 (2025).",
+    "urls": [
+      "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf"
+    ],
+    "research_note": "Publicly indexed writing-rule sections were consulted; direct full-document retrieval was unavailable in this session. This document claims clear-writing alignment only.",
+    "accessed_on": "2026-12-15",
+    "source_class": "primary",
+    "inspection_limit": "Public indexed excerpts only; direct full-document fetch unavailable."
+  }
+]

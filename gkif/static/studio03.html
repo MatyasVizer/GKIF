@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GKIF · Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio03.css">
+  <script defer src="/studio03.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="GKIF Studio home">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 10 18 5 29 14 25 28 10 30 7 10M7 10l18 18M18 5l-8 25M7 10l22 4"/><circle cx="7" cy="10" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="29" cy="14" r="3"/><circle cx="25" cy="28" r="3"/><circle cx="10" cy="30" r="3"/></svg>
+      <span>GKIF <span class="brand-sub">/ Studio</span><small>Knowledge governance workbench</small></span>
+    </a>
+    <div class="header-actions">
+      <span id="connection" class="pill neutral">Connecting</span>
+      <span id="version" class="muted small">0.3</span>
+      <button id="open-publish" class="primary" disabled>Publish reviewed overlay</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <section class="workspace">
+        <p class="eyebrow">Mounted knowledge</p>
+        <div id="mount-name" class="mount-name">No directory mounted</div>
+        <div id="snapshot-label" class="mono small break">No captured snapshot</div>
+        <button id="reindex" class="subtle full" disabled>Re-index fixed mount</button>
+        <div id="index-progress" class="small muted">Waiting for capture</div>
+      </section>
+      <nav id="navigation" aria-label="Workspace sections">
+        <button data-view="overview" class="nav-item active"><span class="nav-symbol">◈</span><span>Learning workspace<small>Capture, propose, measure</small></span></button>
+        <button data-view="schemas" class="nav-item"><span class="nav-symbol">◇</span><span>Schema review<small>Definitions and contracts</small></span><b id="nav-schemas" class="nav-count">0</b></button>
+        <button data-view="assertions" class="nav-item"><span class="nav-symbol">▤</span><span>Assertion review<small>Source, identity and scope</small></span><b id="nav-pending" class="nav-count">0</b></button>
+        <button data-view="graph" class="nav-item"><span class="nav-symbol">⌘</span><span>Graph explorer<small>Three inspectable layers</small></span></button>
+        <button data-view="investigations" class="nav-item"><span class="nav-symbol">↗</span><span>Investigations<small>Reviewed paths and replay</small></span></button>
+        <button data-view="search" class="nav-item"><span class="nav-symbol">⌕</span><span>Search evidence<small>Lexical, passage anchored</small></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="eyebrow">Local model</p>
+        <p id="sidebar-model" class="small">Checking Ollama…</p>
+        <span class="pill amber">Procedural review</span>
+        <p class="small muted">Reviewer labels are not authenticated identities. A source statement is not a guarantee of truth.</p>
+        <details><summary>Trust boundary</summary><p id="trust-notice" class="small muted"></p></details>
+      </div>
+    </aside>
+
+    <main>
+      <div class="page-head">
+        <div><p id="view-kicker" class="eyebrow accent">CAPTURE → PROPOSE → REVIEW</p><h1 id="view-title">Learning workspace</h1><p id="view-description" class="muted">Build a reviewable model from your Markdown. Automatic proposals never carry authority.</p></div>
+        <div class="live"><span class="live-dot"></span><span id="live-label">Polling local state</span></div>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+      <section class="metric-strip" aria-label="Knowledge state">
+        <div><span>Captured documents</span><strong id="metric-docs">0</strong><small id="metric-passages">0 passages</small></div>
+        <div><span>Candidate assertions</span><strong id="metric-candidates">0</strong><small>NAVIGATION_ONLY</small></div>
+        <div><span>Accepted decisions</span><strong id="metric-accepted">0</strong><small id="metric-stale">0 stale candidates</small></div>
+        <div><span>Published assertions</span><strong id="metric-published">0</strong><small id="metric-release">No reviewed release</small></div>
+      </section>
+
+      <section id="view-overview" class="view">
+        <div id="unmounted" class="callout amber" hidden><strong>A fixed mount is required for capture.</strong><p>Restart the workbench with <code>--kb /path/to/markdown</code> and a separate state directory. Browser requests cannot change the mount.</p></div>
+        <div class="overview-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow accent">01 / LOCAL LEARNING</p><h2>Propose a model of this KB</h2></div><span class="pill candidate">Unreviewed output</span></div>
+            <p class="muted">Discover a schema and extract a preview against its frozen version. Review the schema before accepting any assertions.</p>
+            <form id="learning-form">
+              <label for="model-select">Installed local model</label>
+              <div class="input-action"><select id="model-select" required><option value="">Checking installed models…</option></select><button id="refresh-model" type="button" class="subtle">Refresh</button></div>
+              <p id="model-health" class="field-help">Only locally installed models are used. Studio does not download models.</p>
+              <div class="form-grid">
+                <div><label for="learning-mode">Workflow</label><select id="learning-mode"><option value="full">Discover schema + extract preview</option><option value="extract">Extract with an existing schema</option></select></div>
+                <div><label for="passage-budget">Extraction passage budget</label><input id="passage-budget" type="number" min="0" max="5000" value="100" required><p class="field-help">0 processes all indexed passages. Positive values set a bounded sample.</p></div>
+              </div>
+              <div id="extract-schema-field" hidden><label for="extract-schema">Frozen schema</label><select id="extract-schema"><option value="">Select a schema</option></select></div>
+              <div id="discovery-budget-field"><label for="discovery-budget">Discovery sample size</label><input id="discovery-budget" type="number" min="1" max="100" value="24" required><p class="field-help">A sample can miss concepts. The job reports selected, failed and unprocessed passages.</p></div>
+              <button id="start-learning" class="primary full" type="submit" disabled>Start automatic proposal workflow</button>
+            </form>
+            <details class="technical"><summary>Local runtime and repeatability</summary><p>Ollama receives captured text over numeric loopback. Model output is untrusted. Jobs retain request, response and model provenance. A recorded replay is distinct from running inference again.</p><pre id="model-details" class="small"></pre></details>
+          </section>
+          <section class="panel job-panel">
+            <div class="panel-heading"><div><p class="eyebrow accent">02 / LIVE COVERAGE</p><h2 id="job-title">Ready for a first job</h2></div><button id="cancel-job" class="danger subtle" hidden>Cancel job</button></div>
+            <p id="job-description" class="muted">Index the mount, choose an installed model, and start. Capture and lexical search also work without a model.</p>
+            <div class="progress-track"><div id="job-bar"></div></div>
+            <div id="job-stats" class="job-stats"></div>
+            <p id="job-warning" class="small muted">No claims have been inferred in this session.</p>
+            <div id="job-errors" class="job-errors"></div>
+            <details class="technical"><summary>Exact job status and provenance</summary><pre id="job-json">No job selected.</pre></details>
+            <div class="section-line"><h3>Recorded jobs</h3><span class="small muted">No silent retries</span></div>
+            <div id="job-list" class="compact-list"><p class="muted small">No jobs yet.</p></div>
+          </section>
+        </div>
+        <section class="panel workflow-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AUTHORITY STAYS EXPLICIT</p><h2>Four different decisions</h2></div><button class="subtle" data-open-view="graph">Open live graph</button></div>
+          <div class="workflow" role="list">
+            <div role="listitem"><span class="step-number">1</span><h3>Capture</h3><p>Preserve passages and hashes. A capture proves which text was observed.</p></div>
+            <div role="listitem"><span class="step-number">2</span><h3>Propose</h3><p>The model suggests definitions and source-backed assertions. They remain unreviewed.</p></div>
+            <div role="listitem"><span class="step-number">3</span><h3>Review</h3><p>A person checks meaning, identity and scope. Schema and assertion decisions are separate.</p></div>
+            <div role="listitem"><span class="step-number">4</span><h3>Publish</h3><p>Export an immutable reviewed overlay. Its scope is source statements, not operational truth.</p></div>
+          </div>
+          <div id="recent-work" class="recent-work"></div>
+        </section>
+      </section>
+
+      <section id="view-schemas" class="view" hidden>
+        <div class="view-toolbar"><span class="muted">Schema ratification does not approve any assertion.</span><button id="new-schema" class="subtle">Create manual schema proposal</button></div>
+        <div class="review-layout"><section class="panel queue-panel"><div class="panel-heading"><h2>Schema proposals</h2><select id="schema-filter" aria-label="Filter schemas"><option value="all">All states</option><option value="pending">Pending</option><option value="accepted">Ratified</option><option value="rejected">Rejected</option></select></div><div id="schema-list" class="queue-list"></div></section><section id="schema-detail" class="panel review-detail"><div class="empty-state"><span>◇</span><h2>Select a schema</h2><p>Inspect definitions, type signatures, required qualifiers and route contracts before ratification.</p></div></section></div>
+      </section>
+
+      <section id="view-assertions" class="view" hidden>
+        <div class="view-toolbar"><span class="muted">Accepting creates a separate reviewed source assertion. The candidate stays NAVIGATION_ONLY.</span><button id="manual-extraction" class="subtle">Stage manual proposal JSON</button></div>
+        <div class="review-layout"><section class="panel queue-panel"><div class="panel-heading"><h2>Assertion queue</h2><select id="candidate-filter" aria-label="Filter assertions"><option value="pending">Pending</option><option value="all">All decisions</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="stale">Stale evidence</option></select></div><div id="candidate-list" class="queue-list"></div><div class="pagination"><button id="queue-prev" class="subtle" disabled>Previous</button><span id="queue-page" class="small muted"></span><button id="queue-next" class="subtle" disabled>Next</button></div></section><section id="candidate-detail" class="panel review-detail"><div class="empty-state"><span>▤</span><h2>Select an assertion</h2><p>Review the original passage, polarity, modality, conditions and identity mapping.</p></div></section></div>
+      </section>
+
+      <section id="view-graph" class="view graph-view" hidden>
+        <div class="view-toolbar"><div id="graph-layers" class="segmented" aria-label="Graph layer"><button data-layer="domain" class="active">Enterprise domain</button><button data-layer="evidence">Evidence &amp; provenance</button><button data-layer="investigation">Investigations</button></div><select id="graph-scope" aria-label="Graph authority"><option value="all">All visible states</option><option value="candidate">Proposed only</option><option value="reviewed">Reviewed only</option></select></div>
+        <div class="graph-layout">
+          <div class="graph-container">
+            <div class="graph-controls"><input id="graph-filter" type="search" placeholder="Find a visible node…" aria-label="Find a visible graph node"><button id="graph-fit" class="subtle">Fit</button><button id="graph-refresh" class="subtle">Refresh</button></div>
+            <div class="graph-surface"><canvas id="graph-canvas" tabindex="0" aria-label="Interactive graph. A text list of nodes follows the inspector."></canvas><div id="graph-empty" class="graph-empty"><h2>No structure to display yet</h2><p>An empty typed graph is a valid result. Start with a schema proposal or inspect lexical evidence.</p></div><div class="graph-legend"><span><i class="swatch reviewed"></i>Reviewed statement</span><span><i class="swatch candidate"></i>Unreviewed candidate</span><span><i class="swatch navigation"></i>Navigation / structure</span></div><div class="graph-zoom"><button id="graph-zoom-out" aria-label="Zoom out">−</button><button id="graph-zoom-in" aria-label="Zoom in">+</button></div></div>
+            <p id="graph-notice" class="graph-notice">Bounded projection. The graph layout does not establish truth or completeness.</p>
+          </div>
+          <section class="panel graph-inspector"><div class="panel-heading"><h2 id="graph-inspector-title">Inspect structure</h2><button id="clear-graph-selection" class="icon-button" aria-label="Clear selection">×</button></div><div id="graph-detail"><p class="muted">Select a node or edge. Proposed relationships use dashed lines; their authority remains NAVIGATION_ONLY.</p></div><details class="node-index" open><summary>Visible nodes</summary><div id="graph-node-list"></div></details></section>
+        </div>
+      </section>
+
+      <section id="view-investigations" class="view" hidden>
+        <div class="overview-grid">
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow accent">DETERMINISTIC CONTRACT</p><h2>Inspect reviewed source paths</h2></div></div><form id="investigation-form">
+            <label for="investigation-contract">Contract from a ratified schema</label><select id="investigation-contract" required><option value="">No contracts available</option></select>
+            <p class="field-help">Publish the reviewed overlay first. A ratified route alone does not supply supporting assertions.</p>
+            <label for="seed-search">Find a published entity</label><div class="input-action"><input id="seed-search" type="search" placeholder="An application or incident name"><button id="resolve-seed" type="button" class="subtle">Resolve</button></div><div id="seed-matches" class="match-list"></div>
+            <label for="investigation-seed">Canonical seed ID</label><input id="investigation-seed" required placeholder="Select a reviewed match or enter its exact ID" autocomplete="off">
+            <div class="form-grid"><div><label for="investigation-time">As of (optional, UTC)</label><input id="investigation-time" placeholder="2026-01-01T00:00:00Z"></div><div><label for="investigation-limit">Traversal budget</label><input id="investigation-limit" type="number" min="1" max="5000" value="500" required></div></div>
+            <button type="submit" class="primary full">Run reviewed contract</button>
+          </form><p class="field-help">A route is a derived result with recorded premises. It does not establish causality. Missing scope, ambiguous identity or a budget cutoff must remain visible.</p></section>
+          <section class="panel"><div class="panel-heading"><h2>Recorded investigations</h2><button id="refresh-runs" class="subtle">Refresh</button></div><div id="run-list" class="compact-list"></div><p class="small muted">Replay verifies stored inputs and the pinned release. It does not reconstruct hidden model reasoning.</p></section>
+        </div>
+        <section id="investigation-result" class="panel" hidden></section>
+      </section>
+
+      <section id="view-search" class="view" hidden>
+        <section class="panel"><form id="search-form" class="search-form"><label class="sr-only" for="evidence-query">Search captured evidence</label><input id="evidence-query" type="search" placeholder="Search Markdown passages, identifiers or incident text…" required autocomplete="off"><button type="submit" class="primary">Search passages</button></form><p class="small muted">FTS5 ranks captured passages. A hit is navigation evidence, not proof of a relationship.</p></section>
+        <div class="review-layout"><section id="search-results" class="panel queue-panel"><p class="muted">Enter a search term to find exact source passages.</p></section><section id="evidence-detail" class="panel review-detail"><div class="empty-state"><span>⌕</span><h2>Read captured source text</h2><p>Passage IDs, line ranges and hashes identify the capture. They do not prove the text is correct.</p></div></section></div>
+      </section>
+    </main>
+  </div>
+  <footer><span>Local data · optional local model · no automatic authority</span><span id="footer-snapshot">No snapshot</span><span>Single-user POC</span></footer>
+
+  <dialog id="publish-dialog"><form id="publish-form"><div class="dialog-heading"><div><p class="eyebrow accent">EXPLICIT PUBLICATION</p><h2>Publish reviewed source statements</h2></div><button type="button" class="icon-button" data-close-dialog="publish-dialog" aria-label="Close">×</button></div><p id="publish-summary" class="muted"></p><div class="callout">Only accepted assertions under ratified schemas with current exact anchors are eligible. Negative, modal and scoped meaning is preserved. This does not endorse operational truth.</div><label for="publish-reviewer">Declared publisher label</label><input id="publish-reviewer" required maxlength="200" autocomplete="off"><p class="field-help">A label is an audit declaration, not authentication.</p><p id="publish-snapshot" class="mono small break"></p><label class="check-row"><input id="publish-confirm" type="checkbox" required><span>I intend to create this immutable reviewed overlay release.</span></label><div class="dialog-actions"><button type="button" class="subtle" data-close-dialog="publish-dialog">Cancel</button><button id="confirm-publish" class="primary" type="submit">Publish reviewed overlay</button></div><div id="publish-result" hidden></div></form></dialog>
+
+  <dialog id="schema-dialog" class="wide-dialog"><form id="schema-editor-form"><div class="dialog-heading"><div><p class="eyebrow accent">NEW PENDING PROPOSAL</p><h2 id="schema-editor-title">Create a schema proposal</h2></div><button type="button" class="icon-button" data-close-dialog="schema-dialog" aria-label="Close">×</button></div><p class="muted">Editing creates new immutable content. It does not change or ratify the existing schema.</p><label for="schema-editor">Domain schema JSON</label><textarea id="schema-editor" class="code-editor" rows="18" spellcheck="false" required></textarea><div class="dialog-actions"><button type="button" class="subtle" data-close-dialog="schema-dialog">Cancel</button><button type="submit" class="primary">Stage schema proposal</button></div></form></dialog>
+
+  <dialog id="manual-dialog" class="wide-dialog"><form id="manual-form"><div class="dialog-heading"><div><p class="eyebrow accent">NAVIGATION_ONLY</p><h2>Stage a manual extraction proposal</h2></div><button type="button" class="icon-button" data-close-dialog="manual-dialog" aria-label="Close">×</button></div><p class="muted">Use exact quotes and passage IDs from the captured evidence. Host validation checks every anchor and type. This action never accepts or publishes a statement.</p><label for="manual-schema">Frozen schema</label><select id="manual-schema" required></select><label for="manual-passages">Selected passage IDs (one per line)</label><textarea id="manual-passages" rows="3" class="mono" required></textarea><label for="manual-payload">Extraction output JSON</label><textarea id="manual-payload" rows="15" class="code-editor" spellcheck="false" required></textarea><div class="dialog-actions"><button type="button" class="subtle" data-close-dialog="manual-dialog">Cancel</button><button type="submit" class="primary">Validate and stage candidates</button></div></form></dialog>
+</body>
+</html>

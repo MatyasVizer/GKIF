@@ -1,0 +1,15 @@
+[
+  {
+    "as_of": "2026-06-01",
+    "gold_paths": [
+      "original/incidents/INC-10001.md",
+      "original/services/Z00001.md",
+      "original/releases/Z00001.md",
+      "original/changes/PAY-20001.md",
+      "original/runbooks/Z00001.md"
+    ],
+    "incident_doc": "doc:original/incidents/INC-10001.md",
+    "query": "INC-10001 timeout TX-00001",
+    "seed": "incident:INC-10001"
+  }
+]

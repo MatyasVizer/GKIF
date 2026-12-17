@@ -1,0 +1,142 @@
+{
+  "contracts": {
+    "incident_triage": {
+      "routes": {
+        "change_lineage": [
+          "AFFECTS",
+          "DEPLOYED_AS",
+          "CONTAINS_CHANGE",
+          "IMPLEMENTED_IN"
+        ],
+        "runbook_evidence": [
+          "AFFECTS",
+          "DOCUMENTED_BY",
+          "HAS_RUNBOOK_TEXT"
+        ]
+      },
+      "seed_kind": "incident"
+    }
+  },
+  "entities": [
+    {
+      "aliases": [],
+      "id": "incident:INC-10001",
+      "kind": "incident",
+      "label": "INC-10001"
+    },
+    {
+      "aliases": [],
+      "id": "service:Z00001",
+      "kind": "service",
+      "label": "Settlement service Z00001"
+    },
+    {
+      "aliases": [],
+      "id": "deployment:Z00001",
+      "kind": "deployment",
+      "label": "Release Z00001"
+    },
+    {
+      "aliases": [],
+      "id": "change:PAY-20001",
+      "kind": "change",
+      "label": "PAY-20001"
+    },
+    {
+      "aliases": [],
+      "id": "repository:Z00001",
+      "kind": "repository",
+      "label": "Repository Z00001"
+    },
+    {
+      "aliases": [],
+      "id": "runbook:Z00001",
+      "kind": "runbook",
+      "label": "Runbook Z00001"
+    }
+  ],
+  "ontology": {
+    "HAS_RUNBOOK_TEXT": [
+      "runbook",
+      "document"
+    ]
+  },
+  "relationships": [
+    {
+      "dst": "service:Z00001",
+      "path": "original/incidents/INC-10001.md",
+      "predicate": "AFFECTS",
+      "quote": "INC-10001 affects settlement service Z00001.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "4f9bde6e749543350881f691b8d437cf1fd5127d4caf5c0c44c6fc7416d19f59",
+      "src": "incident:INC-10001",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "dst": "deployment:Z00001",
+      "path": "original/services/Z00001.md",
+      "predicate": "DEPLOYED_AS",
+      "quote": "Service Z00001 is deployed as release Z00001.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "3801002c93567122d3a2606580de33a78da23e4e7b1c48ed4d899f3b60f828e5",
+      "src": "service:Z00001",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "dst": "change:PAY-20001",
+      "path": "original/releases/Z00001.md",
+      "predicate": "CONTAINS_CHANGE",
+      "quote": "Release Z00001 contains change PAY-20001.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "4c2a26659f91cfb7036ecce57f8ef036443c2964ac3b358d5675e54d77824036",
+      "src": "deployment:Z00001",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "dst": "repository:Z00001",
+      "path": "original/changes/PAY-20001.md",
+      "predicate": "IMPLEMENTED_IN",
+      "quote": "Change PAY-20001 is implemented in repository Z00001.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "d66170b011d89189e06383b8ba8acaa6b4ac7352d5f7268d9ce6bb977a28d143",
+      "src": "change:PAY-20001",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "dst": "runbook:Z00001",
+      "path": "original/services/Z00001.md",
+      "predicate": "DOCUMENTED_BY",
+      "quote": "Service Z00001 is documented by runbook Z00001.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "3801002c93567122d3a2606580de33a78da23e4e7b1c48ed4d899f3b60f828e5",
+      "src": "service:Z00001",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "dst": "doc:original/runbooks/Z00001.md",
+      "path": "original/runbooks/Z00001.md",
+      "predicate": "HAS_RUNBOOK_TEXT",
+      "quote": "Service Z00001 uses conditional retries. Retry only when the request is idempotent and settlement status is known.",
+      "recorded_at": "2026-03-01",
+      "reviewer": "synthetic-fixture-reviewer",
+      "sha256": "37310f271b03fa40b27ebd3830d78ea9269681f6b974c15722f07d365475cc4d",
+      "src": "runbook:Z00001",
+      "valid_from": "2026-01-01"
+    }
+  ],
+  "source_classes": [
+    {
+      "class": "original",
+      "glob": "original/*"
+    },
+    {
+      "class": "derived",
+      "glob": "derived/*"
+    }
+  ]
+}

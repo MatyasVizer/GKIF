@@ -1,0 +1,18 @@
+# Comparative Copilot UAT — protocol, not measured results
+
+## Objective
+Measure whether GKIF improves useful, evidence-supported investigations at acceptable cost. Use only approved synthetic or institution-approved data. Do not copy production material into an unauthorized environment.
+
+## Paired experiment
+Freeze a corpus, gold source passages, effective and recorded dates, model/harness configuration, permissions, time budget and scoring plan. Include original sources and derivative Markdown as separate classes. Sample at least 50 cases per meaningful difficulty stratum if feasible; choose final sample size from precision/power objectives. Include short and deep chains, aliases, changed names, contradicted claims, missing edges, paraphrases, unrelated distractors, temporal traps, restricted material in a synthetic ACL test corpus, and unanswerable questions. Avoid post-incident knowledge in retrospective cases. Hold out cases from ontology and contract development.
+
+A: Native Copilot agentic search over Markdown. B: Copilot with GKIF automatic discovery and hybrid assist. C: Copilot with reviewed ontology and governed contracts. Optional D: lexical-only deterministic baseline. Give all arms the same task and authorized corpus, not extra factual knowledge. Report separately the labor to create and maintain reviewed declarations, including any gold information used to build the graph. Use independent source evidence to score each report. Randomize arm order and start fresh sessions; repeat selected cases to estimate variance. Record the model name and version where exposed, tool calls, time, available request and token metrics, and human correction effort. Do not equate algorithm calls with premium requests. No cross-arm chat history.
+
+## Metrics and decision rules
+Report per arm and stratum: gold evidence recall and precision, all-required-hop recall, entity/edge extraction precision and recall on reviewed samples, unsupported material claims, false completion, appropriate abstention, root-cause correctness where independently known, policy violations, latency and replay consistency. Report confidence intervals or paired bootstrap intervals, and case-level failure records. Record total cost per correct investigation, including index/review maintenance and rework. Pre-register target thresholds with risk owners; do not infer zero risk from zero observed failures. The POC's structural gate cannot score semantic correctness. Have blinded independent reviewers adjudicate factual claims and evidence sufficiency.
+
+## Go/no-go
+No unauthorized data exposure, fabricated citation or unsupported critical conclusion may pass accepted pilot controls. The prototype itself cannot enforce upstream permissions, authenticated approval or downstream decisions; keep sensitive data out until those controls are implemented and tested. Require approved data scope, enterprise MCP configuration and retention, source adapter reconciliation, human review ownership, negative test evidence, incident response, and recovery exercise. Document residual risk and approval. Re-test on source, schema, model or policy changes.
+
+## Canary families
+Missing document; changed hash; summary qualifier dropped; ambiguous identity; invalid type; contradictory or superseded source; future knowledge; false citation; incomplete competing branch; no answer; extraction paraphrase shift; duplicated edge; route budget exhaustion; truncated checks; snapshot corruption; concurrent writer; unauthorized HTTP token/origin; embedded instructions; reviewer spoofing; restricted source. The latter three require additional enterprise control testing. Run canaries on controlled fixtures; do not claim they constitute a full red-team assessment.

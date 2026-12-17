@@ -1,0 +1,194 @@
+[
+  {
+    "id": "R01",
+    "title": "DORA \u2014 Regulation (EU) 2022/2554",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+    "relevance": "ICT risk, governance, resilience and third-party risk."
+  },
+  {
+    "id": "R02",
+    "title": "Commission Delegated Regulation (EU) 2024/1774",
+    "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj",
+    "relevance": "ICT risk management technical standards; logging in Article 12."
+  },
+  {
+    "id": "R03",
+    "title": "ISO/IEC 42001:2023",
+    "url": "https://www.iso.org/standard/81230.html",
+    "relevance": "AI management system."
+  },
+  {
+    "id": "R04",
+    "title": "ISO/IEC 23894:2023",
+    "url": "https://www.iso.org/standard/77304.html",
+    "relevance": "AI risk management."
+  },
+  {
+    "id": "R05",
+    "title": "ISO/IEC 42005:2025",
+    "url": "https://www.iso.org/standard/42005",
+    "relevance": "AI system impact assessment."
+  },
+  {
+    "id": "R06",
+    "title": "ISO/IEC 27001:2022",
+    "url": "https://www.iso.org/standard/27001",
+    "relevance": "Information security management."
+  },
+  {
+    "id": "R07",
+    "title": "ISO/IEC 27002:2022",
+    "url": "https://www.iso.org/standard/75652.html",
+    "relevance": "Information security controls."
+  },
+  {
+    "id": "R08",
+    "title": "ISO/IEC 25012:2008",
+    "url": "https://www.iso.org/standard/35736.html",
+    "relevance": "Data quality model."
+  },
+  {
+    "id": "R09",
+    "title": "ISO/IEC 5259-1:2024 and series",
+    "url": "https://www.iso.org/standard/81088.html",
+    "relevance": "Data quality for analytics and machine learning; concepts, measures, management and processes."
+  },
+  {
+    "id": "R10",
+    "title": "ISO/IEC 5259-5:2025",
+    "url": "https://www.iso.org/standard/5259-5",
+    "relevance": "Data quality governance; see also TR 5259-6 visualization in the SC 42 catalogue."
+  },
+  {
+    "id": "R11",
+    "title": "ISO/IEC 25059:2023",
+    "url": "https://www.iso.org/standard/80655.html",
+    "relevance": "Quality model for AI systems."
+  },
+  {
+    "id": "R12",
+    "title": "ISO/IEC TS 25058:2024",
+    "url": "https://www.iso.org/standard/82570.html",
+    "relevance": "Guidance on quality evaluation for AI systems."
+  },
+  {
+    "id": "R13",
+    "title": "ISO/IEC/IEEE 29119-2:2021",
+    "url": "https://www.iso.org/standard/79428.html",
+    "relevance": "Software test processes."
+  },
+  {
+    "id": "R14",
+    "title": "ASD-STE100 Issue 9 (2025)",
+    "url": "https://www.asd-ste100.org/",
+    "relevance": "Controlled technical English; use the official issue and dictionary for full conformance."
+  },
+  {
+    "id": "R15",
+    "title": "ASD-STE100 FAQ",
+    "url": "https://www.asd-ste100.org/STE_faq.html",
+    "relevance": "Technical names and controlled vocabulary guidance."
+  },
+  {
+    "id": "R16",
+    "title": "NIST AI 600-1 (2024)",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1",
+    "relevance": "GenAI risk profile: confabulation, overreliance, evaluation and governance."
+  },
+  {
+    "id": "R17",
+    "title": "NIST SSDF SP 800-218",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "relevance": "Secure development practices."
+  },
+  {
+    "id": "R18",
+    "title": "W3C PROV-O",
+    "url": "https://www.w3.org/TR/prov-o/",
+    "relevance": "Provenance entities, activities, agents and derivation."
+  },
+  {
+    "id": "R19",
+    "title": "W3C SHACL",
+    "url": "https://www.w3.org/TR/shacl/",
+    "relevance": "Graph constraints; POC uses its own typed property graph validator."
+  },
+  {
+    "id": "R20",
+    "title": "W3C SKOS",
+    "url": "https://www.w3.org/TR/skos-reference/",
+    "relevance": "Controlled concept schemes and labels."
+  },
+  {
+    "id": "R21",
+    "title": "KGGen (Mo et al., 2025)",
+    "url": "https://arxiv.org/abs/2502.09956",
+    "relevance": "LLM graph extraction and clustering; motivation for a separate proposal channel."
+  },
+  {
+    "id": "R22",
+    "title": "Ontology learning with LLMs (TNO, 2024)",
+    "url": "https://repository.tno.nl/SingleDoc?docId=66637",
+    "relevance": "Ontology construction and inconsistency risks."
+  },
+  {
+    "id": "R23",
+    "title": "MuSiQue (Trivedi et al., 2022)",
+    "url": "https://aclanthology.org/2022.tacl-1.31/",
+    "relevance": "Connected multi-hop and unanswerable evaluation."
+  },
+  {
+    "id": "R24",
+    "title": "Microsoft GraphRAG",
+    "url": "https://microsoft.github.io/graphrag/",
+    "relevance": "Graph-based retrieval and hierarchical context."
+  },
+  {
+    "id": "R25",
+    "title": "GraphRAG-Bench (2025)",
+    "url": "https://arxiv.org/abs/2506.05690",
+    "relevance": "Evaluate retrieval techniques by task and corpus."
+  },
+  {
+    "id": "R26",
+    "title": "HippoRAG 2 (2025)",
+    "url": "https://arxiv.org/abs/2502.14802",
+    "relevance": "Associative retrieval and graph memory."
+  },
+  {
+    "id": "R27",
+    "title": "RAGChecker (2024)",
+    "url": "https://arxiv.org/abs/2408.08067",
+    "relevance": "Fine-grained separation of retrieval and generation errors."
+  },
+  {
+    "id": "R28",
+    "title": "OMG SACM 2.1",
+    "url": "https://www.omg.org/spec/SACM/2.1/",
+    "relevance": "Assurance claims, arguments and evidence."
+  },
+  {
+    "id": "R29",
+    "title": "VS Code MCP configuration reference",
+    "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+    "relevance": "Native and legacy MCP configuration; check installed harness and enterprise policy."
+  },
+  {
+    "id": "R30",
+    "title": "VS Code MCP servers",
+    "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "relevance": "Local MCP configuration and tool access."
+  },
+  {
+    "id": "R31",
+    "title": "VS Code custom agent file reference",
+    "url": "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference",
+    "relevance": "Custom agent tools and instructions; not a hard security boundary."
+  },
+  {
+    "id": "R32",
+    "title": "OWASP GenAI security",
+    "url": "https://genai.owasp.org/",
+    "relevance": "Prompt injection, poisoning and unauthorized retrieval risk."
+  }
+]

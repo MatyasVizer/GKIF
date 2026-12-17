@@ -1,0 +1,13 @@
+{
+  "documents": 12001,
+  "typed_edges": 12001,
+  "chains": 1000,
+  "depth": 12,
+  "positive_cases": 50,
+  "positive_cases_complete": 50,
+  "median_ms": 1.306,
+  "index_seconds": 5.21,
+  "incomplete_competing_branch_status": "INCOMPLETE_BRANCH",
+  "budget_limited_status": "INCONCLUSIVE",
+  "note": "Synthetic disjoint chains with known typed edges; not a benchmark of Copilot or unstructured extraction."
+}

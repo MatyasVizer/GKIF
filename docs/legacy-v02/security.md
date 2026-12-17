@@ -1,0 +1,17 @@
+# Security and deployment boundaries
+
+**Use synthetic or explicitly approved data.** GKIF is a local single-user POC, not a financial institution security boundary. Its state contains the original captured bytes, normalized text, evidence quotes and some query content. MCP results can enter Copilot prompts. Confirm data processing terms, model routing, retention, geographical restrictions and corporate approval before using real data. Copilot access alone does not establish approval for this use.
+
+- Source collection: no network acquisition. No upstream ACL propagation, pagination verification or permission revocation. Hidden directories and unsupported files are outside the adapter. Symlinks and junctions are not followed; there is no hardened defense against concurrent adversarial filesystem replacement. A supplied manifest is compared, not authenticated.
+- Candidate authority: summaries, text patterns, model proposals and links are untrusted. They cannot enter a reviewed contract automatically. A reviewer declaration is not a verified identity or true statement. Do not confuse an anchor with entailment.
+- Local runtime: no external AI or package service. Studio binds only IPv4 loopback and checks Host, Origin and launch token for API calls. The token is passed in the URL fragment and stored in session storage. This protects against some unintended browser origins, not another same-user process, local compromise or enterprise data leakage. Do not expose Studio on a network or forward its port. The browser uses textContent for source display and no external scripts.
+- Copilot: custom agent tool lists and instructions are guidance. The model may bypass them through other tools or agents. Hard enforcement applies only to GKIF-managed structural outputs. Corporate administrators must restrict tools, filesystem and model access independently.
+- Integrity: snapshots use SHA-256 checksums. The local ledger is hash-linked; it does not prevent replacement or suffix deletion without independently protected checkpoints. Run records are content-addressed. No cryptographic identity, WORM log or SIEM integration is implemented.
+- Retention: an old snapshot can retain content removed upstream. Snapshot comparison does not erase it. Before production, implement entitlement revocation, redaction, legal retention, selective invalidation and deletion, recovery and signed backups. Never re-open revoked data without permission.
+- Scale: builds are full rebuilds. One writer lock per state. SQLite and FTS5 are local. GUI views, proposal queries and traversals are bounded. The local ledger and snapshots grow with use. Audit and backup sizing must be measured. No high availability, multi-user isolation or disaster recovery SLA is implemented.
+
+## Deployment gates
+
+Risk owner approves intended use and prohibited use. Data owner classifies and authorizes source set. Security approves threat model, local storage, access and model terms. Architecture approves interface and lifecycle. Independent tester executes canaries and comparative UAT. Operations establishes monitoring, support and rollback. An accountable human approves any material conclusion and any action.
+
+See the control matrix for specific POC evidence and gaps. DORA obligations apply to the financial entity under its applicable risk framework; ISO management-system conformity is an organizational assessment. Do not claim compliance based on this code.

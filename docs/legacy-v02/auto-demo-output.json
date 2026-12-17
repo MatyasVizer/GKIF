@@ -1,0 +1,200 @@
+{
+  "index": {
+    "snapshot": "c159607f5c7b70060bd59435938019804668df14272e988d355155919f582ed9",
+    "files_seen": 7,
+    "indexed_documents": 7,
+    "passages": 7,
+    "edges": 11,
+    "typed_edges": 0,
+    "upstream_inventory": "not_verified",
+    "critical_issues": 0,
+    "issues": [
+      {
+        "type": "unresolved_link",
+        "path": "derived/untrusted.md",
+        "target": "../outside.md"
+      }
+    ],
+    "discovery": {
+      "version": "candidate-rules-2",
+      "nodes": 8,
+      "edges": 21,
+      "predicates": {
+        "AFFECTS": 1,
+        "CONTAINS_CHANGE": 1,
+        "DECLARES_CANDIDATE": 3,
+        "DEPLOYED_AS": 1,
+        "DOCUMENTED_BY": 1,
+        "HAS_RUNBOOK_TEXT": 1,
+        "HAS_TOPIC": 2,
+        "IMPLEMENTED_IN": 1,
+        "MENTIONS_CANDIDATE": 10
+      }
+    }
+  },
+  "run": {
+    "kind": "hybrid_assistance",
+    "snapshot": "c159607f5c7b70060bd59435938019804668df14272e988d355155919f582ed9",
+    "params": {
+      "query": "Investigate INC-10001 settlement timeout",
+      "max_expansions": 200,
+      "max_searches": 5,
+      "search_limit": 10
+    },
+    "resolved_seed": "cand:incident:1f7a6b83b1e9709cec87c01b0dfe1c44",
+    "candidate_seed_matches": [
+      {
+        "id": "cand:incident:1f7a6b83b1e9709cec87c01b0dfe1c44",
+        "kind": "incident",
+        "label": "INC-10001"
+      }
+    ],
+    "trace_run_id": "588c16c97530f269062d86c4383e7ac68ab66f180207f4e6ab0ace86f3e03db4",
+    "routes": {
+      "change_lineage": {
+        "required_predicates": [
+          "AFFECTS",
+          "DEPLOYED_AS",
+          "CONTAINS_CHANGE",
+          "IMPLEMENTED_IN"
+        ],
+        "paths": [
+          [
+            "9570391605f079c07e87fddcf1c1eaf9766f2d1bf613a964b3668854181da98f",
+            "55a34e4212130957e801720dbec4eaa0602eec49da5c1c56aa5edd06be3fa996",
+            "a093944145d72b56ca051da096229c56db1cbe19b3409e3dc162abdd5d517ba0",
+            "f4167897434ed9647e927477cfef44b39bde322ac8f65305ab7ce718798bf263"
+          ]
+        ],
+        "status": "CANDIDATE_PATH_FOUND",
+        "truncated": false,
+        "complete_paths_found": 1,
+        "dead_end_count": 0
+      },
+      "runbook": {
+        "required_predicates": [
+          "AFFECTS",
+          "DOCUMENTED_BY",
+          "HAS_RUNBOOK_TEXT"
+        ],
+        "paths": [
+          [
+            "9570391605f079c07e87fddcf1c1eaf9766f2d1bf613a964b3668854181da98f",
+            "2350025fa12f8d9c331f78a106d7c9b23cf2df035a095833921c7b80852962c8",
+            "fb6c9ca70942fca8207e0699aa2a3d7969ca842a8524f67f8db2369f85f3ac36"
+          ]
+        ],
+        "status": "CANDIDATE_PATH_FOUND",
+        "truncated": false,
+        "complete_paths_found": 1,
+        "dead_end_count": 0
+      }
+    },
+    "edges": [
+      {
+        "id": "9570391605f079c07e87fddcf1c1eaf9766f2d1bf613a964b3668854181da98f",
+        "src": "cand:incident:1f7a6b83b1e9709cec87c01b0dfe1c44",
+        "predicate": "AFFECTS",
+        "dst": "cand:service:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "rule": "controlled_sentence",
+        "passage_id": "ca4ae0f0928171cc1953a8720d37a9d47c0cbf9d3bab73943b2a607586cf295e",
+        "quote": "INC-10001 affects settlement service Z00001.",
+        "basis": "candidate"
+      },
+      {
+        "id": "55a34e4212130957e801720dbec4eaa0602eec49da5c1c56aa5edd06be3fa996",
+        "src": "cand:service:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "predicate": "DEPLOYED_AS",
+        "dst": "cand:deployment:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "rule": "controlled_sentence",
+        "passage_id": "36676751b19cc68ee65abd8b1d2c95c014638c0ab23369b58d4ac8ee4fab8bf4",
+        "quote": "Service Z00001 is deployed as release Z00001.",
+        "basis": "candidate"
+      },
+      {
+        "id": "a093944145d72b56ca051da096229c56db1cbe19b3409e3dc162abdd5d517ba0",
+        "src": "cand:deployment:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "predicate": "CONTAINS_CHANGE",
+        "dst": "cand:change:9429f21fc49013ad22bb0d5889302b49",
+        "rule": "controlled_sentence",
+        "passage_id": "d17aea64b97daaa8ba7359e763c09d54492d50012d2875cd304a638cfc27a06a",
+        "quote": "Release Z00001 contains change PAY-20001.",
+        "basis": "candidate"
+      },
+      {
+        "id": "f4167897434ed9647e927477cfef44b39bde322ac8f65305ab7ce718798bf263",
+        "src": "cand:change:9429f21fc49013ad22bb0d5889302b49",
+        "predicate": "IMPLEMENTED_IN",
+        "dst": "cand:repository:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "rule": "controlled_sentence",
+        "passage_id": "3138479cab6f7e89b87fb2245840fd466dbbfc470d71531bcf87e1a870c76126",
+        "quote": "Change PAY-20001 is implemented in repository Z00001.",
+        "basis": "candidate"
+      },
+      {
+        "id": "2350025fa12f8d9c331f78a106d7c9b23cf2df035a095833921c7b80852962c8",
+        "src": "cand:service:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "predicate": "DOCUMENTED_BY",
+        "dst": "cand:runbook:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "rule": "controlled_sentence",
+        "passage_id": "36676751b19cc68ee65abd8b1d2c95c014638c0ab23369b58d4ac8ee4fab8bf4",
+        "quote": "Service Z00001 is documented by runbook Z00001.",
+        "basis": "candidate"
+      },
+      {
+        "id": "fb6c9ca70942fca8207e0699aa2a3d7969ca842a8524f67f8db2369f85f3ac36",
+        "src": "cand:runbook:0f2ffb20c1cb4a158e36d1dfb13b418a",
+        "predicate": "HAS_RUNBOOK_TEXT",
+        "dst": "doc:original/runbooks/Z00001.md",
+        "rule": "typed_heading",
+        "passage_id": "55d5d7a358721cb5a9d1471f67467be6c4288a249286ad94b85148296fe9dc1c",
+        "quote": "# Runbook Z00001",
+        "basis": "candidate"
+      }
+    ],
+    "graph_passage_ids": [
+      "3138479cab6f7e89b87fb2245840fd466dbbfc470d71531bcf87e1a870c76126",
+      "36676751b19cc68ee65abd8b1d2c95c014638c0ab23369b58d4ac8ee4fab8bf4",
+      "55d5d7a358721cb5a9d1471f67467be6c4288a249286ad94b85148296fe9dc1c",
+      "ca4ae0f0928171cc1953a8720d37a9d47c0cbf9d3bab73943b2a607586cf295e",
+      "d17aea64b97daaa8ba7359e763c09d54492d50012d2875cd304a638cfc27a06a"
+    ],
+    "fallback_hits": [],
+    "fallback_searches": [],
+    "candidate_routes_complete": true,
+    "blockers": [
+      "candidate_identity_and_semantics_unverified",
+      "candidate_time_validity_unknown"
+    ],
+    "status": "NAVIGATION_ONLY",
+    "notice": "Fallback retrieval is bounded and not graph completion. No evidence is reviewed or approved.",
+    "run_id": "588a3c6bc23c3fff6b2903b3b4348b1d87f7642e2049fc679761fd80bb1f4b4a"
+  },
+  "quality": {
+    "snapshot": "c159607f5c7b70060bd59435938019804668df14272e988d355155919f582ed9",
+    "documents": 7,
+    "source_classes": {
+      "unknown": 7
+    },
+    "source_class_declared_ratio": 0.0,
+    "supplied_manifest_status": "not_verified",
+    "critical_ingestion_issues": 0,
+    "unresolved_markdown_links": 1,
+    "unresolved_wiki_refs": 0,
+    "candidate_edges": 21,
+    "typed_pattern_occurrences": 5,
+    "candidate_anchors_missing": 0,
+    "candidate_anchors_ambiguous_within_passage": 0,
+    "ambiguous_alias_groups": 3,
+    "review_declared_edges": 0,
+    "semantic_fidelity": "not_measured",
+    "upstream_completeness": "not_independently_verified",
+    "notice": "Counts are observable local metrics, not assurance probabilities or compliance scores."
+  },
+  "replay": {
+    "run_id": "588a3c6bc23c3fff6b2903b3b4348b1d87f7642e2049fc679761fd80bb1f4b4a",
+    "snapshot": "c159607f5c7b70060bd59435938019804668df14272e988d355155919f582ed9",
+    "replay_matches": true,
+    "status": "NAVIGATION_ONLY"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "GKIF",
+  "version": "0.3.0",
+  "release_date": "2026-12-15",
+  "python_requirement": "3.11+",
+  "runtime_python_dependencies": "standard library only; SQLite FTS5 required",
+  "optional_model_runtime": "Separately installed local Ollama with preinstalled model weights",
+  "authority_invariant": "Automatic proposals remain NAVIGATION_ONLY. Review creates a separate source-statement assertion. Publication is explicit.",
+  "validated_environment": {
+    "python": "3.12.16",
+    "os": "Linux x86_64",
+    "sqlite": "3.55.0"
+  },
+  "automated_tests_passed": 124,
+  "verification_report": "docs/verification-report.md",
+  "verification_log": "docs/verification-final.txt",
+  "unverified": [
+    "Real model inference and accuracy",
+    "Production KB quality",
+    "Native Windows execution",
+    "Interactive Studio browser rendering",
+    "CPU inference throughput and memory",
+    "Large-corpus scale"
+  ],
+  "source_baseline_archive_sha256": "5ed4e328c5d7d4ed6a29052847617ea2bd74d4a2479a7ee76ca1daa0b2be508a",
+  "archive_root": "GKIF_v0.3.0",
+  "file_integrity": "SHA256SUMS.txt; checksums establish byte equality, not authenticated authorship"
+}

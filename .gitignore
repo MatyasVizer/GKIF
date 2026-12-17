@@ -1,0 +1,13 @@
+.gkif/
+.gkif-*/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+# Configuration may contain absolute local paths; don't commit without review.
+.mcp.json
+.vscode/mcp.json
+.gkif-demo-output.json
+index.lock

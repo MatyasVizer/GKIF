@@ -1,0 +1,5 @@
+# Release 0.2.0 — 11 December 2026
+
+Adds automatic typed candidate extraction and catalog; exact-passage proposal and local review export; bounded hybrid fallback; cardinalities, cross-route bindings and counterevidence search acknowledgments; data quality metrics and snapshot diff; live local Studio graph workbench; 19 MCP tools; Windows demo launcher; standards register and comparative UAT protocol. Existing reviewed graph and source provenance retained. Rebuild snapshots from source; v0.1 state is not a migration input.
+
+Verification: 51 tests pass. Discovery benchmark: 10,002 documents, two 50-case cohorts. Hybrid recovered 100% of required evidence documents in both cohorts but preserved missing-route status for all paraphrase-shift cases. Deep benchmark: 50/50 positive 12-hop cases, with incomplete and budget-limited controls withheld. Real HTTP API and offline browser rendering tested separately. No native Windows or corporate Copilot UAT; no full semantic or security assurance, standards certification or native-agent cost comparison. See specification and raw benchmark JSON.

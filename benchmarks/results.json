@@ -1,0 +1,146 @@
+{
+  "benchmark": "synthetic explicit-link and reviewed-overlay retrieval ablation",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "limitations": [
+    "Synthetic templated chains; gold relationships and explicit links supplied by generator; not a blinded retrieval benchmark.",
+    "Both graph methods receive resolved seed IDs, lexical baseline receives query text; seed resolution and ontology construction costs excluded.",
+    "Index wall time includes acquisition and graph compilation; query timings exclude process startup and MCP/Copilot overhead.",
+    "Typed contract includes run persistence and evidence integrity checks. No token, model accuracy, or Copilot cost measurements.",
+    "A small gold corpus with deterministic joins is intentionally favorable to graph methods; the results establish mechanics, not real-world superiority."
+  ],
+  "runs": [
+    {
+      "chains": 50,
+      "distractors": 250,
+      "documents": 502,
+      "edges": 801,
+      "typed_edges": 300,
+      "cases": 50,
+      "index_seconds": 0.259,
+      "snapshot_bytes": 3076096,
+      "methods": {
+        "lexical_top_5": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.2,
+          "mean_passages_returned": 5,
+          "median_ms": 1.054,
+          "p95_ms": 1.547
+        },
+        "lexical_top_15": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.0667,
+          "mean_passages_returned": 15,
+          "median_ms": 1.156,
+          "p95_ms": 1.599
+        },
+        "explicit_link_walk": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 0.35,
+          "p95_ms": 0.588
+        },
+        "typed_contract": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 1.544,
+          "p95_ms": 2.347
+        }
+      }
+    },
+    {
+      "chains": 250,
+      "distractors": 1250,
+      "documents": 2502,
+      "edges": 4001,
+      "typed_edges": 1500,
+      "cases": 50,
+      "index_seconds": 1.158,
+      "snapshot_bytes": 14520320,
+      "methods": {
+        "lexical_top_5": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.2,
+          "mean_passages_returned": 5,
+          "median_ms": 4.653,
+          "p95_ms": 6.79
+        },
+        "lexical_top_15": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.0667,
+          "mean_passages_returned": 15,
+          "median_ms": 4.746,
+          "p95_ms": 6.391
+        },
+        "explicit_link_walk": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 0.408,
+          "p95_ms": 0.629
+        },
+        "typed_contract": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 1.519,
+          "p95_ms": 3.009
+        }
+      }
+    },
+    {
+      "chains": 1000,
+      "distractors": 5000,
+      "documents": 10002,
+      "edges": 16001,
+      "typed_edges": 6000,
+      "cases": 50,
+      "index_seconds": 4.514,
+      "snapshot_bytes": 57454592,
+      "methods": {
+        "lexical_top_5": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.2,
+          "mean_passages_returned": 5,
+          "median_ms": 22.29,
+          "p95_ms": 30.922
+        },
+        "lexical_top_15": {
+          "mean_evidence_recall": 0.2,
+          "all_evidence_hit_rate": 0,
+          "mean_document_precision": 0.0667,
+          "mean_passages_returned": 15,
+          "median_ms": 22.636,
+          "p95_ms": 29.189
+        },
+        "explicit_link_walk": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 0.434,
+          "p95_ms": 0.807
+        },
+        "typed_contract": {
+          "mean_evidence_recall": 1.0,
+          "all_evidence_hit_rate": 1,
+          "mean_document_precision": 1.0,
+          "mean_passages_returned": 5,
+          "median_ms": 1.389,
+          "p95_ms": 2.077
+        }
+      }
+    }
+  ]
+}

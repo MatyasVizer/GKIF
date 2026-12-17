@@ -1,0 +1,7 @@
+# GKIF 0.1.0 — POC release
+
+Build date: 2026-12-11. The repository-independent adapter was selected because the actual institutional repository and enterprise Copilot profile were not available for inspection. No code in that repository was modified. Python/SQLite and a minimal MCP stdio tools subset avoid package-install and model/API dependencies for the initial experiment. All sample documents, reviewer labels and incident identifiers are fictional. The official MCP SDK is a candidate for the production adapter, not a dependency of this release.
+
+Verification in build environment: Python 3.13.5 / Linux; 29 unit/integration tests passed; the demo completed both structural routes, replayed and submitted exact quotes; subprocess handshake/list/call validated; synthetic retrieval ablation at 502, 2,502 and 10,002 documents; separate 12-hop stress fixture at 12,001 documents. See benchmark JSON and test log for exact outputs and limitations.
+
+Unverified: actual corporate Copilot invocation, Windows deployment, source ingestion completeness, model response quality, source authenticity, semantic entailment, authenticated reviewer identity, permission segregation, enterprise retention, resilience or regulatory conformity. A named typed contract requires an independently reconciled manifest and reviewed source-capture relationships; a Markdown-only corpus can use navigation immediately but cannot meet that gate. The POC does not approve any diagnosis or action.

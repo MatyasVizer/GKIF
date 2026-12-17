@@ -1,0 +1,56 @@
+test_ambiguous_routes (test_framework.FrameworkTests.test_ambiguous_routes) ... ok
+test_audit_chain (test_framework.FrameworkTests.test_audit_chain) ... ok
+test_bad_quote (test_framework.FrameworkTests.test_bad_quote) ... ok
+test_budget (test_framework.FrameworkTests.test_budget) ... ok
+test_changed_anchor (test_framework.FrameworkTests.test_changed_anchor) ... ok
+test_cross_route_binding (test_framework.FrameworkTests.test_cross_route_binding) ... ok
+test_expired_edge (test_framework.FrameworkTests.test_expired_edge) ... ok
+test_future_knowledge (test_framework.FrameworkTests.test_future_knowledge) ... ok
+test_happy_path_and_replay (test_framework.FrameworkTests.test_happy_path_and_replay) ... ok
+test_injection_and_no_external_link (test_framework.FrameworkTests.test_injection_and_no_external_link) ... ok
+test_large_line (test_framework.FrameworkTests.test_large_line) ... ok
+test_mcp_wire (test_framework.FrameworkTests.test_mcp_wire) ... ok
+test_missing_edge (test_framework.FrameworkTests.test_missing_edge) ... ok
+test_missing_file (test_framework.FrameworkTests.test_missing_file) ... ok
+test_missing_manifest (test_framework.FrameworkTests.test_missing_manifest) ... ok
+test_non_original_anchor (test_framework.FrameworkTests.test_non_original_anchor) ... ok
+test_plain_markdown (test_framework.FrameworkTests.test_plain_markdown) ... ok
+test_qualifier_canary (test_framework.FrameworkTests.test_qualifier_canary) ... ok
+test_rebuild_reproducibility (test_framework.FrameworkTests.test_rebuild_reproducibility) ... ok
+test_reject_incomplete_report (test_framework.FrameworkTests.test_reject_incomplete_report) ... ok
+test_run_tamper (test_framework.FrameworkTests.test_run_tamper) ... ok
+test_search_escaped (test_framework.FrameworkTests.test_search_escaped) ... ok
+test_snapshot_corruption (test_framework.FrameworkTests.test_snapshot_corruption) ... ok
+test_snapshot_pinned_after_source_change (test_framework.FrameworkTests.test_snapshot_pinned_after_source_change) ... ok
+test_submit_fabricated_quote (test_framework.FrameworkTests.test_submit_fabricated_quote) ... ok
+test_submit_missing_citations (test_framework.FrameworkTests.test_submit_missing_citations) ... ok
+test_symlink_not_read (test_framework.FrameworkTests.test_symlink_not_read) ... ok
+test_typed_relation_rejected (test_framework.FrameworkTests.test_typed_relation_rejected) ... ok
+test_wrong_seed (test_framework.FrameworkTests.test_wrong_seed) ... ok
+test_all_observed (test_v02.ContractsV2.test_all_observed) ... ok
+test_at_least_does_not_count_duplicate_reviewer (test_v02.ContractsV2.test_at_least_does_not_count_duplicate_reviewer) ... ok
+test_at_least_not_enough (test_v02.ContractsV2.test_at_least_not_enough) ... ok
+test_binding_and_countercheck_ack (test_v02.ContractsV2.test_binding_and_countercheck_ack) ... ok
+test_check_result_truncation (test_v02.ContractsV2.test_check_result_truncation) ... ok
+test_invalid_binding_rejected (test_v02.ContractsV2.test_invalid_binding_rejected) ... ok
+test_ambiguity_no_fuzzy_identity_merge (test_v02.DiscoveryTests.test_ambiguity_no_fuzzy_identity_merge) ... ok
+test_arbitrary_markdown_and_wikilink (test_v02.DiscoveryTests.test_arbitrary_markdown_and_wikilink) ... ok
+test_arbitrary_text_assist_no_false_seed (test_v02.DiscoveryTests.test_arbitrary_text_assist_no_false_seed) ... ok
+test_auto_discovery_without_overlay (test_v02.DiscoveryTests.test_auto_discovery_without_overlay) ... ok
+test_candidate_budget (test_v02.DiscoveryTests.test_candidate_budget) ... ok
+test_candidate_walk_replay (test_v02.DiscoveryTests.test_candidate_walk_replay) ... ok
+test_discovery_progress_preview (test_v02.DiscoveryTests.test_discovery_progress_preview) ... ok
+test_graph_three_layers (test_v02.DiscoveryTests.test_graph_three_layers) ... ok
+test_http_server_real_loopback (test_v02.DiscoveryTests.test_http_server_real_loopback) ... ok
+test_hybrid_rescue_is_not_graph_completion (test_v02.DiscoveryTests.test_hybrid_rescue_is_not_graph_completion) ... ok
+test_negated_quoted_and_code_not_positive (test_v02.DiscoveryTests.test_negated_quoted_and_code_not_positive) ... ok
+test_qualifier_screen (test_v02.DiscoveryTests.test_qualifier_screen) ... ok
+test_review_export_explicit_and_original_only (test_v02.DiscoveryTests.test_review_export_explicit_and_original_only) ... ok
+test_review_proposal_anchor_and_no_promotion (test_v02.DiscoveryTests.test_review_proposal_anchor_and_no_promotion) ... ok
+test_snapshot_diff_and_quality (test_v02.DiscoveryTests.test_snapshot_diff_and_quality) ... ok
+test_writer_lock (test_v02.DiscoveryTests.test_writer_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 6.044s
+
+OK
