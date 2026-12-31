@@ -24,7 +24,7 @@ One page, overwritten as things change. Read this first.
 - **The layer** is the `kblayer` package (placeholder name), standard library only. It scans folders, takes a reader's proposals, builds a system map, compares, orders versions, and serves facts and status through Claude Code hooks, a command line and an MCP server, with alerts, a session summary and a processing coverage receipt. Contract: `kblayer/CONTRACT.md`. Guides: [guides/mounting.md](guides/mounting.md), [guides/assisted-reading.md](guides/assisted-reading.md).
 - **Eight fictional estates** exist in `experiments/` (A to H), all development data, and ten public repositories under `bench/data/real`, `real2` and `real3` (not in git).
 - Plan revision 3 with an addendum of 2026-12-24 is **proposed**: [planning/2026-12-23/README.md](planning/2026-12-23/README.md). Earlier results: [results/2026-12-23-benchmark.md](results/2026-12-23-benchmark.md), [results/2026-12-23-phase-0.md](results/2026-12-23-phase-0.md).
-- No hook is installed. The layer, its tests, the estates, the harness, the guides and the results are committed on the branch `kblayer` (2026-12-31), to be merged into `main`.
+- No hook is installed. The layer, its tests, the estates, the harness, the guides and the results are committed on `main` (2026-12-31).
 - **`docs/planning/`, `docs/research/` and `docs/questions.md` are kept local and are not committed.** The owner decides whether they are published. Links to them work only in the local copy.
 
 ## Next
