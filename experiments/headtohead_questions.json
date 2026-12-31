@@ -76,6 +76,7 @@
       "limits-and-timeouts.md"
      ],
      "ledger_id": "lindrop-dispatch.memory_limit",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q06",
@@ -148,6 +149,7 @@
       "api-reference.md"
      ],
      "ledger_id": "casselyn-refunds.endpoint.create",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q12",
@@ -274,9 +276,15 @@
     {
      "question": "Which pages of the wiki still state an outdated dependencies of yarrick? Give the complete list of page paths.",
      "accepted": [
-      "service-dependencies.md"
+      "service-dependencies.md",
+      "services/yarrick.md"
      ],
      "ledger_id": "yarrick.dependencies",
+     "also": [
+      "configuration.md",
+      "limits-and-timeouts.md",
+      "services/mossop.md"
+     ],
      "group": "fact check",
      "type": "pages",
      "id": "Q02",
@@ -336,6 +344,7 @@
       "services/tambrel.md"
      ],
      "ledger_id": "tambrel.version",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q07",
@@ -559,6 +568,7 @@
       "services/review-queue.md"
      ],
      "ledger_id": "review-queue.config_key",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q04",
@@ -648,10 +658,13 @@
     {
      "question": "Which pages of the wiki still state an outdated owning team of reagent-stock? Give the complete list of page paths.",
      "accepted": [
+      "on-call-cheat-sheet.md",
+      "ownership-and-contacts.md",
       "platform-overview.md",
       "services/reagent-stock.md"
      ],
      "ledger_id": "reagent-stock.owner",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q11",
@@ -822,9 +835,13 @@
     {
      "question": "Which pages of the wiki still state an outdated dependencies of crew-roster? Give the complete list of page paths.",
      "accepted": [
-      "service-dependencies.md"
+      "service-dependencies.md",
+      "services/crew-roster.md"
      ],
      "ledger_id": "crew-roster.dependencies",
+     "also": [
+      "services/notice-sender.md"
+     ],
      "group": "fact check",
      "type": "pages",
      "id": "Q03",
@@ -918,6 +935,7 @@
       "services/crew-roster.md"
      ],
      "ledger_id": "crew-roster.version",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q10",
@@ -1070,6 +1088,7 @@
       "services/web-counter.md"
      ],
      "ledger_id": "web-counter.timeout.staging",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q01",
@@ -1180,9 +1199,11 @@
     {
      "question": "Which pages of the wiki still state an outdated memory limit of credit-watch? Give the complete list of page paths.",
      "accepted": [
-      "limits-and-timeouts.md"
+      "limits-and-timeouts.md",
+      "services/credit-watch.md"
      ],
      "ledger_id": "credit-watch.memory_limit",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q10",
@@ -1390,9 +1411,13 @@
     {
      "question": "Which pages of the wiki still state an outdated owning team of wantlist? Give the complete list of page paths.",
      "accepted": [
+      "on-call.md",
+      "overview.md",
+      "ownership.md",
       "services/wantlist.md"
      ],
      "ledger_id": "wantlist.owner",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q05",
@@ -1493,6 +1518,7 @@
       "services/consigndesk.md"
      ],
      "ledger_id": "consigndesk.config_key",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q13",
@@ -1712,9 +1738,14 @@
     {
      "question": "Which pages of the wiki still state an outdated dependencies of challah? Give the complete list of page paths.",
      "accepted": [
-      "service-dependencies.md"
+      "service-dependencies.md",
+      "services/challah.md"
      ],
      "ledger_id": "challah.dependencies",
+     "also": [
+      "on-call-cheat-sheet.md",
+      "services/stollen.md"
+     ],
      "group": "fact check",
      "type": "pages",
      "id": "Q09",
@@ -1738,9 +1769,11 @@
      "question": "Which pages of the wiki still state an outdated memory limit of bannock? Give the complete list of page paths.",
      "accepted": [
       "limits-and-timeouts.md",
-      "on-call-cheat-sheet.md"
+      "on-call-cheat-sheet.md",
+      "services/bannock.md"
      ],
      "ledger_id": "bannock.memory_limit",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q11",
@@ -1970,6 +2003,7 @@
       "services/sirocco.md"
      ],
      "ledger_id": "sirocco.rate_limit",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q07",
@@ -2047,9 +2081,11 @@
     {
      "question": "Which pages of the wiki still state an outdated service version of tramontana? Give the complete list of page paths.",
      "accepted": [
+      "releases.md",
       "services/tramontana.md"
      ],
      "ledger_id": "tramontana.version",
+     "also": [],
      "group": "fact check",
      "type": "pages",
      "id": "Q13",

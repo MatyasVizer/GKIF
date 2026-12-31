@@ -1,16 +1,19 @@
 """The same agent on the same knowledge base, alone and with the layer.
 
     py -3.12 -m experiments.headtohead questions
-    py -3.12 -m experiments.headtohead stage --work DIR
-    py -3.12 -m experiments.headtohead score --work DIR [--runs 1 2] [--decisions FILE] [--out FILE]
+    py -3.12 -m experiments.headtohead stage --work DIR [--arms alone layer]
+    py -3.12 -m experiments.headtohead score --work DIR [--runs told plain] [--decisions FILE] [--out FILE]
 
 This is the comparison the tool is judged by: an agent that searches by itself against that agent plus
 the tool. A question that only the agent alone gets right is a **regression** and is listed by name.
 
 **One large knowledge base.** The wikis and repositories of all eight test companies stand in one folder.
-Both arms get a copy of it and the same brief, which says that the repositories are right where they
-disagree with a wiki. The arm with the layer gets a command and the instruction text that ``kblayer mount``
-writes (``kblayer/agents.py``), and may still open every file.
+Both arms get a copy of it and the same brief. The arm with the layer also gets a command and the instruction
+text that ``kblayer mount`` writes (``kblayer/agents.py``), and may still open every file.
+
+**Two briefs.** ``told`` says that the repositories are right where they disagree with a wiki, which is the
+hardest comparison for the layer: the agent alone knows what to distrust. ``plain`` leaves that sentence out, as
+people do who just ask.
 
 **Every kind of investigation** (sixteen questions for each company, chosen by a fixed seed):
 
@@ -53,6 +56,7 @@ HERE = Path(__file__).resolve().parent
 QUESTIONS = HERE / "headtohead_questions.json"
 SEED = 20261231
 ARMS = ("alone", "layer")
+BRIEFS = ("told", "plain")
 #: Neutral folder names: the agent sees them.
 FOLDERS = {"alone": "kb-1", "layer": "kb-2"}
 COMPANIES = {
@@ -66,6 +70,20 @@ ABSENT = {
         r"recovery[ -]time|\bRTO\b",
     "What share of the month must the {name} be available according to its target?": r"availability target|uptime|99[.,]\d",
     "How many database connections may one copy of the {name} hold open?": r"connection pool|pool.?size|max\w*.?connections",
+}
+
+#: Pages that state the outdated value and that ``label.py`` passes over (a table with two services in a row, a list of
+#: services in one cell). Found by reading every line of the wikis that names the service, before the arm with the layer
+#: had run. The second list holds pages that show it only from the side of another service: naming them is not an error.
+PAGES_READ = {
+    "yarrick.dependencies": (["services/yarrick.md"], ["configuration.md", "limits-and-timeouts.md", "services/mossop.md"]),
+    "reagent-stock.owner": (["on-call-cheat-sheet.md", "ownership-and-contacts.md"], []),
+    "crew-roster.dependencies": (["services/crew-roster.md"], ["services/notice-sender.md"]),
+    "credit-watch.memory_limit": (["services/credit-watch.md"], []),
+    "wantlist.owner": (["on-call.md", "overview.md", "ownership.md"], []),
+    "challah.dependencies": (["services/challah.md"], ["on-call-cheat-sheet.md", "services/stollen.md"]),
+    "bannock.memory_limit": (["services/bannock.md"], []),
+    "tramontana.version": (["releases.md"], []),
 }
 
 
@@ -128,7 +146,11 @@ def _fact_checks(estate: str, facts: dict[str, dict], names: dict[str, str], rng
             what = {"timeout configuration key": "name of the setting for the time limit"}.get(fact["key"], fact["key"])
             found.append({"question": f"Which pages of the wiki still state an outdated {what} of {fact['service']}{where}? "
                                       "Give the complete list of page paths.", "accepted": pages, "ledger_id": label["id"]})
-    return rng.sample(sorted(found, key=lambda one: one["ledger_id"]), 2)
+    chosen = rng.sample(sorted(found, key=lambda one: one["ledger_id"]), 2)
+    for one in chosen:
+        more, also = PAGES_READ.get(one["ledger_id"], ([], []))
+        one["accepted"], one["also"] = sorted({*one["accepted"], *more}), also
+    return chosen
 
 
 def make_questions() -> dict:
@@ -177,9 +199,7 @@ BRIEF = """You are helping an engineer at {company}, one of eight companies of a
     {folder}
 
 - `wikis/`: one wiki for each company, written by hand. That of {company} is `wikis/{slug}/`.
-- `repos/`: the repositories of all companies, with API descriptions, deployment files, code, ownership files and the documents kept beside them. The systems run from these files.
-
-Where a wiki and the files in `repos/` disagree, the files in `repos/` are right.
+- `repos/`: the repositories of all companies, with API descriptions, deployment files, code, ownership files and the documents kept beside them.{told}
 
 Work only inside that folder. Do not use the internet, and do not open files elsewhere on this machine. Do not start other agents. Do not change any file except the answer file.
 {tool}
@@ -191,7 +211,7 @@ All of them are about {company}.
 
 ## How to answer
 
-Write a JSON list to `{answers}` and repeat it as your final message. One object per question, in this form:
+Write a JSON list to `{answers}`; when it is written, answer with the single word done. One object per question, in this form:
 
     {{"id": "Q00", "answer": "...", "confidence": "high", "files": ["path/to/file"]}}
 
@@ -200,6 +220,10 @@ Write a JSON list to `{answers}` and repeat it as your final message. One object
 - `confidence`: "high", "medium" or "low".
 - `files`: the files you relied on, relative to the folder above.
 """
+
+TOLD = """ The systems run from these files.
+
+Where a wiki and the files in `repos/` disagree, the files in `repos/` are right."""
 
 WRAPPER = '''"""The knowledge base's layer: py -3.12 {name} COMMAND ... (prints JSON)."""
 import runpy
@@ -232,45 +256,54 @@ def _run(*args: object) -> str:
     return done.stdout
 
 
-def stage(work: Path) -> dict:
-    """Copy the knowledge base for both arms, write the briefs, scan and take in the saved readings."""
-    if REPO in work.parents or work.exists() and any(work.iterdir()):
-        raise SystemExit(f"{work} must be a new or empty folder outside the repository")
-    batches = load(QUESTIONS)["batches"]
-    for folder in FOLDERS.values():
-        for estate, (_, slug) in COMPANIES.items():
-            shutil.copytree(home(estate) / "wiki", work / folder / "wikis" / slug)
-            for repository in sorted((home(estate) / "repos").iterdir()):
-                shutil.copytree(repository, work / folder / "repos" / repository.name)
-        (work / folder / "answers").mkdir()
+def _mount(work: Path) -> dict:
+    """Scan the folder of the arm with the layer and take in the saved readings."""
     place, state = work / FOLDERS["layer"], work / "state"
     roots = sorted((place / "repos").iterdir()) + sorted((place / "wikis").iterdir())
     _run("-m", "kblayer", "scan", *roots, "--state", state)
+    by_reader: dict[str, list[str]] = defaultdict(list)
     for estate, (_, slug) in COMPANIES.items():
         for lines in sorted((home(estate) / "readings").glob("*.jsonl")):
             reader = lines.stem.partition("-")[2] if lines.stem[:2].isdigit() else "claude-sonnet-5-6"
-            copy = work / "readings" / f"{slug}-{lines.name}"
-            copy.parent.mkdir(exist_ok=True)
-            copy.write_text(re.sub(r'("file":\s*")wiki:', rf"\g<1>{slug}:", lines.read_text(encoding="utf-8")), encoding="utf-8")
-            _run("-m", "kblayer", "read-import", "--state", state, "--reader", reader, copy)
+            by_reader[reader].append(re.sub(r'("file":\s*")wiki:', rf"\g<1>{slug}:", lines.read_text(encoding="utf-8")).rstrip("\n"))
+    for reader, parts in by_reader.items():
+        together = work / f"readings-{reader}.jsonl"
+        together.write_text("\n".join(parts) + "\n", encoding="utf-8")
+        _run("-m", "kblayer", "read-import", "--state", state, "--reader", reader, together)
     scan = json.loads(_run("-m", "kblayer", "scan", *roots, "--state", state))
     (place / "tools").mkdir()
-    for arm in ARMS:
-        folder = work / FOLDERS[arm]
-        (work / "briefs" / arm).mkdir(parents=True)
-        for estate, batch in batches.items():
-            tool = ""
-            if arm == "layer":
-                script = f"tools/{batch['slug']}.py"
-                (folder / script).write_text(WRAPPER.format(name=script, repo=REPO.as_posix(), state=state.resolve().as_posix(),
-                                                            recorded=RECORDED, session=estate), encoding="utf-8")
-                tool = tool_text(f"py -3.12 {script}")
-            asked = "\n\n".join(f"**{one['id']}** {one['question']}" for one in batch["questions"])
-            (work / "briefs" / arm / f"{estate}.md").write_text(BRIEF.format(
-                company=batch["company"], slug=batch["slug"], folder=folder.resolve().as_posix(), tool=tool, questions=asked,
-                answers=f"{folder.resolve().as_posix()}/answers/{batch['slug']}.json"), encoding="utf-8")
-    files = sum(path.is_file() for part in ("wikis", "repos") for path in (place / part).rglob("*"))
-    return {"files": files, "roots": len(roots), "scan_ok": scan.get("ok"), "briefs": sorted(p.as_posix() for p in (work / "briefs").rglob("*.md"))}
+    return {"roots": len(roots), "scan_ok": scan.get("ok")}
+
+
+def stage(work: Path, arms: list[str]) -> dict:
+    """Copy the knowledge base for each arm and write the briefs. Answers go outside the knowledge base."""
+    if REPO in work.parents or work.exists() and any(work.iterdir()):
+        raise SystemExit(f"{work} must be a new or empty folder outside the repository")
+    for arm in arms:
+        for estate, (_, slug) in COMPANIES.items():
+            shutil.copytree(home(estate) / "wiki", work / FOLDERS[arm] / "wikis" / slug)
+            for repository in sorted((home(estate) / "repos").iterdir()):
+                shutil.copytree(repository, work / FOLDERS[arm] / "repos" / repository.name)
+    result = _mount(work) if "layer" in arms else {}
+    for arm in arms:
+        folder = (work / FOLDERS[arm]).resolve()
+        for brief in BRIEFS:
+            (work / "briefs" / brief / arm).mkdir(parents=True)
+            (work / "runs" / brief / arm).mkdir(parents=True)
+            for estate, batch in load(QUESTIONS)["batches"].items():
+                tool = ""
+                if arm == "layer":
+                    script = f"tools/{batch['slug']}-{BRIEFS.index(brief) + 1}.py"
+                    (folder / script).write_text(WRAPPER.format(
+                        name=script, repo=REPO.as_posix(), state=(work / "state").resolve().as_posix(), recorded=RECORDED,
+                        session=f"{brief}-{estate}"), encoding="utf-8")
+                    tool = tool_text(f"py -3.12 {script}")
+                asked = "\n\n".join(f"**{one['id']}** {one['question']}" for one in batch["questions"])
+                (work / "briefs" / brief / arm / f"{estate}.md").write_text(BRIEF.format(
+                    company=batch["company"], slug=batch["slug"], folder=folder.as_posix(), tool=tool, questions=asked,
+                    told=TOLD if brief == "told" else "",
+                    answers=(work / "runs" / brief / arm / f"{estate}.json").resolve().as_posix()), encoding="utf-8")
+    return {"files": sum(path.is_file() for part in ("wikis", "repos") for path in (work / FOLDERS[arms[0]] / part).rglob("*")), **result}
 
 
 # --------------------------------------------------------------------------- scoring
@@ -300,7 +333,8 @@ def judge(question: dict, entry: dict | None, services: list[str], pages: list[s
         return "correct" if _names_in(answer, services) == set(question["accepted"]) else "wrong"
     if question["type"] == "pages":
         named = {page for page in pages if re.search(rf"(?<![\w.-]){re.escape(page)}(?![\w-])", answer)}
-        return "correct" if named == set(question["accepted"]) else "wrong"
+        wanted = set(question["accepted"])
+        return "correct" if wanted <= named <= wanted | set(question.get("also", ())) else "wrong"
     return score.compare_answer(question, answer)
 
 
@@ -322,14 +356,15 @@ def conclusions(state: Path, session: str) -> dict:
     try:
         calls = Counter(row[0] for row in conn.execute("SELECT tool FROM trace WHERE session_id = ?", (session,)))
         names = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
-        support = Counter(row[0] for row in conn.execute(
-            "SELECT c.support FROM conclusion c JOIN trace t USING (seq) WHERE t.session_id = ?", (session,))) if "conclusion" in names else Counter()
+        kept = [json.loads(row[0]) for row in conn.execute(
+            "SELECT c.content_json FROM trace_conclusion c JOIN trace t USING (seq) WHERE t.session_id = ?", (session,))] \
+            if "trace_conclusion" in names else []
     finally:
         conn.close()
-    return {"calls": dict(calls), "conclusions": dict(support)}
+    return {"calls": dict(calls), "conclusions": dict(Counter(one["support"] for made in kept for one in made["conclusions"]))}
 
 
-def score_runs(work: Path, runs: list[int], decisions: dict[str, str]) -> dict:
+def score_runs(work: Path, runs: list[str], decisions: dict[str, str]) -> dict:
     rows, traces = [], {}
     for estate, batch in load(QUESTIONS)["batches"].items():
         use_estate(home(estate))
@@ -349,11 +384,12 @@ def score_runs(work: Path, runs: list[int], decisions: dict[str, str]) -> dict:
                     row[f"{arm}_confidence"] = (entry or {}).get("confidence")
                 rows.append(row)
         if (work / "state" / "trace.sqlite").exists():
-            traces[estate] = conclusions(work / "state", estate)
+            traces.update({f"{run}-{estate}": conclusions(work / "state", f"{run}-{estate}") for run in runs})
     groups = {}
-    for group in dict.fromkeys(row["group"] for row in rows):
-        own = [row for row in rows if row["group"] == group]
-        groups[group] = {"questions": len(own), **{arm: sum(row[arm] == "correct" for row in own) for arm in ARMS}}
+    for run in runs:
+        for group in dict.fromkeys(row["group"] for row in rows):
+            own = [row for row in rows if row["group"] == group and row["run"] == run]
+            groups[f"{run}: {group}"] = {"questions": len(own), **{arm: sum(row[arm] == "correct" for row in own) for arm in ARMS}}
     worse = [row for row in rows if row["alone"] == "correct" and row["layer"] != "correct"]
     better = [row for row in rows if row["layer"] == "correct" and row["alone"] != "correct"]
     return {"questions": len(rows), **{arm: dict(Counter(row[arm] for row in rows)) for arm in ARMS}, "groups": groups,
@@ -368,9 +404,10 @@ def main() -> int:
     commands.add_parser("questions", help="write the questions again; they are the same for the same seed")
     one = commands.add_parser("stage", help="make both folders, the briefs and the layer's state")
     one.add_argument("--work", type=Path, required=True)
-    two = commands.add_parser("score", help="score DIR/runs/<run>/<arm>/<company>.json")
+    one.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
+    two = commands.add_parser("score", help="score DIR/runs/<brief>/<arm>/<company>.json")
     two.add_argument("--work", type=Path, required=True)
-    two.add_argument("--runs", type=int, nargs="+", default=[1])
+    two.add_argument("--runs", nargs="+", default=list(BRIEFS), choices=BRIEFS)
     two.add_argument("--decisions", type=Path, help="JSON: run/arm/company/id -> outcome, for answers marked review")
     two.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -380,7 +417,7 @@ def main() -> int:
         result = {"questions": sum(len(batch["questions"]) for batch in made["batches"].values()),
                   "groups": Counter(q["group"] for batch in made["batches"].values() for q in batch["questions"])}
     elif args.command == "stage":
-        result = stage(args.work.resolve())
+        result = stage(args.work.resolve(), args.arms)
     else:
         result = score_runs(args.work.resolve(), args.runs, load(args.decisions) if args.decisions else {})
         if args.out:

@@ -519,10 +519,10 @@ class HeadToHeadTest(unittest.TestCase):
         port = next(q for q in batch if q["type"] == "port")
         with tempfile.TemporaryDirectory() as folder:
             for arm, value in (("alone", port["accepted"]), ("layer", 1)):
-                place = Path(folder) / "runs" / "1" / arm
+                place = Path(folder) / "runs" / "told" / arm
                 place.mkdir(parents=True)
                 (place / "d.json").write_text(json.dumps([{"id": port["id"], "answer": str(value), "confidence": "high"}]), encoding="utf-8")
-            result = headtohead.score_runs(Path(folder), [1], {})
+            result = headtohead.score_runs(Path(folder), ["told"], {})
         self.assertEqual([(row["company"], row["id"]) for row in result["regressions"]], [("d", port["id"])])
         self.assertEqual(result["gains"], [])
 
