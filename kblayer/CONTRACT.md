@@ -383,6 +383,82 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
 
+
+## Prohibitions, error codes, the search about a service, `under` (2026-12-31)
+
+- **`prose.py`.** Fixed rules over the captured text, applied when a question asks. Nothing is stored or compared, so it creates no finding.
+- **`forbidden` and `forbidden_callers`.** To the map's facts come those that words state: sentences ("must not call", "off limits for", "no direct calls from", "must go through", "keep away from" and the like), lists and tables under such a heading, comments, and policies that deny. A condition ("during", "unless") is a doubt in `unsure`. `only_a_page_says_so` marks what no other file says. A sentence the rules do not know is not seen.
+- **`errors`.** Codes written near words about errors, in sources, API descriptions and pages; HTTP status numbers are none. `value`, `at`, `text`. Those that speak of what is asked come first. At most 30. On request only.
+- **Search about a service (`api.find`).** When the query names one service and is no literal, passages about that service that hold what is asked about come first (`found_by.about`). Words of one subject count together (`prose.SUBJECTS`).
+- **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
+- **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
+- **Limit.** At most 300 files that name a service are read for one question.
+
+## Conclusions and the investigation report (2026-12-31, `conclude.py`, `investigation.py`)
+
+- **Questions are kept.** Every caller stores the text of a call (secret-looking values replaced). `KBLAYER_TRACE_QUERIES=0` keeps the hash only; the question of a conclusion is then left out too. `trace.record` itself still needs `store_query=True`.
+- **`kb_conclude` / `kblayer conclude`.** `question`, 1 to 20 `conclusions` (`claim`, `value`, up to 10 places of `path`, `lines`, `quote`), `not_found`. Fixed rules, no model. `support` is `no_evidence`, `evidence_not_found`, `differs_from_source`, `value_not_in_evidence` or `supported`, in that order of precedence. `supported` says that the cited text is there and holds the value, not that the reasoning is right.
+- **Two differences that do not count against a claim.** A claim that states the source's value and also cites a clean place holding it; and a difference about a value of another type on the same lines (a time limit beside a count). Both are named in the reasons.
+- **Served before.** By file, not by line, and only calls of the same session (below). Where no hook wrote into the session, the reason says that files the agent opened by itself are not recorded.
+- **One session.** `init` adds a `PreToolUse` hook with the matcher `mcp__kblayer__.*`. It writes a chained `link` row (agent's session id, tool, hash of what is asked), prints nothing and changes no input. The first MCP row after it with the same tool and hash joins the server's session to the agent's; `trace.session_rows` works this out when the rows are read, and `trace`, `receipt`, the session summary and the served check use it, under either id. Two agent sessions waiting for the same call at once are not joined; a waiting row expires after 10 minutes. A client without that hook, such as Copilot or Codex, has only the server's session. Command-line calls take `CLAUDE_CODE_SESSION_ID` as their default session. An earlier installation is reported by `doctor` and upgraded by `init`.
+- **Storage.** Table `trace_conclusion(seq, content_json)`; the row's `conclusion_sha` is in its hash only when set, so older traces verify unchanged and are upgraded at the first conclusion. `verify_chain` checks both. A trace holding conclusions does not verify with an older kblayer.
+- **`trace --steps`** (`--json`) reports one session call by call; without `--session` it lists the sessions. `--session last` is the newest.
+
+## Infrastructure formats (2026-12-31, `infra.py`)
+
+Fixed rules for public formats. Where the service, the unit or the meaning is not clear, nothing is recorded, or a fact with a doubt.
+
+- **Read.** Quadlet `.container` units and drop-ins (`ContainerName` or unit name, `PublishPort`, `Environment`, `Memory`, `MemoryMax`, the tag of an image built for the service). HAProxy (ports of `server` lines; request rate from a stick table with a `deny`; body limit). Kong (port of `url`, `rate-limiting`, `request-size-limiting`). KrakenD (`qos/ratelimit/router`; a limit that does not cover every endpoint of a host has a doubt). API Management policies (`set-backend-service`, `rate-limit`, `rate-limit-by-key`; document types and entities are refused). CloudFormation ECS (memory in MiB, container port, environment, desired count without a scaler, owner tags). Terraform maps from services to teams under a key that says who owns, runs or is on call. `.bicepparam` files are read by `records.py` and then by the generic reader; a bare word is a reference and is dropped.
+- **Services by name only (`infra.service_names`).** A Quadlet unit, a HAProxy backend, an ECS service, `cmd/<name>/` where a repository has two or more such programs, and `<folder>/Dockerfile` with `ENTRYPOINT` or `CMD`. Products (`nginx`, `postgres`), words for a purpose (`build`, `docker`, `migrate`) and `GENERIC_NAMES` are no services.
+- **Not read.** Template functions of CloudFormation, Kong route scoping beyond a doubt, HAProxy rules in `defaults` or in a front end with several back ends, policies that are not `.xml` files.
+
+## Application formats (2026-12-31, `appformats.py`)
+
+Fixed rules for common application formats; no model, nothing executed. Tests: `tests_kblayer/test_appformats.py`.
+
+- Read as trees by the generic reader: JSON5 and `.jsonc` (a comment that is only a unit, directly above a number whose key names none, gives the unit), HOCON `.conf` (the roots `play`, `akka`, `pekko`, `ktor` are dropped from paths), Elixir `config/*.exs` (only applications that are known services; blocks under a condition are left out except `config_env() == :env`), Python `settings.py`, `config.py` and `settings/<environment>.py` (top-level upper-case literals, `timedelta`), `.properties` with `%profile.` prefixes and Spring `on-profile` documents (an unknown profile is left out).
+- A default that the environment may replace (`os.environ.get(NAME, default)`, `System.get_env`, `${?NAME}`) is recorded with a doubt.
+- A map of names to addresses gives calls with witness `address`, never a complete list.
+- Graphviz `digraph` and Structurizr relations are calls of a list. A label that says something else drops the edge and makes the caller's list incomplete; a dashed arrow, or a graph whose name speaks of data, events, deployment or order, gives a doubt.
+- API Blueprint, TypeSpec (`@route` with a verb; a file with `@autoRoute` gives nothing) and Go 1.22 route patterns give endpoints of the file's service; `os.Getenv("NAME")` gives a configuration key.
+- OpenAPI `info.contact.name` is an owner without a doubt only when it reads "<name> team" (or squad, crew, guild, tribe), is no support desk and no other source names an owner.
+- Durations spelled in full with a space (`10 seconds`, `5 minutes`) are now read; before, they gave nothing.
+
+## More statements of pages (2026-12-31)
+
+All in `conformance.py`.
+- **Words.** "Time budget", "max wait", "maximum wait", "patience" and "gives up after" name a time limit, as "deadline" and "time limit" do. A key of the service in brackets behind such a value says which key is meant. "Does not retry by itself" is zero retries. "Do not retry" without "we" or "they" or a service before it is advice, and what callers or clients do is not about the service.
+- **Units.** A unit in brackets in a label or column head, "(ms)", "(MiB)", "(per minute)", is the unit of a bare number in the value. A unit in a camel-case key (`saveTimeoutSeconds`) counts as one in capitals does.
+- **Shapes.** "`key` = value" at the start of a line or cell, for a key of the sources, with at most a remark behind it. A list of calls ends before a sentence about another relation. "Caller | its limit | Callee | its limit": only columns that name their side ("caller", "callee", "its") state values. "Service | Method | Path": an empty service cell is the service above.
+- **Version.** What stands in brackets behind a version is something else. A version that only an API description gives is compared and shown when the line says it is from there, or when nothing else gives the service a version, the description lies in the service's folder and the number is no placeholder such as 1.0.0. Otherwise it stays hidden.
+- **Port.** A port under `Kestrel:Endpoints:*:Url` in an app settings file, or `play.server…port` and `quarkus.http.port` in an application settings file, is not doubted for standing under that block. Dotted keys of `.properties` and HOCON files that the system map does not read as ports are still not read.
+
+## Prohibitions, error codes, the search about a service, `under` (2026-12-31)
+
+- **`prose.py`.** Fixed rules over the captured text, applied when a question asks. Nothing is stored or compared, so it creates no finding.
+- **`forbidden` and `forbidden_callers`.** To the map's facts come those that words state: sentences ("must not call", "off limits for", "no direct calls from", "must go through", "keep away from" and the like), lists and tables under such a heading, comments, and policies that deny. A condition ("during", "unless") is a doubt in `unsure`. `only_a_page_says_so` marks what no other file says. A sentence the rules do not know is not seen.
+- **`errors`.** Codes written near words about errors, in sources, API descriptions and pages; HTTP status numbers are none. `value`, `at`, `text`. Those that speak of what is asked come first. At most 30. On request only.
+- **Search about a service (`api.find`).** When the query names one service and is no literal, passages about that service that hold what is asked about come first (`found_by.about`). Words of one subject count together (`prose.SUBJECTS`).
+- **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
+- **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
+- **Limit.** At most 300 files that name a service are read for one question.
+
+
+## One kind of fact across all services (2026-12-31, `across.py`)
+
+- **`facts` with subject `*`** (or "all services") and one kind: a row `service | value | environment | file:line | marks` for each value. A file that recurs is given once under `files`, with `*` for the service's name. Marks: `only a page says so`, `sources differ`, `unsure`. `not_stated_or_not_read_for` names the services without a value; that is never "none". At most 6,000 characters; `rows_left`, `next` and `skip` give the rest. Kinds: owner, version, port, timeout, retries, rate, body, memory, replicas, calls, callers.
+- **`find`.** A question that names no service, asks "which services ...", "how many services ..." or for the longest or highest, and names one kind, leads with this table (3,500 characters). A plain comparison with a number (`at least`, `more than`, `or more`, `above`, `below`, `under`, `at most`, `exactly`, "port N") is evaluated by the normalised value: `matching`, `rule`; unsure values do not count. For "longest" and "highest" the rows go by value and the reader compares. "Which services does TEAM own" gives the team's services. A team or service that is not known is said.
+- **`under`** takes several roots or prefixes.
+
+## Conclusions and the investigation report (2026-12-31, `conclude.py`, `investigation.py`)
+
+- **Questions are kept.** Every caller stores the text of a call (secret-looking values replaced). `KBLAYER_TRACE_QUERIES=0` keeps the hash only; the question of a conclusion is then left out too. `trace.record` itself still needs `store_query=True`.
+- **`kb_conclude` / `kblayer conclude`.** `question`, 1 to 20 `conclusions` (`claim`, `value`, up to 10 places of `path`, `lines`, `quote`), `not_found`. Fixed rules, no model. `support` is `no_evidence`, `evidence_not_found`, `differs_from_source`, `value_not_in_evidence` or `supported`, in that order of precedence. `supported` says that the cited text is there and holds the value, not that the reasoning is right.
+- **Two differences that do not count against a claim.** A claim that states the source's value and also cites a clean place holding it; and a difference about a value of another type on the same lines (a time limit beside a count). Both are named in the reasons.
+- **Served before.** By file, not by line, and only calls of the same session id. Hooks record under the agent's session id and the MCP server under its own, so a file read with the agent's own tools appears as never served.
+- **Storage.** Table `trace_conclusion(seq, content_json)`; the row's `conclusion_sha` is in its hash only when set, so older traces verify unchanged and are upgraded at the first conclusion. `verify_chain` checks both. A trace holding conclusions does not verify with an older kblayer.
+- **`trace --steps`** (`--json`) reports one session call by call; without `--session` it lists the sessions. `--session last` is the newest.
+
 ## Windows, macOS and Linux (2026-12-31)
 
 Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on macOS**; a file system that ignores case was stood in for by patching the two helpers below.

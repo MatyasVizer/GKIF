@@ -37,6 +37,7 @@ class CliTest(TempCase):
             ),
             "trace": SimpleNamespace(
                 record=lambda conn, **row: self.recorded.append(row),
+                queries_kept=lambda: True,
                 summarize=lambda conn, session: self.call("trace", {"rows": 0}, session),
             ),
             "mcp_server": SimpleNamespace(serve=lambda state: self.call("serve", None, state)),
@@ -93,6 +94,7 @@ class CliTest(TempCase):
         found = self.recorded[1]
         self.assertEqual((found["paths"], found["passages"], found["verdicts"], found["query_text"]),
                          (["a.md"], ["h1"], ["STALE"], "payment"))
+        self.assertTrue(all(row["store_query"] for row in self.recorded))
 
     def test_reading_commands_do_not_create_an_index(self):
         for argv in (("status",), ("find", "x"), ("verify",), ("trace",)):

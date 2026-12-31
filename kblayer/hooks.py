@@ -2,6 +2,9 @@
 
 A completed file read, search or shell command gets a short note for the agent and a trace row.
 When the agent has finished responding, the person at the keyboard gets a short summary.
+Before a ``kb_`` call of this layer, one row is written that joins the server's session to the
+agent's (``trace.py``); nothing is printed, so the call and its permission stay as they are.
+``PreToolUse`` and the ``mcp__<server>__<tool>`` names were read on the hooks page on 2026-12-31.
 
 Formats below were taken from the live documentation, not from memory. Read on 2026-12-22:
 
@@ -66,6 +69,8 @@ from typing import Any, Callable
 from kblayer import coverage, store
 
 FILE_TOOLS = ("Read", "Grep", "Glob")
+#: How the host names this layer's MCP tools.
+OWN_TOOLS = "mcp__kblayer__"
 #: Shell tools and the dialect in which their commands are written.
 SHELL_TOOLS = {"Bash": "bash", "PowerShell": "powershell"}
 FILE_LEVEL = "mcp_and_file_hooks"
@@ -228,6 +233,8 @@ class _Call:
     def record(self, paths: list[str], *, answer: dict | None = None, text: str = "",
                outcome: str = "ok", query: str = "") -> None:
         """Record what is about to be shown. ``text`` is the part of the note that is shown."""
+        from kblayer import trace       # imported late, as ``_default_record`` does
+
         answer = answer or {}
         self._record(
             self.trace_conn,
@@ -244,6 +251,7 @@ class _Call:
             truncated=len(text) < len(str(answer.get("text") or "")),
             outcome=outcome,
             coverage_level=self.level,
+            store_query=trace.queries_kept(),
         )
 
 
@@ -265,6 +273,7 @@ def _file_tool(call: _Call, first: bool) -> str:
 def _shell_tool(call: _Call, reads: coverage.ShellReads, first: bool) -> str:
     """Notes and trace rows for the files a shell command read: one row per file."""
     shown: list[str] = []
+    command = str((call.payload.get("tool_input") or {}).get("command") or "")
     answers = [(path, call.ask(path, first and number == 0))
                for number, path in enumerate(reads.paths[:MAX_SHELL_NOTES])]
     waiting = [len(str(answer.get("short") or "")) + 1 for _, answer in answers]
@@ -278,12 +287,12 @@ def _shell_tool(call: _Call, reads: coverage.ShellReads, first: bool) -> str:
             part = text[:room] if not shown else ""
         if part:
             shown.append(part)
-        call.record([path], answer={**answer, "text": text}, text=part)
+        call.record([path], answer={**answer, "text": text}, text=part, query=command)
     rest = list(reads.paths[MAX_SHELL_NOTES:])
     if rest:
-        call.record(rest[:MAX_TRACE_PATHS])
+        call.record(rest[:MAX_TRACE_PATHS], query=command)
     if reads.unresolved or len(rest) > MAX_TRACE_PATHS:
-        call.record([], outcome=coverage.UNRESOLVED)
+        call.record([], outcome=coverage.UNRESOLVED, query=command)
     return "\n".join(shown)
 
 
@@ -332,6 +341,9 @@ def handle(
     event, tool = payload.get("hook_event_name"), payload.get("tool_name")
     if event == "Stop":
         return _summarise(payload, state_dir, summary or _default_summary)
+    if event == "PreToolUse" and str(tool).startswith(OWN_TOOLS):
+        _join(payload, state_dir, record or _default_record)
+        return {}
     if event != "PostToolUse" or (tool not in FILE_TOOLS and tool not in SHELL_TOOLS):
         return {}
     reads = None
@@ -369,6 +381,25 @@ def handle(
     if not text:
         return {}
     return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": text}}
+
+
+def _join(payload: dict, state_dir: Path, record: Callable[..., int]) -> None:
+    """Write which agent session is about to make which ``kb_`` call. No index is opened."""
+    from kblayer import trace
+
+    session_id = str(payload.get("session_id") or "")
+    if not session_id or not (Path(state_dir) / "index.sqlite").is_file():
+        return
+    name = str(payload["tool_name"]).removeprefix(OWN_TOOLS)
+    arguments = payload.get("tool_input")
+    trace_conn = store.open_trace(state_dir)
+    try:
+        trace_conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
+        record(trace_conn, session_id=session_id, agent=AGENT, surface=trace.LINK_SURFACE, tool=name,
+               query_text=trace.row_query(name, arguments if isinstance(arguments, dict) else {}),
+               coverage_level=SHELL_LEVEL)
+    finally:
+        trace_conn.close()
 
 
 def _open_trace(state_dir: Path) -> sqlite3.Connection:

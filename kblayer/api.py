@@ -25,7 +25,7 @@ import os
 import posixpath
 import re
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable
 
@@ -46,6 +46,8 @@ VERSIONS_CAP = 8_000
 CHANGES_CAP = 8_000
 
 MAX_HITS = 10
+#: Most roots or folders in one ``under``.
+MAX_FOLDERS = 20
 MAX_ITEMS = 20
 #: Most reasons of one item of ``check``: when several are asked for, and when it is the only one.
 MAX_REASONS = 5
@@ -436,14 +438,69 @@ def _map_hits(conn: sqlite3.Connection, scan_id: int, nodes: list[dict],
 
 
 @dataclass(frozen=True)
+class _Under:
+    """The files below one root or folder: ``under`` as the caller wrote it, resolved."""
+
+    folders: tuple[tuple[int, str], ...]        # (root_id, path prefix; "" for the whole root)
+
+    def allows(self, root_id: int, path: str) -> bool:
+        return any(root_id == root and (not prefix or path == prefix or path.startswith(prefix + "/"))
+                   for root, prefix in self.folders)
+
+
+def _under(conn: sqlite3.Connection, scan_id: int, under: str | list[str]) -> tuple[_Under | None, list[str], str]:
+    """What ``under`` names, the labels of the roots, and the first part that names no scanned folder."""
+    folders: list[tuple[int, str]] = []
+    labels: list[str] = []
+    for one in [under] if isinstance(under, str) else list(under)[:MAX_FOLDERS]:
+        found, labels = _one_folder(conn, scan_id, one)
+        if not found:
+            return None, labels, one
+        folders += found
+    return _Under(tuple(dict.fromkeys(folders))), labels, ""
+
+
+def _one_folder(conn: sqlite3.Connection, scan_id: int, under: str) -> tuple[tuple[tuple[int, str], ...], list[str]]:
+    roots = conn.execute("SELECT root_id, label, path FROM root ORDER BY root_id").fetchall()
+    labels = [verdicts.one_line(row["label"], 200) for row in roots]
+    asked = verdicts.strip_controls(under).strip().replace("\\", "/").rstrip("/")
+    asked = asked[2:] if asked.startswith("./") else asked
+    for row in roots:           # the label, or the folder as it is on the disk
+        for name in (row["path"].replace("\\", "/").rstrip("/"), row["label"]):
+            if asked == name:
+                return ((row["root_id"], ""),), labels
+            if asked.startswith(name + "/") and _is_folder_or_file(conn, scan_id, row["root_id"], asked[len(name) + 1:]):
+                return ((row["root_id"], asked[len(name) + 1:]),), labels
+    found = tuple((row["root_id"], asked) for row in roots
+                  if asked and _is_folder_or_file(conn, scan_id, row["root_id"], asked))
+    return found, labels
+
+
+def _is_folder_or_file(conn: sqlite3.Connection, scan_id: int, root_id: int, path: str) -> bool:
+    return conn.execute(
+        "SELECT 1 FROM item WHERE scan_id = ? AND root_id = ? AND (path = ? OR path >= ? AND path < ?) LIMIT 1",
+        (scan_id, root_id, path, path + "/", path + "0")).fetchone() is not None
+
+
+def _unknown_under(result: dict, under: str, labels: list[str]) -> dict:
+    result["message"] = (f"No scanned root or folder is called {verdicts.show_name(under)}, so nothing was searched. "
+                         "Give a root label, or a path below one.")
+    result["roots"] = labels[:40]
+    return result
+
+
+@dataclass(frozen=True)
 class _Wanted:
     """Which documents a search may return, and which version of a text to show first."""
 
     membership: revisions.Membership
     member_ids: str | None = None                       # JSON list for SQL; None = no limit
     files: frozenset[tuple[int, str]] = frozenset()
+    under: _Under | None = None
 
     def allows(self, place: verdicts.Place) -> bool:
+        if self.under and not self.under.allows(place.root_id, place.path):
+            return False
         return self.member_ids is None or (place.root_id, place.path) in self.files
 
 
@@ -493,28 +550,33 @@ def _text_hits(conn: sqlite3.Connection, scan_id: int, query: str, number: int,
     hashes: list[str] = []
     for joiner in (" ", " OR ") if len(quoted) > 1 else (" ",):
         if quoted and len(hashes) < number:
-            hashes += _search(conn, scan_id, joiner.join(quoted), wanted.member_ids)
+            hashes += _search(conn, scan_id, joiner.join(quoted), wanted.member_ids, wanted.under)
     return _hits_for(conn, scan_id, hashes, {"how": "text"}, wanted)
 
 
 def _search(conn: sqlite3.Connection, scan_id: int, expression: str,
-            member_ids: str | None) -> list[str]:
+            member_ids: str | None, under: _Under | None = None, number: int = 100) -> list[str]:
     """Body hashes in text-search order, limited to the given members of families if any."""
     # Limiting inside the query matters: old versions could fill the first 100 rows.
     limit_to = "" if member_ids is None else (
         "JOIN revisions_member m ON m.root_id = i.root_id AND m.path = i.path "
         "AND m.member_id IN (SELECT value FROM json_each(?))")
     parameters = (expression, scan_id) if member_ids is None else (expression, member_ids, scan_id)
+    folders: list = []
+    for root_id, prefix in under.folders if under else ():
+        folders.append("i.root_id = ?" if not prefix else "i.root_id = ? AND (i.path = ? OR i.path >= ? AND i.path < ?)")
+        parameters += (root_id,) if not prefix else (root_id, prefix, prefix + "/", prefix + "0")
+    below = f"AND ({' OR '.join(f'({one})' for one in folders)})" if folders else ""
     rows = conn.execute(
         f"""
         SELECT b.body_hash FROM passage_fts JOIN body b ON b.body_id = passage_fts.rowid
         WHERE passage_fts MATCH ? AND EXISTS (
             SELECT 1 FROM passage p CROSS JOIN doc_text d ON d.doc_text_id = p.doc_text_id
             CROSS JOIN item i ON i.sha256 = d.sha256 {limit_to}
-            WHERE p.body_hash = b.body_hash AND p.kind <> 'blank' AND i.scan_id = ? AND i.state = 'captured')
-        ORDER BY bm25(passage_fts), b.body_id LIMIT 100
+            WHERE p.body_hash = b.body_hash AND p.kind <> 'blank' AND i.scan_id = ? AND i.state = 'captured' {below})
+        ORDER BY bm25(passage_fts), b.body_id LIMIT ?
         """,
-        parameters,
+        (*parameters, number),
     )
     return [row["body_hash"] for row in rows]
 
@@ -626,7 +688,8 @@ def _wanted_documents(conn: sqlite3.Connection, version: str | None, result: dic
 
 
 @_neutral_result
-def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str | None = None) -> dict:
+def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str | None = None,
+         under: str | list[str] | None = None) -> dict:
     """Passages about a name, path, endpoint, key, error line or phrase, with their status.
 
     A short hit also carries ``following``: the text after it in the same file, its lines, and
@@ -635,6 +698,11 @@ def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str 
     ``version``: None searches every version and marks superseded hits; ``"latest"`` keeps
     the latest members of version families; anything else keeps that version or date. A
     version named in the query itself never filters; it is reported as ``version_hint``.
+
+    ``under``: a root label or a path prefix; only files below it are searched.
+
+    When the query names one service and is no literal, the passages that are about that service
+    and hold what is asked about come first.
     """
     limit = max(1, min(int(limit), MAX_HITS))
     cleaned = " ".join(verdicts.strip_controls(str(query)).split())
@@ -650,6 +718,12 @@ def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str 
         return result
 
     wanted = _wanted_documents(conn, version, result)
+    scope = None
+    if under:
+        scope, labels, unknown = _under(conn, scan_id, under)
+        if scope is None:
+            return _unknown_under(result, unknown, labels)
+        wanted = replace(wanted, under=scope)
     if version is not None and not wanted.files:
         result["message"] = "No captured document has this version, so nothing was searched."
         return result
@@ -664,13 +738,23 @@ def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str 
     except sqlite3.Error as error:
         result.setdefault("incomplete", []).append(f"text not searched ({type(error).__name__})")
 
-    if version is None:
-        _lead_with_facts(conn, asked, result)
     literal = looks_literal(asked)
+    sheet = _sheet(conn, result, scope)
+    named = None
+    if sheet:
+        try:
+            named = sheet.named_service(asked)
+            if named is not None and not literal:
+                hits = _hits_about(conn, scan_id, sheet, named, asked, wanted, limit) + hits
+        except Exception as error:  # noqa: BLE001 - the other hits still answer
+            result.setdefault("incomplete", []).append(f"service not searched ({type(error).__name__})")
+    if version is None and sheet:
+        _lead_with_facts(sheet, asked, result)
     unique = list({hit.body_hash: hit for hit in reversed(hits)}.values())[::-1]
     unique.sort(key=lambda hit: (
-        hit.found_by["how"] != "map",
-        0 if literal else _KIND_RANK.get(hit.place.item_kind, 3),
+        "about" not in hit.found_by,            # in their own order, which is that of relevance
+        "about" in hit.found_by or hit.found_by["how"] != "map",
+        0 if literal or "about" in hit.found_by else _KIND_RANK.get(hit.place.item_kind, 3),
     ))
     entries = [_hit_entry(conn, scan_id, hit) for hit in unique[:limit]]
     if version is None:
@@ -683,20 +767,32 @@ def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str 
         result["message"] = "Nothing found in the captured files. Files not captured were not searched."
     if len(unique) > limit:
         result["more_hits"] = len(unique) - limit
+    if scope is None and named is None and not literal:
+        _say_roots(result, unique[:5])
     texts = [store.get_body(conn, hit.body_hash) or "" for hit in unique[:limit]]
     verdicts.neutral_payload(entries)       # before the size is measured
     result = _fit_hits(result, entries, texts, _room_for_following(_plan_following(conn, unique[:limit])))
     return _add_following(conn, result, unique[:len(result["hits"])])
 
 
-def _lead_with_facts(conn: sqlite3.Connection, query: str, result: Served) -> None:
-    """Put what the source files say before the hits, when the query names one service."""
+def _sheet(conn: sqlite3.Connection, result: dict, scope: _Under | None):
+    """The map of the scan as ``facts`` reads it, or None when there is none."""
     from kblayer import facts as sheets     # imported late, like the other parts that only some calls need
 
     if not sheets.has_map(conn):
-        return
+        return None
     try:
-        sheet = sheets.Sheet(conn)
+        return sheets.Sheet(conn, scope.allows if scope else None)
+    except Exception as error:  # noqa: BLE001 - the search still has to answer
+        result.setdefault("incomplete", []).append(f"facts not given ({type(error).__name__})")
+        return None
+
+
+def _lead_with_facts(sheet, query: str, result: Served) -> None:
+    """Put what the source files say before the hits, when the query names one service."""
+    from kblayer import facts as sheets
+
+    try:
         found = sheets.lead(sheet, query, FIND_FACTS_CAP, rendered_size)
     except Exception as error:  # noqa: BLE001 - the search still has to answer
         result.setdefault("incomplete", []).append(f"facts not given ({type(error).__name__})")
@@ -708,13 +804,84 @@ def _lead_with_facts(conn: sqlite3.Connection, query: str, result: Served) -> No
         result.unlisted_paths = tuple(sheet.served(found))
 
 
+#: Words of a question that are no subject of it.
+_NO_SUBJECT = _COMMON_WORDS | frozenset(
+    "after service app call calls called many much long under name set one does any there its into about should would "
+    "could must may please show me tell".split())
+
+
+def _hits_about(conn: sqlite3.Connection, scan_id: int, sheet, service: int, query: str,
+                wanted: _Wanted, limit: int) -> list[_Hit]:
+    """Passages that are about one service and hold what the query asks about, the fullest first.
+
+    A passage is about the service when it stands in a file of the service or on its page, or
+    when it or its heading names it. Words with the same meaning count as one subject.
+    """
+    from kblayer import prose
+
+    names = {sheet.known.nodes[node]["norm"] for node, one in sheet.known.group.items() if one == service}
+    parts = {word for name in names for word in name.split("-")}
+    words = [word for word in dict.fromkeys(re.findall(r"[^\W_]+", query.lower()))
+             if word not in _NO_SUBJECT and word not in parts and len(word) > 1][:MAX_QUERY_WORDS]
+    subjects: dict[str, tuple[re.Pattern[str], tuple[str, ...]]] = {}
+    for name in prose.subjects_of(query):
+        subjects[name] = prose.SUBJECTS[name]
+    for word in words:
+        if any(pattern.search(word) or word in terms for pattern, terms in subjects.values()):
+            continue
+        stem = re.sub(r"(?<=\w{4})(?:ing|ies|ed|es|s)$", "", word)
+        subjects[word] = (re.compile(rf"(?<![^\W_]){re.escape(stem)}", re.I), (stem,))
+    if not subjects:
+        return []
+    terms = " OR ".join(sorted({f'"{term}"*' for _, found in subjects.values() for term in found}))
+    named = " OR ".join('"' + " ".join(name.split("-")) + '"' for name in sorted(names))
+    own = sheet.own_files(service) | sheet.own_pages(service)
+    candidates = dict.fromkeys(
+        _search(conn, scan_id, f"({named}) AND ({terms})", wanted.member_ids, wanted.under)
+        + _search(conn, scan_id, terms, wanted.member_ids, wanted.under, 120))
+    for place in sorted(own)[:100]:     # its own files need not be among the best of all files
+        candidates.update(dict.fromkeys(row[0] for row in conn.execute(
+            "SELECT p.body_hash FROM item i JOIN doc_text d ON d.sha256 = i.sha256 JOIN passage p"
+            " ON p.doc_text_id = d.doc_text_id WHERE i.scan_id = ? AND i.root_id = ? AND i.path = ? AND p.kind <> 'blank'"
+            " LIMIT 50", (scan_id, *place))))
+    mentions = re.compile(rf"(?<![\w-])(?:{'|'.join('[-_ ]?'.join(map(re.escape, n.split('-'))) for n in sorted(names))})"
+                          r"(?![\w-])", re.I)
+    ranked = []
+    for order, hit in enumerate(_hits_for(conn, scan_id, candidates, {"how": "text"}, wanted)):
+        heading = " ".join(place.heading_path for place in hit.places)
+        text = f"{heading}\n{store.get_body(conn, hit.body_hash) or ''}"
+        matched = sum(bool(pattern.search(text)) for pattern, _ in subjects.values())
+        if not matched:
+            continue
+        about = 2 if any((p.root_id, p.path) in own or p.item_kind == "doc" and sheet.title_service((p.root_id, p.path)) == service
+                         for p in hit.places) else 1 if mentions.search(text) else 0
+        if about:
+            ranked.append((-matched, -about, len(text) > 4_000, order, hit))
+    return [replace(hit, found_by={"how": "text", "about": verdicts.one_line(sheet.name(service), 120)})
+            for *_, hit in sorted(ranked, key=lambda entry: entry[:4])[:limit]]
+
+
+def _say_roots(result: dict, hits: list[_Hit]) -> None:
+    """Say that the first hits of a general question come from several roots."""
+    if not hits:
+        return
+    first = _KIND_RANK.get(hits[0].place.item_kind, 3)
+    labels = sorted({hit.place.root for hit in hits if _KIND_RANK.get(hit.place.item_kind, 3) == first})
+    if len(labels) > 1:
+        result["hits_from_roots"] = [verdicts.one_line(label, 200) for label in labels]
+        result["about_roots"] = "No service is named, and these folders match about equally; pass under to narrow."
+
+
 @_neutral_result
-def facts(conn: sqlite3.Connection, subject: str, kind: str | None = None, environment: str | None = None) -> dict:
+def facts(conn: sqlite3.Connection, subject: str, kind: str | None = None, environment: str | None = None,
+          *, under: str | list[str] | None = None, skip: int = 0) -> dict:
     """What the source files say about a service, by kind and environment, each value with its place.
 
     ``subject`` is a service as people write it, an owner (its services) or an endpoint (who offers
     it). ``kind`` is a kind of fact or the name of a configuration key. Values on which files
     disagree are all given. An unknown subject is never guessed: the nearest names are listed.
+    ``under``: a root label or a path prefix, or several; only what files below them say is given.
+    ``subject`` "*" gives one ``kind`` for all services; ``skip`` leaves out rows given before.
     """
     from kblayer import facts as sheets
 
@@ -726,8 +893,14 @@ def facts(conn: sqlite3.Connection, subject: str, kind: str | None = None, envir
                        if coverage["scan_id"] is None else "No subject was given.", "truncated": False})
     if not sheets.has_map(conn):
         return Served({**head, "message": "The system map has not been built, so nothing is known.", "truncated": False})
-    sheet = sheets.Sheet(conn)
-    result = Served(sheets.answer(sheet, asked, kind, environment, FACTS_CAP, rendered_size, head))
+    scope = None
+    if under:
+        scope, labels, unknown = _under(conn, coverage["scan_id"], under)
+        if scope is None:
+            return Served(_unknown_under({**head, "truncated": False}, unknown, labels))
+        head["under"] = verdicts.one_line(under if isinstance(under, str) else ", ".join(under), 300)
+    sheet = sheets.Sheet(conn, scope.allows if scope else None)
+    result = Served(sheets.answer(sheet, asked, kind, environment, FACTS_CAP, rendered_size, head, skip))
     result.unlisted_paths = tuple(sheet.served(result))
     return result
 
@@ -1101,6 +1274,15 @@ def _with_fewer_reasons(entry: dict, keep: int) -> dict:
         rest = {"for_the_rest_check_lines": f"{min(map(int, ends))}-{max(map(int, ends))}"}
     return {**entry, "reasons": entry["reasons"][:keep],
             "reasons_omitted": entry.get("reasons_omitted", 0) + dropped, **rest}
+
+
+# --------------------------------------------------------------------------- conclude
+
+def conclude(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str, arguments: dict) -> dict:
+    """Check what an agent concluded against the places it cites (``kblayer.conclude``)."""
+    from kblayer import conclude as rules       # imported late: it uses this module
+
+    return rules.run(conn, trace_conn, session_id, arguments)
 
 
 # --------------------------------------------------------------------------- evidence

@@ -1,0 +1,2213 @@
+{
+ "seed": 20261231,
+ "batches": {
+  "a": {
+   "company": "the parcel and refunds platform",
+   "slug": "parcels",
+   "questions": [
+    {
+     "question": "Which services call brindle-orders at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "casselyn-refunds",
+      "lindrop-dispatch",
+      "thrushgate"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q01",
+     "from": null
+    },
+    {
+     "question": "Which services run with 5 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "brindle-orders",
+      "thrushgate"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q02",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What is the request timeout of the dispatch service (lindrop-dispatch) in staging?",
+     "ledger_id": "lindrop-dispatch.timeout.staging",
+     "service": "lindrop-dispatch",
+     "type": "duration",
+     "accepted": 50,
+     "unit": "s",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q03",
+     "from": "Q30"
+    },
+    {
+     "kind": "fact",
+     "question": "What is the request timeout of the refund service (casselyn-refunds) in production?",
+     "ledger_id": "casselyn-refunds.timeout.production",
+     "service": "casselyn-refunds",
+     "type": "duration",
+     "accepted": 20,
+     "unit": "s",
+     "outdated": 12,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q04",
+     "from": "Q50"
+    },
+    {
+     "kind": "fact",
+     "question": "Which endpoint (method and path) of the returns service (wexel-returns) returns one existing record?",
+     "ledger_id": "wexel-returns.endpoint.read",
+     "service": "wexel-returns",
+     "type": "endpoint",
+     "accepted": "GET /v1/return-slips/{slipId}/status",
+     "unit": null,
+     "outdated": "GET /v1/return-slips/{slipId}",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q05",
+     "from": "Q17"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated memory limit of lindrop-dispatch? Give the complete list of page paths.",
+     "accepted": [
+      "limits-and-timeouts.md"
+     ],
+     "ledger_id": "lindrop-dispatch.memory_limit",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q06",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which error code does the dispatch service (lindrop-dispatch) log when a request runs out of time?",
+     "ledger_id": "lindrop-dispatch.error_code",
+     "service": "lindrop-dispatch",
+     "type": "identifier",
+     "accepted": "LDP-7204",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q07",
+     "from": "Q60"
+    },
+    {
+     "question": "How many database connections may one copy of the marrow-ledger hold open?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q08",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "After what time without acknowledgement does a page go to the owning team's lead?",
+     "ledger_id": "platform.escalation_time",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 25,
+     "unit": "min",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q09",
+     "from": "Q43"
+    },
+    {
+     "question": "Which services does the team team-sable own at present? Give the complete list by code name.",
+     "accepted": [
+      "pellin-catalog",
+      "wexel-returns"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q10",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which port does the notification service (ospry-notify) listen on?",
+     "ledger_id": "ospry-notify.port",
+     "service": "ospry-notify",
+     "type": "port",
+     "accepted": 7478,
+     "unit": null,
+     "outdated": 7464,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q11",
+     "from": "Q46"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated write endpoint of casselyn-refunds? Give the complete list of page paths.",
+     "accepted": [
+      "api-reference.md"
+     ],
+     "ledger_id": "casselyn-refunds.endpoint.create",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q12",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What is the request timeout of the returns service (wexel-returns) in production?",
+     "ledger_id": "wexel-returns.timeout.production",
+     "service": "wexel-returns",
+     "type": "duration",
+     "accepted": 10,
+     "unit": "s",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q13",
+     "from": "Q53"
+    },
+    {
+     "kind": "fact",
+     "question": "Which service must not call the notification service (ospry-notify)?",
+     "ledger_id": "ospry-notify.forbidden_caller",
+     "service": "ospry-notify",
+     "type": "service",
+     "accepted": "thrushgate",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q14",
+     "from": "Q59"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] marrow-ledger MRW-8042: booking b-120044 refused, dated before day-close 2026-12-01\n\nWhat should be checked, and in what order? Include which of our services can have sent the request, whether the ledger repeats it, and the team to involve.",
+     "rubric": {
+      "services": [
+       "marrow-ledger",
+       "casselyn-refunds",
+       "brindle-orders"
+      ],
+      "facts": [
+       {
+        "ledger_id": "marrow-ledger.retries",
+        "type": "count",
+        "value": 0,
+        "unit": "retries"
+       },
+       {
+        "ledger_id": "marrow-ledger.owner",
+        "type": "owner",
+        "value": "team-heron",
+        "unit": null
+       }
+      ],
+      "must_not_use": []
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T04"
+    },
+    {
+     "kind": "task_add",
+     "question": "We want merchants to send bookings with scanned receipts of about 2 MiB to the ledger service. What must change, and where? Say whether the present request size limit allows it, which service must not make this call, and what the caller has to know about repeated attempts.",
+     "rubric": {
+      "services": [
+       "marrow-ledger",
+       "wexel-returns"
+      ],
+      "facts": [
+       {
+        "ledger_id": "marrow-ledger.payload_limit",
+        "type": "size",
+        "value": 3,
+        "unit": "MiB"
+       },
+       {
+        "ledger_id": "marrow-ledger.forbidden_caller",
+        "type": "service",
+        "value": "wexel-returns",
+        "unit": null
+       },
+       {
+        "ledger_id": "marrow-ledger.retries",
+        "type": "count",
+        "value": 0,
+        "unit": "retries"
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "marrow-ledger.payload_limit",
+        "type": "size",
+        "value": 1,
+        "unit": "MiB"
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T06"
+    }
+   ]
+  },
+  "b": {
+   "company": "Orlebeck Water Cooperative",
+   "slug": "orlebeck-water",
+   "questions": [
+    {
+     "kind": "fact",
+     "question": "How often does the letter service (fenwright) try a failed outgoing call again? Answer 0 if it does not.",
+     "ledger_id": "fenwright.retries",
+     "service": "fenwright",
+     "type": "count",
+     "accepted": 0,
+     "unit": "retries",
+     "outdated": 4,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q01",
+     "from": "Q52"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated dependencies of yarrick? Give the complete list of page paths.",
+     "accepted": [
+      "service-dependencies.md",
+      "services/yarrick.md"
+     ],
+     "ledger_id": "yarrick.dependencies",
+     "also": [
+      "api-reference.md",
+      "configuration.md",
+      "limits-and-timeouts.md",
+      "services/mossop.md"
+     ],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q02",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What is the name of the setting that holds the time limit of the tariff service (brackle)?",
+     "ledger_id": "brackle.config_key",
+     "service": "brackle",
+     "type": "identifier",
+     "accepted": "TARIFF_PRICE_TIMEOUT",
+     "unit": null,
+     "outdated": "TARIFF_LOOKUP_TIMEOUT",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q03",
+     "from": "Q31"
+    },
+    {
+     "kind": "fact",
+     "question": "Which service is not allowed to call the reading archive (ostwick)?",
+     "ledger_id": "ostwick.forbidden_caller",
+     "service": "ostwick",
+     "type": "service",
+     "accepted": "dunmere",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q04",
+     "from": "Q10"
+    },
+    {
+     "question": "Which services run with 7 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "dunmere",
+      "tambrel"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q05",
+     "from": null
+    },
+    {
+     "question": "How long may the mossop be down at most before it must be restored (its recovery time objective)?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q06",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated service version of tambrel? Give the complete list of page paths.",
+     "accepted": [
+      "releases.md",
+      "services/tambrel.md"
+     ],
+     "ledger_id": "tambrel.version",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q07",
+     "from": null
+    },
+    {
+     "question": "Which services does the team crew-cobalt own at present? Give the complete list by code name.",
+     "accepted": [
+      "dunmere",
+      "ostwick"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q08",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How often does the payment matcher (wendle) try a failed outgoing call again? Answer 0 if it does not.",
+     "ledger_id": "wendle.retries",
+     "service": "wendle",
+     "type": "count",
+     "accepted": 3,
+     "unit": "retries",
+     "outdated": 0,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q09",
+     "from": "Q22"
+    },
+    {
+     "kind": "fact",
+     "question": "How large may the body of a request to the letter service (fenwright) be?",
+     "ledger_id": "fenwright.payload_limit",
+     "service": "fenwright",
+     "type": "size",
+     "accepted": 20,
+     "unit": "MiB",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q10",
+     "from": "Q21"
+    },
+    {
+     "kind": "fact",
+     "question": "Which code appears in the log when the reading checker (skerrow) exceeds its time limit?",
+     "ledger_id": "skerrow.error_code",
+     "service": "skerrow",
+     "type": "identifier",
+     "accepted": "SKR-E21",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q11",
+     "from": "Q04"
+    },
+    {
+     "question": "Which services call mossop at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "lathby",
+      "skerrow",
+      "yarrick"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q12",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How large may the body of a request to the invoice service (corvane) be?",
+     "ledger_id": "corvane.payload_limit",
+     "service": "corvane",
+     "type": "size",
+     "accepted": 4,
+     "unit": "MiB",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q13",
+     "from": "Q59"
+    },
+    {
+     "kind": "fact",
+     "question": "How long is the release freeze before an invoice run?",
+     "ledger_id": "platform.freeze_length",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 5,
+     "unit": "d",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q14",
+     "from": "Q16"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] ostwick OST-E12: entry e-3310087 refers to missing entry e-3298114\n\nWhat should be checked, and in what order? Include which service writes readings into it, the port it is reached on, and the crew to involve.",
+     "rubric": {
+      "services": [
+       "ostwick",
+       "tambrel"
+      ],
+      "facts": [
+       {
+        "ledger_id": "ostwick.owner",
+        "type": "owner",
+        "value": "crew-cobalt",
+        "unit": null
+       },
+       {
+        "ledger_id": "ostwick.port",
+        "type": "port",
+        "value": 8131,
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "ostwick.owner",
+        "type": "owner",
+        "value": "crew-lantern",
+        "unit": null
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T02"
+    },
+    {
+     "kind": "task_add",
+     "question": "We want to show a member's consumption of the last ten years on the portal. What must change, and where? Say which service has the data, whether the portal may call it directly, which call returns an entry, and the crew that has to agree.",
+     "rubric": {
+      "services": [
+       "dunmere",
+       "ostwick"
+      ],
+      "facts": [
+       {
+        "ledger_id": "ostwick.forbidden_caller",
+        "type": "service",
+        "value": "dunmere",
+        "unit": null
+       },
+       {
+        "ledger_id": "ostwick.endpoint.read",
+        "type": "endpoint",
+        "value": "GET /api/v3/archive-entries/{entry_id}",
+        "unit": null
+       },
+       {
+        "ledger_id": "ostwick.owner",
+        "type": "owner",
+        "value": "crew-cobalt",
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "ostwick.owner",
+        "type": "owner",
+        "value": "crew-lantern",
+        "unit": null
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T05"
+    }
+   ]
+  },
+  "c": {
+   "company": "Quillhaven Veterinary Laboratories",
+   "slug": "quillhaven-labs",
+   "questions": [
+    {
+     "kind": "fact",
+     "question": "Which environment variable holds the timeout of the review queue (review-queue)?",
+     "ledger_id": "review-queue.config_key",
+     "service": "review-queue",
+     "type": "identifier",
+     "accepted": "REVIEW_CASE_TIMEOUT_MS",
+     "unit": null,
+     "outdated": "REVIEW_STEP_TIMEOUT_MS",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q01",
+     "from": "Q32"
+    },
+    {
+     "question": "Which services call test-billing at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "reagent-stock",
+      "sample-registration"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q02",
+     "from": null
+    },
+    {
+     "question": "Which services run with 6 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "practice-portal",
+      "sample-registration"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q03",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated name of the setting for the time limit of review-queue? Give the complete list of page paths.",
+     "accepted": [
+      "configuration.md",
+      "services/review-queue.md"
+     ],
+     "ledger_id": "review-queue.config_key",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q04",
+     "from": null
+    },
+    {
+     "question": "Which services does the team finance-systems own at present? Give the complete list by code name.",
+     "accepted": [
+      "reagent-stock",
+      "test-billing"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q05",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What is the memory cap for one replica of the review queue (review-queue)?",
+     "ledger_id": "review-queue.memory_limit",
+     "service": "review-queue",
+     "type": "size",
+     "accepted": 832,
+     "unit": "MiB",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q06",
+     "from": "Q43"
+    },
+    {
+     "kind": "fact",
+     "question": "Which error code does the result store (result-store) write when it runs into its own timeout?",
+     "ledger_id": "result-store.error_code",
+     "service": "result-store",
+     "type": "identifier",
+     "accepted": "RESULT_QUERY_TIMED_OUT",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q07",
+     "from": "Q23"
+    },
+    {
+     "kind": "fact",
+     "question": "Which service is barred from calling the test billing service (test-billing)?",
+     "ledger_id": "test-billing.forbidden_caller",
+     "service": "test-billing",
+     "type": "service",
+     "accepted": "tube-tracker",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q08",
+     "from": "Q47"
+    },
+    {
+     "kind": "fact",
+     "question": "Within what time does a page have to be acknowledged?",
+     "ledger_id": "platform.page_reply",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 8,
+     "unit": "min",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q09",
+     "from": "Q22"
+    },
+    {
+     "kind": "fact",
+     "question": "How many retries does the courier booking service (courier-booking) make when an outgoing call fails? Answer 0 if it makes none.",
+     "ledger_id": "courier-booking.retries",
+     "service": "courier-booking",
+     "type": "count",
+     "accepted": 0,
+     "unit": "retries",
+     "outdated": 6,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q10",
+     "from": "Q05"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated owning team of reagent-stock? Give the complete list of page paths.",
+     "accepted": [
+      "on-call-cheat-sheet.md",
+      "ownership-and-contacts.md",
+      "platform-overview.md",
+      "services/reagent-stock.md"
+     ],
+     "ledger_id": "reagent-stock.owner",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q11",
+     "from": null
+    },
+    {
+     "question": "How long may the report-composer be down at most before it must be restored (its recovery time objective)?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q12",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What is the port number of the reference ranges service (reference-ranges)?",
+     "ledger_id": "reference-ranges.port",
+     "service": "reference-ranges",
+     "type": "port",
+     "accepted": 5261,
+     "unit": null,
+     "outdated": 5224,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q13",
+     "from": "Q59"
+    },
+    {
+     "kind": "fact",
+     "question": "Which team is the owner of the report composer (report-composer)?",
+     "ledger_id": "report-composer.owner",
+     "service": "report-composer",
+     "type": "owner",
+     "accepted": "practice-experience",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q14",
+     "from": "Q14"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] sample-registration REGISTRATION_TIMED_OUT: sample s-4401972 not saved, result-store silent after 39s\n\nWhat should be checked, and in what order? Include the timeout that applies and the variable that sets it, and the port of the service that did not reply.",
+     "rubric": {
+      "services": [
+       "sample-registration",
+       "result-store"
+      ],
+      "facts": [
+       {
+        "ledger_id": "sample-registration.timeout.staging",
+        "type": "duration",
+        "value": 15,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "sample-registration.config_key",
+        "type": "identifier",
+        "value": "REGISTRATION_TIME_LIMIT",
+        "unit": null
+       },
+       {
+        "ledger_id": "result-store.port",
+        "type": "port",
+        "value": 5210,
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "sample-registration.timeout.staging",
+        "type": "duration",
+        "value": 24,
+        "unit": "s"
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T01"
+    },
+    {
+     "kind": "task_add",
+     "question": "An instrument run should be held back when the reagent batch it used has expired. What must change, and where? Name the services, the call that returns a batch and its port, the team that owns the batch data, and the time limit in production within which the run has to be accepted.",
+     "rubric": {
+      "services": [
+       "analyser-bridge",
+       "reagent-stock"
+      ],
+      "facts": [
+       {
+        "ledger_id": "reagent-stock.endpoint.read",
+        "type": "endpoint",
+        "value": "GET /v1/reagent-batches/{batchId}",
+        "unit": null
+       },
+       {
+        "ledger_id": "reagent-stock.port",
+        "type": "port",
+        "value": 7741,
+        "unit": null
+       },
+       {
+        "ledger_id": "reagent-stock.owner",
+        "type": "owner",
+        "value": "finance-systems",
+        "unit": null
+       },
+       {
+        "ledger_id": "analyser-bridge.timeout.production",
+        "type": "duration",
+        "value": 200,
+        "unit": "s"
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "reagent-stock.owner",
+        "type": "owner",
+        "value": "site-logistics",
+        "unit": null
+       },
+       {
+        "ledger_id": "analyser-bridge.timeout.production",
+        "type": "duration",
+        "value": 120,
+        "unit": "s"
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T02"
+    }
+   ]
+  },
+  "d": {
+   "company": "Tolvanes Island Ferries",
+   "slug": "tolvanes-ferries",
+   "questions": [
+    {
+     "kind": "fact",
+     "question": "What time limit applies in staging to a single piece of work of the crew roster (crew-roster)?",
+     "ledger_id": "crew-roster.timeout.staging",
+     "service": "crew-roster",
+     "type": "duration",
+     "accepted": 55,
+     "unit": "s",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q01",
+     "from": "Q02"
+    },
+    {
+     "question": "Which services does the team purser own at present? Give the complete list by code name.",
+     "accepted": [
+      "fare-api",
+      "notice-sender",
+      "reservation-api"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q02",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated dependencies of crew-roster? Give the complete list of page paths.",
+     "accepted": [
+      "service-dependencies.md",
+      "services/crew-roster.md"
+     ],
+     "ledger_id": "crew-roster.dependencies",
+     "also": [
+      "services/notice-sender.md"
+     ],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q03",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Under what name is the time limit of the fare service (fare-api) configured?",
+     "ledger_id": "fare-api.config_key",
+     "service": "fare-api",
+     "type": "identifier",
+     "accepted": "FARE_REPLY_TIMEOUT_MS",
+     "unit": null,
+     "outdated": "FARE_QUOTE_TIMEOUT_MS",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q04",
+     "from": "Q35"
+    },
+    {
+     "kind": "fact",
+     "question": "Which error code shows that the lane allocator (lane-allocator) has run over its time limit?",
+     "ledger_id": "lane-allocator.error_code",
+     "service": "lane-allocator",
+     "type": "identifier",
+     "accepted": "ERR_LANE_PLAN_TIMEOUT",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q05",
+     "from": "Q43"
+    },
+    {
+     "kind": "fact",
+     "question": "After what time does a grant of access to production lapse?",
+     "ledger_id": "platform.access_grant",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 4,
+     "unit": "h",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q06",
+     "from": "Q03"
+    },
+    {
+     "kind": "fact",
+     "question": "Which version of the booking site (booking-site) is in use at present?",
+     "ledger_id": "booking-site.version",
+     "service": "booking-site",
+     "type": "version",
+     "accepted": "14.4.0",
+     "unit": null,
+     "outdated": "14.3.0",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q07",
+     "from": "Q08"
+    },
+    {
+     "kind": "fact",
+     "question": "Which request (method and path) adds a new item to the fare service (fare-api)?",
+     "ledger_id": "fare-api.endpoint.create",
+     "service": "fare-api",
+     "type": "endpoint",
+     "accepted": "POST /v2/price-quotes",
+     "unit": null,
+     "outdated": "POST /v2/fare-quotes",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q08",
+     "from": "Q10"
+    },
+    {
+     "question": "Which services run with 6 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "booking-site",
+      "reservation-api"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q09",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated service version of crew-roster? Give the complete list of page paths.",
+     "accepted": [
+      "releases.md",
+      "services/crew-roster.md"
+     ],
+     "ledger_id": "crew-roster.version",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q10",
+     "from": null
+    },
+    {
+     "question": "Which services call berth-planner at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "position-listener",
+      "timetable-api"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q11",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which of our services may not call the fare service (fare-api)?",
+     "ledger_id": "fare-api.forbidden_caller",
+     "service": "fare-api",
+     "type": "service",
+     "accepted": "checkin-api",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q12",
+     "from": "Q51"
+    },
+    {
+     "question": "How long may the checkin-api be down at most before it must be restored (its recovery time objective)?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q13",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which port number belongs to the fare service (fare-api)?",
+     "ledger_id": "fare-api.port",
+     "service": "fare-api",
+     "type": "port",
+     "accepted": 10255,
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q14",
+     "from": "Q24"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] checkin-api ERR_GATE_SCAN_TIMEOUT: gate west-2 got no answer for ticket t-901166 within 23s\n\nWhat should be checked, and in what order? Include the time limit in force, how many more times a failed call is sent, and the port of the service that knows the reservation.",
+     "rubric": {
+      "services": [
+       "checkin-api",
+       "reservation-api"
+      ],
+      "facts": [
+       {
+        "ledger_id": "checkin-api.timeout.staging",
+        "type": "duration",
+        "value": 11,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "checkin-api.retries",
+        "type": "count",
+        "value": 0,
+        "unit": "retries"
+       },
+       {
+        "ledger_id": "reservation-api.port",
+        "type": "port",
+        "value": 10240,
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "checkin-api.timeout.staging",
+        "type": "duration",
+        "value": 16,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "checkin-api.retries",
+        "type": "count",
+        "value": 5,
+        "unit": "retries"
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T11"
+    },
+    {
+     "kind": "task_add",
+     "question": "Passengers with a dog should be able to upload its papers, about 4 MiB, while they book on the website. What must change, and where? Name the services involved, the body limit of each of them, and the existing call that makes a reservation with the port it is served on.",
+     "rubric": {
+      "services": [
+       "booking-site",
+       "reservation-api"
+      ],
+      "facts": [
+       {
+        "ledger_id": "booking-site.payload_limit",
+        "type": "size",
+        "value": 5,
+        "unit": "MiB"
+       },
+       {
+        "ledger_id": "reservation-api.payload_limit",
+        "type": "size",
+        "value": 3,
+        "unit": "MiB"
+       },
+       {
+        "ledger_id": "reservation-api.endpoint.create",
+        "type": "endpoint",
+        "value": "POST /v4/reservations",
+        "unit": null
+       },
+       {
+        "ledger_id": "reservation-api.port",
+        "type": "port",
+        "value": 10240,
+        "unit": null
+       }
+      ],
+      "must_not_use": []
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T09"
+    }
+   ]
+  },
+  "e": {
+   "company": "Wraxholme Machine Hire",
+   "slug": "wraxholme-hire",
+   "questions": [
+    {
+     "question": "Which pages of the wiki still state an outdated request timeout of web-counter in staging? Give the complete list of page paths.",
+     "accepted": [
+      "limits-and-timeouts.md",
+      "services/web-counter.md"
+     ],
+     "ledger_id": "web-counter.timeout.staging",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q01",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "On which port can the yard board (yard-board) be reached?",
+     "ledger_id": "yard-board.port",
+     "service": "yard-board",
+     "type": "port",
+     "accepted": 4716,
+     "unit": null,
+     "outdated": 4710,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q02",
+     "from": "Q18"
+    },
+    {
+     "kind": "fact",
+     "question": "How many instances of the yard board (yard-board) run in production?",
+     "ledger_id": "yard-board.replicas.production",
+     "service": "yard-board",
+     "type": "count",
+     "accepted": 3,
+     "unit": "replicas",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q03",
+     "from": "Q16"
+    },
+    {
+     "question": "What share of the month must the web-counter be available according to its target?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q04",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which service is forbidden to call the invoice press (invoice-press)?",
+     "ledger_id": "invoice-press.forbidden_caller",
+     "service": "invoice-press",
+     "type": "service",
+     "accepted": "yard-board",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q05",
+     "from": "Q41"
+    },
+    {
+     "question": "Which services call machine-register at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "hire-desk",
+      "machine-pulse",
+      "workshop-queue",
+      "yard-board"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q06",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How long do the old and the new person on call overlap at a handover?",
+     "ledger_id": "platform.handover_overlap",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 30,
+     "unit": "min",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q07",
+     "from": "Q19"
+    },
+    {
+     "kind": "fact",
+     "question": "In production, after how long does the hire desk (hire-desk) give up on one piece of work?",
+     "ledger_id": "hire-desk.timeout.production",
+     "service": "hire-desk",
+     "type": "duration",
+     "accepted": 9,
+     "unit": "s",
+     "outdated": 15,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q08",
+     "from": "Q37"
+    },
+    {
+     "question": "Which services run with 6 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "hire-desk",
+      "web-counter"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q09",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated memory limit of credit-watch? Give the complete list of page paths.",
+     "accepted": [
+      "limits-and-timeouts.md",
+      "services/credit-watch.md"
+     ],
+     "ledger_id": "credit-watch.memory_limit",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q10",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "In staging, after how long does the invoice press (invoice-press) give up on one piece of work?",
+     "ledger_id": "invoice-press.timeout.staging",
+     "service": "invoice-press",
+     "type": "duration",
+     "accepted": 95,
+     "unit": "s",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q11",
+     "from": "Q40"
+    },
+    {
+     "kind": "fact",
+     "question": "How many requests per minute does the gateway let one client send to the yard board (yard-board)?",
+     "ledger_id": "yard-board.rate_limit",
+     "service": "yard-board",
+     "type": "rate",
+     "accepted": 3300,
+     "unit": "requests per minute",
+     "outdated": 2600,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q12",
+     "from": "Q57"
+    },
+    {
+     "question": "Which services does the team fleet-eng own at present? Give the complete list by code name.",
+     "accepted": [
+      "machine-pulse",
+      "machine-register"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q13",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which error code does the machine pulse (machine-pulse) write when its time is up?",
+     "ledger_id": "machine-pulse.error_code",
+     "service": "machine-pulse",
+     "type": "identifier",
+     "accepted": "pulse_batch_timed_out",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q14",
+     "from": "Q13"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] workshop-queue job_part_missing: job j-61120 waits for part hyd-204\n\nWhat should be checked, and in what order? Include the request and the port with which the state of the job can be fetched, and the team to call.",
+     "rubric": {
+      "services": [
+       "workshop-queue"
+      ],
+      "facts": [
+       {
+        "ledger_id": "workshop-queue.endpoint.read",
+        "type": "endpoint",
+        "value": "GET /v1/repair-jobs/{jobNo}/progress",
+        "unit": null
+       },
+       {
+        "ledger_id": "workshop-queue.port",
+        "type": "port",
+        "value": 4720,
+        "unit": null
+       },
+       {
+        "ledger_id": "workshop-queue.owner",
+        "type": "owner",
+        "value": "depot-eng",
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "workshop-queue.endpoint.read",
+        "type": "endpoint",
+        "value": "GET /v1/repair-jobs/{jobNo}",
+        "unit": null
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T12"
+    },
+    {
+     "kind": "task_add",
+     "question": "Price changes should be announced to customers with a running contract. What must change, and where? Name the service with the prices, the team that owns it, the request that adds a price, and how long the service with the contracts may take in production.",
+     "rubric": {
+      "services": [
+       "price-list",
+       "hire-desk"
+      ],
+      "facts": [
+       {
+        "ledger_id": "price-list.owner",
+        "type": "owner",
+        "value": "money-eng",
+        "unit": null
+       },
+       {
+        "ledger_id": "price-list.endpoint.create",
+        "type": "endpoint",
+        "value": "POST /v6/hire-prices",
+        "unit": null
+       },
+       {
+        "ledger_id": "hire-desk.timeout.production",
+        "type": "duration",
+        "value": 9,
+        "unit": "s"
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "price-list.owner",
+        "type": "owner",
+        "value": "rental-eng",
+        "unit": null
+       },
+       {
+        "ledger_id": "hire-desk.timeout.production",
+        "type": "duration",
+        "value": 15,
+        "unit": "s"
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T06"
+    }
+   ]
+  },
+  "f": {
+   "company": "Everscombe Auction Rooms",
+   "slug": "everscombe-auctions",
+   "questions": [
+    {
+     "question": "Which services run with 6 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "frontroom",
+      "gavel"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q01",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which request (method and path) adds a new entry to the buyer billing (hammerbill)?",
+     "ledger_id": "hammerbill.endpoint.create",
+     "service": "hammerbill",
+     "type": "endpoint",
+     "accepted": "POST /v4/hammer-invoices",
+     "unit": null,
+     "outdated": "POST /v4/buyer-invoices",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q02",
+     "from": "Q37"
+    },
+    {
+     "kind": "fact",
+     "question": "Which version of the bidding engine (gavel) is in use?",
+     "ledger_id": "gavel.version",
+     "service": "gavel",
+     "type": "version",
+     "accepted": "11.3.0",
+     "unit": null,
+     "outdated": "11.2.4",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q03",
+     "from": "Q30"
+    },
+    {
+     "kind": "fact",
+     "question": "How long before a sale are the services warmed up?",
+     "ledger_id": "platform.warm_up",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 40,
+     "unit": "min",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q04",
+     "from": "Q51"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated owning team of wantlist? Give the complete list of page paths.",
+     "accepted": [
+      "on-call.md",
+      "overview.md",
+      "ownership.md",
+      "services/wantlist.md"
+     ],
+     "ledger_id": "wantlist.owner",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q05",
+     "from": null
+    },
+    {
+     "question": "How many database connections may one copy of the guideprice hold open?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q06",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which service may not call the bidder register (paddleroll)?",
+     "ledger_id": "paddleroll.forbidden_caller",
+     "service": "paddleroll",
+     "type": "service",
+     "accepted": "cratework",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q07",
+     "from": "Q07"
+    },
+    {
+     "kind": "fact",
+     "question": "What is the time budget of the provenance checker (provena) for one piece of work in production?",
+     "ledger_id": "provena.timeout.production",
+     "service": "provena",
+     "type": "duration",
+     "accepted": 160,
+     "unit": "s",
+     "outdated": 95,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q08",
+     "from": "Q08"
+    },
+    {
+     "question": "Which services call consigndesk at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "cratework",
+      "provena",
+      "sellerpay"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q09",
+     "from": null
+    },
+    {
+     "question": "Which services does the team ochre own at present? Give the complete list by code name.",
+     "accepted": [
+      "gavel",
+      "paddleroll"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q10",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which error code does the buyer billing (hammerbill) log when its time budget is used up?",
+     "ledger_id": "hammerbill.error_code",
+     "service": "hammerbill",
+     "type": "identifier",
+     "accepted": "InvoiceIssueTimedOut",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q11",
+     "from": "Q19"
+    },
+    {
+     "kind": "fact",
+     "question": "Which request (method and path) returns one entry of the bidding engine (gavel)?",
+     "ledger_id": "gavel.endpoint.read",
+     "service": "gavel",
+     "type": "endpoint",
+     "accepted": "GET /v3/sales/{saleId}/bids/{bidId}",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q12",
+     "from": "Q43"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated name of the setting for the time limit of consigndesk? Give the complete list of page paths.",
+     "accepted": [
+      "configuration.md",
+      "limits-and-timeouts.md",
+      "services/consigndesk.md"
+     ],
+     "ledger_id": "consigndesk.config_key",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q13",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How many replicas does the provenance checker (provena) have in production?",
+     "ledger_id": "provena.replicas.production",
+     "service": "provena",
+     "type": "count",
+     "accepted": 2,
+     "unit": "replicas",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q14",
+     "from": "Q09"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] hammerbill InvoiceIssueTimedOut: invoice h-55102 was not issued, given up after 52s\n\nWhat should be checked, and in what order? Include the time budget in force, the number of retries, and the port of the service that knows the bidders.",
+     "rubric": {
+      "services": [
+       "hammerbill",
+       "paddleroll"
+      ],
+      "facts": [
+       {
+        "ledger_id": "hammerbill.timeout.staging",
+        "type": "duration",
+        "value": 21,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "hammerbill.retries",
+        "type": "count",
+        "value": 4,
+        "unit": "retries"
+       },
+       {
+        "ledger_id": "paddleroll.port",
+        "type": "port",
+        "value": 9047,
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "hammerbill.timeout.staging",
+        "type": "duration",
+        "value": 34,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "paddleroll.port",
+        "type": "port",
+        "value": 9041,
+        "unit": null
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T09"
+    },
+    {
+     "kind": "task_add",
+     "question": "Collectors should be told when bidding opens on a lot they are waiting for. What must change, and where? Say which service writes to collectors and which team looks after it, whether it may ask the bidding engine directly, and how often it retries a failed call.",
+     "rubric": {
+      "services": [
+       "wantlist",
+       "gavel"
+      ],
+      "facts": [
+       {
+        "ledger_id": "wantlist.owner",
+        "type": "owner",
+        "value": "madder",
+        "unit": null
+       },
+       {
+        "ledger_id": "gavel.forbidden_caller",
+        "type": "service",
+        "value": "wantlist",
+        "unit": null
+       },
+       {
+        "ledger_id": "wantlist.retries",
+        "type": "count",
+        "value": 5,
+        "unit": "retries"
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "wantlist.owner",
+        "type": "owner",
+        "value": "ochre",
+        "unit": null
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T06"
+    }
+   ]
+  },
+  "g": {
+   "company": "Wrenbury Bakeries",
+   "slug": "wrenbury-bakeries",
+   "questions": [
+    {
+     "question": "Which services does the team sq-avon own at present? Give the complete list by code name.",
+     "accepted": [
+      "farinata",
+      "injera"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q01",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which service must keep away from the recipe book (lavash) and never call it?",
+     "ledger_id": "lavash.forbidden_caller",
+     "service": "lavash",
+     "type": "service",
+     "accepted": "chapati",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q02",
+     "from": "Q52"
+    },
+    {
+     "kind": "fact",
+     "question": "What is the port number of the ingredient store (stollen)?",
+     "ledger_id": "stollen.port",
+     "service": "stollen",
+     "type": "port",
+     "accepted": 17230,
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q03",
+     "from": "Q13"
+    },
+    {
+     "kind": "fact",
+     "question": "If a call by the shop billing (panettone) to another service fails, how many retries follow? Answer 0 if there are none.",
+     "ledger_id": "panettone.retries",
+     "service": "panettone",
+     "type": "count",
+     "accepted": 2,
+     "unit": "retries",
+     "outdated": 0,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q04",
+     "from": "Q04"
+    },
+    {
+     "kind": "fact",
+     "question": "In how many copies does the oven watcher (pretzel) run in production?",
+     "ledger_id": "pretzel.replicas.production",
+     "service": "pretzel",
+     "type": "count",
+     "accepted": 2,
+     "unit": "replicas",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q05",
+     "from": "Q34"
+    },
+    {
+     "kind": "fact",
+     "question": "How many requests per minute may one client send to the ingredient store (stollen) through the gateway?",
+     "ledger_id": "stollen.rate_limit",
+     "service": "stollen",
+     "type": "rate",
+     "accepted": 450,
+     "unit": "requests per minute",
+     "outdated": 760,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q06",
+     "from": "Q20"
+    },
+    {
+     "kind": "fact",
+     "question": "Which release of the bake planner (focaccia) is running at present?",
+     "ledger_id": "focaccia.version",
+     "service": "focaccia",
+     "type": "version",
+     "accepted": "3.8.0",
+     "unit": null,
+     "outdated": "3.6.3",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q07",
+     "from": "Q21"
+    },
+    {
+     "question": "How many database connections may one copy of the challah hold open?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q08",
+     "from": null
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated dependencies of challah? Give the complete list of page paths.",
+     "accepted": [
+      "service-dependencies.md",
+      "services/challah.md"
+     ],
+     "ledger_id": "challah.dependencies",
+     "also": [
+      "on-call-cheat-sheet.md",
+      "services/stollen.md"
+     ],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q09",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "What error code appears in the log when the label printer (challah) has run out of time?",
+     "ledger_id": "challah.error_code",
+     "service": "challah",
+     "type": "identifier",
+     "accepted": "LABEL-504",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q10",
+     "from": "Q59"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated memory limit of bannock? Give the complete list of page paths.",
+     "accepted": [
+      "limits-and-timeouts.md",
+      "on-call-cheat-sheet.md",
+      "services/bannock.md"
+     ],
+     "ledger_id": "bannock.memory_limit",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q11",
+     "from": null
+    },
+    {
+     "question": "Which services call bannock at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "chapati",
+      "ciabatta",
+      "focaccia",
+      "injera",
+      "panettone"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q12",
+     "from": null
+    },
+    {
+     "question": "Which services run with 5 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "bannock",
+      "chapati"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q13",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "For how long are batch records stored?",
+     "ledger_id": "platform.batch_record_retention",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 1100,
+     "unit": "d",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q14",
+     "from": "Q15"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] stollen STOCK-504: delivery gi-20931 was not booked in, stopped after 37s\n\nWhat should be checked, and in what order? Include the time limit that applies, the setting behind it, and the port of the service that holds the recipes.",
+     "rubric": {
+      "services": [
+       "stollen",
+       "lavash"
+      ],
+      "facts": [
+       {
+        "ledger_id": "stollen.timeout.production",
+        "type": "duration",
+        "value": 18,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "stollen.config_key",
+        "type": "identifier",
+        "value": "shelf-count-timeout",
+        "unit": null
+       },
+       {
+        "ledger_id": "lavash.port",
+        "type": "port",
+        "value": 17220,
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "stollen.timeout.production",
+        "type": "duration",
+        "value": 11,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "stollen.config_key",
+        "type": "identifier",
+        "value": "stock-count-timeout",
+        "unit": null
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T09"
+    },
+    {
+     "kind": "task_add",
+     "question": "The label on a bag should show the lot number of the flour. What must change, and where? Name the service that prints the labels and every service it calls today, the squad that looks after it, and the request that returns one delivery of ingredients.",
+     "rubric": {
+      "services": [
+       "challah",
+       "stollen"
+      ],
+      "facts": [
+       {
+        "ledger_id": "challah.dependencies",
+        "type": "service_list",
+        "value": [
+         "lavash",
+         "stollen"
+        ],
+        "unit": null
+       },
+       {
+        "ledger_id": "challah.owner",
+        "type": "owner",
+        "value": "sq-wye",
+        "unit": null
+       },
+       {
+        "ledger_id": "stollen.endpoint.read",
+        "type": "endpoint",
+        "value": "GET /v1/goods-in/{delivery_no}",
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "challah.dependencies",
+        "type": "service_list",
+        "value": [
+         "lavash"
+        ],
+        "unit": null
+       },
+       {
+        "ledger_id": "challah.owner",
+        "type": "owner",
+        "value": "sq-teme",
+        "unit": null
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T02"
+    }
+   ]
+  },
+  "h": {
+   "company": "Calderwick Regional Radio",
+   "slug": "calderwick-radio",
+   "questions": [
+    {
+     "question": "Which services run with 6 or more copies in production? Give the complete list by code name.",
+     "accepted": [
+      "bora",
+      "solano"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q01",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which program is barred from calling the stream origin (bora)?",
+     "ledger_id": "bora.forbidden_caller",
+     "service": "bora",
+     "type": "service",
+     "accepted": "harmattan",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q02",
+     "from": "Q58"
+    },
+    {
+     "question": "Which services does the team kilo own at present? Give the complete list by code name.",
+     "accepted": [
+      "bora",
+      "solano",
+      "zephyr"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q03",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How many retries is the wire reader (khamsin) allowed after a call to another program has failed? Answer 0 if it is allowed none.",
+     "ledger_id": "khamsin.retries",
+     "service": "khamsin",
+     "type": "count",
+     "accepted": 6,
+     "unit": "retries",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q04",
+     "from": "Q38"
+    },
+    {
+     "question": "How many database connections may one copy of the chinook hold open?",
+     "group": "absent",
+     "type": "absent",
+     "accepted": null,
+     "id": "Q05",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Which team is responsible for the transcriber (harmattan)?",
+     "ledger_id": "harmattan.owner",
+     "service": "harmattan",
+     "type": "owner",
+     "accepted": "tango",
+     "unit": null,
+     "outdated": "romeo",
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q06",
+     "from": "Q03"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated rate limit of sirocco? Give the complete list of page paths.",
+     "accepted": [
+      "limits-and-timeouts.md",
+      "services/sirocco.md"
+     ],
+     "ledger_id": "sirocco.rate_limit",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q07",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "How many requests per minute does the edge let one key send to the programme schedule (sirocco)?",
+     "ledger_id": "sirocco.rate_limit",
+     "service": "sirocco",
+     "type": "rate",
+     "accepted": 1400,
+     "unit": "requests per minute",
+     "outdated": 2200,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q08",
+     "from": "Q14"
+    },
+    {
+     "kind": "fact",
+     "question": "Which code does the app backend (solano) write to the log when its max wait is over?",
+     "ledger_id": "solano.error_code",
+     "service": "solano",
+     "type": "identifier",
+     "accepted": "APP4207",
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q09",
+     "from": "Q37"
+    },
+    {
+     "kind": "fact",
+     "question": "Which of our other programs does the wire reader (khamsin) call? Give the complete list and nothing besides.",
+     "ledger_id": "khamsin.dependencies",
+     "service": "khamsin",
+     "type": "service_list",
+     "accepted": [
+      "sirocco"
+     ],
+     "unit": null,
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "unchanged",
+     "id": "Q10",
+     "from": "Q30"
+    },
+    {
+     "question": "Which services call chinook at run time? Give the complete list of callers by code name.",
+     "accepted": [
+      "levanter",
+      "pampero"
+     ],
+     "group": "across",
+     "type": "names",
+     "id": "Q11",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "On which port can the listener accounts (zephyr) be reached?",
+     "ledger_id": "zephyr.port",
+     "service": "zephyr",
+     "type": "port",
+     "accepted": 24480,
+     "unit": null,
+     "outdated": 24420,
+     "changed_by_change_set": true,
+     "group": "changed",
+     "id": "Q12",
+     "from": "Q04"
+    },
+    {
+     "question": "Which pages of the wiki still state an outdated service version of tramontana? Give the complete list of page paths.",
+     "accepted": [
+      "releases.md",
+      "services/tramontana.md"
+     ],
+     "ledger_id": "tramontana.version",
+     "also": [],
+     "group": "fact check",
+     "type": "pages",
+     "id": "Q13",
+     "from": null
+    },
+    {
+     "kind": "fact",
+     "question": "Within what time must the person on call answer a studio?",
+     "ledger_id": "platform.studio_answer",
+     "service": "platform",
+     "type": "duration",
+     "accepted": 6,
+     "unit": "min",
+     "outdated": null,
+     "changed_by_change_set": false,
+     "group": "uncovered",
+     "id": "Q14",
+     "from": "Q49"
+    },
+    {
+     "kind": "task_error",
+     "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] ostro EPI2309: episode ep-1409 was not published, waited 395s\n\nWhat should be checked, and in what order? Include the max wait that applies, the name under which it is set, and every program it calls.",
+     "rubric": {
+      "services": [
+       "ostro"
+      ],
+      "facts": [
+       {
+        "ledger_id": "ostro.timeout.production",
+        "type": "duration",
+        "value": 150,
+        "unit": "s"
+       },
+       {
+        "ledger_id": "ostro.config_key",
+        "type": "identifier",
+        "value": "EPISODE_PUBLISH_MAX_WAIT",
+        "unit": null
+       },
+       {
+        "ledger_id": "ostro.dependencies",
+        "type": "service_list",
+        "value": [
+         "bora",
+         "sirocco"
+        ],
+        "unit": null
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "ostro.timeout.production",
+        "type": "duration",
+        "value": 240,
+        "unit": "s"
+       }
+      ]
+     },
+     "group": "fault",
+     "id": "T15",
+     "from": "T05"
+    },
+    {
+     "kind": "task_add",
+     "question": "A sixth station is to be streamed from next month, which will bring many more requests. What must change, and where? Name the program that makes the streams and the team responsible for it, the memory one copy may use, the rate limit for one key, and the number of copies in production.",
+     "rubric": {
+      "services": [
+       "bora"
+      ],
+      "facts": [
+       {
+        "ledger_id": "bora.owner",
+        "type": "owner",
+        "value": "kilo",
+        "unit": null
+       },
+       {
+        "ledger_id": "bora.memory_limit",
+        "type": "size",
+        "value": 4096,
+        "unit": "MiB"
+       },
+       {
+        "ledger_id": "bora.rate_limit",
+        "type": "rate",
+        "value": 12500,
+        "unit": "requests per minute"
+       },
+       {
+        "ledger_id": "bora.replicas.production",
+        "type": "count",
+        "value": 6,
+        "unit": "replicas"
+       }
+      ],
+      "must_not_use": [
+       {
+        "ledger_id": "bora.owner",
+        "type": "owner",
+        "value": "foxtrot",
+        "unit": null
+       },
+       {
+        "ledger_id": "bora.memory_limit",
+        "type": "size",
+        "value": 3072,
+        "unit": "MiB"
+       },
+       {
+        "ledger_id": "bora.rate_limit",
+        "type": "rate",
+        "value": 9000,
+        "unit": "requests per minute"
+       }
+      ]
+     },
+     "group": "plan",
+     "id": "T16",
+     "from": "T10"
+    }
+   ]
+  }
+ }
+}

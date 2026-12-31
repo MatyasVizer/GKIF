@@ -5,9 +5,11 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+from unittest import mock
 
 from kblayer import api, mcp_server, store, trace
 from tests_kblayer.helpers import TempCase
@@ -18,7 +20,7 @@ MODERN_META = {
     "io.modelcontextprotocol/clientCapabilities": {},
 }
 TOOL_NAMES = ["kb_status", "kb_find", "kb_check", "kb_facts", "kb_evidence", "kb_versions", "kb_changes",
-              "kb_read_next", "kb_read_submit", "kb_note"]
+              "kb_read_next", "kb_read_submit", "kb_conclude", "kb_note"]
 VALID_CALLS = {
     "kb_status": {},
     "kb_find": {"query": "payments", "limit": 3},
@@ -29,6 +31,7 @@ VALID_CALLS = {
     "kb_changes": {"document": "a.md", "from_version": "1.0", "to_version": "2.0"},
     "kb_read_next": {"group": "page", "skip": 2},
     "kb_read_submit": {"lines": "{}", "reader": "r"},
+    "kb_conclude": {"question": "q", "conclusions": [{"claim": "c"}]},
     "kb_note": {"tool": "Read", "path": "a.md", "session_id": "hook-1"},
 }
 
@@ -78,6 +81,12 @@ class StandInApi:
         self.calls.append(("read_submit", lines, reader, packet))
         conn.execute("CREATE TABLE written (x)")            # this one tool may write
         return {"accepted": 0}
+
+    def conclude(self, conn, trace_conn, session_id, arguments):
+        self.calls.append(("conclude", arguments["question"]))
+        result = api.Served({"conclusions": []})
+        result.record, result.question = {"question": arguments["question"], "conclusions": []}, arguments["question"]
+        return result
 
     def note(self, conn, payload):
         self.calls.append(("note", payload))
@@ -176,7 +185,7 @@ class LegacyTests(ServerCase):
         self.add_scan()
         calls = [call(10 + i, name, VALID_CALLS[name]) for i, name in enumerate(TOOL_NAMES)]
         responses = self.talk(*HANDSHAKE, request(1, "ping"), request(2, "tools/list"), *calls)
-        self.assertEqual([r["id"] for r in responses], [0, 1, 2, *range(10, 20)])
+        self.assertEqual([r["id"] for r in responses], [0, 1, 2, *range(10, 10 + len(TOOL_NAMES))])
         start = responses[0]["result"]
         self.assertEqual(start["protocolVersion"], "2025-11-25")
         self.assertEqual(start["serverInfo"]["name"], "kblayer")
@@ -186,7 +195,7 @@ class LegacyTests(ServerCase):
         self.assertNotIn("resultType", responses[2]["result"])
         for response in responses[3:]:
             self.assertFalse(response["result"]["isError"])
-        self.assertEqual([c[0] for c in self.api.calls], ["status", "find", "check", "facts", "evidence", "versions", "changes", "read_next", "read_submit", "note"])
+        self.assertEqual([c[0] for c in self.api.calls], ["status", "find", "check", "facts", "evidence", "versions", "changes", "read_next", "read_submit", "conclude", "note"])
         self.assertEqual({row["agent"] for row in self.trace_rows()}, {"legacy-client"})
 
     def test_version_negotiation(self):
@@ -219,7 +228,7 @@ class ModernTests(ServerCase):
             self.assertGreaterEqual(result["ttlMs"], 0)
             self.assertEqual(result["cacheScope"], "public")
         self.assertEqual([t["name"] for t in responses[1]["result"]["tools"]], TOOL_NAMES)
-        self.assertEqual(len(self.api.calls), 10)
+        self.assertEqual(len(self.api.calls), len(TOOL_NAMES))
 
     def test_unsupported_version(self):
         meta = {**MODERN_META, "io.modelcontextprotocol/protocolVersion": "1900-01-01"}
@@ -457,6 +466,12 @@ class TraceRowTests(ServerCase):
         super().setUp()
         self.add_scan()
 
+    def test_the_question_can_be_withheld(self):
+        with mock.patch.dict(os.environ, {"KBLAYER_TRACE_QUERIES": "0"}):
+            self.call_modern("kb_find", {"query": "secret question"})
+        row = self.trace_rows()[-1]
+        self.assertEqual((row["query_text"], row["query_hash"]), ("", store.sha256_hex(b"secret question")))
+
     def test_row_contents(self):
         self.call_modern("kb_find", {"query": "secret question"})
         self.call_modern("kb_evidence", {"ref": "f1"})
@@ -464,7 +479,7 @@ class TraceRowTests(ServerCase):
         find, evidence, note = self.trace_rows()
         self.assertEqual((find["surface"], find["tool"], find["scan_id"]), ("mcp", "kb_find", 1))
         self.assertEqual(find["query_hash"], store.sha256_hex(b"secret question"))
-        self.assertEqual(find["query_text"], "")
+        self.assertEqual(find["query_text"], "secret question")
         self.assertEqual(find["paths_json"], '["a.md"]')
         self.assertEqual(find["verdicts_json"], '["UNVERIFIED"]')
         self.assertEqual(evidence["passages_json"], '["h1","h2"]')

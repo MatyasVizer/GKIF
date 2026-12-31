@@ -171,13 +171,16 @@ DOC_SUFFIXES = frozenset({".md", ".markdown", ".txt", ".rst"})
 #: Unit files, host inventories, web server and proxy configuration, and job descriptions. A file
 #: of these types with a secret that ``redact`` cannot withhold is not captured (rule 12a).
 CONFIG_SUFFIXES = frozenset(
-    {".ini", ".cfg", ".cnf", ".conf", ".service", ".socket", ".timer", ".container", ".hcl", ".nomad", ".tfvars"})
+    {".ini", ".cfg", ".cnf", ".conf", ".service", ".socket", ".timer", ".container", ".hcl", ".nomad", ".tfvars",
+     ".bicepparam"})
 CONFIG_NAMES = re.compile(
     r"caddyfile|hosts|inventory|.+\.(?:conf|cfg|ini|service|env|properties)\.(?:j2|jinja2?|tmpl|tpl|tftpl|template|erb)"
     # Tables are captured only when their name says that they list the parts of the estate.
     r"|(?:.*[-_.])?(?:services?|components?|applications?|apps|systems?|catalog(?:ue)?|registry|inventory|owners?"
     r"|ownership|teams|dependencies)(?:[-_.].*)?\.[ct]sv", re.IGNORECASE)
 SOURCE_SUFFIXES = frozenset({".yaml", ".yml", ".json", ".toml", ".properties", ".env"}) | CONFIG_SUFFIXES
+# Application formats (appformats.py): settings, call graphs and API descriptions.
+SOURCE_SUFFIXES |= {".json5", ".jsonc", ".dot", ".gv", ".dsl", ".apib", ".tsp"}
 #: Manifests that their extension does not already identify.
 SOURCE_NAMES = re.compile(
     r"codeowners|requirements([-_.].+)?\.txt|go\.mod|pom\.xml|dockerfile(\..+)?|.+\.dockerfile"

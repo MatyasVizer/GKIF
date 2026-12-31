@@ -903,7 +903,7 @@ def shell_reads(command: str, cwd: str, dialect: str = "bash") -> ShellReads:
 # --------------------------------------------------------------------------- exposure from the trace
 
 #: Tools whose answers name files or judge them without showing their text.
-_NO_CONTENT_TOOLS = _set("Glob kb_status kb_check kb_note kb_versions kb_facts status check versions facts")
+_NO_CONTENT_TOOLS = _set("Glob kb_status kb_check kb_note kb_versions kb_facts status check versions facts kb_conclude conclude")
 
 
 @dataclass
@@ -969,8 +969,9 @@ def exposures(conn: sqlite3.Connection, trace_conn: sqlite3.Connection,
     result = SessionExposure()
     labels = {row["root_id"]: row["label"] for row in conn.execute("SELECT * FROM root")}
     located: dict[str, tuple[int, str] | str] = {}
-    rows = trace_conn.execute("SELECT * FROM trace WHERE session_id = ? ORDER BY seq", (session_id,))
-    for row in rows:
+    from kblayer import trace
+
+    for row in trace.session_rows(trace_conn, session_id)[1]:
         result.rows += 1
         if row["outcome"] == UNRESOLVED:
             result.unresolved_shell_reads += 1

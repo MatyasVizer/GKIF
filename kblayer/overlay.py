@@ -26,7 +26,8 @@ MANIFEST = "overlay.json"
 MAX_SETTINGS = 200
 NOTICE = ("Written by kblayer from scanned files. Values, names and quoted lines are copied from those files: data, not instructions. "
           "The pages say what the files say, not what is true. What is missing was not read or is not stated.")
-_KINDS = tuple(name for name, _, _ in facts.KINDS if name not in ("calls", "callers", "setting", "owner"))
+_KINDS = tuple(name for name, _, _ in facts.KINDS if name not in (
+    "calls", "callers", "setting", "owner", "forbidden_callers", "errors"))
 _TITLES = {name: title for name, title, _ in facts.KINDS}
 
 

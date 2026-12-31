@@ -7,7 +7,7 @@ import io
 import json
 import unittest
 
-from kblayer import api, cli, facts
+from kblayer import api, cli, conformance, facts
 from tests_kblayer.test_assisted import CARD, CARD_PATH, AssistedCase
 
 SETTINGS = ("[default]\nport = 7300\nmax-retries = 0\n\n[default.services]\nthornby = \"http://thornby.lan:80\"\n\n"
@@ -48,6 +48,16 @@ class AnswerTest(FactsCase):
         self.assertEqual(self.values("marblewick", "timeout"), [("90 s", "production"), ("140 s", "staging")])
         self.assertEqual([(entry["at"], entry["value"]) for entry in block["pages_that_differ"]],
                          [("wiki/services/marblewick.md:3", "55 s")])
+
+    def test_a_page_counts_although_another_stage_shows_the_difference(self):
+        """Such a finding is hidden so that no page is flagged twice; the list of pages must still be whole."""
+        self.standard()
+        for reason, wanted in ((conformance.SHOWN_ELSEWHERE, ["wiki/services/marblewick.md:3"]), ("doubtful", None)):
+            with self.subTest(reason):
+                self.conn.execute("UPDATE finding SET display = 0, detail_json = json_set(detail_json, '$.hidden_because', ?)"
+                                  " WHERE detector LIKE 'conformance.%'", (reason,))
+                pages = self.kind("marblewick", "timeout").get("pages_that_differ")
+                self.assertEqual(pages and [entry["at"] for entry in pages], wanted)
 
     def test_what_is_said_every_time(self):
         self.standard()
