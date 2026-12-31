@@ -21,3 +21,8 @@ docs/.trash/
 bench/data/
 bench/kb/
 bench/runs/
+
+# Working notes: kept on the maintainer's machine, not published
+docs/planning/
+docs/research/
+docs/questions.md

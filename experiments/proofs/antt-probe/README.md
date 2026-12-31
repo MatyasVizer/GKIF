@@ -1,6 +1,6 @@
 # Proof probe with AnTT (2026-12-23)
 
-Three small laws of the status kernel, stated and machine-checked with AnTT, the proof assistant published with Anthropic's Rattle. Report: `docs/research/2026-12-23/15-rattle-probe.md`.
+Three small laws of the status kernel, stated and machine-checked with AnTT, the proof assistant published with Anthropic's Rattle. The full report is an internal note and not published.
 
 | File | What it holds |
 |---|---|

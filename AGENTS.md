@@ -9,10 +9,10 @@ Proposed on 2026-12-22 and not yet accepted by the owner. Shared by every coding
 
 ## Facts about this project
 
-- Python: use `py -3.12` on Windows. The default `python` is 3.10 and the code needs 3.11 or later.
+- Python: use `py -3.12` on Windows. The layer needs 3.12.
 - New work lives in the `kblayer/` package (placeholder name): the agent-facing layer. Read `kblayer/CONTRACT.md` before changing it. Tests: `py -3.12 -m unittest discover -s tests_kblayer -t .`
 - The `gkif/` package is the frozen v0.3 prototype. Do not repair or extend it unless the owner asks, and never import it from `kblayer`. Its tests (`py -3.12 -m unittest discover -s tests -v`) have two known failures on Windows; see `docs/STATE.md`.
-- `experiments/` holds eight test estates (A to H) and the measuring kit. All eight have been used for tuning or read in detail, so they are development data: a new claim needs a new estate, written by someone who has not seen the layer's code. `experiments/reading_run.py` stages an estate for the assisted reader and measures it.
+- `experiments/` holds eight test estates (A to H) and the measuring kit. All eight have been used for tuning or read in detail, so they are development data: a new claim needs a new estate, written by someone who has not seen the layer's code. `experiments/reading_run.py` stages an estate for the assisted reader and measures it. `experiments/detector_eval.py` and `experiments/facts_benchmark.py` measure a finished state without a model: run them before and after every change of a rule.
 - Workers started from this session are not blind: the harness gives each one the memory index, the git status with folder names, this file and `CLAUDE.md`, and, for a workflow started in the same turn as a message from the owner, that message. Renaming this file during a session does not hide it (found on 2026-12-24: the session keeps a copy). For runs that count, start workers from a clean session in a neutral folder outside this repository. No run so far has done this; the results notes say so.
 - The layer's hooks fire for every agent of the session that installed them. Install them only for the governed arm, run nothing else meanwhile, and uninstall afterwards. No name of a service, team or key from a test estate may appear in `kblayer/`.
 - The layer reads files in two ways. Fixed rules read what they know. A reader (a model, an agent or a person) proposes the rest as lines that point at text (`kblayer read-list`, `read-import`, guide `docs/guides/assisted-reading.md`); the layer keeps a proposal only when its text is present. Comparison, status, findings and trace are fixed rules. The core calls no model. An agent asks the layer what the sources say about a service with `kblayer facts NAME` or the MCP tool `kb_facts`; `kblayer mount` takes a set of folders from nothing to that state (guide `docs/guides/mounting.md`).
@@ -25,7 +25,9 @@ Proposed on 2026-12-22 and not yet accepted by the owner. Shared by every coding
 - Every note starts with frontmatter: `id`, `type`, `title`, `status`, `date`, `owner`, `author_kind`.
 - Research notes are dated and corrected by a new note or a marked correction, not silently rewritten.
 - An agent may set a decision or plan to `proposed`. Only the owner sets `accepted`.
-- New unknowns go in `docs/questions.md`. Update `docs/STATE.md` at the end of a session.
+- **This repository is public.** `docs/planning/`, `docs/research/` and `docs/questions.md` stay local and are ignored by git. Nothing from them about people, companies, plans, prices or legal questions goes into a commit, an issue or a pull request. Stage files by path.
+- Open work goes into GitHub issues, in a milestone. New unknowns that are not for the public go in `docs/questions.md`. Update `docs/STATE.md` at the end of a session.
+- Commit with the GitHub no-reply address that the earlier commits use.
 
 ## Claims
 

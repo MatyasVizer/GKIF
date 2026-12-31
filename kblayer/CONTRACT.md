@@ -1,6 +1,6 @@
 # kblayer module contract
 
-Written by the lead on 2026-12-22 so that several teams can build in parallel. Read this, `store.py` and `model.py` before writing code. The plan this implements is `docs/planning/2026-12-22/README.md`; the design reasoning is in `docs/planning/2026-12-22/10-architecture.md`.
+Written by the lead on 2026-12-22 so that several teams can build in parallel. Read this, `store.py` and `model.py` before writing code. The plan this implements and the design reasoning are internal notes and not published.
 
 ## What the product is
 
@@ -259,7 +259,7 @@ No name of a service, team, repository or key from any test estate may appear in
 
 ## Phase 0 repairs (2026-12-23, evening)
 
-Made by three engineers in parallel and integrated by the lead, from plan revision 3 (`docs/planning/2026-12-23/README.md`). Measurements are in `docs/results/2026-12-23-phase-0.md`.
+Made by three engineers in parallel and integrated by the lead, from plan revision 3 (internal, not published). Measurements are in `docs/results/2026-12-23-phase-0.md`.
 
 - **Subjects (`subjects.py`, new; `compare.py`, `revisions.py`, `conformance.py`).** A value's service is read from its table row or sentence, headings, title, file, folder or manifest line. Two statements are shown as differing only when the evidence says they are about the same thing: the same single service, or neither names one and the documents match by title or name. Pages that share a layout, and files that share a name in parallel folders, are not copies of one text. A path and a part of it are not a difference. Findings that lose their place are still recorded, with `display = 0`.
 - **Secrets (`redact.py`, new; `scan.py`, `split.py`, `trace.py`, `verify.py`).** Values that look secret are replaced by `<redacted>` in place before bytes, text or passages are stored; line numbers do not move and `item.sha256` stays the hash of the real bytes. A redacted value is never compared. `scan_redaction` holds the count per file content; `scan.withheld(conn)` and `scan.withheld_sentence(conn)` report it; `status` shows it as `withheld` and the alert report as a warning. `verify` has the check `secrets_withheld`, which fails on a state made before this change; the next scan rebuilds such a state. Query text already written to an older trace is not rewritten.

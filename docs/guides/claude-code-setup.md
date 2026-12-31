@@ -12,7 +12,9 @@ author_kind: agent
 
 Connect a project to the tool, know what the hooks see, and remove everything again.
 
-**What was tried.** The commands below, and the hook command with inputs in the documented shape, were run against a temporary project on 2026-12-23. **The shell hook and the summary at the end of a turn have not been seen in a live Claude Code session.**
+**What was tried.** The commands below, and the hook command with inputs in the documented shape, were run against a temporary project on 2026-12-23. The hooks, the one for the shell included, have since run in the live sessions of the benchmark (see [the results](../results/2026-12-23-benchmark.md)).
+
+**Shorter.** `kblayer mount FOLDER... --state STATE --project PROJECT` scans and installs in one step: see [mounting.md](mounting.md).
 
 ## Install
 

@@ -82,7 +82,7 @@ PY -m bench.briefs --track H --split dev-top1 --arm R-bm25 R-prompt G-notes
 PY -m bench.briefs --track H --split dev-top1-control --arm R-bm25 R-prompt G-notes
 ```
 
-The top-1 condition uses the state of `--split dev`. The first five lines are done under `bench/runs`; top-1 (without G-notes) and track D (without G-notes) under `D:/Development/kbwork/dev`. `--limit` works on development splits only and gives the lead's trial of the agentic arms: the first 20 questions, one batch per arm.
+The top-1 condition uses the state of `--split dev`. The first five lines are done under `bench/runs`; top-1 (without G-notes) and track D (without G-notes) under a folder outside the repository. `--limit` works on development splits only and gives the lead's trial of the agentic arms: the first 20 questions, one batch per arm.
 
 - The default runs root is `bench/runs`. **For runs that count, use a folder outside the repository** and give the same `--runs-root` to `score`. Inside the repository a worker's paths contain "bench", the key is a few folders away, and `AGENTS.md` is loaded.
 - A workspace cannot be moved after it is written, because its scan holds absolute paths. Write it again with another `--runs-root`.
