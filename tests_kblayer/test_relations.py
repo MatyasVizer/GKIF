@@ -191,6 +191,12 @@ class ByContentTest(RelationCase):
         table = "| Down | Directly affected |\n|---|---|\n| quillfin | ostrel |\n| osmund | quillfin, ostrel |"
         self.assertEqual(self.shown(table, "When something is down", self.CALLS), [(2, "no caller marblewick")])
 
+    def test_a_list_of_what_is_forbidden(self):
+        for lead, wanted in (("Two calls are forbidden:", []), ("It must never call:", []), ("It calls:", [(1, "osmund, pennant")])):
+            with self.subTest(lead):
+                body = f"## Dependencies\n\n{lead}\n\n- [osmund](osmund.md), because of the price;\n- [pennant](pennant.md)."
+                self.assertEqual([one for one in self.shown(body, "marblewick", self.CALLS) if "osmund" in one[1]], wanted)
+
     def test_too_little_says_nothing(self):
         self.assertEqual(self.shown("| Service | Friends |\n|---|---|\n| quillfin | osmund, pennant |", "People", self.CALLS), [])
         self.assertEqual(self.shown("| Service | Twin |\n|---|---|\n| quillfin | ostrel |\n| osmund | pennant |\n| pennant | osmund |",

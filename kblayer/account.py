@@ -384,10 +384,25 @@ def _mentions(passage: _Passage, place, known, made: dict, title: str, history: 
         nothing_yet = not any(span[0] < end and begin < span[1] for span in made)
         for kind, pattern in (("retries", _SAYS_RETRIES), ("endpoints", _SAYS_ENDPOINT), ("calls", _COUNTS_SERVICES),
                               *((("calls", _SERVICE_IN_WORDS),) if nothing_yet and passage.kind != "table" else ())):
-            match = pattern.search(passage.plain, begin, end)
-            if match and (kind == "calls" or not any(entry["kind"] == kind for entry in here.values())) \
-                    and not any(a < match.end() and match.start() < b for a, b in made):
-                made[match.span()] = _entry(*match.span(), match.group(), subject_name, kind, NOT_CHECKED, history or MENTION)
+            for match in pattern.finditer(passage.plain, begin, end):
+                if not any(a < match.end() and match.start() < b for a, b in made):
+                    made[match.span()] = _entry(*match.span(), match.group(), subject_name, kind, NOT_CHECKED, history or MENTION)
+        if passage.kind == "table" and names and not any(span[0] < end and begin < span[1] for span in made):
+            span = _longest_cell(passage, begin, end, names)
+            if span:                # a row about a service whose words no rule can read
+                made[span] = _entry(*span, passage.plain[slice(*span)], subject_name, "", NOT_CHECKED, history or MENTION)
+
+
+def _longest_cell(passage: _Passage, begin: int, end: int, names: list) -> tuple[int, int] | None:
+    """The longest cell in words beside the names of a row."""
+    best = None
+    for part, start, _ in _cells_of(passage.plain[begin:end].split("|"), begin):
+        start += len(part) - len(part.lstrip())
+        stop = start + len(part.strip())
+        if len(part.split()) >= 3 and not any(start <= name.start < stop for name in names) \
+                and (best is None or stop - start > best[1] - best[0]):
+            best = (start, stop)
+    return best
 
 
 def _unknown(passage: _Passage, begin: int, end: int, made: dict, service: str, history: str) -> None:

@@ -60,7 +60,9 @@ class EveryLineTest(AccountCase):
         """The safety net: whatever the wording, a line about other services, a team, retries or a deletion has an entry."""
         lines = {"Trouble with shop-mail and shop-ledger spreads to this service.": ["shop-ledger", "shop-mail"],
                  "The absence of retries is deliberate here.": ["The absence of retries"], "Orders can be deleted while they are open.": ["can be deleted"],
-                 "- `DELETE`: orders and drafts.": ["DELETE"], "See also [shop-mail](m.md).": [], "The office opens early.": []}
+                 "- `DELETE`: orders and drafts.": ["DELETE"], "See also [shop-mail](m.md).": [],
+                 "It never retries, because a letter sent twice annoys people.": ["never retries", "twice"],
+                 "There is no `DELETE`; a letter is the way to undo an order.": ["DELETE", "to undo"], "The office opens early.": []}
         body = "# Order service (shop-orders)\n\n" + "\n\n".join(lines) + "\n"
         self.scan({"net.md": HEAD + body})
         entries = account.rows_of_page(self.conn, self.wiki_root(), "net.md")
@@ -73,6 +75,13 @@ class EveryLineTest(AccountCase):
 
     def wiki_root(self) -> int:
         return self.conn.execute("SELECT root_id FROM root WHERE label = 'wiki'").fetchone()[0]
+
+    def test_a_row_in_words_is_not_silent(self):
+        table = "# Faults\n\n| Fault | Who notices |\n|---|---|\n| shop-mail slow | orders wait, directly and through the till |\n"
+        self.scan({"row.md": HEAD + table})
+        [entry] = account.rows_of_page(self.conn, self.wiki_root(), "row.md")
+        self.assertEqual((entry["value"], entry["service"], entry["state"]),
+                         ("orders wait, directly and through the till", "shop-mail", "not checked"))
 
     def test_what_the_sources_do_not_know_is_named(self):
         """An owner, a caller or a setting that no source holds is where "not checked" is needed most."""

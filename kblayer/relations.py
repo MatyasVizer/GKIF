@@ -878,6 +878,10 @@ def checks(reader, start: int, end: int) -> Iterator:
 
 # --------------------------------------------------------------------------- lists and tables under a heading
 
+#: "Two calls are forbidden:" before a list.
+_FORBIDS = re.compile(r"\b(?:forbidden|banned|prohibited|(?:not|never)(?: be)? (?:allowed|permitted|call(?:ed)?|used?)|(?:must|may|do|does|should) (?:not|never))\b", re.I)
+
+
 def heading_list(reader) -> Iterator:
     """A list or table of services under "Calls", "Dependencies", "Called by", ..."""
     if reader.place.kind not in ("list", "table"):
@@ -901,7 +905,7 @@ def heading_list(reader) -> Iterator:
         kind = "callees"
     else:
         return
-    if service is None or cf._FORBIDDEN_HEADING.search(reader.place.heading_path):
+    if service is None or cf._FORBIDDEN_HEADING.search(reader.place.heading_path) or _FORBIDS.search(lead):
         return
     neighbours = heading in ("neighbours", "neighbors")
     spans = _items(reader)

@@ -510,7 +510,10 @@ class Extra:
                 continue
             if len({c_ for c_ in (core(m.group()) for _, m in teams)}) > 1:
                 continue
+            about = next((k for k in service_columns if k < len(row) and self._one(row[k]) is not None), None)
             for j, cell in enumerate(row):
+                if about is not None and i != 0 and j != about:
+                    continue            # the row is about one service; "look first at" names others, not the team's own
                 if j == i or j >= len(header) or _RELATION_HEAD.search(header[j]) or _CALL_HEAD.search(header[j]):
                     continue
                 names = self._only_services(*cell)
