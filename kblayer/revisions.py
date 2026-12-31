@@ -1764,9 +1764,13 @@ def _resolve_family(conn: sqlite3.Connection, document: str) -> list[sqlite3.Row
     is_absolute = re.match(r"[A-Za-z]:/|/", given) is not None
     if is_absolute:
         roots = {r["root_id"]: r["path"].rstrip("/") for r in conn.execute("SELECT root_id, path FROM root")}
-        tests = [lambda row: f"{roots[row['root_id']]}/{row['path']}".casefold() == given.casefold()]
+        named = store.spellings(given)
+        folded = {name.casefold() for name in named}
+        tests = [lambda row: f"{roots[row['root_id']]}/{row['path']}" in named,     # exact first: names may differ only in case
+                 lambda row: f"{roots[row['root_id']]}/{row['path']}".casefold() in folded]
     else:
         tests = [
+            lambda row: row["path"] == given,
             lambda row: row["path"].casefold() in forms,
             lambda row: (row["family_name"] or "").casefold() in forms,
             lambda row: " ".join(row["title"].casefold().split()) == title,

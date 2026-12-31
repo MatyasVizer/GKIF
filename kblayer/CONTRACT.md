@@ -459,3 +459,13 @@ All in `conformance.py`.
 - **Storage.** Table `trace_conclusion(seq, content_json)`; the row's `conclusion_sha` is in its hash only when set, so older traces verify unchanged and are upgraded at the first conclusion. `verify_chain` checks both. A trace holding conclusions does not verify with an older kblayer.
 - **`trace --steps`** (`--json`) reports one session call by call; without `--session` it lists the sessions. `--session last` is the newest.
 
+## Windows, macOS and Linux (2026-12-31)
+
+Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on macOS**; a file system that ignores case was stood in for by patching the two helpers below.
+
+- **Letter case (`store.ignores_case`, `name_key`, `relative_under`).** Asked of each root's file system, once per process, not taken from `os.name`. Where case is ignored (Windows, macOS by default) a path finds its entry in any spelling; outside Windows composed and decomposed letters count as one there too. Elsewhere names are exact.
+- **One folder, two spellings (`store.same_file`, `is_within`).** The check that the state folder and outputs lie outside every root, the roots of a state, and the projects of the install record compare the folders themselves, not their text.
+- **PowerShell.** A backslash in a path of a cmdlet or of `Set-Location` is a separator on every system. In bash and in inline Python it stays part of the name.
+- **Commands for a person (`store.command`, `store.quoted`).** `py` on Windows, else the running interpreter, quoted for the shell. The hook and server entries are argument lists, which no shell reads.
+- **State folder.** Outside Windows the databases are 0600, and folders the layer makes (or an empty one it is given) are 0700. A folder that holds other things keeps its mode. Output written elsewhere (`--out`) follows the user's umask.
+- **Closed pipe.** Outside Windows the server ends with code 0 when the client has gone. On Windows it still ends with code 120 and a note on stderr.

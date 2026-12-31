@@ -403,7 +403,7 @@ def _back_up(state_dir: Path, project: str, target: Target, raw: bytes) -> str:
     """Copy a file into the state directory before it is changed; never overwrites a backup."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     folder = state_dir / "backups" / store.digest(project)[:16]
-    folder.mkdir(parents=True, exist_ok=True)
+    store.private_dir(folder)
     backup = folder / f"{target.path.name}.{stamp}.bak"
     backup.write_bytes(raw)
     return str(backup)
@@ -417,8 +417,16 @@ def _as_text(raw: bytes | None) -> str | None:
 
 def is_installed(project_dir: Path | str, state_dir: Path | str) -> bool:
     """Has this state installed into the project?"""
-    project = store.posix(Path(project_dir).resolve())
-    return project in _read_record(Path(state_dir).resolve())["projects"]
+    record = _read_record(Path(state_dir).resolve())
+    return _recorded_name(record, Path(project_dir).resolve()) in record["projects"]
+
+
+def _recorded_name(record: dict, project_dir: Path) -> str:
+    """The name under which the record holds a project, however it is spelled now."""
+    project = store.posix(project_dir)
+    if project in record["projects"]:
+        return project
+    return next((name for name in record["projects"] if store.same_file(name, project)), project)
 
 
 def _missing_folders(path: Path, project_dir: Path) -> list[str]:
@@ -466,8 +474,8 @@ def init(
         raise InstallError(f"project {project_dir} is not a folder")
     store.assert_outside_roots(state_dir, [project_dir, *roots])
 
-    project = store.posix(project_dir)
     record = _read_record(state_dir)
+    project = _recorded_name(record, project_dir)
     recorded_files = record["projects"].get(project, {}).get("files", {})
     # Every file is planned before any is written.
     plans, notes = [], []
@@ -483,7 +491,7 @@ def init(
     changes = [plan for plan in plans if plan["after"] != plan["raw"]]
 
     if not dry_run:
-        state_dir.mkdir(parents=True, exist_ok=True)
+        store.private_dir(state_dir)
         files = dict(recorded_files)
         for plan in changes:
             wanted, raw = plan["target"], plan["raw"]
@@ -647,8 +655,8 @@ def _remove_folders(files: list[dict]) -> None:
 def uninstall(project_dir: Path | str, state_dir: Path | str, *, dry_run: bool = False) -> dict:
     """Remove exactly what ``init`` added to a project. The index and trace are kept."""
     project_dir, state_dir = Path(project_dir).resolve(), Path(state_dir).resolve()
-    project = store.posix(project_dir)
     record = _read_record(state_dir)
+    project = _recorded_name(record, project_dir)
     installed = record["projects"].get(project)
     if installed is None:
         return {

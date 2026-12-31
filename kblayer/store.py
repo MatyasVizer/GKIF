@@ -17,13 +17,19 @@ Rules that every writer must keep:
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
+import os
+import re
+import shlex
 import sqlite3
+import sys
+import unicodedata
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 SCHEMA_VERSION = "1"
 
@@ -356,17 +362,130 @@ def posix(path: Path | str) -> str:
     return Path(path).resolve().as_posix()
 
 
+# --------------------------------------------------------------------------- systems differ
+
+@functools.lru_cache(maxsize=None)
+def ignores_case(folder: str) -> bool:
+    """Does the file system of ``folder`` take a name in any letter case? Found out once per folder.
+
+    Always true on Windows; on macOS it is the default. A name in the folder, or the folder's own
+    name, is asked for with its case swapped: that it is found, but not listed, gives the answer.
+    """
+    if os.name == "nt":
+        return True
+    try:
+        with os.scandir(folder) as listing:
+            places = [(folder, sorted(entry.name for entry in listing))]
+        parent = os.path.dirname(os.path.abspath(folder))
+        places.append((parent, [os.path.basename(os.path.abspath(folder))]))
+        for place, names in places:
+            for name in names:
+                if name.swapcase() != name:
+                    return name.swapcase() not in os.listdir(place) and os.path.exists(
+                        os.path.join(place, name.swapcase()))
+    except OSError:
+        pass
+    return False
+
+
+def name_key(root: str) -> Callable[[str], str]:
+    """What two spellings of one name below ``root`` have in common."""
+    if os.name == "nt":
+        return str.casefold
+    if ignores_case(root):      # such a system also takes composed and decomposed letters as one
+        return lambda name: unicodedata.normalize("NFC", name).casefold()
+    return str
+
+
+def relative_under(path: str, root: str) -> str | None:
+    """The part of an absolute path below ``root`` ('.' for the root), or None if it lies outside.
+
+    Both are written with forward slashes.
+    """
+    key = name_key(root)
+    base, parts = root.rstrip("/").split("/"), path.split("/")
+    if len(parts) < len(base) or any(key(a) != key(b) for a, b in zip(parts, base)):
+        return None
+    return "/".join(parts[len(base):]) or "."
+
+
+def same_file(first: Path | str, second: Path | str) -> bool:
+    """Do two existing paths lead to one file or folder? Sees through case, links and letter forms."""
+    try:
+        return os.path.samefile(first, second)
+    except (OSError, ValueError):
+        return False
+
+
+def is_within(path: Path, folder: Path) -> bool:
+    """Is the resolved ``path`` the resolved ``folder`` or below it, however either is spelled?"""
+    return any(part == folder or same_file(part, folder) for part in (path, *path.parents))
+
+
+def quoted(text: str) -> str:
+    """``text`` as one word of a command that a person pastes into the shell of this system."""
+    if os.name != "nt" and re.search(r'["$`\\!]', text):
+        return shlex.quote(text)
+    return f'"{text}"'
+
+
+def command() -> str:
+    """How this program is started on this machine, for commands that a person copies.
+
+    Windows has the launcher ``py``; elsewhere the interpreter that is running is named.
+    """
+    main = posix(Path(__file__).resolve().parent / "__main__.py")
+    if os.name == "nt":
+        return f'py -{sys.version_info[0]}.{sys.version_info[1]} "{main}"'
+    return f"{quoted(sys.executable)} {quoted(main)}"
+
+
+def private_dir(path: Path) -> None:
+    """``mkdir -p``; a folder made here is for its owner alone. Windows keeps its own rules."""
+    if os.name == "nt":
+        path.mkdir(parents=True, exist_ok=True)
+        return
+    for folder in reversed([p for p in (path, *path.parents) if not p.exists()]):
+        folder.mkdir(mode=0o700, exist_ok=True)
+
+
+def _private_database(path: Path) -> None:
+    """A database holds copies of documents: owner only. SQLite gives its side files the same mode."""
+    private_dir(path.parent)
+    if os.name == "nt":
+        return
+    try:
+        if not path.exists():
+            if not any(path.parent.iterdir()):      # a folder that holds nothing else is ours
+                path.parent.chmod(0o700)
+            os.close(os.open(path, os.O_WRONLY | os.O_CREAT, 0o600))
+        path.chmod(0o600)
+    except OSError:
+        pass        # a file system without modes, or a file of another owner
+
+
+def spellings(path: str) -> list[str]:
+    """An absolute path as given and, where that differs, with its links resolved. Network paths are not touched."""
+    if path.startswith("//"):
+        return [path]
+    try:
+        resolved = posix(path)
+    except (OSError, ValueError, RuntimeError):
+        return [path]
+    return [path] if resolved == path else [path, resolved]
+
+
 def assert_outside_roots(state_dir: Path | str, roots: Iterable[Path | str]) -> None:
     """Refuse a state directory that lies inside (or equals) any scanned root."""
     state = Path(state_dir).resolve()
     for root in roots:
         resolved = Path(root).resolve()
-        if state == resolved or resolved in state.parents:
+        if is_within(state, resolved):
             raise ValueError(f"state directory {state} is inside scanned root {resolved}")
 
 
 def _connect(path: Path) -> sqlite3.Connection:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    _private_database(path)
     conn = sqlite3.connect(str(path), timeout=30)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode = WAL")

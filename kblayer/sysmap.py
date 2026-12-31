@@ -2247,9 +2247,13 @@ def _match_file_path(conn: sqlite3.Connection, nodes: dict[int, sqlite3.Row],
         return {}
     roots = conn.execute("SELECT root_id, path FROM root ORDER BY LENGTH(path) DESC").fetchall()
     root_id = None
-    for root in roots:
-        if path.casefold().startswith(root["path"].casefold().rstrip("/") + "/"):
-            root_id, path = root["root_id"], path[len(root["path"].rstrip("/")) + 1:]
+    for spelled in store.spellings(path) if path.startswith("/") else [path]:
+        for root in roots:
+            relative = store.relative_under(spelled, root["path"])
+            if relative not in (None, "."):
+                root_id, path = root["root_id"], relative
+                break
+        if root_id is not None:
             break
     if root_id is None and (path.startswith("/") or " " in path):
         return {}                       # an endpoint, a log line or a file outside every root

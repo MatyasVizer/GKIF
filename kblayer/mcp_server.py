@@ -45,6 +45,7 @@ from __future__ import annotations
 import contextlib
 import copy
 import json
+import os
 import re
 import secrets
 import sqlite3
@@ -93,7 +94,7 @@ INSTRUCTIONS = (
 NO_SCAN_MESSAGE = (
     "No scan yet: the index is missing or empty, so nothing has been checked. "
     "Treat every document as unverified. A person can create the index with: "
-    "py -3.12 -m kblayer scan ROOT"
+    + ("py -3.12 -m kblayer" if os.name == "nt" else store.command()) + " scan ROOT"
 )
 
 
@@ -1024,6 +1025,14 @@ def _write_message(stream: BinaryIO, message: dict) -> None:
     stream.flush()
 
 
+def _drop_output(sink: BinaryIO) -> None:
+    """Send what is still buffered for a closed pipe nowhere, so that the exit stays clean."""
+    with contextlib.suppress(OSError, ValueError):
+        null = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(null, sink.fileno())
+        os.close(null)
+
+
 def serve(
     state_dir: Path | str,
     stdin: BinaryIO | None = None,
@@ -1054,3 +1063,5 @@ def serve(
                     _write_message(sink, response)
         except (OSError, KeyboardInterrupt):  # Windows reports a closed pipe as OSError
             _log("client disconnected or interrupted; stopping")
+            if stdout is None and os.name != "nt":
+                _drop_output(sink)

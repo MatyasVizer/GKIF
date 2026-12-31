@@ -216,24 +216,17 @@ class _Target:
     is_folder: bool = False
 
 
-def _fold(path: str) -> str:
-    return path.casefold() if os.name == "nt" else path
-
-
 def _is_absolute(path: str) -> bool:
     return path.startswith("/") or re.match(r"[A-Za-z]:/", path) is not None
 
 
 def _known_path(conn: sqlite3.Connection, scan_id: int | None, root_id: int,
                 path: str) -> str | None:
-    """The path as recorded in the latest scan; on Windows letter case is ignored."""
-    for collation in ("", " COLLATE NOCASE") if os.name == "nt" else ("",):
-        row = conn.execute(
-            f"SELECT path FROM item WHERE scan_id = ? AND root_id = ? AND path = ?{collation}",
-            (scan_id, root_id, path),
-        ).fetchone()
-        if row is not None:
-            return row["path"]
+    """The path as recorded in the latest scan; letter case counts as the root's file system says."""
+    root = conn.execute("SELECT path FROM root WHERE root_id = ?", (root_id,)).fetchone()
+    known = scan.recorded_path(conn, scan_id, root_id, root["path"], path)
+    if known is not None:
+        return known
     return _path_as_shown(conn, scan_id, root_id, path)
 
 
@@ -262,11 +255,10 @@ def _resolve_absolute(conn: sqlite3.Connection, scan_id: int | None, path: str) 
     """The target inside the innermost root that contains an absolute path."""
     roots = conn.execute("SELECT * FROM root ORDER BY LENGTH(path) DESC").fetchall()
     for root in roots:
-        base = root["path"].rstrip("/")
-        if _fold(path) == _fold(base):
+        relative = store.relative_under(path, root["path"])
+        if relative == ".":
             return _Target(root["root_id"], root["label"], ".", is_folder=True)
-        if _fold(path).startswith(_fold(base) + "/"):
-            relative = path[len(base) + 1:]
+        if relative is not None:
             known = _known_path(conn, scan_id, root["root_id"], relative)
             folder = known is None and _is_folder(conn, scan_id, root["root_id"], relative)
             return _Target(root["root_id"], root["label"], known or relative, is_folder=folder)

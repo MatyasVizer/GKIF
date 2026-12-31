@@ -14,7 +14,7 @@ It is the same for every agent: GitHub Copilot, Claude Code or another one that 
 
 Three commands. You need Python 3.12 and this repository; nothing else is installed. The layer reads your folders and never writes into them.
 
-In the commands, `$KB` stands for `py -3.12 <this repository>/kblayer/__main__.py`. The output of `mount` prints it in full for your machine.
+In the commands, `$KB` stands for `py -3.12 <this repository>/kblayer/__main__.py`. The output of `mount` prints it in full for your machine. `py` exists on Windows only: on macOS and Linux it is `python3` (3.12 or later).
 
 ## 1. Mount
 
