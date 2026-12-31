@@ -308,6 +308,10 @@ class _Facts:
     scopes: dict[tuple[int, str, int], frozenset[str]] = field(default_factory=dict)
     #: Readings of assisted readers (``readings.Reading``).
     readings: list = field(default_factory=list)
+    #: Infrastructure formats (``infra.py``): facts with a doubt, files read whole, and files read in part.
+    infra_found: list = field(default_factory=list)
+    claimed: set[tuple[int, str]] = field(default_factory=set)
+    seen: set[tuple[int, str]] = field(default_factory=set)
 
     def node(self, node_type: str, name: str, norm: str | None = None) -> NodeKey:
         key = (node_type, name if norm is None else norm)
@@ -498,12 +502,18 @@ def _load_files(conn: sqlite3.Connection, scan_id: int, facts: _Facts) -> list[_
         " (SELECT t.text FROM doc_text t WHERE t.sha256 = i.sha256"
         "  ORDER BY t.doc_text_id DESC LIMIT 1) AS text"
         " FROM item i JOIN root r ON r.root_id = i.root_id"
-        " WHERE i.scan_id = ? AND i.state = 'captured' AND i.kind IN ('source', 'code')"
+        " WHERE i.scan_id = ? AND i.state = 'captured'"
+        " AND (i.kind IN ('source', 'code') OR i.kind = 'other' AND i.path LIKE '%.xml')"
         " ORDER BY i.root_id, i.path", (scan_id,),
     )
     files = []
     for row in rows:
         file = _File(row["root_id"], row["label"], row["path"], row["kind"], row["text"] or "")
+        if row["kind"] == "other":
+            from kblayer import infra       # imported late: it uses this module
+
+            if not infra.is_other_read(row["path"], file.text):
+                continue
         if row["text"] is None:
             facts.refuse(file, "captured, but no decoded text is stored")
         else:
@@ -619,6 +629,12 @@ def _find_candidates(files: list[_File], facts: _Facts) -> _Candidates:
         facts.listed |= readings.new_services(
             facts.readings, facts.known | found.names | set(map(canonical, facts.listed)), folders)
     found.names |= set(map(canonical, facts.listed))
+    # Services that only infrastructure files or the layout name.
+    from kblayer import infra           # imported late: it uses this module
+
+    named = infra.service_names(files, facts.known | found.names)
+    facts.listed |= named
+    found.names |= set(map(canonical, named))
     return found
 
 
@@ -687,6 +703,8 @@ def _documents(file: _File, facts: _Facts) -> list[yamlite.Node]:
 
 def _read_files(files: list[_File], facts: _Facts) -> None:
     """Run every reader. Package manifests come first: they name services by folder."""
+    from kblayer import appformats     # imported late: it uses this module
+
     later = []
     config_maps = _ConfigMaps()
     for file in files:
@@ -698,6 +716,8 @@ def _read_files(files: list[_File], facts: _Facts) -> None:
     _name_catalog_services(later, facts)
     facts.known |= {facts.service(name)[1] for name in sorted(facts.listed)}
     for file in later:
+        if file.kind == "other":
+            continue                    # read by ``infra``
         if file.kind == "code":
             _read_code(file, facts)
         elif file.name.upper() == "CODEOWNERS":
@@ -712,9 +732,14 @@ def _read_files(files: list[_File], facts: _Facts) -> None:
             _guard(_read_toml_settings, file, facts)
         elif file.name.lower().endswith((".yaml", ".yml", ".json")):
             _guard(lambda f, x: _read_structured(f, x, config_maps), file, facts)
-        else:
+        elif not appformats.is_own(file.path):
             facts.unrecognised.append({"root": file.label, "path": file.path})
     config_maps.apply(facts)
+    from kblayer import infra           # imported late: it uses this module
+
+    infra.read(files, facts)
+    facts.unrecognised = [entry for entry in facts.unrecognised if (entry["root"], entry["path"]) not in {
+        (file.label, file.path) for file in files if (file.root_id, file.path) in facts.claimed | facts.seen}]
     covered = {edge.src for edge in facts.edges if edge.relation == "owned_by"}
     for service, owner, file, line in facts.stated_owners:
         if service not in covered:
@@ -725,7 +750,7 @@ def _read_generic(files: list[_File], facts: _Facts) -> None:
     """Facts of files whose purpose no reader knows (``generic.py``)."""
     from kblayer import generic         # imported late: it uses this module
 
-    facts.found = generic.read(files, facts)
+    facts.found = facts.infra_found + generic.read(files, facts)
     by_place = {(file.root_id, file.path): file for file in files}
     if facts.readings:
         from kblayer import readings
@@ -1518,11 +1543,24 @@ def _environment_entries(node: yamlite.Node | None) -> Iterator[tuple[str, str |
         yield from _compose_environment(node)
 
 
+def _profile_of(document: yamlite.Node) -> str:
+    """The environment of a Spring document that counts for one profile only, or ''."""
+    node = document.get("spring")
+    for names in (("config", "activate", "on-profile"), ("profiles",)):
+        found = node
+        for name in names:
+            found = found.get(name) if found is not None and found.kind == "map" else None
+        if found is not None and found.kind == "scalar" and not found.is_null:
+            return environment_word(found.text.strip()) or ""
+    return ""
+
+
 def _read_nested_settings(holder: NodeKey, document: yamlite.Node, file: _File, facts: _Facts,
                           detector: str) -> None:
     """Plain values at nested keys, under their dotted name (``server.port``)."""
     pending = [("", document)]
     count = 0
+    profile = _profile_of(document)
     while pending:
         prefix, node = pending.pop(0)
         for key, value in node.entries:
@@ -1532,6 +1570,8 @@ def _read_nested_settings(holder: NodeKey, document: yamlite.Node, file: _File, 
             elif value.kind == "scalar" and not value.is_null and value.style not in ("literal", "folded"):
                 if re.search(r"[._-]|[a-z][A-Z]", name) and " " not in name:
                     facts.config(holder, name, value.text, file, key.line, detector)
+                    if profile:
+                        facts.scopes[file.root_id, file.path, key.line] = frozenset({profile})
                     count += 1
         if count > MAX_NESTED_KEYS:
             facts.refuse(file, f"more than {MAX_NESTED_KEYS} settings; the rest is not read")

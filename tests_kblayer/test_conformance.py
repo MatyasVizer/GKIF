@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import unittest
 
 from kblayer import conformance, pipeline, store, sysmap, verdicts
@@ -337,6 +338,120 @@ class EnvironmentTest(ConformanceCase):
         table = "| Service | Timeout |\n|---|---|\n| shop-orders | {} |"
         self.assertEqual(self.check(table.format("20 s")), ([], 0))
         self.assertEqual(self.check(table.format("1 s")), ([], 1))
+
+
+class MoreStatementsTest(ConformanceCase):
+    """Further shapes of statements. Each has a page that differs and one where nothing may be shown."""
+
+    def shown(self, body: str, title: str = "Order service (shop-orders)", **files: str) -> list[str]:
+        shutil.rmtree(self.roots, ignore_errors=True)       # each call is an estate of its own
+        self.scan({"page.md": f"# {title}\n\n{body}\n"}, files=files.get("files", {}))
+        return ["; ".join(text.split("; ")[:2]) for text in self.shown_texts()]
+
+    def test_synonyms_of_a_time_limit_in_two_environments(self):
+        line = "- **Time budget:** {} in production, {} in staging (`ORD_TIMEOUT_MS`)."
+        self.assertEqual(self.shown(line.format("24 s", "70 s"), files=EnvironmentTest.FILES),
+                         ["shop-orders, ORD_TIMEOUT_MS: the page says 24 s; the source says 9000 ms",
+                          "shop-orders, ORD_TIMEOUT_MS: the page says 70 s; the source says 20000 ms"])
+        self.assertEqual(self.shown(line.format("9 s", "20 s"), files=EnvironmentTest.FILES), [])
+        for label in ("Max wait", "Maximum wait", "Patience", "Deadline", "Time limit", "Gives up after"):
+            with self.subTest(label):
+                found, = self.shown(f"- **{label}:** 5 s")
+                self.assertIn("the page says 5 s; the source says 9000 ms", found)
+                self.assertEqual(self.shown(f"- **{label}:** 9 s"), [])
+        self.assertEqual(self.shown("- **Error budget:** 5 s"), [])
+
+    def test_sections_of_a_spring_file_are_environments(self):
+        section = "---\nspring:\n  config:\n    activate:\n      on-profile: {}\nshop-orders:\n  saveTimeoutSeconds: {}\n"
+        files = {"shop-orders/src/main/resources/application.yml":
+                 "spring:\n  application:\n    name: shop-orders\n" + section.format("production", 38) + section.format("staging", 70)}
+        line = "- **Time budget:** {} in production, {} in staging (`saveTimeoutSeconds`)."
+        found, = self.shown(line.format("24 s", "70 s"), files=files)
+        self.assertIn("the page says 24 s; the source says 38", found)
+        self.assertEqual(self.shown(line.format("38 s", "70 s"), files=files), [])
+
+    def test_no_retries_in_other_words(self):
+        for body in ("shop-orders never retries.", "shop-orders makes no retries.",
+                     "shop-orders does not retry by itself."):
+            with self.subTest(body):
+                self.assertEqual(self.shown(body),
+                                 ["shop-orders, retries: the page says no retries; the source says 2 retries"])
+        for body in ("Do not retry blindly.", "Do not retry.", "Never retry.", "Callers never retry.",
+                     "The client never retries.", "shop-mail never retries."):
+            with self.subTest(body):
+                self.assertEqual(self.shown(body), [])
+
+    def test_unit_in_the_column_head(self):
+        table = ("| Service | Copies | Memory limit (MiB) | Timeout (ms) | Rate (per minute) | Max body (MB) |\n"
+                 "|---|---|---|---|---|---|\n| shop-orders | {} | {} | {} | {} | {} |")
+        self.assertEqual(len(self.shown(table.format(3, 256, 5000, 900, 8))), 5)
+        self.assertEqual(self.shown(table.format(4, 512, 9000, 1500, 2)), [])
+
+    def test_key_and_value_in_backticks(self):
+        for body in ("`shop-orders.ordMaxRetries` = 5", "`ORD_MAX_RETRIES` = 5; keep it there",
+                     "- `ORD_MAX_RETRIES = 5`", "| Item | Value |\n|---|---|\n| Setting | `ORD_MAX_RETRIES` = 5 |"):
+            with self.subTest(body):
+                self.assertEqual(len(self.shown(body)), 1)
+        for body in ("`shop-orders.ordMaxRetries` = 2", "`ORD_MAX_RETRIES` = 2; keep it at 2",
+                     "`ORD_MAX_RETRIES` = 5 would double the load", "Set `ORD_MAX_RETRIES` = 5 to test.",
+                     "`UNKNOWN_KEY_NAME` = 5", "## Local development\n\n`ORD_MAX_RETRIES` = 5"):
+            with self.subTest(body):
+                self.assertEqual(self.shown(body), [])
+
+    def test_other_relations_behind_a_list_of_calls(self):
+        rest = " No service calls it. It must not call [shop-orders](o.md)."
+        for start in ("shop-ledger calls ", "- **Calls:** "):
+            with self.subTest(start):
+                self.assertEqual(self.shown(f"{start}[shop-mail](m.md).{rest}", "shop-ledger"), [])
+                found = self.shown(f"{start}[shop-mail](m.md) and [shop-orders](o.md).{rest}", "shop-ledger")
+                self.assertEqual(len(found), 1)
+
+    def test_caller_and_callee_in_one_row(self):
+        table = ("| Caller | Caller retries | Callee | Callee retries |\n|---|---|---|---|\n"
+                 "| shop-orders | {} | shop-ledger | {} |")
+        self.assertEqual(self.shown(table.format(2, 0), "Calls"), [])
+        self.assertEqual(self.shown(table.format(7, 3), "Calls"), [
+            "shop-ledger, retries: the page says 3 retries; the source says no retries",
+            "shop-orders, retries: the page says 7 retries; the source says 2 retries"])
+        plain = "| Caller | Callee | Retries |\n|---|---|---|\n| shop-orders | shop-ledger | 2 |"
+        self.assertEqual(self.shown(plain, "Calls"), [])
+
+    def test_endpoint_table_with_grouped_rows(self):
+        table = ("| Service | Method | Path |\n|---|---|---|\n| shop-orders | POST | /v1/order-requests |\n"
+                 "| | GET | {} |")
+        self.assertEqual(self.shown(table.format("/v1/order-requests/{id}"), "Endpoints"), [])
+        self.assertEqual(len(self.shown(table.format("/v1/order-request/{id}"), "Endpoints")), 1)
+        after = "| Service | Method | Path |\n|---|---|---|\n| | GET | /v1/order-request/{id} |"
+        self.assertEqual(self.shown(table.format("/v1/order-requests/{id}") + f"\n\n{after}", "Endpoints"), [])
+
+    def test_a_version_with_a_remark_and_an_api_description(self):
+        spec = OPENAPI.replace("title: Shop Orders\n", "title: Shop Orders\n  version: 3.4.0\n")
+        files = {"services/shop-orders/openapi.yaml": spec}
+        self.assertEqual(self.shown("| Item | Value |\n|---|---|\n| Version | 3.4.0 (.NET 9.0) |", files=files), [])
+        self.assertEqual(self.shown("- **Version:** 3.2.0 (.NET 9)", files=files),
+                         ["shop-orders, version: the page says 3.2.0; the source says 3.4.0"])
+        # Another version source: the number of the description may be that of the interface.
+        package = {**files, "services/shop-orders/package.json": '{"name": "shop-orders", "version": "3.2.0"}'}
+        self.assertEqual(self.shown("- **Version:** 3.2.0", files=package), [])
+        placeholder = {"services/shop-orders/openapi.yaml": spec.replace("3.4.0", "1.0.0")}
+        self.assertEqual(self.shown("- **Version:** 3.2.0", files=placeholder), [])
+
+    def test_port_in_a_framework_server_block(self):
+        for name, text in (("appsettings.json", '{"Kestrel": {"Endpoints": {"Http": {"Url": "http://0.0.0.0:8100"}}}}'),
+                           ("application.yaml", "play:\n  server:\n    http:\n      port: 8100\n")):
+            with self.subTest(name):
+                files = {"docker-compose.yml": "services:\n  shop-orders:\n    image: x\n",
+                         f"services/shop-orders/{name}": text}
+                self.assertEqual(self.shown("- **Port:** 8100", files=files), [])
+                self.assertEqual(self.shown("- **Port:** 9999", files=files),
+                                 ["shop-orders, port: the page says 9999; the source says 8100"])
+
+    def test_units_in_the_name_of_a_key(self):
+        compose = "services:\n  shop-orders:\n    image: x\n    environment:\n      saveTimeoutSeconds: '9'\n"
+        files = {"docker-compose.yml": compose}
+        self.assertEqual(self.shown("- **Timeout:** 9 s", files=files), [])
+        self.assertEqual(self.shown("- **Timeout:** 5 s", files=files),
+                         ["shop-orders, timeout: the page says 5 s; the source says 9 s"])
 
 
 class SettingsTest(ConformanceCase):

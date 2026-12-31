@@ -391,3 +391,32 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **Served before.** By file, not by line, and only calls of the same session id. Hooks record under the agent's session id and the MCP server under its own, so a file read with the agent's own tools appears as never served.
 - **Storage.** Table `trace_conclusion(seq, content_json)`; the row's `conclusion_sha` is in its hash only when set, so older traces verify unchanged and are upgraded at the first conclusion. `verify_chain` checks both. A trace holding conclusions does not verify with an older kblayer.
 - **`trace --steps`** (`--json`) reports one session call by call; without `--session` it lists the sessions. `--session last` is the newest.
+
+## Infrastructure formats (2026-12-31, `infra.py`)
+
+Fixed rules for public formats. Where the service, the unit or the meaning is not clear, nothing is recorded, or a fact with a doubt.
+
+- **Read.** Quadlet `.container` units and drop-ins (`ContainerName` or unit name, `PublishPort`, `Environment`, `Memory`, `MemoryMax`, the tag of an image built for the service). HAProxy (ports of `server` lines; request rate from a stick table with a `deny`; body limit). Kong (port of `url`, `rate-limiting`, `request-size-limiting`). KrakenD (`qos/ratelimit/router`; a limit that does not cover every endpoint of a host has a doubt). API Management policies (`set-backend-service`, `rate-limit`, `rate-limit-by-key`; document types and entities are refused). CloudFormation ECS (memory in MiB, container port, environment, desired count without a scaler, owner tags). Terraform maps from services to teams under a key that says who owns, runs or is on call. `.bicepparam` files are read by `records.py` and then by the generic reader; a bare word is a reference and is dropped.
+- **Services by name only (`infra.service_names`).** A Quadlet unit, a HAProxy backend, an ECS service, `cmd/<name>/` where a repository has two or more such programs, and `<folder>/Dockerfile` with `ENTRYPOINT` or `CMD`. Products (`nginx`, `postgres`), words for a purpose (`build`, `docker`, `migrate`) and `GENERIC_NAMES` are no services.
+- **Not read.** Template functions of CloudFormation, Kong route scoping beyond a doubt, HAProxy rules in `defaults` or in a front end with several back ends, policies that are not `.xml` files.
+
+## Application formats (2026-12-31, `appformats.py`)
+
+Fixed rules for common application formats; no model, nothing executed. Tests: `tests_kblayer/test_appformats.py`.
+
+- Read as trees by the generic reader: JSON5 and `.jsonc` (a comment that is only a unit, directly above a number whose key names none, gives the unit), HOCON `.conf` (the roots `play`, `akka`, `pekko`, `ktor` are dropped from paths), Elixir `config/*.exs` (only applications that are known services; blocks under a condition are left out except `config_env() == :env`), Python `settings.py`, `config.py` and `settings/<environment>.py` (top-level upper-case literals, `timedelta`), `.properties` with `%profile.` prefixes and Spring `on-profile` documents (an unknown profile is left out).
+- A default that the environment may replace (`os.environ.get(NAME, default)`, `System.get_env`, `${?NAME}`) is recorded with a doubt.
+- A map of names to addresses gives calls with witness `address`, never a complete list.
+- Graphviz `digraph` and Structurizr relations are calls of a list. A label that says something else drops the edge and makes the caller's list incomplete; a dashed arrow, or a graph whose name speaks of data, events, deployment or order, gives a doubt.
+- API Blueprint, TypeSpec (`@route` with a verb; a file with `@autoRoute` gives nothing) and Go 1.22 route patterns give endpoints of the file's service; `os.Getenv("NAME")` gives a configuration key.
+- OpenAPI `info.contact.name` is an owner without a doubt only when it reads "<name> team" (or squad, crew, guild, tribe), is no support desk and no other source names an owner.
+- Durations spelled in full with a space (`10 seconds`, `5 minutes`) are now read; before, they gave nothing.
+
+## More statements of pages (2026-12-31)
+
+All in `conformance.py`.
+- **Words.** "Time budget", "max wait", "maximum wait", "patience" and "gives up after" name a time limit, as "deadline" and "time limit" do. A key of the service in brackets behind such a value says which key is meant. "Does not retry by itself" is zero retries. "Do not retry" without "we" or "they" or a service before it is advice, and what callers or clients do is not about the service.
+- **Units.** A unit in brackets in a label or column head, "(ms)", "(MiB)", "(per minute)", is the unit of a bare number in the value. A unit in a camel-case key (`saveTimeoutSeconds`) counts as one in capitals does.
+- **Shapes.** "`key` = value" at the start of a line or cell, for a key of the sources, with at most a remark behind it. A list of calls ends before a sentence about another relation. "Caller | its limit | Callee | its limit": only columns that name their side ("caller", "callee", "its") state values. "Service | Method | Path": an empty service cell is the service above.
+- **Version.** What stands in brackets behind a version is something else. A version that only an API description gives is compared and shown when the line says it is from there, or when nothing else gives the service a version, the description lies in the service's folder and the number is no placeholder such as 1.0.0. Otherwise it stays hidden.
+- **Port.** A port under `Kestrel:Endpoints:*:Url` in an app settings file, or `play.server…port` and `quarkus.http.port` in an application settings file, is not doubted for standing under that block. Dotted keys of `.properties` and HOCON files that the system map does not read as ports are still not read.

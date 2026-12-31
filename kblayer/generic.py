@@ -37,7 +37,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
-from kblayer import records, redact, sysmap, yamlite
+from kblayer import appformats, records, redact, sysmap, yamlite
 from kblayer.yamlite import Node
 
 DETECTOR = "generic"
@@ -136,6 +136,8 @@ _PLAIN_OWNER = re.compile(r"OWNERS?|OWNED_BY|TEAMS?|SQUADS?")
 _OWNER_PART = re.compile(r"NAME|ID|SLUG|HANDLE|TEAM|VALUE")
 _NO_OWNER = frozenset("root nobody www-data nginx postgres mysql admin administrator none tbd todo unknown n/a true false".split())
 _OWNER_NAME = re.compile(r"@?[A-Za-z][\w.&' /-]{1,60}")
+#: Words of a contact that is a desk for questions and not a team that owns.
+_NOT_A_TEAM = re.compile(r"\b(?:api|support|help|helpdesk|developers?|docs?|documentation|contact|sales)\b", re.IGNORECASE)
 _OWNS = re.compile(r"(?:SERVICES?|OWNS|OWNED|COMPONENTS|SYSTEMS|APPLICATIONS|APPS|MODULES|PROGRAMS|WORKLOADS"
                    r"|RESPONSIBLE_FOR|MAINTAINS|OWNED_SERVICES|LOOKS_AFTER)")
 
@@ -169,7 +171,7 @@ _ADDRESS = re.compile(
 _LOCAL = re.compile(r"(?:[a-z][a-z0-9+.-]*://)?(?:127\.0\.0\.1|localhost|0\.0\.0\.0|\[::1?\]|\*)?:(\d{2,5})/?")
 
 _DURATION = re.compile(
-    r"(\d+(?:\.\d+)?)\s*(ms|msec|millis|milliseconds?|s|secs?|seconds?|m|mins?|minutes?|h|hours?)", re.IGNORECASE)
+    r"(\d+(?:\.\d+)?)\s*(ms|msec|millis|milliseconds?|s|secs?|seconds?|m|mins?|minutes?|h|hours?)(?![A-Za-z])", re.IGNORECASE)
 _SIZE = re.compile(r"(\d+(?:\.\d+)?)\s*([kmgt])?(i)?(?:b|bytes?)?", re.IGNORECASE)
 _RATE = re.compile(
     r"(\d+(?:[_,]\d{3})*)\s*(?:requests?|reqs?|calls?|r)?\s*(?:/|-|per\s+|an?\s+)\s*(s|sec|second|m|min|minute|h|hour)"
@@ -421,6 +423,7 @@ class Reader:
     owned: list[_Owned] = field(default_factory=list)
     teams: set[str] = field(default_factory=set)            # names listed as teams
     scaled: set[str] = field(default_factory=set)           # services whose size is not fixed
+    constants: bool = False                                 # the file is a settings module
     users: dict[tuple[int, str], set[str]] = field(default_factory=lambda: defaultdict(set))
 
     def read(self, files: list) -> list[Fact]:
@@ -436,6 +439,7 @@ class Reader:
                 self._collect_users(document, entry.file.root_id, "")
         for entry in readable:
             self.file = entry.file
+            self.constants = appformats.is_constants(entry.file.path)
             around = self._around_file(entry)
             self.calls_are_listed = False
             self.silent: list[tuple[str, Node, str]] = []
@@ -444,8 +448,57 @@ class Reader:
             if self.calls_are_listed:
                 for service, node, key in self.silent:
                     self._add(service, "dependency", "", "", node.line, key, _Around(), witness="list")
+        # Application formats whose meaning is fixed (appformats.py).
+        contacts: list[Fact] = []
+        for file in files:
+            self.file = file
+            if not _is_tooling(file.path):
+                appformats.direct(self, file)
+                self._contact(file, contacts)
         self._decide_owners()
+        self._decide_contacts(contacts)
         return self._finished()
+
+    @staticmethod
+    def nowhere() -> _Around:
+        return _Around()
+
+    # ---- the contact of an API description
+
+    def _contact(self, file, contacts: list[Fact]) -> None:
+        """``info.contact.name`` of an OpenAPI file: who is to be asked, not surely who owns."""
+        if file.kind != "source" or not file.path.lower().endswith((".yaml", ".yml", ".json")) \
+                or not _is_api_description(file.text):
+            return
+        try:
+            documents = records.read(file.path, file.text.removeprefix("\ufeff"))
+        except (ValueError, RecursionError):
+            return                              # reported by the reader of API descriptions
+        for document in documents:
+            info = document.get("info") if document.kind == "map" else None
+            contact = info.get("contact") if info is not None and info.kind == "map" else None
+            given = contact.scalar("name") if contact is not None and contact.kind == "map" else None
+            if given is None:
+                continue
+            service = sysmap._service_of_spec(document, file, self.facts)
+            title = info.scalar("title")
+            name = service[1] if service else self._exact(title.text) if title is not None else ""
+            text = given.text.strip()
+            team = re.fullmatch(r"(?:(?:the )?)([\w&' -]{2,40}?) (?:team|squad|crew|guild|tribe)", text, re.IGNORECASE)
+            doubt = "" if team and not _NOT_A_TEAM.search(team[1]) else "a contact of an API need not be its owner"
+            owner = team[1] if team and not doubt else text
+            if ("service", name) in self.facts.names and _OWNER_NAME.fullmatch(owner) and owner.lower() not in _NO_OWNER:
+                contacts.append(Fact(("service", name), "owner", owner, owner.lower(), file.root_id, file.path,
+                                     given.line, "info.contact.name", NOWHERE, doubt))
+
+    def _decide_contacts(self, contacts: list[Fact]) -> None:
+        """A contact counts only when nothing else names an owner of the service."""
+        stated = {edge.src for edge in self.facts.edges if edge.relation == "owned_by"}
+        stated |= {fact.service for fact in self.found if fact.kind == "owner"}
+        for fact in contacts:
+            if fact.service in stated:
+                fact = replace(fact, doubt=fact.doubt or "another source names an owner")
+            self.found.append(fact)
 
     def _resolve(self, text: str) -> str:
         """The service that a name means; a manifest may have given it another name of its own."""
@@ -459,14 +512,18 @@ class Reader:
 
     def _load(self, file) -> _File | None:
         self.file = file
+        if (file.root_id, file.path) in self.facts.claimed:
+            return None                 # read whole by ``infra``
         if file.name in sysmap.PACKAGE_FILES or _is_tooling(file.path):
             return None                 # what packages say about versions needs their reader
-        if not records.format_of(file.path) or _is_api_description(file.text):
-            return None
-        if file.kind == "code" and not re.search(r"\.(?:tf|hcl|gradle|gradle\.kts)$", file.path.lower()):
-            return None
         try:
-            documents = records.read(file.path, file.text)
+            documents = appformats.documents(self, file)       # application formats
+            if documents is None:
+                if not records.format_of(file.path) or _is_api_description(file.text):
+                    return None
+                if file.kind == "code" and not re.search(r"\.(?:tf|hcl|gradle|gradle\.kts)$", file.path.lower()):
+                    return None
+                documents = records.read(file.path, file.text)
         except (ValueError, RecursionError) as error:
             if file.kind == "source":
                 self.facts.refuse(file, str(error) or "nested too deeply")
@@ -728,7 +785,12 @@ class Reader:
         """An entry that may be an environment variable; anything else is read by ``_value``."""
         is_variable = _ENV_NAME.fullmatch(name) and value.kind == "scalar" and (
             "_" in name or _ENV_SECTION.fullmatch(around.parent))
-        if is_variable:
+        if is_variable and self.constants:      # a constant of a settings module: a key and a value
+            holder = around.subject
+            if holder and redact.MARKER not in value.text and not records.is_filled_in(value.text):
+                self.facts.config(("service", holder), name, value.text or None, self.file, value.line, DETECTOR)
+            self._value(name, value, around, node)
+        elif is_variable:
             self._variable(name, value.text, value.line, around)
         else:
             self._value(name, value, around, node)
@@ -795,6 +857,8 @@ class Reader:
         if read is None:
             return
         value, norm, doubt = read
+        if node.style == appformats.REPLACEABLE:
+            doubt = doubt or "the environment may replace this default"
         self._add(around.subject, norm if kind == "rate" else kind, value, value if kind == "rate" else norm,
                   node.line, shown, around, doubt or self._unknown_heading(around))
 
@@ -873,6 +937,14 @@ class Reader:
             return
         if any(_FORBIDDEN.search(word) for word in around.path):
             forbidden = True
+        # A map of names to addresses says where the calls go, not that these are all of them.
+        if not forbidden and node.kind == "map" and any(
+                value.kind == "scalar" and (match := _ADDRESS.fullmatch(value.text.strip()))
+                and (match["scheme"] or match["port"]) for _, value in node.entries):
+            for entry, value in node.entries:
+                if value.kind == "scalar" and self._exact(entry.text):
+                    self._address(key, value.text, value.line, around)
+            return
         # Tools use "depends on" for the order of starting; such a list need not name every call.
         witness = "address" if name.endswith(("DEPENDS_ON", "DEPENDS")) else "list"
         items = [entry for entry, _ in node.entries] if node.kind == "map" else node.items

@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from experiments import (
-    detector_eval, facts_benchmark, estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, label,
+    detector_eval, facts_benchmark, estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, headtohead, label,
     questions, run_brief, score, stage_report, values, workspace,
 )
 from experiments.estate_data import CHANGE_SET
@@ -478,6 +478,57 @@ class StageReportTest(unittest.TestCase):
         self.assertEqual(len(found["lost"]), sum(found["lost_at"].values()))
         self.assertEqual(served["in_overlay"], served["held"])
         self.assertEqual(sum(served["find_gives_it"].values()), served["held"])
+
+
+class HeadToHeadTest(unittest.TestCase):
+    """The comparison of an agent alone with an agent that has the layer."""
+
+    SERVICES = ["booking-site", "booking", "fare_api"]
+    PAGES = ["limits.md", "services/booking.md", "services/booking-site.md"]
+
+    def outcome(self, question: dict, answer: str | None) -> str:
+        entry = None if answer is None else {"id": "Q01", "answer": answer, "confidence": "high"}
+        return headtohead.judge(question, entry, self.SERVICES, self.PAGES)
+
+    def test_the_questions_are_the_same_for_the_same_seed(self) -> None:
+        made = headtohead.make_questions()
+        self.assertEqual(json.loads(json.dumps(made)), headtohead.load(headtohead.QUESTIONS))
+        self.assertEqual({len(batch["questions"]) for batch in made["batches"].values()}, {16})
+
+    def test_lists_of_services(self) -> None:
+        question = {"group": "across", "type": "names", "accepted": ["booking-site", "fare_api"]}
+        for answer, wanted in (("booking-site, fare-api", "correct"), ("fare_api and booking-site", "correct"), ("booking-site", "wrong"),
+                               ("booking-site, fare_api, booking", "wrong"), ("unknown", "abstained"), (None, "missing")):
+            with self.subTest(answer):
+                self.assertEqual(self.outcome(question, answer), wanted)
+
+    def test_lists_of_pages(self) -> None:
+        question = {"group": "fact check", "type": "pages", "accepted": ["limits.md", "services/booking.md"]}
+        for answer, wanted in (("wikis/ferries/limits.md, wikis/ferries/services/booking.md", "correct"), ("limits.md", "wrong"),
+                               ("limits.md, services/booking.md, services/booking-site.md", "wrong"), ("not stated", "abstained")):
+            with self.subTest(answer):
+                self.assertEqual(self.outcome(question, answer), wanted)
+
+    def test_what_no_file_states(self) -> None:
+        question = {"group": "absent", "type": "absent", "accepted": None}
+        self.assertEqual([self.outcome(question, text) for text in ("unknown", "", "4 hours")], ["correct", "correct", "wrong"])
+
+    def test_a_regression_is_a_question_only_the_agent_alone_gets_right(self) -> None:
+        self.addCleanup(label.use_estate, headtohead.home("a"))
+        batch = headtohead.load(headtohead.QUESTIONS)["batches"]["d"]["questions"]
+        port = next(q for q in batch if q["type"] == "port")
+        with tempfile.TemporaryDirectory() as folder:
+            for arm, value in (("alone", port["accepted"]), ("layer", 1)):
+                place = Path(folder) / "runs" / "1" / arm
+                place.mkdir(parents=True)
+                (place / "d.json").write_text(json.dumps([{"id": port["id"], "answer": str(value), "confidence": "high"}]), encoding="utf-8")
+            result = headtohead.score_runs(Path(folder), [1], {})
+        self.assertEqual([(row["company"], row["id"]) for row in result["regressions"]], [("d", port["id"])])
+        self.assertEqual(result["gains"], [])
+
+    def test_the_exact_test(self) -> None:
+        self.assertEqual((headtohead.mcnemar(0, 0), headtohead.mcnemar(1, 1)), (1.0, 1.0))
+        self.assertAlmostEqual(headtohead.mcnemar(0, 6), 0.03125)
 
 
 class ScoreTest(KitCase):
