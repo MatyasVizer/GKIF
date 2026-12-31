@@ -19,7 +19,8 @@ How a value in a derived passage is judged against its source passage:
    Names (endpoints, identifiers, URLs) are aligned by the ``label`` rule only.
 3. Otherwise: ``value_missing``, shown only for endpoints, identifiers, ports and versions,
    and only when the link is declared, or rests on similar text and every other value
-   matches. Without that rule, all 24 findings shown for this repository's own documents
+   matches; over an inferred link it is one to check, since nothing contradicts the value.
+   Without that rule, all 24 findings shown for this repository's own documents
    were false alarms: a related passage simply mentioned other things.
 
 A value that another passage of the same source file, or another source of equal
@@ -1033,8 +1034,10 @@ class _LinkComparison:
         extra: dict = {"left": value.record()}
         if hidden_because:
             extra["hidden_because"] = hidden_because
-        return self._make("value_missing", [value.identity()], extra, not hidden_because,
-                          value=value)
+        elif not self.link.declared:        # nothing contradicts it, and the page does not name this source
+            extra["to_check"] = "the closest source passage does not hold it, and the page does not name its source"
+        return self._make("value_missing", [value.identity()], extra,
+                          0 if hidden_because else 2 if "to_check" in extra else 1, value=value)
 
     def _is_close_counterpart(self) -> bool:
         """Whether a missing value says something about the source passage.
