@@ -179,6 +179,8 @@ def as_text(result: dict) -> str:
     shown = {kind: count for kind, count in status.get("findings_shown", {}).items() if kind != "values_match"}
     lines.append(f"Differences shown: {sum(shown.values())}"
                  + (f" ({', '.join(f'{kind}: {count}' for kind, count in shown.items())})." if shown else "."))
+    if "statements" in status:
+        lines.append(f"Values on pages: {status['statements']}. List the open ones: {command()} unchecked")
     if "project" in result:
         lines.append(f"Project {result['project']['project']}: {result['project']['message']}")
     lines += ["", "What next:", *(f"{number}. {step}".replace("\n", "\n   ") for number, step in enumerate(result["next"], start=1))]

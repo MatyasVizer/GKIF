@@ -29,7 +29,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable
 
-from kblayer import compare, conformance, revisions, scan, store, verdicts
+from kblayer import account, compare, conformance, revisions, scan, store, verdicts
 
 #: Test hook: replaces ``kblayer.sysmap.lookup`` when set.
 _lookup: Callable | None = None
@@ -195,6 +195,8 @@ def status(conn: sqlite3.Connection) -> dict:
         "paths": [], "passages": [],
         "truncated": False,
     }
+    if counted := account.totals(conn):
+        result["statements"] = counted["text"]
     total = len(result["roots"])
     while rendered_size(result) > STATUS_CAP and result["roots"]:
         result["roots"].pop()
@@ -636,6 +638,39 @@ def _short_verdict(verdict: dict, max_reasons: int) -> dict:
     return short
 
 
+#: Characters of one list of an account in a result.
+MAX_STATE_CHARS = 900
+MAX_HIT_STATE_CHARS = 200
+
+
+def _account_fields(verdict: dict, path: str, *, asked: bool, limit: int) -> dict:
+    """What the account of the lines says, one field per state that is not already in ``reasons``."""
+    entries = verdict.get("account")
+    if entries is None:
+        return {}
+    more = f"kblayer unchecked {path}"
+    by_state = {state: [e for e in entries if e["state"] == state]
+                for state in (account.DIFFERS, account.TO_CHECK, account.NOT_CHECKED, account.AGREES)}
+    fields: dict = {}
+    if by_state[account.TO_CHECK]:
+        fields["to_check"] = account.compact(by_state[account.TO_CHECK], limit, reasons=True, more=more)
+    if by_state[account.NOT_CHECKED]:
+        fields["not_checked"] = account.compact(by_state[account.NOT_CHECKED], limit, reasons=asked, more=more)
+    if by_state[account.AGREES]:
+        fields["agree"] = account.compact(by_state[account.AGREES], limit, more=more) if asked \
+            else len(by_state[account.AGREES])
+    return fields
+
+
+def _elsewhere(verdict: dict) -> str:
+    """One sentence about differences in the same block that are not on the lines asked about."""
+    numbers = sorted({r["line"] for r in verdict.get("elsewhere", ()) if r.get("line")})
+    if not numbers:
+        return ""
+    named = ", ".join(map(str, numbers[:8])) + (" and more" if len(numbers) > 8 else "")
+    return f"Not on the lines asked about: this block also differs on line {named}."
+
+
 def _show_revision(revision: dict) -> dict:
     """A copy of a ``revision`` field with the scanned title cleaned and empty parts left out."""
     shown = {key: value for key, value in revision.items() if value not in (None, "")}
@@ -674,11 +709,15 @@ def _add_version(conn: sqlite3.Connection, entry: dict, hit: _Hit) -> None:
 def _hit_entry(conn: sqlite3.Connection, scan_id: int, hit: _Hit) -> dict:
     """A hit without its text, which is added when the result is fitted to the cap."""
     place = hit.place
+    verdict = verdicts.for_place(conn, hit.body_hash, place)
     entry = {
         "root": place.root, "path": place.path, "lines": f"{place.start_line}-{place.end_line}",
         "kind": place.item_kind, "found_by": hit.found_by, "body_hash": hit.body_hash,
-        **_short_verdict(verdicts.for_place(conn, hit.body_hash, place), 2),
+        **_short_verdict(verdict, 2),
     }
+    stated = _account_fields(verdict, place.path, asked=False, limit=MAX_HIT_STATE_CHARS)
+    stated.pop("agree", None)
+    entry.update(stated)
     if not entry["values_compared"]:        # the reason says so already
         del entry["values_compared"], entry["values_matched"]
     if place.heading_path:
@@ -1055,6 +1094,12 @@ def _problems_in(conn: sqlite3.Connection, following: _Following) -> dict[int, d
     problems = {}
     for passage in verdict["passages"]:
         if passage["verdict"] not in verdicts.PROBLEM_VERDICTS:
+            own = [e for e in verdict.get("account", ()) if e["state"] != account.AGREES
+                   and passage["start_line"] <= e["line"] <= passage["end_line"]]
+            if own:
+                problems[passage["start_line"]] = {
+                    "lines": f"{passage['start_line']}-{passage['end_line']}", "verdict": passage["verdict"],
+                    "not_checked": account.compact(own, MAX_HIT_STATE_CHARS)}
             continue
         reason = next((r for r in verdict["reasons"] if r["verdict"] == passage["verdict"]
                        and passage["start_line"] <= (r.get("line") or 0) <= passage["end_line"]), None)
@@ -1221,6 +1266,10 @@ def _check_one(conn: sqlite3.Connection, item: dict, most_reasons: int = MAX_REA
 
     verdict = verdicts.for_file(conn, target.root_id, target.path, current.text, lines)
     entry.update(_short_verdict(verdict, most_reasons))
+    entry.update(_account_fields(verdict, verdicts.one_line(target.path, 200), asked=lines is not None,
+                                 limit=MAX_STATE_CHARS))
+    if other := _elsewhere(verdict):
+        entry["elsewhere"] = other
     advice = _source_guidance(verdict["reasons"])
     if advice:
         entry["what_to_do"] = advice
@@ -1259,7 +1308,7 @@ def _fit_items(result: dict) -> dict:
         result["truncated"] = True
         result["items"] = [_with_fewer_reasons(entry, keep) for entry in full]
     if rendered_size(result) > CHECK_CAP:
-        kept = ("path", "root", "lines", "verdict", "quote_found")
+        kept = ("path", "root", "lines", "verdict", "quote_found", "elsewhere")
         result["items"] = [{k: e[k] for k in kept if k in e} for e in full]
     while result["items"] and rendered_size(result) > CHECK_CAP:
         result["items"].pop()
@@ -1285,6 +1334,12 @@ def _lines_of_the_rest(left_out: list[dict]) -> dict:
 
 
 def _with_fewer_reasons(entry: dict, keep: int) -> dict:
+    limit = max(120, keep * 40)
+    for name in ("to_check", "not_checked", "agree"):
+        if isinstance(value := entry.get(name), str) and len(value) > limit:
+            cut = value[:limit].rpartition(";")[0] or value[:limit]
+            left = value.count(";") - cut.count(";")
+            entry = {**entry, name: f"{cut}; and {left} more places (kblayer unchecked {entry['path']})"}
     dropped = len(entry["reasons"]) - keep
     if dropped <= 0:
         return entry
@@ -1369,7 +1424,7 @@ def _finding_evidence(conn: sqlite3.Connection, base: dict, finding_id: str) -> 
     result = {
         **base, "found": True, "finding_id": finding_id, "type": row["type"],
         "from_latest_scan": row["scan_id"] == scan_id,
-        "shown_by_default": bool(row["display"]),
+        "shown_by_default": row["display"] == 1,
     }
     if row["type"] == "contested":
         result["relation"] = "possible conflict; which side is right is not known"
@@ -1455,7 +1510,7 @@ def _passage_evidence(conn: sqlite3.Connection, base: dict, body_hash: str) -> d
         **base, "found": True, "passage": passage,
         **_short_verdict(verdicts.for_body(conn, body_hash), 5),
         "findings": [{"finding_id": r["finding_id"], "type": r["type"],
-                      "shown_by_default": bool(r["display"])} for r in rows[:10]],
+                      "shown_by_default": r["display"] == 1} for r in rows[:10]],
         "findings_total": len(rows),
     }
     _set_served(result, (p.path for p in places[:5]), [body_hash])
@@ -1706,6 +1761,23 @@ class _FileNote:
         return text if is_cut or not self.closing else f"{text}\n{self.closing}", is_cut
 
 
+#: Characters of the line of a note about what was not checked.
+MAX_NOTE_UNCHECKED_CHARS = 300
+
+
+def _to_check_reasons(entries: list[dict]) -> list[dict]:
+    """A reason for each value that probably differs; they come after the differences."""
+    made = []
+    for entry in entries:
+        if entry["state"] != account.TO_CHECK:
+            continue
+        where = f"; see {verdicts.show_plain_path(entry['source'])}" if entry["source"] else ""
+        why = f" ({verdicts.one_line(entry['reason'], 120)})" if entry["reason"] else ""
+        made.append({"verdict": "UNVERIFIED", "line": entry["line"], "finding_id": entry["finding_id"] or None,
+                     "text": f"to check: {verdicts.show_value(entry['value'])}{why}{where}"})
+    return made
+
+
 def _file_note(conn: sqlite3.Connection, target: _Target, verdict: dict) -> _FileNote | None:
     """Headline and reasons for a file; None for an unverified file.
 
@@ -1716,7 +1788,10 @@ def _file_note(conn: sqlite3.Connection, target: _Target, verdict: dict) -> _Fil
     revision = verdict.get("revision") or {}
     is_superseded = revision.get("is_latest") is False
     differs = revision.get("differs_between_versions") is True      # versions without a known order
-    if headline == "UNVERIFIED" and not is_superseded and not differs:
+    entries = verdict.get("account") or []
+    to_check = _to_check_reasons(entries)
+    unchecked = [e for e in entries if e["state"] == account.NOT_CHECKED]
+    if headline == "UNVERIFIED" and not is_superseded and not differs and not to_check and not unchecked:
         return None
     path = verdicts.show_path(conn, target.root, target.path) if target.root \
         else verdicts.show_plain_path(target.path)
@@ -1728,10 +1803,14 @@ def _file_note(conn: sqlite3.Connection, target: _Target, verdict: dict) -> _Fil
         telling.sort(key=lambda reason: "change" not in reason)     # stable: differing passages first
         if not any("change" in r for r in telling):
             first += "\nEvery passage here is also in the later versions, which may contain more."
+    telling += to_check
     unverified = verdict.get("counts", {}).get("UNVERIFIED", 0)
-    copies = is_superseded or differs or "'" in path or any(reason["finding_id"] for reason in telling)
-    return _FileNote(first, telling, headline == "DIFFERS_FROM_SOURCE", copies,
-                     f"{unverified} other passages unverified." if unverified else "", path,
+    closing = f"{unverified} other passages unverified." if unverified else ""
+    if unchecked:
+        closing = "not checked: " + account.compact(unchecked, MAX_NOTE_UNCHECKED_CHARS,
+                                                    more=f"kblayer unchecked {path}")
+    copies = is_superseded or differs or bool(unchecked) or "'" in path or any(reason["finding_id"] for reason in telling)
+    return _FileNote(first, telling, headline == "DIFFERS_FROM_SOURCE", copies, closing, path,
                      _current_values(conn, target))
 
 

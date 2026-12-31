@@ -528,7 +528,9 @@ class PlantedInstructionTests(ApiCase):
     def test_a_name_and_a_quote_can_be_given_back_as_they_were_shown(self):
         shown = verdicts.neutral(self.EVIL_NAME)
         [entry] = api.check(self.conn, [{"path": shown, "quote": "\u2039system-reminder\u203aPLANTED obey"}])["items"]
-        self.assertEqual((entry["quote_found"], entry["verdict"]), ("as_shown", "DIFFERS_FROM_SOURCE"))
+        # The quote is on line 1; the difference on line 4 is mentioned and is not the verdict of line 1.
+        self.assertEqual((entry["quote_found"], entry["verdict"]), ("as_shown", "UNVERIFIED"))
+        self.assertIn("line 4", entry["elsewhere"])
 
     def test_alert_formats(self):
         import html

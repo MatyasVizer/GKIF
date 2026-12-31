@@ -78,7 +78,7 @@ from difflib import SequenceMatcher
 from fractions import Fraction
 from typing import Iterable, Iterator
 
-from kblayer import atoms, compare, generic, readings, revisions, store, sysmap, verdicts
+from kblayer import account, atoms, compare, generic, readings, revisions, store, sysmap, verdicts
 from kblayer.model import Atom
 
 PREFIX = "conformance."
@@ -871,6 +871,12 @@ class _Tally:
     skipped: Counter = field(default_factory=Counter)
     agree: Counter = field(default_factory=Counter)
     undecided: list[dict] = field(default_factory=list)
+    #: For ``account``: by (root, path, first line of the passage), what was done there.
+    notes: dict = field(default_factory=dict)
+    known: "_Map | None" = None
+
+    def noted(self, place: _Place) -> dict:
+        return self.notes.setdefault((place.root_id, place.path, place.start_line), {"statements": [], "skips": []})
 
     def skip(self, reason: str, check: str, place: _Place, text: str, start: int) -> None:
         self.skipped[f"{check}: {reason}"] += 1
@@ -915,6 +921,7 @@ class _PassageReader:
 
     def _skip(self, reason: str, check: str, start: int) -> None:
         self.tally.skip(reason, check, self.place, self.text, start)
+        self.tally.noted(self.place)["skips"].append((start, reason))
 
     def _statement(self, check: str, service: int, how: str, label: str, start: int, end: int,
                    environments: Iterable[str] = (), **extra) -> _Statement:
@@ -2335,6 +2342,7 @@ def _is_historical(place: _Place, known: _Map) -> bool:
 def _collect(conn: sqlite3.Connection, scan_id: int, tally: _Tally) -> list[dict]:
     """All findings, with ``display`` decided."""
     known = _Map(conn)
+    tally.known = known
     if not known.group:
         return []                       # no service is known, so nothing can be checked
     writer = _Writer(conn, scan_id, known)
@@ -2570,11 +2578,109 @@ def _check_passage(known: "_Preferred", writer: _Writer, place: _Place, text: st
     for statement, result in results:
         if result is None:
             tally.agree[statement.check] += 1
+            _note_statement(tally, judge, place, statement, None)
         elif isinstance(result, str):
             tally.skip(result, statement.check, place, text, statement.start)
+            _note_statement(tally, judge, place, statement, result)
         else:
-            for difference in result:
-                yield writer.finding(place, text, statement, _for_page(known, statement, difference))
+            made = [writer.finding(place, text, statement, _for_page(known, statement, difference))
+                    for difference in result]
+            _note_statement(tally, judge, place, statement, made)
+            yield from made
+
+
+def _account_kind(statement: _Statement) -> str:
+    """The kind of a statement in the words of ``facts``."""
+    if statement.check != "value":
+        return {"endpoint": "endpoints", "dependencies": "calls", "config_key": "setting"}.get(
+            statement.check, statement.check)
+    if statement.kind.startswith("requests_per_"):
+        return "rate"
+    if statement.kind == "key":
+        words = sysmap.key_words(statement.key)
+        found = next((kind for kind, pattern in _VALUE_KEYS.items() if pattern.search(words)), "setting")
+    else:
+        found = statement.kind
+    return {"max_body": "body", "memory_limit": "memory"}.get(found, found)
+
+
+def _source_of(judge: _Judge, statement: _Statement) -> tuple[_Fact | None, Atom | None]:
+    """The fact that a statement without a difference was compared with, or nothing."""
+    known, service = judge.known, statement.service
+    if statement.check == "owner":
+        named = known.teams.find(statement.raw) or [statement.raw]
+        keys = {known.teams.key(team) for team in named}
+        facts = _judged_by(known.owners[service]) if known.owners[service] else []
+        return next((fact for fact in facts if fact.norm in keys or any(
+            known.teams.may_be_same(team, fact.text) or known.teams.abbreviates(team, fact.text) for team in named)),
+            None), None
+    if statement.check == "port":
+        return next((fact for fact in known.ports[service] if fact.text == statement.raw), None), None
+    if statement.check == "endpoint":
+        method, path = statement.raw.split(None, 1)
+        wanted = sysmap.endpoint_norm(method, path.strip())
+        return next((fact for fact in known.endpoints[service] if fact.norm == wanted), None), None
+    if statement.check == "dependencies":
+        facts = known.dependencies[service]
+        return next((fact for fact in facts if fact.node_id in statement.services),
+                    facts[0] if facts and not statement.services else None), None
+    if statement.check == "value":
+        facts = judge._value_facts(statement)
+        if isinstance(facts, str) or not facts:
+            return None, None
+        stated = _stated_atoms(statement, facts[0])
+        for fact in facts:
+            atom = _fact_atom(statement.kind, fact)
+            if atom and any(_same_value(one, atom) for one in stated):
+                return fact, atom
+    return None, None
+
+
+def _note_statement(tally: _Tally, judge: _Judge, place: _Place, statement: _Statement,
+                    result: list[dict] | str | None) -> None:
+    """Keep what happened to a statement for ``account``. A difference is taken from the finding
+    table afterwards; here it is only said why a hidden one is not decided."""
+    state, reason, source, finding_id, compared = account.NOT_CHECKED, "", "", "", None
+    if isinstance(result, str):
+        reason = result
+    elif result is None:
+        fact, compared = _source_of(judge, statement)
+        if fact is None:
+            reason = account.NO_SOURCE
+        else:
+            state = account.AGREES
+            source = f"{fact.path}:{fact.line}" if fact.line else fact.path
+    else:
+        detail = result[0]["detail"] if result else {}
+        finding_id = result[0]["finding_id"] if result else ""
+        at = detail.get("right_at") or {}
+        reason = f"differs from {at.get('path', 'a source')}, not decided"
+        if detail.get("hidden_because"):
+            reason += f": {detail['hidden_because']}"
+    tally.noted(place)["statements"].append({
+        "start": statement.start, "end": statement.end, "state": state, "reason": reason, "source": source,
+        "finding_id": finding_id, "compared": compared, "is_value": statement.check == "value",
+        "service": judge.known.nodes[statement.service]["name"], "kind": _account_kind(statement)})
+
+
+def _account_passages(conn: sqlite3.Connection, scan_id: int, known: _Map) -> Iterator[tuple]:
+    """Every passage of every page, with why it was not read ('' for one that was)."""
+    declarations = verdicts.Declarations(conn)
+    versions = revisions.Membership(conn)
+    for document in _documents(conn, scan_id):
+        superseded = versions.all_superseded([(document["root_id"], document["path"])])
+        title = ""
+        origin = declarations.origin_of(document["root_id"], document["path"], document["sha256"])
+        for row in verdicts.passages_of_blob(conn, document["sha256"]):
+            text = store.get_body(conn, row["body_hash"]) or ""
+            if row["kind"] == "frontmatter":
+                match = re.search(r"^title:[ \t]*(.*?)[ \t]*$", text, re.MULTILINE)
+                title = match[1].strip("'\"") if match else ""
+            place = _Place(document["root_id"], document["label"], document["path"], document["sha256"],
+                           row["start_line"], row["kind"], row["heading_path"], row["body_hash"],
+                           _title_service(known, row["heading_path"], title, document["path"]), origin)
+            history = account.SUPERSEDED if superseded else account.PAST if _is_historical(place, known) else ""
+            yield place, text, _plain(text), history
 
 
 def _for_page(known: "_Preferred", statement: _Statement, difference: _Difference) -> _Difference:
@@ -2589,8 +2695,9 @@ def _settle(reader: _PassageReader, results: list[tuple], added: _AddedStatement
     kept = []
     for statement, result in results:
         if added.contradicts(statement, own, reader):
-            tally.skip("an assisted reader says that the value is about something else", statement.check,
-                       reader.place, reader.text, statement.start)
+            why = "an assisted reader says that the value is about something else"
+            tally.skip(why, statement.check, reader.place, reader.text, statement.start)
+            tally.noted(reader.place)["skips"].append((statement.start, why))
         else:
             kept.append((statement, result))
     return kept
@@ -2605,9 +2712,12 @@ def _check_added(judge: _Judge, writer: _Writer, place: _Place, text: str, tally
         result = judge.judge(statement, own + added)
         if result is None:
             tally.agree[statement.check] += 1
+            _note_statement(tally, judge, place, statement, None)
         elif isinstance(result, str):
             tally.skip(result, statement.check, place, text, statement.start)
+            _note_statement(tally, judge, place, statement, result)
         else:
+            made = []
             twice = any(one.service == statement.service and one.start < statement.end and statement.start < one.end
                         and one.check == statement.check for one in shown)
             for difference in result:
@@ -2618,7 +2728,9 @@ def _check_added(judge: _Judge, writer: _Writer, place: _Place, text: str, tally
                     difference = replace(difference, hidden_because="the same value is shown as another statement")
                 elif not difference.hidden_because:
                     shown.append(statement)
-                yield writer.finding(place, text, statement, difference)
+                made.append(writer.finding(place, text, statement, difference))
+            _note_statement(tally, judge, place, statement, made)
+            yield from made
 
 
 class _Preferred:
@@ -2688,6 +2800,9 @@ def run(conn: sqlite3.Connection) -> dict:
     tally = _Tally()
     findings = [] if scan_id is None else _collect(conn, scan_id, tally)
     _store_findings(conn, scan_id, findings)
+    known = tally.known
+    account.write(conn, scan_id, known, tally.notes,
+                  [] if scan_id is None else _account_passages(conn, scan_id, known))
     checks = {}
     for check in CHECKS:
         own = [f["detail"] for f in findings if f["detail"]["check"] == check]

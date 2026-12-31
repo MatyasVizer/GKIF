@@ -69,7 +69,7 @@ from functools import lru_cache
 from itertools import combinations, islice
 from typing import Iterator
 
-from kblayer import revisions, store, verdicts
+from kblayer import account, revisions, store, verdicts
 from kblayer.model import Atom
 
 #: Test hook: replaces the ``kblayer.atoms`` module when set.
@@ -765,17 +765,20 @@ class _LinkComparison:
             return []
         found: list[dict] = []
         doubtful = False
+        unsure: set[int] = set()        # equal to a value of another label, while its own label differs
         for value in self.left:
             aligned, rule = self._align(value)
             if self.right_index.states(value):
                 if rule == "label" and not self.right_index.states_labelled(value):
                     doubtful = True
+                    unsure.add(value.atom.start)
                     found.append(self._differs(value, next(self._differing(value, aligned)), rule,
                                                "equal value has another label"))
             elif aligned:
                 found += self._judge_difference(value, aligned, rule)
             else:
                 found.append(self._missing(value))
+        self.reader.matched += self._matched_values(unsure)
         complete = 0 < self.counts["compared"] == self.counts["matched"]
         if complete and not doubtful:
             found.append(self._make("values_match", [], {}, True))
@@ -784,6 +787,22 @@ class _LinkComparison:
             # Neither side derives from the other, so only a disagreement is worth recording.
             return [finding for finding in found if finding["type"] == "contested"]
         return found
+
+    def _matched_values(self, unsure: set[int]) -> list[tuple]:
+        """(passage, start, end, root, path, line) of the values that equal one of the source.
+
+        Over a weak link nothing counts, and over a link that is only inferred the labels must be
+        equal too: ``account`` calls these values agreeing.
+        """
+        if self.weakness:
+            return []
+        link = self.link
+        sure = link.declared or link.files_declared or "near_copy" in link.relations
+        return [(link.child, value.atom.start, value.atom.end, self.right_place.root_id, self.right_place.path,
+                 self.right_place.start_line)
+                for value in self.left
+                if value.atom.start not in unsure and self.right_index.states(value)
+                and (sure or self.right_index.states_labelled(value))]
 
     def _differing(self, value: Value, others: list[Value]) -> Iterator[Value]:
         """Those of ``others`` that can be compared with a value and state something else."""
@@ -1314,6 +1333,7 @@ def run(conn: sqlite3.Connection, *, show_inferred: str = "strict") -> dict:
                 "note": "No finished scan; nothing was compared"}
     reader = _Reader(conn, scan_id, show_inferred)
     reader.links = _lineage_links(reader)
+    reader.matched = []
     contested, too_general = _contested(reader)
     collected = _compare_links(reader) + contested + _unverifiable(reader)
 
@@ -1322,6 +1342,9 @@ def run(conn: sqlite3.Connection, *, show_inferred: str = "strict") -> dict:
         unique.setdefault(finding["finding_id"], finding)
     findings = list(unique.values())
     _store(conn, scan_id, findings, show_inferred)
+    account.ensure_schema(conn)
+    conn.execute("DELETE FROM compare_matched")
+    conn.executemany("INSERT INTO compare_matched VALUES (?, ?, ?, ?, ?, ?)", sorted(set(reader.matched)))
 
     by_type = {kind: sum(1 for f in findings if f["type"] == kind) for kind in store.FINDING_TYPES}
     shown = sum(f["display"] for f in findings)

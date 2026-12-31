@@ -35,7 +35,8 @@ class BodyVerdictTests(EstateCase):
         a, _ = self.linked_pair(
             passage("30 s, 4 h\n", value("30 s", "30000", "timeout"), value("4 h", "4", type="number")), THIRTY)
         result = verdicts.for_body(self.conn, a)
-        self.assertEqual(result["verdict"], "VALUES_MATCH_SOURCE")
+        # "4 h" was compared with nothing, so the passage is not a match.
+        self.assertEqual(result["verdict"], "UNVERIFIED")
         self.assertEqual(
             result["reasons"][0]["text"],
             "1 of 1 values match probable source specs/pay.md; meaning not checked; "

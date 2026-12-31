@@ -24,7 +24,7 @@ import sqlite3
 from typing import Any, Callable
 from urllib.parse import quote
 
-from kblayer import __version__, coverage, scan, store, verdicts
+from kblayer import account, __version__, coverage, scan, store, verdicts
 
 SILENCE = "Files without an alert are unverified, not approved."
 
@@ -230,12 +230,16 @@ def collect(conn: sqlite3.Connection, *, since_scan: int | None = None) -> dict:
                            "AND type = 'value_missing'", (scan_id,)).fetchone()[0]
     hidden = conn.execute(
         "SELECT COUNT(*) FROM finding WHERE scan_id = ? AND display = 0", (scan_id,)).fetchone()[0]
+    if counted := account.totals(conn):
+        if counted["to_check"] or counted["not_checked"]:
+            warnings.append(f"{counted['text']}. List the open ones: kblayer unchecked.")
     return {
         "scan_id": scan_id, "since_scan": since_scan, "new_means": basis,
         "alerts": alerts, "total": len(alerts),
         "by_severity": {level: sum(a["severity"] == level for a in alerts) for level in SEVERITIES},
         "new": sum(bool(a["is_new"]) for a in alerts) if is_new else None,
         "values_without_match_in_source": missing, "hidden_findings": hidden,
+        **({"statements": counted["text"]} if (counted := account.totals(conn)) else {}),
         "coverage": summary, "notice": SILENCE, "data_notice": verdicts.QUOTED_NOTICE, "warnings": warnings,
         "roots": [{"root_id": row["root_id"], "root": row["label"], "path": row["path"]}
                   for row in conn.execute("SELECT * FROM root ORDER BY root_id")],

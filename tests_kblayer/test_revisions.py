@@ -295,7 +295,10 @@ class PathFamilyTests(RevisionCase):
             "became 'depends_on waits 60 s'"), note["text"])
         self.assertLessEqual(len(note["text"]), api.NOTE_CAP)
         latest = api.note(self.conn, {**payload, "path": str(self.root / "docs/compose/2.32.0.md")})
-        self.assertEqual(latest["text"], "")
+        # Nothing about its version; only that its value was compared with nothing.
+        self.assertIn("UNVERIFIED.", latest["text"])
+        self.assertIn("not checked: 5: 60 s", latest["text"])
+        self.assertNotIn("version", latest["text"])
 
     def test_evidence_and_check(self):
         [changed] = [f for f in self.findings() if f["detail"]["change"] == "changed"]
@@ -662,8 +665,9 @@ class SeriesTests(RevisionCase):
         listed = api.versions(self.conn, "news/base_releases/base_801.md")
         self.assertEqual([v["version"] for v in listed["versions"]], ["8.0.1", "8.0.2", "8.1.0"])
         self.assertIn("separate documents", listed["message"])
-        self.assertEqual(api.note(self.conn, {"tool": "Read",
-                                              "path": str(self.root / "news/base_releases/base_801.md")})["text"], "")
+        note = api.note(self.conn, {"tool": "Read", "path": str(self.root / "news/base_releases/base_801.md")})["text"]
+        self.assertIn("not checked: 4: 8.0.1", note)      # no word about the series; only the value nothing compared
+        self.assertNotIn("series", note)
         hits = api.find(self.conn, "parser crashes", version="latest")["hits"]
         self.assertEqual(hits[0]["version"], "8.0.1")       # nothing supersedes it
 
