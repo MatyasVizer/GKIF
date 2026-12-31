@@ -2728,6 +2728,9 @@ def _note_statement(tally: _Tally, judge: _Judge, place: _Place, statement: _Sta
         fact, compared = _source_of(judge, statement)
         if fact is None:
             reason = account.NO_SOURCE
+        elif statement.check == "dependencies" and (rest := relations.lacks(judge.known, statement)):
+            # Each name is right, but whoever takes this for the list of calls goes without one.
+            reason = f"the sources also show {rest}, which is not named here"
         else:
             state = account.AGREES
             source = f"{fact.path}:{fact.line}" if fact.line else fact.path

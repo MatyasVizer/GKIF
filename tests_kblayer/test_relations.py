@@ -173,6 +173,30 @@ class NeighbourTest(RelationCase):
         self.nothing("Check that osmund and pennant are healthy.", "Check osmund.", "Do not check osmund and thornby.")
 
 
+class ByContentTest(RelationCase):
+    """A column of services is what it holds, whatever its head says."""
+    CALLS = {"quillfin": ["osmund", "pennant", "marblewick"], "ostrel": ["quillfin", "osmund"], "marblewick": ["quillfin"],
+             "osmund": [], "pennant": []}
+
+    def test_a_column_of_callees(self):
+        table = "| Alarm | Service | {} |\n|---|---|---|\n| A1 | quillfin | osmund, pennant |\n| A2 | ostrel | quillfin, osmund |"
+        for head in ("Start with", "Suspects", "Then"):
+            with self.subTest(head):
+                self.assertEqual(self.shown(table.format(head), "Night sheet", self.CALLS), [(2, "no marblewick")])
+        for head in ("Must not call", "Before the move", "Never"):
+            with self.subTest(head):
+                self.assertEqual(self.shown(table.format(head), "Night sheet", self.CALLS), [])
+
+    def test_a_column_of_callers(self):
+        table = "| Down | Directly affected |\n|---|---|\n| quillfin | ostrel |\n| osmund | quillfin, ostrel |"
+        self.assertEqual(self.shown(table, "When something is down", self.CALLS), [(2, "no caller marblewick")])
+
+    def test_too_little_says_nothing(self):
+        self.assertEqual(self.shown("| Service | Friends |\n|---|---|\n| quillfin | osmund, pennant |", "People", self.CALLS), [])
+        self.assertEqual(self.shown("| Service | Twin |\n|---|---|\n| quillfin | ostrel |\n| osmund | pennant |\n| pennant | osmund |",
+                                    "Pairs", self.CALLS), [])
+
+
 class ConfigTest(RelationCase):
     def test_keys_of_addresses(self):
         table = "| Service | Settings |\n|---|---|\n| quillfin | {} |"

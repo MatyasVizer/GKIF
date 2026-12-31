@@ -30,6 +30,7 @@ UPSTREAM = "\u201cupstream\u201d may mean who calls the service or whom it calls
 SEVERAL = "the row names several services at once"
 MORE = "the list says more than the names of services"
 DASH = "a dash may mean that the cell was not filled in"
+BY_CONTENT = "most services of this column {} the service of their row; its head does not say so"
 PROSE_CALLERS = "a sentence in running text need not name every caller"
 PROSE_CALLS = "a sentence in running text need not name every call"
 #: Doubts about whether a list is complete. They say nothing about the names that it does hold.
@@ -416,6 +417,9 @@ def table(reader, header: list[str], rows: list) -> Iterator:
     env_column = next((i for i, name in enumerate(header) if name in ("environment", "env")), None)
     groups = _groups(reader, rows, service_column, env_column)
     yield from _config(reader, header, groups, service_column)
+    by_content = {index: kind for index in range(len(header)) if index != service_column and index not in relations
+                  and (kind := _by_content(reader, header, groups, index))}
+    relations |= by_content
     for index, kind in relations.items():
         label = cf._split_label(header[index])[0]
         for services, environments, members in groups:
@@ -457,9 +461,57 @@ def table(reader, header: list[str], rows: list) -> Iterator:
                 to_check = f"\u201c{label}\u201d may mean more or less than who calls the service"
             elif not to_check and rest and not none and not is_open:
                 to_check = MORE
+            if index in by_content:
+                to_check = BY_CONTENT.format("call")
             for service in services:
                 yield _make(reader, "callees" if turned else kind, service, how, label, *cells[0], listed, complete=not is_open,
                             to_check=to_check, environments=environments)
+
+
+def _by_content(reader, header: list[str], groups: list, index: int) -> str:
+    """What a column of services is by what it holds: 'neighbours' (callees), 'callers', or ''.
+
+    A sheet may call it "Then check", "Directly affected" or anything else. At least two rows and three names must
+    speak for it, and six in ten of the names.
+    """
+    label = cf._split_label(header[index])[0]
+    if _NEGATION.search(label) or _OTHER_STATE.search(label) or cf._FORBIDDEN_HEADING.search(f"{label} {_section(reader)}") \
+            or cf._CALLS_LABEL.fullmatch(label):
+        return ""
+    names = callees = callers = 0
+    rows_for = {"neighbours": 0, "callers": 0}
+    for services, environments, members in groups:
+        if len(services) != 1:
+            continue
+        for row in members:
+            if index >= len(row):
+                continue
+            listed, rest = _names_in(reader, *row[index])
+            listed = [one for one in listed if one != services[0]]
+            if not listed or rest.strip(" .") and not _SAYS_NONE.fullmatch(rest.strip(" .")):
+                continue
+            called = {fact.node_id for fact in _facts(reader.known, services[0], environments)}
+            sure, weak = _callers(reader.known, services[0], environments)
+            ours, theirs = sum(one in called for one in listed), sum(one in sure or one in weak for one in listed)
+            names, callees, callers = names + len(listed), callees + ours, callers + theirs
+            rows_for["neighbours"] += bool(ours)
+            rows_for["callers"] += bool(theirs)
+    if names < 3 or callees == callers:
+        return ""
+    kind, count = ("neighbours", callees) if callees > callers else ("callers", callers)
+    return kind if count * 10 >= names * 6 and rows_for[kind] >= 2 else ""
+
+
+def lacks(known, statement) -> str:
+    """The services that the sources show and a list does not name, although nothing is said against the list."""
+    if statement.kind in ("callers",):
+        sure, _ = _callers(known, statement.service, statement.environments)
+        shown = set(sure)
+    else:
+        facts = _facts(known, statement.service, statement.environments)
+        shown = {one for one in _own_sure(known, statement.service, facts) if one in known.in_estate}
+    rest = shown - set(statement.services) - set(statement.named) - {statement.service}
+    return ", ".join(sorted(_name(known, one) for one in rest))
 
 
 def _groups(reader, rows: list, service_column: int, env_column: int | None) -> list[tuple]:

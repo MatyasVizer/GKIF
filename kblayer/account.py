@@ -29,6 +29,7 @@ BUILT_KEY = "account_scan_id"
 
 NOT_RECOGNISED = "not recognised as a statement about a service"
 NO_SOURCE = "nothing in the sources read so far states this"
+MENTION = "what this line says about it was not compared"
 OTHER_VALUE = "another value beside a compared one; it was not compared"
 PAST = "the page is about the past or a decision"
 SUPERSEDED = "a later version of this document exists"
@@ -85,6 +86,12 @@ _MARKED_KEY = re.compile(r"`([A-Za-z][\w-]*(?:[._:][A-Za-z][\w-]*|[a-z][A-Z]\w*)
 _FILE_NAME = re.compile(r"\.(?:md|txt|ya?ml|json|toml|py|js|ts|go|java|rs|sh|conf|ini|xml|proto|sql|tf|env|cs|rb)$", re.I)
 _OWNING = re.compile(r"\b(?:own(?:s|ed|er|ers|ership|ing)?|maintain\w*|responsib\w*|contact|operated|team|teams|squad|on-?call|steward\w*)\b", re.I)
 _CALLING = re.compile(r"\b(?:call(?:s|ed|er|ers|ing)?|depend\w*|uses?|used by|upstreams?|downstreams?|consum\w*|talks? to|sends? (?:\w+ )?to|connects? to)\b", re.I)
+#: Lines that say something about retries, or about what can be deleted, without a number or a path.
+_SAYS_RETRIES = re.compile(r"\bretr(?:y|ies|ied|ying)\b", re.I)
+_SAYS_ENDPOINT = re.compile(r"(?-i:\b(?:DELETE|PUT|PATCH|POST)\b)(?!\s+/)|\b(?:can|cannot|may|must)\s+(?:not\s+)?(?:only\s+)?be\s+(?:deleted|cancelled|removed|withdrawn|undone)\b"
+                            r"|\bto\s+(?:undo|cancel|delete|withdraw)\b", re.I)
+#: Lines that only lead to other pages.
+_LEADS_ON = re.compile(r"^\W*(?:see(?: also)?|more(?: in| on| about)?|related|back to|read|next|previous)\b", re.I)
 _CODE_COLUMN = re.compile(r"\b(?:code|status|http)\b", re.I)
 _ORDINAL_COLUMN = re.compile(r"(?:#|no\.?|nr\.?|step|order|id|rank)", re.I)
 _PAYLOAD_FENCE = re.compile(r"\s*(?:```|~~~)\s*(?:json|jsonc|xml|html|proto|graphql|sample|example|output|log)\b", re.I)
@@ -323,7 +330,50 @@ def _entries(passage: _Passage, place, known, tokens: list, noted: dict, history
             if rest:
                 end = at + len(rest)
                 made[at, end] = _entry(at, end, rest, title, _guess_kind(passage, at, ""), NOT_CHECKED, why)
+    if known is not None and passage.kind not in ("heading", "code"):
+        _mentions(passage, place, known, made, title, history)
     return [made[key] for key in sorted(made)]
+
+
+def _mentions(passage: _Passage, place, known, made: dict, title: str, history: str) -> None:
+    """The safety net: what a line says about another service, a team, retries or a deletion, when no rule spoke of it.
+
+    Patterns can never foresee every wording. A line that names such a thing and has no entry about it would be passed
+    over in silence, so it gets one: not checked.
+    """
+    own = place.title_service
+    offset = 0
+    for number, line in enumerate(passage.plain.split("\n")):
+        begin, offset = offset, offset + len(line) + 1
+        if not line.strip() or passage.kind == "table" and number < 2 or _LEADS_ON.match(line):
+            continue
+        end = begin + len(line)
+        here = {span: entry for span, entry in made.items() if span[0] < end and begin < span[1]}
+        names = known.names.find(passage.plain, begin, end)
+        if passage.kind == "table" and names and not line[:names[0].start - begin].strip(" |`*[_"):
+            if any(span[0] >= names[0].end for span in here) or len({name.service for name in names}) == 1:
+                made.pop(next((span for span in here if span[0] < names[0].end and names[0].start < span[1]
+                               and here[span]["state"] == NOT_CHECKED), None), None)
+            subject = names[0].service      # the service that the row is about
+        else:
+            subject = own if own is not None else names[0].service if names and here else None
+        texts = known.nodes
+        for name in names:
+            span = (name.start, name.end)
+            if name.service in (own, subject) or any(a < span[1] and span[0] < b for a, b in made) \
+                    or texts[name.service]["name"] in {entry["service"] for entry in here.values()}:
+                continue
+            made[span] = _entry(*span, passage.plain[span[0]:span[1]], texts[subject]["name"] if subject is not None else "",
+                                "calls", NOT_CHECKED, history or MENTION)
+        subject_name = title or (texts[subject]["name"] if subject is not None else "")
+        for team in known.roster.find(passage.plain, begin, end):
+            if not any(a < team.end() and team.start() < b for a, b in made):
+                made[team.span()] = _entry(*team.span(), team.group(), subject_name, "owner", NOT_CHECKED, history or MENTION)
+        for kind, pattern in (("retries", _SAYS_RETRIES), ("endpoints", _SAYS_ENDPOINT)):
+            match = pattern.search(passage.plain, begin, end)
+            if match and not any(entry["kind"] == kind for entry in here.values()) \
+                    and not any(a < match.end() and match.start() < b for a, b in made):
+                made[match.span()] = _entry(*match.span(), match.group(), subject_name, kind, NOT_CHECKED, history or MENTION)
 
 
 def _equals(text: str, compared: Atom | None) -> bool:

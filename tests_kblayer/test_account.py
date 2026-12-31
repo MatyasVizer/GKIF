@@ -53,7 +53,33 @@ class EveryLineTest(AccountCase):
     def test_every_value_has_one_state(self):
         self.assertEqual(self.states("page.md"), {
             (10, "8100"): "agrees", (11, "Rental Desk"): "not checked", (12, "4 s"): "not checked",
-            (13, "30 s"): "differs", (15, "9999"): "not checked"})
+            (13, "30 s"): "differs", (15, "9999"): "not checked",
+            (15, "shop-ledger"): "not checked", (15, "shop-mail"): "not checked"})
+
+    def test_a_line_that_no_rule_knows_is_never_silent(self):
+        """The safety net: whatever the wording, a line about other services, a team, retries or a deletion has an entry."""
+        lines = {"Trouble with shop-mail and shop-ledger spreads to this service.": ["shop-ledger", "shop-mail"],
+                 "The absence of retries is deliberate here.": ["The absence of retries"], "Orders can be deleted while they are open.": ["can be deleted"],
+                 "- `DELETE`: orders and drafts.": ["DELETE"], "See also [shop-mail](m.md).": [], "The office opens early.": []}
+        body = "# Order service (shop-orders)\n\n" + "\n\n".join(lines) + "\n"
+        self.scan({"net.md": HEAD + body})
+        entries = account.rows_of_page(self.conn, self.wiki_root(), "net.md")
+        text = (HEAD + body).split("\n")
+        for line, wanted in lines.items():
+            with self.subTest(line):
+                here = [entry for entry in entries if entry["line"] == text.index(line) + 1]
+                self.assertEqual(sorted(entry["value"].strip("`") for entry in here), sorted(one.strip("`") for one in wanted))
+                self.assertTrue(all(entry["state"] != "agrees" for entry in here), here)
+
+    def wiki_root(self) -> int:
+        return self.conn.execute("SELECT root_id FROM root WHERE label = 'wiki'").fetchone()[0]
+
+    def test_a_list_that_lacks_a_known_call_does_not_agree(self):
+        files = {"shop-orders/settings.toml": '[default.services]\nshop-mail = "http://shop-mail:80"\nshop-ledger = "http://shop-ledger:80"\n'}
+        self.scan({"list.md": HEAD + "# Order service (shop-orders)\n\nIt calls shop-mail and the outside agency.\n"}, files=files)
+        states = {entry["state"] for entry in account.rows_of_page(self.conn, self.wiki_root(), "list.md") if entry["kind"] == "calls"}
+        self.assertNotIn("agrees", states)
+        self.assertTrue(states)
 
     def test_an_undecided_statement_has_its_reason(self):
         reasons = {e["value"]: e["reason"] for e in account.rows_of_page(self.conn, self.wiki, "page.md")}
@@ -145,9 +171,9 @@ class UseTest(AccountCase):
 
     def test_totals(self):
         self.assertEqual(api.status(self.conn)["statements"],
-                         "8 statements on 2 pages: 2 agree, 1 differ, 0 to check, 5 not checked")
+                         "10 statements on 2 pages: 2 agree, 1 differ, 0 to check, 7 not checked")
         self.assertEqual(len(account.listing(self.conn, "wiki/partial.md")), 2)
-        self.assertEqual(len(account.listing(self.conn)), 5)
+        self.assertEqual(len(account.listing(self.conn)), 7)
 
     def test_the_command_lists_what_is_open(self):
         self.conn.commit()
