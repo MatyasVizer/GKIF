@@ -2247,7 +2247,7 @@ def _match_file_path(conn: sqlite3.Connection, nodes: dict[int, sqlite3.Row],
         return {}
     roots = conn.execute("SELECT root_id, path FROM root ORDER BY LENGTH(path) DESC").fetchall()
     root_id = None
-    for spelled in store.spellings(path) if path.startswith("/") else [path]:
+    for spelled in store.spellings(path) if re.match(r"/|[A-Za-z]:/", path) else [path]:
         for root in roots:
             relative = store.relative_under(spelled, root["path"])
             if relative not in (None, "."):

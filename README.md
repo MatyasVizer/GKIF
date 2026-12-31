@@ -10,7 +10,7 @@ GitHub Copilot, Claude Code and Codex search a knowledge base by trial: they lis
 - **Fact checking.** Pages are compared with the code, configuration and specifications they describe, by fixed rules. Where a page says something else, the agent and you are told.
 - **A record.** Each question, what was served for it, and what the agent concluded from which lines is kept, and each conclusion is checked against the lines it cites. `kblayer trace --steps` prints the whole investigation.
 
-It is **the same for every agent**: one command adds an MCP server and a short text of instructions, which Copilot and Claude Code both read. It is **local** (Python 3.12 and its standard library, no service, no model inside), runs on **Windows, Linux and macOS** (the last by automatic tests only), and is **read-only** towards your folders.
+It is **the same for every agent**: one command adds an MCP server and a short text of instructions, which Copilot and Claude Code both read. It is **local** (Python 3.12 and its standard library, no service, no model inside), runs on **Windows, Linux and macOS** (tested on all three with every push; not yet used by a person on a Mac), and is **read-only** towards your folders.
 
 > **Status: research prototype.** The results below come from fictional companies written by a language model. The project's own quality gate is **not passed**. No live session with GitHub Copilot has been run yet. There is no licence, see [Licence](#licence).
 
@@ -139,7 +139,7 @@ Open work is in the [issues](https://github.com/MatyasVizer/GKIF/issues), groupe
 | Folder | What it holds |
 |---|---|
 | `kblayer/` | The layer. Its rules are in [CONTRACT.md](kblayer/CONTRACT.md) |
-| `tests_kblayer/` | Its tests: `py -3.12 -m unittest discover -s tests_kblayer -t .` (about four minutes) |
+| `tests_kblayer/` | Its tests: `py -3.12 -m unittest discover -s tests_kblayer -t .` (two to four minutes) |
 | `experiments/` | Eight invented companies and the [measuring kit](experiments/README.md) |
 | `bench/` | The benchmark on public data: [runbook](bench/RUNBOOK.md), rules and results |
 | `docs/` | Guides, results and the [state of the project](docs/STATE.md); start at [docs/README.md](docs/README.md) |

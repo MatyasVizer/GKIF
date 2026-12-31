@@ -255,6 +255,29 @@ class LinkedFolderTest(TempCase):
         self.assertTrue(install.is_installed(self.link / "project", self.state))
 
 
+class ShortNameTest(TempCase):
+    """Windows knows a folder by a second, short name (RUNNER~1); temporary folders are often given that way."""
+
+    def test_a_search_for_a_file_path_under_the_short_name_is_the_same_search(self):
+        if os.name != "nt":
+            self.skipTest("only Windows has short names")
+        import ctypes
+
+        self.make_root("a long folder name", {"services/ledger/app.yaml": "port: 1\n", "services/mail/app.yaml": "port: 2\n"})
+        root = self.roots / "a long folder name"
+        given = ctypes.create_unicode_buffer(1000)
+        ctypes.windll.kernel32.GetShortPathNameW(str(root), given, 1000)
+        if "~" not in given.value:
+            self.skipTest("this drive makes no short names")
+        pipeline.run(self.state, [root])
+        conn = self.index()
+        nodes = {row["node_id"]: row for row in conn.execute("SELECT * FROM map_node")}
+        direct, short = (sysmap._match_file_path(conn, nodes, f"{Path(base).as_posix()}/services/ledger/app.yaml")
+                         for base in (root.resolve(), given.value))
+        self.assertTrue(direct)
+        self.assertEqual(set(short), set(direct))
+
+
 @POSIX
 class PrivateStateTest(TempCase):
     def setUp(self) -> None:
