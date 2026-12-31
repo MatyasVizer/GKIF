@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: bachmann
+  description: "Sells day, week and season passes, at the windows and on the web, and writes them on to the cards."
+  type: service
+  owner: grp-perseus
+  repositories:
+    - name: stavelund/gatehouse

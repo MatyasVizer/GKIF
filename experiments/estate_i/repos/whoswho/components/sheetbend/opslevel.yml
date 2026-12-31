@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: sheetbend
+  description: "Reads the anemometers on the towers and asks for a lift to be slowed when the gusts get strong."
+  type: service
+  owner: grp-lyra
+  repositories:
+    - name: stavelund/ropeway

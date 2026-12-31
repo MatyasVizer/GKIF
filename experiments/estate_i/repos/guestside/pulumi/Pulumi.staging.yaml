@@ -1,0 +1,24 @@
+config:
+  aws:region: eu-central-1
+  guestside:zeppelin:
+    port: 6610
+    instances: 1
+    memoryMiB: 1216
+    VISIT_PAGE_CUTOFF: 27 # seconds
+    resendLimit: 5
+    upstreams:
+      bachmann: "http://bachmann.staging.stavelund.internal:6520"
+      carrick: "http://carrick.staging.stavelund.internal:6330"
+      prusik: "http://prusik.staging.stavelund.internal:6410"
+  guestside:constrictor:
+    port: 6680
+    instances: 1
+    memoryMiB: 2304
+    rental-booking-cutoff: 41 # seconds
+    upstreams:
+      sheepshank: "http://sheepshank.staging.stavelund.internal:6630"
+  guestside:sheepshank:
+    port: 6630
+    instances: 1
+    memoryMiB: 576
+    MESSAGE_SEND_CUTOFF: 65 # seconds

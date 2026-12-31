@@ -1,0 +1,10 @@
+meta {
+  name: look-up message
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://sheepshank.stavelund.internal:6630/v1/outbound-messages/:message_id
+  body: none
+}

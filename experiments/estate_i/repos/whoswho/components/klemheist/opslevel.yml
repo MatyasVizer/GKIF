@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: klemheist
+  description: "Keeps the patrol's record of rockfall, avalanche control shots, closed runs and injuries on the hill."
+  type: service
+  owner: grp-cygnus
+  repositories:
+    - name: stavelund/snowfield

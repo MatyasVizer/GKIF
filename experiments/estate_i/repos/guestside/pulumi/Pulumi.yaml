@@ -1,0 +1,3 @@
+name: guestside
+runtime: nodejs
+description: What visitors see on their telephones, and the hire counter

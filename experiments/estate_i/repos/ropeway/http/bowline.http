@@ -1,0 +1,17 @@
+# Requests for bowline, for the REST client of your editor. Production.
+@host = http://bowline.stavelund.internal:6310
+
+### add a stop order
+POST {{host}}/v1/stop-orders
+Accept: application/json
+Content-Type: application/json
+
+{}
+
+### look up a stop order
+GET {{host}}/v1/stop-orders/{order_id}
+Accept: application/json
+
+### withdraw a stop order
+DELETE {{host}}/v1/stop-orders/{order_id}
+Accept: application/json

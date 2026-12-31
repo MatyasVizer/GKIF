@@ -1,0 +1,25 @@
+{
+  "Kind": "deny-list",
+  "Entries": [
+    {
+      "destination": "bowline",
+      "deniedSource": "zeppelin"
+    },
+    {
+      "destination": "prusik",
+      "deniedSource": "munter"
+    },
+    {
+      "destination": "klemheist",
+      "deniedSource": "zeppelin"
+    },
+    {
+      "destination": "bachmann",
+      "deniedSource": "sheetbend"
+    },
+    {
+      "destination": "sheepshank",
+      "deniedSource": "bowline"
+    }
+  ]
+}

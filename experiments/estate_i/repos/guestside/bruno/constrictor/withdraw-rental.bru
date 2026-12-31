@@ -1,0 +1,10 @@
+meta {
+  name: withdraw rental
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://constrictor.stavelund.internal:6680/v1/rentals/:rental_id
+  body: none
+}

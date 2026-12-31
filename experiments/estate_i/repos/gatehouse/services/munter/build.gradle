@@ -1,0 +1,11 @@
+plugins {
+    id 'groovy'
+    id 'application'
+}
+
+group = 'example.stavelund'
+version = '5.12.4'
+
+dependencies {
+    implementation 'org.apache.groovy:groovy-all:4.0.22'
+}

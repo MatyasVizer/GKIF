@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: carrick
+  description: "Knows where each cabin and each numbered chair is on its loop, from the readers on the towers."
+  type: service
+  owner: grp-perseus
+  repositories:
+    - name: stavelund/ropeway

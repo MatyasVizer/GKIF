@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: clovehitch
+  description: "Works out each afternoon which piste basher grooms which slope during the night."
+  type: service
+  owner: grp-cygnus
+  repositories:
+    - name: stavelund/snowfield

@@ -1,0 +1,1293 @@
+{
+  "seed": 20310117,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "Which method and path withdraw an item from the lift supervisor (bowline)?",
+      "ledger_id": "bowline.endpoint.cancel",
+      "service": "bowline",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/stop-orders/{order_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "After how long does the pass office (bachmann) abandon its work in production?",
+      "ledger_id": "bachmann.timeout.production",
+      "service": "bachmann",
+      "type": "duration",
+      "accepted": 17,
+      "unit": "s",
+      "outdated": 12,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the cut-off of the groomer planner (clovehitch)?",
+      "ledger_id": "clovehitch.config_key",
+      "service": "clovehitch",
+      "type": "identifier",
+      "accepted": "routePlanCutoff",
+      "unit": null,
+      "outdated": "groomPlanCutoff",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "Which group are the stewards of the guest messenger (sheepshank)?",
+      "ledger_id": "sheepshank.owner",
+      "service": "sheepshank",
+      "type": "owner",
+      "accepted": "grp-auriga",
+      "unit": null,
+      "outdated": "grp-draco",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "On which socket does the groomer planner (clovehitch) answer?",
+      "ledger_id": "clovehitch.port",
+      "service": "clovehitch",
+      "type": "port",
+      "accepted": 6430,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "Which method and path read one item back from the guest messenger (sheepshank)?",
+      "ledger_id": "sheepshank.endpoint.read",
+      "service": "sheepshank",
+      "type": "endpoint",
+      "accepted": "GET /v1/outbound-messages/{message_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "Which method and path read one item back from the lift supervisor (bowline)?",
+      "ledger_id": "bowline.endpoint.read",
+      "service": "bowline",
+      "type": "endpoint",
+      "accepted": "GET /v1/stop-orders/{order_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "How many instances of the visitor app service (zeppelin) run in production?",
+      "ledger_id": "zeppelin.replicas.production",
+      "service": "zeppelin",
+      "type": "count",
+      "accepted": 6,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "Which group are the stewards of the cabin tracker (carrick)?",
+      "ledger_id": "carrick.owner",
+      "service": "carrick",
+      "type": "owner",
+      "accepted": "grp-perseus",
+      "unit": null,
+      "outdated": "grp-lyra",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge admit to the guest messenger (sheepshank) for one key?",
+      "ledger_id": "sheepshank.rate_limit",
+      "service": "sheepshank",
+      "type": "rate",
+      "accepted": 1950,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "How long a calm is needed before a lift restarts after a wind stop?",
+      "ledger_id": "platform.wind_hold",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 17,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "How many times does the takings reconciler (turkshead) send a call again when it has failed? Answer 0 if it never does.",
+      "ledger_id": "turkshead.retries",
+      "service": "turkshead",
+      "type": "count",
+      "accepted": 6,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "What is the largest message the slope safety log (klemheist) accepts?",
+      "ledger_id": "klemheist.payload_limit",
+      "service": "klemheist",
+      "type": "size",
+      "accepted": 30,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "How many instances of the wind watcher (sheetbend) run in production?",
+      "ledger_id": "sheetbend.replicas.production",
+      "service": "sheetbend",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "Which program is not allowed to call the guest messenger (sheepshank)?",
+      "ledger_id": "sheepshank.forbidden_caller",
+      "service": "sheepshank",
+      "type": "service",
+      "accepted": "bowline",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "What is the memory ceiling of one instance of the gate checker (munter)?",
+      "ledger_id": "munter.memory_limit",
+      "service": "munter",
+      "type": "size",
+      "accepted": 832,
+      "unit": "MiB",
+      "outdated": 448,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "How long after a lift stops with people on it must an evacuation begin at the latest?",
+      "ledger_id": "platform.evacuation_start",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 25,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "Which method and path add a new item to the gate checker (munter)?",
+      "ledger_id": "munter.endpoint.create",
+      "service": "munter",
+      "type": "endpoint",
+      "accepted": "POST /v4/gate-scans",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "Which build of the cabin tracker (carrick) is current?",
+      "ledger_id": "carrick.version",
+      "service": "carrick",
+      "type": "version",
+      "accepted": "4.12.1",
+      "unit": null,
+      "outdated": "4.9.6",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "Which code does the groomer planner (clovehitch) write to the log when its cut-off has passed?",
+      "ledger_id": "clovehitch.error_code",
+      "service": "clovehitch",
+      "type": "identifier",
+      "accepted": "cl:plan-unfinished",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "On which socket does the equipment rental counter (constrictor) answer?",
+      "ledger_id": "constrictor.port",
+      "service": "constrictor",
+      "type": "port",
+      "accepted": 6680,
+      "unit": null,
+      "outdated": 6620,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "Which of our other programs does the equipment rental counter (constrictor) reach out to? Give the whole list and nothing more.",
+      "ledger_id": "constrictor.dependencies",
+      "service": "constrictor",
+      "type": "service_list",
+      "accepted": [
+        "sheepshank"
+      ],
+      "unit": null,
+      "outdated": [
+        "bachmann",
+        "sheepshank"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "After how long does the wind watcher (sheetbend) abandon its work in staging?",
+      "ledger_id": "sheetbend.timeout.staging",
+      "service": "sheetbend",
+      "type": "duration",
+      "accepted": 9,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "What is the memory ceiling of one instance of the snow gun controller (prusik)?",
+      "ledger_id": "prusik.memory_limit",
+      "service": "prusik",
+      "type": "size",
+      "accepted": 1152,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "Which build of the guest messenger (sheepshank) is current?",
+      "ledger_id": "sheepshank.version",
+      "service": "sheepshank",
+      "type": "version",
+      "accepted": "2.15.0",
+      "unit": null,
+      "outdated": "2.13.6",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "On which socket does the wind watcher (sheetbend) answer?",
+      "ledger_id": "sheetbend.port",
+      "service": "sheetbend",
+      "type": "port",
+      "accepted": 6320,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "Which code does the takings reconciler (turkshead) write to the log when its cut-off has passed?",
+      "ledger_id": "turkshead.error_code",
+      "service": "turkshead",
+      "type": "identifier",
+      "accepted": "tu:books-open",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "Which method and path withdraw an item from the equipment rental counter (constrictor)?",
+      "ledger_id": "constrictor.endpoint.cancel",
+      "service": "constrictor",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/rentals/{rental_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "After how long does the lift supervisor (bowline) abandon its work in production?",
+      "ledger_id": "bowline.timeout.production",
+      "service": "bowline",
+      "type": "duration",
+      "accepted": 1200,
+      "unit": "ms",
+      "outdated": 800,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "Which group are the stewards of the slope safety log (klemheist)?",
+      "ledger_id": "klemheist.owner",
+      "service": "klemheist",
+      "type": "owner",
+      "accepted": "grp-cygnus",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "What is the largest message the equipment rental counter (constrictor) accepts?",
+      "ledger_id": "constrictor.payload_limit",
+      "service": "constrictor",
+      "type": "size",
+      "accepted": 16,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "How many instances of the pass office (bachmann) run in production?",
+      "ledger_id": "bachmann.replicas.production",
+      "service": "bachmann",
+      "type": "count",
+      "accepted": 5,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "For how long are lift logbooks kept?",
+      "ledger_id": "platform.logbook_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 430,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "How many times does the pass office (bachmann) send a call again when it has failed? Answer 0 if it never does.",
+      "ledger_id": "bachmann.retries",
+      "service": "bachmann",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "After how long does the snow gun controller (prusik) abandon its work in staging?",
+      "ledger_id": "prusik.timeout.staging",
+      "service": "prusik",
+      "type": "duration",
+      "accepted": 85,
+      "unit": "s",
+      "outdated": 110,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge admit to the gate checker (munter) for one key?",
+      "ledger_id": "munter.rate_limit",
+      "service": "munter",
+      "type": "rate",
+      "accepted": 7200,
+      "unit": "requests per minute",
+      "outdated": 5400,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "Which method and path read one item back from the gate checker (munter)?",
+      "ledger_id": "munter.endpoint.read",
+      "service": "munter",
+      "type": "endpoint",
+      "accepted": "GET /v4/admissions/{scan_id}",
+      "unit": null,
+      "outdated": "GET /v4/gate-scans/{scan_id}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "Which method and path add a new item to the slope safety log (klemheist)?",
+      "ledger_id": "klemheist.endpoint.create",
+      "service": "klemheist",
+      "type": "endpoint",
+      "accepted": "POST /v1/hazard-notes",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "What is the memory ceiling of one instance of the slope safety log (klemheist)?",
+      "ledger_id": "klemheist.memory_limit",
+      "service": "klemheist",
+      "type": "size",
+      "accepted": 2048,
+      "unit": "MiB",
+      "outdated": 1408,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge admit to the visitor app service (zeppelin) for one key?",
+      "ledger_id": "zeppelin.rate_limit",
+      "service": "zeppelin",
+      "type": "rate",
+      "accepted": 3600,
+      "unit": "requests per minute",
+      "outdated": 4800,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Within what time must a radio call from a lift station be answered?",
+      "ledger_id": "platform.radio_reply",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 40,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "Which method and path add a new item to the snow gun controller (prusik)?",
+      "ledger_id": "prusik.endpoint.create",
+      "service": "prusik",
+      "type": "endpoint",
+      "accepted": "POST /v3/snow-runs",
+      "unit": null,
+      "outdated": "POST /v3/gun-runs",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which method and path withdraw an item from the pass office (bachmann)?",
+      "ledger_id": "bachmann.endpoint.cancel",
+      "service": "bachmann",
+      "type": "endpoint",
+      "accepted": "DELETE /v2/pass-orders/{order_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "After how long does the takings reconciler (turkshead) abandon its work in production?",
+      "ledger_id": "turkshead.timeout.production",
+      "service": "turkshead",
+      "type": "duration",
+      "accepted": 2400,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "Which build of the wind watcher (sheetbend) is current?",
+      "ledger_id": "sheetbend.version",
+      "service": "sheetbend",
+      "type": "version",
+      "accepted": "1.14.7",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "Which group are the stewards of the snow gun controller (prusik)?",
+      "ledger_id": "prusik.owner",
+      "service": "prusik",
+      "type": "owner",
+      "accepted": "grp-auriga",
+      "unit": null,
+      "outdated": "grp-cygnus",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "Which of our other programs does the slope safety log (klemheist) reach out to? Give the whole list and nothing more.",
+      "ledger_id": "klemheist.dependencies",
+      "service": "klemheist",
+      "type": "service_list",
+      "accepted": [
+        "sheepshank",
+        "bowline"
+      ],
+      "unit": null,
+      "outdated": [
+        "sheepshank"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "Which program is not allowed to call the snow gun controller (prusik)?",
+      "ledger_id": "prusik.forbidden_caller",
+      "service": "prusik",
+      "type": "service",
+      "accepted": "munter",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "Which program is not allowed to call the pass office (bachmann)?",
+      "ledger_id": "bachmann.forbidden_caller",
+      "service": "bachmann",
+      "type": "service",
+      "accepted": "sheetbend",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "Which method and path read one item back from the cabin tracker (carrick)?",
+      "ledger_id": "carrick.endpoint.read",
+      "service": "carrick",
+      "type": "endpoint",
+      "accepted": "GET /v2/cabins/{cabin_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "What is the memory ceiling of one instance of the cabin tracker (carrick)?",
+      "ledger_id": "carrick.memory_limit",
+      "service": "carrick",
+      "type": "size",
+      "accepted": 960,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "What is the largest message the gate checker (munter) accepts?",
+      "ledger_id": "munter.payload_limit",
+      "service": "munter",
+      "type": "size",
+      "accepted": 11,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "Which of our other programs does the pass office (bachmann) reach out to? Give the whole list and nothing more.",
+      "ledger_id": "bachmann.dependencies",
+      "service": "bachmann",
+      "type": "service_list",
+      "accepted": [
+        "sheepshank",
+        "constrictor"
+      ],
+      "unit": null,
+      "outdated": [
+        "sheepshank"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the cut-off of the visitor app service (zeppelin)?",
+      "ledger_id": "zeppelin.config_key",
+      "service": "zeppelin",
+      "type": "identifier",
+      "accepted": "VISIT_PAGE_CUTOFF",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "Which code does the visitor app service (zeppelin) write to the log when its cut-off has passed?",
+      "ledger_id": "zeppelin.error_code",
+      "service": "zeppelin",
+      "type": "identifier",
+      "accepted": "ze:page-incomplete",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "Which of our other programs does the cabin tracker (carrick) reach out to? Give the whole list and nothing more.",
+      "ledger_id": "carrick.dependencies",
+      "service": "carrick",
+      "type": "service_list",
+      "accepted": [
+        "bowline"
+      ],
+      "unit": null,
+      "outdated": [
+        "bowline",
+        "munter"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "After how long does the groomer planner (clovehitch) abandon its work in staging?",
+      "ledger_id": "clovehitch.timeout.staging",
+      "service": "clovehitch",
+      "type": "duration",
+      "accepted": 780,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "After how long does the visitor app service (zeppelin) abandon its work in production?",
+      "ledger_id": "zeppelin.timeout.production",
+      "service": "zeppelin",
+      "type": "duration",
+      "accepted": 7,
+      "unit": "s",
+      "outdated": 9,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the cut-off of the takings reconciler (turkshead)?",
+      "ledger_id": "turkshead.config_key",
+      "service": "turkshead",
+      "type": "identifier",
+      "accepted": "takingsCloseCutoff",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "How many times does the lift supervisor (bowline) send a call again when it has failed? Answer 0 if it never does.",
+      "ledger_id": "bowline.retries",
+      "service": "bowline",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "T01",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] zeppelin ze:page-incomplete: page today was not filled within 44s\n\nWhat should be checked, and in what order? Include the cut-off that applies, the name of its setting, and how often a failed call is sent again.",
+      "rubric": {
+        "services": [
+          "zeppelin"
+        ],
+        "facts": [
+          {
+            "ledger_id": "zeppelin.timeout.production",
+            "type": "duration",
+            "value": 7,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "zeppelin.config_key",
+            "type": "identifier",
+            "value": "VISIT_PAGE_CUTOFF",
+            "unit": null
+          },
+          {
+            "ledger_id": "zeppelin.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "zeppelin.timeout.production",
+            "type": "duration",
+            "value": 9,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "A pass that admits its holder after dark for night skiing is wanted. What must change, and where? Name the program at the turnstiles, its memory ceiling, the throttle at the edge, its cut-off in production and the setting for it.",
+      "rubric": {
+        "services": [
+          "munter",
+          "bachmann"
+        ],
+        "facts": [
+          {
+            "ledger_id": "munter.memory_limit",
+            "type": "size",
+            "value": 832,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "munter.rate_limit",
+            "type": "rate",
+            "value": 7200,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "munter.timeout.production",
+            "type": "duration",
+            "value": 350,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "munter.config_key",
+            "type": "identifier",
+            "value": "gateScanCutoff",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "munter.memory_limit",
+            "type": "size",
+            "value": 448,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "munter.rate_limit",
+            "type": "rate",
+            "value": 5400,
+            "unit": "requests per minute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_add",
+      "question": "The patrol want the snow guns near a closed run switched off automatically. What must change, and where? Name the programs, the method and path that start a gun run, the group that are stewards of that program, and whether anything is barred from calling it.",
+      "rubric": {
+        "services": [
+          "prusik",
+          "klemheist"
+        ],
+        "facts": [
+          {
+            "ledger_id": "prusik.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v3/snow-runs",
+            "unit": null
+          },
+          {
+            "ledger_id": "prusik.owner",
+            "type": "owner",
+            "value": "grp-auriga",
+            "unit": null
+          },
+          {
+            "ledger_id": "prusik.forbidden_caller",
+            "type": "service",
+            "value": "munter",
+            "unit": null
+          },
+          {
+            "ledger_id": "klemheist.port",
+            "type": "port",
+            "value": 6420,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "prusik.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v3/gun-runs",
+            "unit": null
+          },
+          {
+            "ledger_id": "prusik.owner",
+            "type": "owner",
+            "value": "grp-cygnus",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] bachmann ba:sale-unsettled: pass order po-44120 was not paid and written within 49s\n\nWhat should be checked, and in what order? Include the cut-off that applies, how often a failed call is sent again, and the group to call.",
+      "rubric": {
+        "services": [
+          "bachmann",
+          "sheepshank"
+        ],
+        "facts": [
+          {
+            "ledger_id": "bachmann.timeout.production",
+            "type": "duration",
+            "value": 17,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "bachmann.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "bachmann.owner",
+            "type": "owner",
+            "value": "grp-perseus",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "bachmann.timeout.production",
+            "type": "duration",
+            "value": 12,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "bachmann.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] bowline bw:stop-unconfirmed: lift L7 did not confirm the order within 3900ms\n\nWhat should be checked, and in what order? Include the cut-off that applies, the name of its setting, and how often a failed call is sent again.",
+      "rubric": {
+        "services": [
+          "bowline"
+        ],
+        "facts": [
+          {
+            "ledger_id": "bowline.timeout.production",
+            "type": "duration",
+            "value": 1200,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "bowline.config_key",
+            "type": "identifier",
+            "value": "LIFT_STOP_CUTOFF",
+            "unit": null
+          },
+          {
+            "ledger_id": "bowline.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "bowline.timeout.production",
+            "type": "duration",
+            "value": 800,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "bowline.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] constrictor co:stock-gone: no boot of size 27.5 is left for rental r-9081\n\nWhat should be checked, and in what order? Include the method and path with which the rental can be looked up, the socket it is served on, and the group to call.",
+      "rubric": {
+        "services": [
+          "constrictor"
+        ],
+        "facts": [
+          {
+            "ledger_id": "constrictor.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/rentals/{rental_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "constrictor.port",
+            "type": "port",
+            "value": 6680,
+            "unit": null
+          },
+          {
+            "ledger_id": "constrictor.owner",
+            "type": "owner",
+            "value": "grp-draco",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "constrictor.port",
+            "type": "port",
+            "value": 6620,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] prusik pr:valve-not-open: gun G-214 did not open within 131s\n\nWhat should be checked, and in what order? Include the cut-off that applies, the name of its setting, and the group to call.",
+      "rubric": {
+        "services": [
+          "prusik"
+        ],
+        "facts": [
+          {
+            "ledger_id": "prusik.timeout.staging",
+            "type": "duration",
+            "value": 85,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "prusik.config_key",
+            "type": "identifier",
+            "value": "gunStartCutoff",
+            "unit": null
+          },
+          {
+            "ledger_id": "prusik.owner",
+            "type": "owner",
+            "value": "grp-auriga",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "prusik.timeout.staging",
+            "type": "duration",
+            "value": 110,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "prusik.owner",
+            "type": "owner",
+            "value": "grp-cygnus",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "The app should show how long the queue is at each lift, counted from the turnstiles. What must change, and where? Name the programs involved, the method and path that return one gate scan, the socket of the gate program, and everything the visitor app service reaches out to today.",
+      "rubric": {
+        "services": [
+          "zeppelin",
+          "munter"
+        ],
+        "facts": [
+          {
+            "ledger_id": "munter.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/admissions/{scan_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "munter.port",
+            "type": "port",
+            "value": 6510,
+            "unit": null
+          },
+          {
+            "ledger_id": "zeppelin.dependencies",
+            "type": "service_list",
+            "value": [
+              "bachmann",
+              "carrick",
+              "prusik"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "munter.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/gate-scans/{scan_id}",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_add",
+      "question": "Hire customers would like to add hire equipment to a pass order. What must change, and where? Name the programs, the method and path that make a pass order, everything the pass office reaches out to today, the socket of the hire counter and the group that looks after it.",
+      "rubric": {
+        "services": [
+          "bachmann",
+          "constrictor"
+        ],
+        "facts": [
+          {
+            "ledger_id": "bachmann.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/pass-orders",
+            "unit": null
+          },
+          {
+            "ledger_id": "bachmann.dependencies",
+            "type": "service_list",
+            "value": [
+              "sheepshank",
+              "constrictor"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "constrictor.port",
+            "type": "port",
+            "value": 6680,
+            "unit": null
+          },
+          {
+            "ledger_id": "constrictor.owner",
+            "type": "owner",
+            "value": "grp-draco",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "bachmann.dependencies",
+            "type": "service_list",
+            "value": [
+              "sheepshank"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "constrictor.port",
+            "type": "port",
+            "value": 6620,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "Storm warnings should also go to the loudspeakers at the stations. What must change, and where? Name the program that sends messages, its group, its socket, the method and path for a new message, and which program is barred from calling it.",
+      "rubric": {
+        "services": [
+          "sheepshank"
+        ],
+        "facts": [
+          {
+            "ledger_id": "sheepshank.owner",
+            "type": "owner",
+            "value": "grp-auriga",
+            "unit": null
+          },
+          {
+            "ledger_id": "sheepshank.port",
+            "type": "port",
+            "value": 6630,
+            "unit": null
+          },
+          {
+            "ledger_id": "sheepshank.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v1/outbound-messages",
+            "unit": null
+          },
+          {
+            "ledger_id": "sheepshank.forbidden_caller",
+            "type": "service",
+            "value": "bowline",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "sheepshank.owner",
+            "type": "owner",
+            "value": "grp-draco",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_add",
+      "question": "A new six-seat chairlift will be opened, with far more chairs to follow. What must change, and where? Name the program that tracks them, its group, its current build, its socket and the number of instances in production.",
+      "rubric": {
+        "services": [
+          "carrick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "carrick.owner",
+            "type": "owner",
+            "value": "grp-perseus",
+            "unit": null
+          },
+          {
+            "ledger_id": "carrick.version",
+            "type": "version",
+            "value": "4.12.1",
+            "unit": null
+          },
+          {
+            "ledger_id": "carrick.port",
+            "type": "port",
+            "value": 6330,
+            "unit": null
+          },
+          {
+            "ledger_id": "carrick.replicas.production",
+            "type": "count",
+            "value": 4,
+            "unit": "replicas"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "carrick.owner",
+            "type": "owner",
+            "value": "grp-lyra",
+            "unit": null
+          },
+          {
+            "ledger_id": "carrick.version",
+            "type": "version",
+            "value": "4.9.6",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] clovehitch cl:plan-unfinished: plan for 2027-01-04 was not finished within 905s\n\nWhat should be checked, and in what order? Include the cut-off that applies, the name of its setting, and every program it reaches out to.",
+      "rubric": {
+        "services": [
+          "clovehitch",
+          "prusik",
+          "klemheist"
+        ],
+        "facts": [
+          {
+            "ledger_id": "clovehitch.timeout.production",
+            "type": "duration",
+            "value": 420,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "clovehitch.config_key",
+            "type": "identifier",
+            "value": "routePlanCutoff",
+            "unit": null
+          },
+          {
+            "ledger_id": "clovehitch.dependencies",
+            "type": "service_list",
+            "value": [
+              "prusik",
+              "klemheist"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "clovehitch.config_key",
+            "type": "identifier",
+            "value": "groomPlanCutoff",
+            "unit": null
+          }
+        ]
+      }
+    }
+  ]
+}
