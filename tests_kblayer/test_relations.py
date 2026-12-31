@@ -203,6 +203,15 @@ class ByContentTest(RelationCase):
                                     "Pairs", self.CALLS), [])
 
 
+class UnwrittenCallsTest(RelationCase):
+    def test_no_call_is_news_only_where_calls_are_written(self):
+        """Many repositories keep the calls in code: then a service without a call says nothing."""
+        body = "| Service | Calls |\n|---|---|\n| osmund | pennant |"
+        few = {"quillfin": [], "ostrel": [], "marblewick": [], "osmund": [], "pennant": []}
+        self.assertEqual(self.shown(body, "Services", few), [])
+        self.assertEqual(self.shown(body, "Services", {**few, "quillfin": ["osmund"], "ostrel": ["osmund"]}), [(2, "pennant")])
+
+
 class ConfigTest(RelationCase):
     def test_keys_of_addresses(self):
         table = "| Service | Settings |\n|---|---|\n| quillfin | {} |"

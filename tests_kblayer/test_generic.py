@@ -155,7 +155,7 @@ class KindTest(GenericCase):
     def test_other_things_with_the_same_words(self):
         self.assertEqual(self.one(
             "livenessProbe: {timeout: 1s}\nresources: {requests: {memory: 64Mi}}\ndb_port: 5432\nmetrics: {port: 9090}\n"
-            "api_version: 1.2.3\nidle_timeout: 60s\nburst: 5\nport: '{{ port }}'\nversion: latest\n"), [])
+            "api_version: 1.2.3\nidle_timeout: 60s\nprogress_deadline: 60s\nburst: 5\nport: '{{ port }}'\nversion: latest\n"), [])
 
     def test_scaled_services_have_no_fixed_number(self):
         self.assertEqual(self.one("replicas: 3\nautoscaling: {min_replicas: 2, max_replicas: 9}\n"), [])

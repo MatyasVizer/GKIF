@@ -105,7 +105,7 @@ _ELSEWHERE = frozenset(
     "probe probes liveness readiness startup livenessprobe readinessprobe startupprobe health healthcheck healthchecks check checks keepalive "
     "keep smtp kafka queue tls ssl dns metrics admin debug management sidecar init heap jvm schema chart "
     "requires require requirements uses needs egress outbound remote client clients upstream upstreams downstream downstreams dependency dependencies burst min minimum test tests "
-    "cpu reservation reservations stop start grace interval backoff delay log logs node".split())
+    "cpu reservation reservations stop start grace interval backoff delay log logs node progress termination rollout".split())
 #: Words of headings that only group settings.
 _GROUPING = frozenset(
     "spec config configs configuration setting settings option options param params parameter parameters properties "

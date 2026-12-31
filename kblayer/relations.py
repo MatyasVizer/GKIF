@@ -91,12 +91,27 @@ def _own_sure(known, service: int, facts: list) -> set[int]:
 def _unknown_because(known, service: int, facts: list) -> str:
     """Why the sources may not show all calls of a service, or '' when they do."""
     if not facts:
-        return "the sources show no call of the service at all, so its calls may simply not be written there"
+        return "the sources show no call of the service at all, though they show those of others"
     if any(fact.origin == "declared" for fact in facts):
         return ""
     if not any(not fact.doubt and fact.witness in ("", "address") and fact.origin != "proposed" for fact in facts):
         return "the calls of the service are known only from files of unknown form"
     return ""
+
+
+def _calls_are_written(known, service: int) -> bool:
+    """Whether a call of the service would be known: it has files of its own, and a third of such services show calls.
+
+    Where that is not so, a service without a call is no news: its calls stand in code that no rule reads.
+    """
+    if service not in known.in_estate or not known.deployments.get(service):
+        return False
+    cached = known.__dict__.get("_calls_written")
+    if cached is None:
+        deployed = {service for service in known.in_estate if known.deployments.get(service)}
+        calling = {service for service in deployed if known.dependencies.get(service)}
+        cached = known.__dict__["_calls_written"] = bool(deployed) and len(calling) * 3 >= len(deployed)
+    return cached
 
 
 def _callers(known, callee: int, environments: Iterable[str]) -> tuple[dict, dict]:
@@ -191,6 +206,9 @@ def _judge_callers(known, statement) -> list | str | None:
             if service in sure or service in weak:
                 continue
             facts = _facts(known, service, statement.environments)
+            if not facts and not _calls_are_written(known, service):
+                undecided = "the map knows no calls of a listed caller"
+                continue
             why = _unknown_because(known, service, facts)
             if not why and known.own_files_name(service, callee, facts):
                 why = "a file of the caller names the service in another way"
@@ -219,12 +237,9 @@ def _judge_callees(known, statement) -> list | str | None:
     service = statement.service
     facts = _facts(known, service, statement.environments)
     listed = [one for one in statement.services if one != service]
+    if not facts and not (listed and _calls_are_written(known, service)):
+        return "the map knows no calls of the service" if listed else None
     unknown = _unknown_because(known, service, facts)
-    if not facts:
-        if not listed:
-            return None
-        if not known.deployments.get(service):
-            return "the map knows no calls of the service"
     called = {fact.node_id: fact for fact in reversed(facts) if fact.node_id}
     sure = _own_sure(known, service, facts)
     found = _Differences(known, statement)
