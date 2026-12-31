@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: sheepshank
+  description: "Sends text messages and electronic mail: storm warnings, receipts and the odd lost glove."
+  type: service
+  owner: grp-draco
+  repositories:
+    - name: stavelund/guestside

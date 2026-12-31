@@ -1,0 +1,7146 @@
+{
+  "state": "base",
+  "facts": [
+    {
+      "id": "bowline.timeout.production",
+      "service": "bowline",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 800,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 12,
+          "text": "800 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 7,
+          "text": "800 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 9,
+          "text": "800ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "bowline.timeout.staging",
+      "service": "bowline",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2500,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 12,
+          "text": "2500 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 7,
+          "text": "2500 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 9,
+          "text": "2500ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "bowline.retries",
+      "service": "bowline",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 12,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 20,
+          "text": "no retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 22,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/bowline.nix",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.port",
+      "service": "bowline",
+      "key": "port",
+      "type": "port",
+      "value": 6310,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 12,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 10,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 148,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/http/bowline.http",
+          "line": 2,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/bowline.nix",
+          "line": 7,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 10,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/sheetbend.nix",
+          "line": 8,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 9,
+          "text": "6310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/main.cpp",
+          "line": 11,
+          "text": "6310",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.replicas.production",
+      "service": "bowline",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 19,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 14,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.memory_limit",
+      "service": "bowline",
+      "key": "memory limit",
+      "type": "size",
+      "value": 704,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 12,
+          "text": "704 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 18,
+          "text": "704 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/bowline.nix",
+          "line": 13,
+          "text": "704M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "bowline.payload_limit",
+      "service": "bowline",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 6,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 12,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 29,
+          "text": "6291456",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 14,
+          "text": "6 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "bowline.rate_limit",
+      "service": "bowline",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 90,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 12,
+          "text": "90",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 24,
+          "text": "90",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 25,
+          "text": "90",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 15,
+          "text": "90",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "bowline.version",
+      "service": "bowline",
+      "key": "service version",
+      "type": "version",
+      "value": "12.7.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 10,
+          "text": "12.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/CMakeLists.txt",
+          "line": 2,
+          "text": "12.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 8,
+          "text": "12.7.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.endpoint.create",
+      "service": "bowline",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/stop-orders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/ropeway/http/bowline.http",
+          "line": 5,
+          "text": "/v1/stop-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 11,
+          "text": "POST /v1/stop-orders",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/main.cpp",
+          "line": 12,
+          "text": "/v1/stop-orders",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bowline.endpoint.read",
+      "service": "bowline",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/stop-orders/{order_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/ropeway/http/bowline.http",
+          "line": 12,
+          "text": "/v1/stop-orders/{order_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 12,
+          "text": "GET /v1/stop-orders/{order_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/main.cpp",
+          "line": 13,
+          "text": "/v1/stop-orders/{order_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bowline.endpoint.cancel",
+      "service": "bowline",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/stop-orders/{order_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/ropeway/http/bowline.http",
+          "line": 16,
+          "text": "/v1/stop-orders/{order_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 13,
+          "text": "DELETE /v1/stop-orders/{order_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/main.cpp",
+          "line": 14,
+          "text": "/v1/stop-orders/{order_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bowline.owner",
+      "service": "bowline",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-lyra",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 12,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 10,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 7,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/bowline/opslevel.yml",
+          "line": 6,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 4,
+          "text": "grp-lyra",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.error_code",
+      "service": "bowline",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "bw:stop-unconfirmed",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 12,
+          "text": "bw:stop-unconfirmed",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 5,
+          "text": "bw:stop-unconfirmed",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/faults.hpp",
+          "line": 6,
+          "text": "bw:stop-unconfirmed",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.config_key",
+      "service": "bowline",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "LIFT_STOP_CUTOFF",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 12,
+          "text": "LIFT_STOP_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/bowline-at-the-station.md",
+          "line": 8,
+          "text": "LIFT_STOP_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 9,
+          "text": "LIFT_STOP_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 9,
+          "text": "LIFT_STOP_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/main.cpp",
+          "line": 9,
+          "text": "LIFT_STOP_CUTOFF",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bowline.dependencies",
+      "service": "bowline",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "carrick"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 3,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 10,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 31,
+          "text": "carrick",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 7,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/bowline.nix",
+          "line": 9,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 10,
+          "text": "carrick",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "bowline.forbidden_caller",
+      "service": "bowline",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "zeppelin",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/004-stopping-lifts.md",
+          "line": 10,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 46,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/consul/denied-calls.json",
+          "line": 6,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/bowline/README.md",
+          "line": 17,
+          "text": "zeppelin",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.timeout.production",
+      "service": "sheetbend",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 4,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/001-two-cutoffs.md",
+          "line": 12,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/postmortems/fog-at-the-col.md",
+          "line": 9,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 13,
+          "text": "4 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 7,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 10,
+          "text": "4s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.timeout.staging",
+      "service": "sheetbend",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/001-two-cutoffs.md",
+          "line": 12,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 13,
+          "text": "9 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 7,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 10,
+          "text": "9s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.port",
+      "service": "sheetbend",
+      "key": "port",
+      "type": "port",
+      "value": 6320,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 16,
+          "text": "6320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 11,
+          "text": "6320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/sheetbend.nix",
+          "line": 7,
+          "text": "6320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/README.md",
+          "line": 9,
+          "text": "6320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/sheetbend_health.erl",
+          "line": 6,
+          "text": "6320",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.replicas.production",
+      "service": "sheetbend",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 13,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 19,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 15,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.memory_limit",
+      "service": "sheetbend",
+      "key": "memory limit",
+      "type": "size",
+      "value": 320,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 13,
+          "text": "320 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 18,
+          "text": "320 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/sheetbend.nix",
+          "line": 12,
+          "text": "320M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.version",
+      "service": "sheetbend",
+      "key": "service version",
+      "type": "version",
+      "value": "1.14.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 11,
+          "text": "1.14.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/README.md",
+          "line": 8,
+          "text": "1.14.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/sheetbend.app.src",
+          "line": 3,
+          "text": "1.14.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.owner",
+      "service": "sheetbend",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-lyra",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 16,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 11,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/README.md",
+          "line": 7,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/sheetbend/opslevel.yml",
+          "line": 6,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 5,
+          "text": "grp-lyra",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.error_code",
+      "service": "sheetbend",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "sb:mast-mute",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 16,
+          "text": "sb:mast-mute",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 5,
+          "text": "sb:mast-mute",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/sheetbend_faults.erl",
+          "line": 6,
+          "text": "sb:mast-mute",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.config_key",
+      "service": "sheetbend",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "WIND_SAMPLE_CUTOFF",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 13,
+          "text": "WIND_SAMPLE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/sheetbend-at-the-station.md",
+          "line": 8,
+          "text": "WIND_SAMPLE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 10,
+          "text": "WIND_SAMPLE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 10,
+          "text": "WIND_SAMPLE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/sheetbend_sampler.erl",
+          "line": 5,
+          "text": "WIND_SAMPLE_CUTOFF",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheetbend.dependencies",
+      "service": "sheetbend",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bowline"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 4,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 11,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 32,
+          "text": "bowline",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 13,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/sheetbend.nix",
+          "line": 8,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/src/sheetbend/README.md",
+          "line": 10,
+          "text": "bowline",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "carrick.timeout.production",
+      "service": "carrick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 14,
+          "text": "6 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 7,
+          "text": "6 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 11,
+          "text": "6s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "carrick.timeout.staging",
+      "service": "carrick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 16,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 14,
+          "text": "16 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 7,
+          "text": "16 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 11,
+          "text": "16s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "carrick.retries",
+      "service": "carrick",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 14,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 20,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 22,
+          "text": "tries again, up to three times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.port",
+      "service": "carrick",
+      "key": "port",
+      "type": "port",
+      "value": 6330,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 20,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 12,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 11,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 11,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/http/carrick.http",
+          "line": 2,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/bowline.nix",
+          "line": 9,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 7,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 9,
+          "text": "6330",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/main.cpp",
+          "line": 11,
+          "text": "6330",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.replicas.production",
+      "service": "carrick",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 14,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 16,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.memory_limit",
+      "service": "carrick",
+      "key": "memory limit",
+      "type": "size",
+      "value": 960,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 14,
+          "text": "960 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 18,
+          "text": "960 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 15,
+          "text": "960M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "carrick.payload_limit",
+      "service": "carrick",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 7,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 14,
+          "text": "7 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 9,
+          "text": "7340032",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 13,
+          "text": "7 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "carrick.version",
+      "service": "carrick",
+      "key": "service version",
+      "type": "version",
+      "value": "4.9.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 12,
+          "text": "4.9.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/CMakeLists.txt",
+          "line": 2,
+          "text": "4.9.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 8,
+          "text": "4.9.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.endpoint.create",
+      "service": "carrick",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/cabin-fixes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/ropeway/http/carrick.http",
+          "line": 5,
+          "text": "/v2/cabin-fixes",
+          "form": "path"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 11,
+          "text": "POST /v2/cabin-fixes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/main.cpp",
+          "line": 12,
+          "text": "/v2/cabin-fixes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "carrick.endpoint.read",
+      "service": "carrick",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/cabins/{cabin_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/ropeway/http/carrick.http",
+          "line": 12,
+          "text": "/v2/cabins/{cabin_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 12,
+          "text": "GET /v2/cabins/{cabin_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/main.cpp",
+          "line": 13,
+          "text": "/v2/cabins/{cabin_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "carrick.owner",
+      "service": "carrick",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-lyra",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 20,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 12,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 7,
+          "text": "Lyra",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/carrick/opslevel.yml",
+          "line": 6,
+          "text": "grp-lyra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 6,
+          "text": "grp-lyra",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.error_code",
+      "service": "carrick",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ca:fix-overdue",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/lyra.md",
+          "line": 20,
+          "text": "ca:fix-overdue",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 5,
+          "text": "ca:fix-overdue",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/faults.hpp",
+          "line": 6,
+          "text": "ca:fix-overdue",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.config_key",
+      "service": "carrick",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "CABIN_FIX_CUTOFF",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 14,
+          "text": "CABIN_FIX_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/docs/carrick-at-the-station.md",
+          "line": 8,
+          "text": "CABIN_FIX_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/production.nix",
+          "line": 11,
+          "text": "CABIN_FIX_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/environments/staging.nix",
+          "line": 11,
+          "text": "CABIN_FIX_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/main.cpp",
+          "line": 9,
+          "text": "CABIN_FIX_CUTOFF",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "carrick.dependencies",
+      "service": "carrick",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bowline",
+        "munter"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 5,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 6,
+          "text": "munter",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 12,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 13,
+          "text": "munter",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 33,
+          "text": "bowline and munter",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 19,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 20,
+          "text": "munter",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 10,
+          "text": "bowline",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 11,
+          "text": "munter",
+          "form": "member"
+        },
+        {
+          "file": "repos/ropeway/src/carrick/README.md",
+          "line": 10,
+          "text": "bowline and munter",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "prusik.timeout.production",
+      "service": "prusik",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 45,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/postmortems/empty-pond.md",
+          "line": 9,
+          "text": "45 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 15,
+          "text": "45 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 7,
+          "text": "45 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 6,
+          "text": "45s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "prusik.timeout.staging",
+      "service": "prusik",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 110,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 15,
+          "text": "110 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 7,
+          "text": "110 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 6,
+          "text": "110s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "prusik.retries",
+      "service": "prusik",
+      "key": "retry count",
+      "type": "count",
+      "value": 7,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 15,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 16,
+          "text": "tries again, up to seven times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 5,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 5,
+          "text": "7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.port",
+      "service": "prusik",
+      "key": "port",
+      "type": "port",
+      "value": 6410,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 12,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 13,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 12,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 12,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 159,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/Program.fs",
+          "line": 8,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 13,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/prusik.wadl",
+          "line": 4,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 9,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 2,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 9,
+          "text": "6410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 2,
+          "text": "6410",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.replicas.production",
+      "service": "prusik",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 15,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 3,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.memory_limit",
+      "service": "prusik",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1152,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 15,
+          "text": "1152 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 13,
+          "text": "1152 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 4,
+          "text": "1152Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 4,
+          "text": "1152Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "prusik.payload_limit",
+      "service": "prusik",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 9,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 15,
+          "text": "9 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 46,
+          "text": "9437184",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 18,
+          "text": "9 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "prusik.rate_limit",
+      "service": "prusik",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 360,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 15,
+          "text": "360",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 41,
+          "text": "360",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 42,
+          "text": "360",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 18,
+          "text": "360",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.version",
+      "service": "prusik",
+      "key": "service version",
+      "type": "version",
+      "value": "7.3.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 13,
+          "text": "7.3.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/Prusik.fsproj",
+          "line": 4,
+          "text": "7.3.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 13,
+          "text": "7.3.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.endpoint.create",
+      "service": "prusik",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/gun-runs",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/snowfield/prusik/Program.fs",
+          "line": 13,
+          "text": "/v3/gun-runs",
+          "form": "path"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 17,
+          "text": "POST /v3/gun-runs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/prusik.wadl",
+          "line": 5,
+          "text": "/v3/gun-runs",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "prusik.endpoint.read",
+      "service": "prusik",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/gun-runs/{run_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/snowfield/prusik/Program.fs",
+          "line": 14,
+          "text": "/v3/gun-runs/{run_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 17,
+          "text": "GET /v3/gun-runs/{run_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/prusik.wadl",
+          "line": 10,
+          "text": "/v3/gun-runs/{run_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "prusik.owner",
+      "service": "prusik",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-cygnus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 12,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 13,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 9,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 20,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/prusik/opslevel.yml",
+          "line": 6,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 7,
+          "text": "grp-cygnus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.error_code",
+      "service": "prusik",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "pr:valve-not-open",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 12,
+          "text": "pr:valve-not-open",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/Faults.fs",
+          "line": 5,
+          "text": "pr:valve-not-open",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 5,
+          "text": "pr:valve-not-open",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.config_key",
+      "service": "prusik",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "gunStartCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 15,
+          "text": "gunStartCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/Program.fs",
+          "line": 7,
+          "text": "gunStartCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/night-notes.md",
+          "line": 8,
+          "text": "gunStartCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 6,
+          "text": "gunStartCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 6,
+          "text": "gunStartCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "prusik.dependencies",
+      "service": "prusik",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sheepshank"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 7,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 14,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 34,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 26,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 22,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 9,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 9,
+          "text": "sheepshank",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "prusik.forbidden_caller",
+      "service": "prusik",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "munter",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 47,
+          "text": "munter",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/consul/denied-calls.json",
+          "line": 10,
+          "text": "munter",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/prusik/README.md",
+          "line": 22,
+          "text": "munter",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.timeout.production",
+      "service": "klemheist",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 23,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/001-two-cutoffs.md",
+          "line": 13,
+          "text": "23 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 16,
+          "text": "23 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/klemheist/night-notes.md",
+          "line": 7,
+          "text": "23 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 5,
+          "text": "23s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.timeout.staging",
+      "service": "klemheist",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 55,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/001-two-cutoffs.md",
+          "line": 13,
+          "text": "55 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 16,
+          "text": "55 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/klemheist/night-notes.md",
+          "line": 7,
+          "text": "55 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 5,
+          "text": "55s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.port",
+      "service": "klemheist",
+      "key": "port",
+      "type": "port",
+      "value": 6420,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 16,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 14,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/Program.fs",
+          "line": 8,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 13,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/klemheist.wadl",
+          "line": 4,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 10,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 2,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 10,
+          "text": "6420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 2,
+          "text": "6420",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.replicas.production",
+      "service": "klemheist",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 3,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.memory_limit",
+      "service": "klemheist",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1408,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 16,
+          "text": "1408 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 13,
+          "text": "1408 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 4,
+          "text": "1408Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 4,
+          "text": "1408Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.payload_limit",
+      "service": "klemheist",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 30,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 16,
+          "text": "30 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 18,
+          "text": "30 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 7,
+          "text": "31457280",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 7,
+          "text": "31457280",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.version",
+      "service": "klemheist",
+      "key": "service version",
+      "type": "version",
+      "value": "2.17.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 14,
+          "text": "2.17.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/Klemheist.fsproj",
+          "line": 4,
+          "text": "2.17.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 13,
+          "text": "2.17.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.endpoint.create",
+      "service": "klemheist",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/hazard-notes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/snowfield/klemheist/Program.fs",
+          "line": 13,
+          "text": "/v1/hazard-notes",
+          "form": "path"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 17,
+          "text": "POST /v1/hazard-notes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/klemheist.wadl",
+          "line": 5,
+          "text": "/v1/hazard-notes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.endpoint.read",
+      "service": "klemheist",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/hazard-notes/{note_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/snowfield/klemheist/Program.fs",
+          "line": 14,
+          "text": "/v1/hazard-notes/{note_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 17,
+          "text": "GET /v1/hazard-notes/{note_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/klemheist.wadl",
+          "line": 10,
+          "text": "/v1/hazard-notes/{note_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.owner",
+      "service": "klemheist",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-cygnus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 16,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 14,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 9,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/snowfield/klemheist/night-notes.md",
+          "line": 16,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/klemheist/opslevel.yml",
+          "line": 6,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 8,
+          "text": "grp-cygnus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.error_code",
+      "service": "klemheist",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "kl:note-not-stored",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 16,
+          "text": "kl:note-not-stored",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/Faults.fs",
+          "line": 5,
+          "text": "kl:note-not-stored",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/night-notes.md",
+          "line": 5,
+          "text": "kl:note-not-stored",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.config_key",
+      "service": "klemheist",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "hazardEntryCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 16,
+          "text": "hazardEntryCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/Program.fs",
+          "line": 7,
+          "text": "hazardEntryCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/night-notes.md",
+          "line": 8,
+          "text": "hazardEntryCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 5,
+          "text": "hazardEntryCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 5,
+          "text": "hazardEntryCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.dependencies",
+      "service": "klemheist",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sheepshank"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 8,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 15,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 35,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 32,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 22,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 9,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 9,
+          "text": "sheepshank",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "klemheist.forbidden_caller",
+      "service": "klemheist",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "zeppelin",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/004-stopping-lifts.md",
+          "line": 11,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 48,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/consul/denied-calls.json",
+          "line": 14,
+          "text": "zeppelin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/klemheist/README.md",
+          "line": 22,
+          "text": "zeppelin",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.timeout.production",
+      "service": "clovehitch",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 420,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 17,
+          "text": "420 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 7,
+          "text": "420 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 6,
+          "text": "420s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.timeout.staging",
+      "service": "clovehitch",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 780,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 17,
+          "text": "780 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 7,
+          "text": "780 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 6,
+          "text": "780s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.retries",
+      "service": "clovehitch",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 16,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.port",
+      "service": "clovehitch",
+      "key": "port",
+      "type": "port",
+      "value": 6430,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 20,
+          "text": "6430",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 15,
+          "text": "6430",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 13,
+          "text": "6430",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/bin/clovehitch.pl",
+          "line": 17,
+          "text": "6430",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 2,
+          "text": "6430",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 2,
+          "text": "6430",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.replicas.production",
+      "service": "clovehitch",
+      "key": "replicas",
+      "type": "count",
+      "value": 1,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 17,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 13,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 3,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.memory_limit",
+      "service": "clovehitch",
+      "key": "memory limit",
+      "type": "size",
+      "value": 3584,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 17,
+          "text": "3584 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 13,
+          "text": "3584 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 4,
+          "text": "3584Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 4,
+          "text": "3584Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.version",
+      "service": "clovehitch",
+      "key": "service version",
+      "type": "version",
+      "value": "0.8.9",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 15,
+          "text": "0.8.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 13,
+          "text": "0.8.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/lib/Clovehitch/Version.pm",
+          "line": 2,
+          "text": "0.8.9",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.owner",
+      "service": "clovehitch",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-cygnus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 20,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 15,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 9,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 20,
+          "text": "Cygnus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/clovehitch/opslevel.yml",
+          "line": 6,
+          "text": "grp-cygnus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 9,
+          "text": "grp-cygnus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.error_code",
+      "service": "clovehitch",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "cl:plan-unfinished",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/cygnus.md",
+          "line": 20,
+          "text": "cl:plan-unfinished",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/lib/Clovehitch/Faults.pm",
+          "line": 7,
+          "text": "cl:plan-unfinished",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 5,
+          "text": "cl:plan-unfinished",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.config_key",
+      "service": "clovehitch",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "groomPlanCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 17,
+          "text": "groomPlanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/bin/clovehitch.pl",
+          "line": 11,
+          "text": "groomPlanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/night-notes.md",
+          "line": 8,
+          "text": "groomPlanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 6,
+          "text": "groomPlanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 6,
+          "text": "groomPlanCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "clovehitch.dependencies",
+      "service": "clovehitch",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "prusik",
+        "klemheist"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 9,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 10,
+          "text": "klemheist",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 16,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 17,
+          "text": "klemheist",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 36,
+          "text": "prusik and klemheist",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 38,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 39,
+          "text": "klemheist",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/clovehitch/README.md",
+          "line": 17,
+          "text": "prusik and klemheist",
+          "form": "list"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 9,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/clovehitch.sls",
+          "line": 10,
+          "text": "klemheist",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 9,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/clovehitch.sls",
+          "line": 10,
+          "text": "klemheist",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "munter.timeout.production",
+      "service": "munter",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 350,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/007-gates-in-doubt.md",
+          "line": 10,
+          "text": "350 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/postmortems/queue-at-the-gates.md",
+          "line": 11,
+          "text": "350 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 18,
+          "text": "350 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 4,
+          "text": "350",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 7,
+          "text": "350 ms",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "munter.timeout.staging",
+      "service": "munter",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 900,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 18,
+          "text": "900 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/staging.ts",
+          "line": 4,
+          "text": "900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 7,
+          "text": "900 ms",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "munter.retries",
+      "service": "munter",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 14,
+          "text": "2",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 17,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "munter.port",
+      "service": "munter",
+      "key": "port",
+      "type": "port",
+      "value": 6510,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 12,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 16,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 15,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 9,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/src/main/groovy/Application.groovy",
+          "line": 9,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 170,
+          "text": "6510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/ropeway/nix/modules/carrick.nix",
+          "line": 11,
+          "text": "6510",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.replicas.production",
+      "service": "munter",
+      "key": "replicas",
+      "type": "count",
+      "value": 8,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/postmortems/queue-at-the-gates.md",
+          "line": 11,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 18,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 5,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 8,
+          "text": "8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.memory_limit",
+      "service": "munter",
+      "key": "memory limit",
+      "type": "size",
+      "value": 448,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 18,
+          "text": "448 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 10,
+          "text": "448",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 10,
+          "text": "448 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "munter.payload_limit",
+      "service": "munter",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 11,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 18,
+          "text": "11 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 12,
+          "text": "11MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 63,
+          "text": "11534336",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "munter.rate_limit",
+      "service": "munter",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 5400,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 18,
+          "text": "5,400",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 13,
+          "text": "5,400",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 58,
+          "text": "5400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 59,
+          "text": "5400",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.version",
+      "service": "munter",
+      "key": "service version",
+      "type": "version",
+      "value": "5.12.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 16,
+          "text": "5.12.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/model/munter.smithy",
+          "line": 7,
+          "text": "5.12.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 8,
+          "text": "5.12.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/build.gradle",
+          "line": 7,
+          "text": "5.12.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.endpoint.create",
+      "service": "munter",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/gate-scans",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/gatehouse/model/munter.smithy",
+          "line": 11,
+          "text": "/v4/gate-scans",
+          "form": "path"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 10,
+          "text": "POST /v4/gate-scans",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/src/main/groovy/Application.groovy",
+          "line": 10,
+          "text": "/v4/gate-scans",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "munter.endpoint.read",
+      "service": "munter",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/gate-scans/{scan_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/gatehouse/model/munter.smithy",
+          "line": 16,
+          "text": "/v4/gate-scans/{scan_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 11,
+          "text": "GET /v4/gate-scans/{scan_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/src/main/groovy/Application.groovy",
+          "line": 11,
+          "text": "/v4/gate-scans/{scan_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "munter.owner",
+      "service": "munter",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-perseus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 12,
+          "text": "Perseus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/how-we-work/new-people.md",
+          "line": 12,
+          "text": "Perseus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 16,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 7,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/components/munter/opslevel.yml",
+          "line": 6,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 10,
+          "text": "grp-perseus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.error_code",
+      "service": "munter",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "mu:turnstile-undecided",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 12,
+          "text": "mu:turnstile-undecided",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/postmortems/queue-at-the-gates.md",
+          "line": 8,
+          "text": "mu:turnstile-undecided",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 14,
+          "text": "mu:turnstile-undecided",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/src/main/groovy/Faults.groovy",
+          "line": 5,
+          "text": "mu:turnstile-undecided",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.config_key",
+      "service": "munter",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "gateScanCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 18,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 4,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/staging.ts",
+          "line": 4,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 7,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 17,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/RUNBOOK.md",
+          "line": 10,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/src/main/groovy/Application.groovy",
+          "line": 5,
+          "text": "gateScanCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "munter.dependencies",
+      "service": "munter",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bachmann"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 11,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 18,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 37,
+          "text": "bachmann",
+          "form": "list"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 19,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/gatehouse/services/munter/README.md",
+          "line": 15,
+          "text": "bachmann",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 45,
+          "text": "bachmann",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.timeout.production",
+      "service": "bachmann",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 12,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 19,
+          "text": "12 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 8,
+          "text": "12",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 7,
+          "text": "12 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.timeout.staging",
+      "service": "bachmann",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 29,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 19,
+          "text": "29 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/staging.ts",
+          "line": 8,
+          "text": "29",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 7,
+          "text": "29 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.retries",
+      "service": "bachmann",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 18,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 15,
+          "text": "4",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 17,
+          "text": "tries again, up to four times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.port",
+      "service": "bachmann",
+      "key": "port",
+      "type": "port",
+      "value": 6520,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 16,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 17,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 15,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/munter-stack.ts",
+          "line": 19,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 19,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 9,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Application.groovy",
+          "line": 9,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 10,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 19,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 10,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 19,
+          "text": "6520",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 181,
+          "text": "6520",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.replicas.production",
+      "service": "bachmann",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 19,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 9,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.memory_limit",
+      "service": "bachmann",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1664,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 19,
+          "text": "1664 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 10,
+          "text": "1664",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 10,
+          "text": "1664 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.payload_limit",
+      "service": "bachmann",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 12,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 19,
+          "text": "12 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 13,
+          "text": "12MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 80,
+          "text": "12582912",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.rate_limit",
+      "service": "bachmann",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 840,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 19,
+          "text": "840",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 14,
+          "text": "840",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 75,
+          "text": "840",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 76,
+          "text": "840",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.version",
+      "service": "bachmann",
+      "key": "service version",
+      "type": "version",
+      "value": "9.4.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 17,
+          "text": "9.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/model/bachmann.smithy",
+          "line": 7,
+          "text": "9.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 8,
+          "text": "9.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/build.gradle",
+          "line": 7,
+          "text": "9.4.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.endpoint.create",
+      "service": "bachmann",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/pass-orders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/gatehouse/model/bachmann.smithy",
+          "line": 11,
+          "text": "/v2/pass-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 10,
+          "text": "POST /v2/pass-orders",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Application.groovy",
+          "line": 10,
+          "text": "/v2/pass-orders",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.endpoint.read",
+      "service": "bachmann",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/pass-orders/{order_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/gatehouse/model/bachmann.smithy",
+          "line": 16,
+          "text": "/v2/pass-orders/{order_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 11,
+          "text": "GET /v2/pass-orders/{order_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Application.groovy",
+          "line": 11,
+          "text": "/v2/pass-orders/{order_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.endpoint.cancel",
+      "service": "bachmann",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v2/pass-orders/{order_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/gatehouse/model/bachmann.smithy",
+          "line": 25,
+          "text": "/v2/pass-orders/{order_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 12,
+          "text": "DELETE /v2/pass-orders/{order_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Application.groovy",
+          "line": 12,
+          "text": "/v2/pass-orders/{order_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.owner",
+      "service": "bachmann",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-perseus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 16,
+          "text": "Perseus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 17,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 7,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/components/bachmann/opslevel.yml",
+          "line": 6,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 11,
+          "text": "grp-perseus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.error_code",
+      "service": "bachmann",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ba:sale-unsettled",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 16,
+          "text": "ba:sale-unsettled",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 14,
+          "text": "ba:sale-unsettled",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Faults.groovy",
+          "line": 5,
+          "text": "ba:sale-unsettled",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.config_key",
+      "service": "bachmann",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "passSaleCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 19,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 8,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/staging.ts",
+          "line": 8,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 7,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 17,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/RUNBOOK.md",
+          "line": 10,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/src/main/groovy/Application.groovy",
+          "line": 5,
+          "text": "passSaleCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.dependencies",
+      "service": "bachmann",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sheepshank"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 12,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 19,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 38,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 19,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 16,
+          "text": "sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 51,
+          "text": "sheepshank",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "bachmann.forbidden_caller",
+      "service": "bachmann",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "sheetbend",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 49,
+          "text": "sheetbend",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/bachmann/README.md",
+          "line": 18,
+          "text": "sheetbend",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/consul/denied-calls.json",
+          "line": 18,
+          "text": "sheetbend",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.timeout.production",
+      "service": "turkshead",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2400,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 20,
+          "text": "2400 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 12,
+          "text": "2400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 7,
+          "text": "2400 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.retries",
+      "service": "turkshead",
+      "key": "retry count",
+      "type": "count",
+      "value": 6,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 20,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 18,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/README.md",
+          "line": 10,
+          "text": "6",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 17,
+          "text": "tries again, up to six times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.port",
+      "service": "turkshead",
+      "key": "port",
+      "type": "port",
+      "value": 6530,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 20,
+          "text": "6530",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 18,
+          "text": "6530",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 15,
+          "text": "6530",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/README.md",
+          "line": 9,
+          "text": "6530",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/src/main/groovy/Application.groovy",
+          "line": 9,
+          "text": "6530",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.replicas.production",
+      "service": "turkshead",
+      "key": "replicas",
+      "type": "count",
+      "value": 1,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 20,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 13,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 8,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.memory_limit",
+      "service": "turkshead",
+      "key": "memory limit",
+      "type": "size",
+      "value": 6144,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 20,
+          "text": "6144 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 10,
+          "text": "6144",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 10,
+          "text": "6144 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.version",
+      "service": "turkshead",
+      "key": "service version",
+      "type": "version",
+      "value": "1.6.13",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 18,
+          "text": "1.6.13",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/README.md",
+          "line": 8,
+          "text": "1.6.13",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/build.gradle",
+          "line": 7,
+          "text": "1.6.13",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.owner",
+      "service": "turkshead",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-perseus",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 20,
+          "text": "Perseus",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 18,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/README.md",
+          "line": 7,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/components/turkshead/opslevel.yml",
+          "line": 6,
+          "text": "grp-perseus",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 12,
+          "text": "grp-perseus",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.error_code",
+      "service": "turkshead",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "tu:books-open",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/perseus.md",
+          "line": 20,
+          "text": "tu:books-open",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 14,
+          "text": "tu:books-open",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/src/main/groovy/Faults.groovy",
+          "line": 5,
+          "text": "tu:books-open",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.config_key",
+      "service": "turkshead",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "takingsCloseCutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 20,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/config/production.ts",
+          "line": 12,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 7,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 17,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/RUNBOOK.md",
+          "line": 10,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/src/main/groovy/Application.groovy",
+          "line": 5,
+          "text": "takingsCloseCutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "turkshead.dependencies",
+      "service": "turkshead",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bachmann",
+        "constrictor"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 13,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 14,
+          "text": "constrictor",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 20,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 21,
+          "text": "constrictor",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 39,
+          "text": "bachmann and constrictor",
+          "form": "list"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 19,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 20,
+          "text": "constrictor",
+          "form": "member"
+        },
+        {
+          "file": "repos/gatehouse/services/turkshead/README.md",
+          "line": 11,
+          "text": "bachmann and constrictor",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 57,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 58,
+          "text": "constrictor",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.timeout.production",
+      "service": "zeppelin",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 21,
+          "text": "9 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 7,
+          "text": "9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 6,
+          "text": "9 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.timeout.staging",
+      "service": "zeppelin",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 27,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 21,
+          "text": "27 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 7,
+          "text": "27",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 6,
+          "text": "27 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.retries",
+      "service": "zeppelin",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 21,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 9,
+          "text": "tries again, up to five times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.port",
+      "service": "zeppelin",
+      "key": "port",
+      "type": "port",
+      "value": 6610,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 12,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 19,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/zeppelin/look-up-visit-plan.bru",
+          "line": 8,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/zeppelin/new-visit-plan.bru",
+          "line": 8,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/zeppelin/withdraw-visit-plan.bru",
+          "line": 8,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 4,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 4,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/server.dart",
+          "line": 15,
+          "text": "6610",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 192,
+          "text": "6610",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.replicas.production",
+      "service": "zeppelin",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 21,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 5,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 13,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.memory_limit",
+      "service": "zeppelin",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1216,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 21,
+          "text": "1216 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 6,
+          "text": "1216",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 6,
+          "text": "1216",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 13,
+          "text": "1216 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.payload_limit",
+      "service": "zeppelin",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 14,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 21,
+          "text": "14 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "14 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 97,
+          "text": "14680064",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.rate_limit",
+      "service": "zeppelin",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 4800,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 21,
+          "text": "4,800",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "4800 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 92,
+          "text": "4800",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 93,
+          "text": "4800",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.version",
+      "service": "zeppelin",
+      "key": "service version",
+      "type": "version",
+      "value": "11.2.8",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 19,
+          "text": "11.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 5,
+          "text": "11.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/pubspec.yaml",
+          "line": 3,
+          "text": "11.2.8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.endpoint.create",
+      "service": "zeppelin",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/visit-plans",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/zeppelin/new-visit-plan.bru",
+          "line": 8,
+          "text": "/v5/visit-plans",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "POST /v5/visit-plans",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/server.dart",
+          "line": 12,
+          "text": "/v5/visit-plans",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.endpoint.read",
+      "service": "zeppelin",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/visit-plans/{plan_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/zeppelin/look-up-visit-plan.bru",
+          "line": 8,
+          "text": "/v5/visit-plans/:plan_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "GET /v5/visit-plans/{plan_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/server.dart",
+          "line": 13,
+          "text": "/v5/visit-plans/{plan_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.endpoint.cancel",
+      "service": "zeppelin",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v5/visit-plans/{plan_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/zeppelin/withdraw-visit-plan.bru",
+          "line": 8,
+          "text": "/v5/visit-plans/:plan_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 7,
+          "text": "DELETE /v5/visit-plans/{plan_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/server.dart",
+          "line": 14,
+          "text": "/v5/visit-plans/{plan_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.owner",
+      "service": "zeppelin",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-draco",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 12,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/how-we-work/new-people.md",
+          "line": 12,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 19,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 5,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 13,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/zeppelin/opslevel.yml",
+          "line": 6,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 13,
+          "text": "grp-draco",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.error_code",
+      "service": "zeppelin",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ze:page-incomplete",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 12,
+          "text": "ze:page-incomplete",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/faults.dart",
+          "line": 3,
+          "text": "ze:page-incomplete",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 5,
+          "text": "ze:page-incomplete",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.config_key",
+      "service": "zeppelin",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "VISIT_PAGE_CUTOFF",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 21,
+          "text": "VISIT_PAGE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 7,
+          "text": "VISIT_PAGE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 7,
+          "text": "VISIT_PAGE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/lib/server.dart",
+          "line": 7,
+          "text": "VISIT_PAGE_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/zeppelin/on-call.md",
+          "line": 6,
+          "text": "VISIT_PAGE_CUTOFF",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zeppelin.dependencies",
+      "service": "zeppelin",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bachmann",
+        "carrick",
+        "prusik"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 15,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 16,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 17,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 22,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 23,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 24,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 40,
+          "text": "bachmann, carrick and prusik",
+          "form": "list"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 10,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 11,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 12,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 10,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 11,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 12,
+          "text": "prusik",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/zeppelin/README.md",
+          "line": 9,
+          "text": "bachmann, carrick and prusik",
+          "form": "list"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 64,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 65,
+          "text": "carrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 66,
+          "text": "prusik",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.timeout.production",
+      "service": "constrictor",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 18,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 22,
+          "text": "18 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 6,
+          "text": "18 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 17,
+          "text": "18",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.timeout.staging",
+      "service": "constrictor",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 41,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 22,
+          "text": "41 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 6,
+          "text": "41 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 17,
+          "text": "41",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.port",
+      "service": "constrictor",
+      "key": "port",
+      "type": "port",
+      "value": 6620,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 16,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 20,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/turkshead-stack.ts",
+          "line": 20,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/constrictor/look-up-rental.bru",
+          "line": 8,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/constrictor/new-rental.bru",
+          "line": 8,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/constrictor/withdraw-rental.bru",
+          "line": 8,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/core.clj",
+          "line": 14,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 14,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 14,
+          "text": "6620",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 203,
+          "text": "6620",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.replicas.production",
+      "service": "constrictor",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 22,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 13,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 15,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.memory_limit",
+      "service": "constrictor",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2304,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 22,
+          "text": "2304 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 13,
+          "text": "2304 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 16,
+          "text": "2304",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 16,
+          "text": "2304",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.payload_limit",
+      "service": "constrictor",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 16,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 22,
+          "text": "16 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "16 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 114,
+          "text": "16777216",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.rate_limit",
+      "service": "constrictor",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 270,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 22,
+          "text": "270",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "270 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 109,
+          "text": "270",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 110,
+          "text": "270",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.version",
+      "service": "constrictor",
+      "key": "service version",
+      "type": "version",
+      "value": "3.21.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 20,
+          "text": "3.21.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 5,
+          "text": "3.21.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/project.clj",
+          "line": 1,
+          "text": "3.21.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.endpoint.create",
+      "service": "constrictor",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/rentals",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/constrictor/new-rental.bru",
+          "line": 8,
+          "text": "/v1/rentals",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "POST /v1/rentals",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/core.clj",
+          "line": 9,
+          "text": "/v1/rentals",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.endpoint.read",
+      "service": "constrictor",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/rentals/{rental_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/constrictor/look-up-rental.bru",
+          "line": 8,
+          "text": "/v1/rentals/:rental_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "GET /v1/rentals/{rental_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/core.clj",
+          "line": 10,
+          "text": "/v1/rentals/:rental_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.endpoint.cancel",
+      "service": "constrictor",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/rentals/{rental_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/constrictor/withdraw-rental.bru",
+          "line": 8,
+          "text": "/v1/rentals/:rental_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 7,
+          "text": "DELETE /v1/rentals/{rental_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/core.clj",
+          "line": 11,
+          "text": "/v1/rentals/:rental_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.owner",
+      "service": "constrictor",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-draco",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 16,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 20,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 5,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 13,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/constrictor/opslevel.yml",
+          "line": 6,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 14,
+          "text": "grp-draco",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.error_code",
+      "service": "constrictor",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "co:fitting-not-saved",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 16,
+          "text": "co:fitting-not-saved",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 5,
+          "text": "co:fitting-not-saved",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/faults.clj",
+          "line": 4,
+          "text": "co:fitting-not-saved",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.config_key",
+      "service": "constrictor",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "rental-booking-cutoff",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 22,
+          "text": "rental-booking-cutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/on-call.md",
+          "line": 6,
+          "text": "rental-booking-cutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/constrictor/src/constrictor/core.clj",
+          "line": 6,
+          "text": "rental-booking-cutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 17,
+          "text": "rental-booking-cutoff",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 17,
+          "text": "rental-booking-cutoff",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "constrictor.dependencies",
+      "service": "constrictor",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bachmann",
+        "sheepshank"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 18,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/calls.d2",
+          "line": 19,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 25,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 26,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 41,
+          "text": "bachmann and sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/guestside/constrictor/README.md",
+          "line": 9,
+          "text": "bachmann and sheepshank",
+          "form": "list"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 19,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 20,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 19,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 20,
+          "text": "sheepshank",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 72,
+          "text": "bachmann",
+          "form": "member"
+        },
+        {
+          "file": "repos/hillhosts/consul/allowed-calls.json",
+          "line": 73,
+          "text": "sheepshank",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.timeout.production",
+      "service": "sheepshank",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 32,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 23,
+          "text": "32 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 25,
+          "text": "32",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 6,
+          "text": "32 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.timeout.staging",
+      "service": "sheepshank",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 65,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 23,
+          "text": "65 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 25,
+          "text": "65",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 6,
+          "text": "65 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.port",
+      "service": "sheepshank",
+      "key": "port",
+      "type": "port",
+      "value": 6630,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 20,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 21,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/gatehouse/infra/lib/bachmann-stack.ts",
+          "line": 19,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/sheepshank/look-up-message.bru",
+          "line": 8,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/bruno/sheepshank/new-message.bru",
+          "line": 8,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 20,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 22,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 20,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 22,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 7,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/routes.swift",
+          "line": 5,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 214,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/klemheist.sls",
+          "line": 9,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/production/prusik.sls",
+          "line": 9,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/klemheist.sls",
+          "line": 9,
+          "text": "6630",
+          "form": "plain"
+        },
+        {
+          "file": "repos/snowfield/salt/pillar/staging/prusik.sls",
+          "line": 9,
+          "text": "6630",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.replicas.production",
+      "service": "sheepshank",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 23,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 23,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.memory_limit",
+      "service": "sheepshank",
+      "key": "memory limit",
+      "type": "size",
+      "value": 576,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 23,
+          "text": "576 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 24,
+          "text": "576",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 24,
+          "text": "576",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 13,
+          "text": "576 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.payload_limit",
+      "service": "sheepshank",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 24,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 23,
+          "text": "24 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 7,
+          "text": "24 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 131,
+          "text": "25165824",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.rate_limit",
+      "service": "sheepshank",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1950,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/ceilings.md",
+          "line": 23,
+          "text": "1,950",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 7,
+          "text": "1950 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 126,
+          "text": "1950",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/envoy/edge.yaml",
+          "line": 127,
+          "text": "1950",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.version",
+      "service": "sheepshank",
+      "key": "service version",
+      "type": "version",
+      "value": "2.13.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 21,
+          "text": "2.13.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 5,
+          "text": "2.13.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/Version.swift",
+          "line": 2,
+          "text": "2.13.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.endpoint.create",
+      "service": "sheepshank",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/outbound-messages",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/sheepshank/new-message.bru",
+          "line": 8,
+          "text": "/v1/outbound-messages",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 7,
+          "text": "POST /v1/outbound-messages",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/routes.swift",
+          "line": 8,
+          "text": "/v1/outbound-messages",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.endpoint.read",
+      "service": "sheepshank",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/outbound-messages/{message_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/guestside/bruno/sheepshank/look-up-message.bru",
+          "line": 8,
+          "text": "/v1/outbound-messages/:message_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 7,
+          "text": "GET /v1/outbound-messages/{message_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/routes.swift",
+          "line": 9,
+          "text": "/v1/outbound-messages/:message_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.owner",
+      "service": "sheepshank",
+      "key": "owning team",
+      "type": "owner",
+      "value": "grp-draco",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 20,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fieldguide/reference/who-answers-where.md",
+          "line": 21,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 5,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 13,
+          "text": "Draco",
+          "form": "crew"
+        },
+        {
+          "file": "repos/whoswho/components/sheepshank/opslevel.yml",
+          "line": 6,
+          "text": "grp-draco",
+          "form": "plain"
+        },
+        {
+          "file": "repos/whoswho/seed/duty_owners.sql",
+          "line": 15,
+          "text": "grp-draco",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.error_code",
+      "service": "sheepshank",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "sh:carrier-slow",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/duty/draco.md",
+          "line": 20,
+          "text": "sh:carrier-slow",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/Faults.swift",
+          "line": 4,
+          "text": "sh:carrier-slow",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 5,
+          "text": "sh:carrier-slow",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.config_key",
+      "service": "sheepshank",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "MESSAGE_SEND_CUTOFF",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/reference/cutoffs.md",
+          "line": 23,
+          "text": "MESSAGE_SEND_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.production.yaml",
+          "line": 25,
+          "text": "MESSAGE_SEND_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/pulumi/Pulumi.staging.yaml",
+          "line": 25,
+          "text": "MESSAGE_SEND_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/Sources/sheepshank/routes.swift",
+          "line": 6,
+          "text": "MESSAGE_SEND_CUTOFF",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/on-call.md",
+          "line": 6,
+          "text": "MESSAGE_SEND_CUTOFF",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sheepshank.forbidden_caller",
+      "service": "sheepshank",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "bowline",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/design-notes/007-gates-in-doubt.md",
+          "line": 12,
+          "text": "bowline",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fieldguide/map/who-calls-whom.md",
+          "line": 50,
+          "text": "bowline",
+          "form": "plain"
+        },
+        {
+          "file": "repos/guestside/sheepshank/README.md",
+          "line": 9,
+          "text": "bowline",
+          "form": "plain"
+        },
+        {
+          "file": "repos/hillhosts/consul/denied-calls.json",
+          "line": 22,
+          "text": "bowline",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "platform.logbook_retention",
+      "service": "platform",
+      "key": "lift logbook retention",
+      "type": "duration",
+      "value": 430,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/how-we-work/releasing.md",
+          "line": 10,
+          "text": "430 d",
+          "form": "short"
+        },
+        {
+          "file": "repos/fieldguide/rules/season.md",
+          "line": 22,
+          "text": "430 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.evacuation_start",
+      "service": "platform",
+      "key": "time to begin an evacuation of a stopped lift",
+      "type": "duration",
+      "value": 25,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/rules/season.md",
+          "line": 10,
+          "text": "25 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.wind_hold",
+      "service": "platform",
+      "key": "calm period before a lift restarts after a wind stop",
+      "type": "duration",
+      "value": 17,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/postmortems/fog-at-the-col.md",
+          "line": 11,
+          "text": "17 minutes",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/rules/season.md",
+          "line": 14,
+          "text": "17 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.radio_reply",
+      "service": "platform",
+      "key": "time to answer a radio call from a lift station",
+      "type": "duration",
+      "value": 40,
+      "unit": "s",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fieldguide/how-we-work/new-people.md",
+          "line": 10,
+          "text": "40 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/fieldguide/rules/season.md",
+          "line": 18,
+          "text": "40 seconds",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

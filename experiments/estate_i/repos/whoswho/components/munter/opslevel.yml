@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: munter
+  description: "Decides at each turnstile whether the card in somebody's pocket lets them through."
+  type: service
+  owner: grp-perseus
+  repositories:
+    - name: stavelund/gatehouse

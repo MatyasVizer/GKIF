@@ -1,0 +1,13 @@
+# Requests for carrick, for the REST client of your editor. Production.
+@host = http://carrick.stavelund.internal:6330
+
+### add a cabin fix
+POST {{host}}/v2/cabin-fixes
+Accept: application/json
+Content-Type: application/json
+
+{}
+
+### look up a cabin fix
+GET {{host}}/v2/cabins/{cabin_id}
+Accept: application/json

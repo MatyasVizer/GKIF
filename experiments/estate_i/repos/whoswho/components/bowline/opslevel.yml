@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: bowline
+  description: "Watches the drive of every lift and passes stop and start orders from the control room to the stations."
+  type: service
+  owner: grp-lyra
+  repositories:
+    - name: stavelund/ropeway

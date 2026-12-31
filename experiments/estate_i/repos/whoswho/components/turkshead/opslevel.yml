@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: turkshead
+  description: "Compares at night what the windows, the web shop and the hire counter say they took with what the bank says."
+  type: service
+  owner: grp-perseus
+  repositories:
+    - name: stavelund/gatehouse

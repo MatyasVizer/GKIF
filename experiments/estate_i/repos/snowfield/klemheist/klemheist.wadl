@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://wadl.dev.java.net/2009/02">
+  <doc title="klemheist">Keeps the patrol's record of rockfall, avalanche control shots, closed runs and injuries on the hill.</doc>
+  <resources base="http://klemheist.stavelund.internal:6420">
+    <resource path="/v1/hazard-notes">
+      <method name="POST" id="createHazardNote">
+        <response status="201"/>
+      </method>
+    </resource>
+    <resource path="/v1/hazard-notes/{note_id}">
+      <method name="GET" id="readHazardNote">
+        <response status="200"/>
+      </method>
+    </resource>
+  </resources>
+</application>

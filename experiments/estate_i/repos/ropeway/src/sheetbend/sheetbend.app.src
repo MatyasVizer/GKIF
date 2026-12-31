@@ -1,0 +1,5 @@
+{application, sheetbend,
+ [{description, "Reads the anemometers on the towers and asks for a lift to be slowed when the gusts get strong."},
+  {vsn, "1.14.7"},
+  {modules, [sheetbend_sampler, sheetbend_faults, sheetbend_health]},
+  {applications, [kernel, stdlib, inets]}]}.

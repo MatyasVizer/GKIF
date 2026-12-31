@@ -1,0 +1,17 @@
+# Runbook: bachmann
+
+Last looked at: 2026-09-07
+
+| | production | staging |
+|---|---|---|
+| Cut-off | 12 sec | 29 sec |
+| Instances | 5 | 1 |
+
+Memory ceiling for each task: 1664 MiB. The cut-off is configured as `passSaleCutoff`.
+
+| Log line | First step |
+|---|---|
+| `ba:sale-unsettled` | Sell paper vouchers at the windows and turn them into passes later. Check the card printer before anything else. |
+| `ba:card-spoiled` | Read the line. It names the thing that was refused. |
+
+When a call fails it tries again, up to four times.

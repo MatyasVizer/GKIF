@@ -1,0 +1,77 @@
+{
+  "Kind": "allow-list",
+  "Entries": [
+    {
+      "source": "bowline",
+      "destinations": [
+        "carrick"
+      ]
+    },
+    {
+      "source": "sheetbend",
+      "destinations": [
+        "bowline"
+      ]
+    },
+    {
+      "source": "carrick",
+      "destinations": [
+        "bowline",
+        "munter"
+      ]
+    },
+    {
+      "source": "prusik",
+      "destinations": [
+        "sheepshank"
+      ]
+    },
+    {
+      "source": "klemheist",
+      "destinations": [
+        "sheepshank"
+      ]
+    },
+    {
+      "source": "clovehitch",
+      "destinations": [
+        "prusik",
+        "klemheist"
+      ]
+    },
+    {
+      "source": "munter",
+      "destinations": [
+        "bachmann"
+      ]
+    },
+    {
+      "source": "bachmann",
+      "destinations": [
+        "sheepshank"
+      ]
+    },
+    {
+      "source": "turkshead",
+      "destinations": [
+        "bachmann",
+        "constrictor"
+      ]
+    },
+    {
+      "source": "zeppelin",
+      "destinations": [
+        "bachmann",
+        "carrick",
+        "prusik"
+      ]
+    },
+    {
+      "source": "constrictor",
+      "destinations": [
+        "bachmann",
+        "sheepshank"
+      ]
+    }
+  ]
+}

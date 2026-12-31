@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>7.3.5</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Faults.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Giraffe" Version="7.0.2" />
+  </ItemGroup>
+</Project>

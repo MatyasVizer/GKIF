@@ -1,0 +1,8 @@
+version: 1
+component:
+  name: zeppelin
+  description: "Feeds the visitors' app: open lifts, waiting queues, snow depths and a plan for the day."
+  type: service
+  owner: grp-draco
+  repositories:
+    - name: stavelund/guestside
