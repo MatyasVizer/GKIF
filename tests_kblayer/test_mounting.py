@@ -293,6 +293,17 @@ class MountTest(LoopCase):
             self.assertIn("Not installed", mount.as_text(result))
         self.installer.assert_not_called()
 
+    def test_at_most_three_steps_and_the_same_for_every_agent(self):
+        project = self.tmp / "project"
+        project.mkdir()
+        for result in (mount.mount(self.folders, self.state), mount.mount(self.folders, self.state, project)):
+            self.assertLessEqual(len(result["next"]), 3)
+        text = mount.as_text(result)
+        for part in ("trust it", "doctor --project", "kb_read_next"):
+            self.assertIn(part, text)
+        for part in ("Claude", "Copilot"):
+            self.assertNotIn(part, text)
+
     def test_what_is_refused(self):
         for roots, state in ((self.folders, self.folders[0] / "state"), ([self.tmp / "nowhere"], self.state), ([], self.state)):
             with self.subTest(state=state), self.assertRaises(ValueError):

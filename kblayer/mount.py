@@ -114,8 +114,9 @@ def _install(project: Path, state_dir: Path, roots: list[Path]) -> dict:
                 f"there. Name a project outside, or decide it yourself with: {command()} init --project DIR --state DIR ROOT..."}
     done = install.init(project, state_dir, roots)
     changed = [file["path"] for file in done["files"] if file["changed"]]
+    message = f"added to {', '.join(changed)}." if changed else "it had the layer already."
     return {"ok": True, "project": shown, "files_changed": changed,
-            "message": f"hooks and server added in {', '.join(changed)}." if changed else "hooks and server were there already."}
+            "message": " ".join([message, *done.get("notes", [])])}
 
 
 def command() -> str:
@@ -127,33 +128,35 @@ def command() -> str:
 
 
 def _next(result: dict) -> list[str]:
-    """What a person does now, one step in each entry."""
+    """What a person does now: at most three steps, the same for every agent."""
     folder, unread = result["reading_folder"], result["unread"]
     state = f'--state "{result["state"]}"'
-    again = f"{command()} mount {state}"
-    steps = []
-    if result["not_imported"]:
-        steps.append("Some reading files could not be taken in (see above). Correct them.")
-    if unread["files"] or unread["pages"]:
-        steps += [
-            f"Have {unread['files']} source files and {unread['pages']} pages read. Without that the layer works and finds much less. "
-            "There are two ways; you can mix them and stop at any time.\n"
-            "a) By your agent, in a project that has this layer. Tell it: \"Read what kblayer has not read yet: call kb_read_next, "
-            "hand in what the file states with kb_read_submit, and repeat until nothing is left.\"\n"
-            f"   The same in a shell: {command()} read-next {state}\n"
-            f"b) By a reader of your own. Give it {folder}/INSTRUCTIONS.md, {folder}/worklist.json and the folder "
-            f"{folder}/packets, and to another one the folder {folder}/pages.\n"
-            f"   Put what they write, as .jsonl files, into {folder}/{OUT}/NAME-OF-THE-READER/",
-            f"Then run this again: {again}",
-        ]
-    elif result["readings"]:
-        steps.append(f"Nothing is unread. After files have changed, run this again: {again}")
-    if "project" not in result:
-        steps.append(f'Give an agent this layer: {again} --project "FOLDER OF ITS PROJECT"')
-    elif result["project"]["ok"]:
-        steps.append("Start a new session in the project and approve the server 'kblayer' when you are asked.")
-    steps.append(f"Look at what is known: {command()} overlay {state} --out FOLDER")
-    return steps
+    again = f"run this again: {command()} mount {state}"
+    again = f"Correct the reading files named above, then {again}" if result["not_imported"] else f"Then {again}"
+    waiting = unread["files"] or unread["pages"]
+    count = f"{unread['files']} source files and {unread['pages']} pages wait; until they are read the layer finds much less."
+    ask = ("\"Read what kblayer has not read yet: call kb_read_next, hand in what the file states with kb_read_submit, "
+           "and repeat until nothing is left.\"")
+    project = result.get("project", {})
+    if project.get("ok"):
+        steps = [f"Open {project['project']} in your agent, trust it and approve the server 'kblayer' when asked. "
+                 f'Check: {command()} doctor --project "{project["project"]}" {state}']
+        if waiting:
+            steps += [f"Tell the agent: {ask} ({count})", again]
+        else:
+            steps.append("Ask it: \"Which port does <one of your services> listen on? Give file and line.\"")
+            steps.append(again)
+    elif waiting:
+        steps = [f"Have the files read: {count} Tell an agent that has this layer: {ask}\n"
+                 f"In a shell: {command()} read-next {state}\n"
+                 f"Or give a reader of your own {folder}/INSTRUCTIONS.md, {folder}/worklist.json and {folder}/packets "
+                 f"(pages: {folder}/pages), and put its .jsonl files into {folder}/{OUT}/NAME-OF-THE-READER/",
+                 again, f'Give an agent this layer: {command()} mount {state} --project "FOLDER OF ITS PROJECT"']
+    else:
+        steps = [f"Nothing is unread. After files have changed, {again[0].lower()}{again[1:]}",
+                 f'Give an agent this layer: {command()} mount {state} --project "FOLDER OF ITS PROJECT"',
+                 f"Look at what is known: {command()} overlay {state} --out FOLDER"]
+    return steps[:3]
 
 
 def as_text(result: dict) -> str:

@@ -362,3 +362,11 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **Top of a repository (`sysmap._declare_package`).** Where at least two folders of a repository are workloads, its top manifest (`go.mod`, `package.json` and the like) names the repository and makes no service, unless a workload or a folder has that name too. Files that belong to no folder of a service are then held by the repository. Folders that are not deployed on their own are no evidence: they may be parts of one application.
 - **`application.yaml` (`generic.harvest`).** A settings file (`sysmap.SETTINGS_FILE`) is no list of services by its file name. Its first keys are often those of a framework. A key inside it such as `services:` still counts, and so does a file named `applications.yaml`.
 - **Flags of an example command (`compare._is_flag`).** `--rate=10` in a code block of a page is recorded and not shown as a difference over an inferred link. Over a declared link it is compared as before.
+
+## One mount for every agent (2026-12-31)
+
+- **No agent-specific mounting.** `mount` and `init` write the same for every agent: the server entry in `.mcp.json` (`type`, `command`, `args`, `tools: ["*"]`), a block between `<!-- kblayer:start -->` and `<!-- kblayer:end -->` in the project's `AGENTS.md`, and the Claude Code hooks, which other agents ignore. Formats from documentation read on 2026-12-31; no live Copilot session has been run.
+- **Exact removal.** The block is recorded as inserted text, like the JSON entries. Files and folders that only `init` created are removed. An edited block is left alone and reported; a block that differs from ours does not stop the install (`notes`). An entry written before `tools` existed is replaced.
+- **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
+- **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
+- **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.

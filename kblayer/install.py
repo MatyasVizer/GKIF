@@ -1,4 +1,4 @@
-"""Install into, inspect and remove from a project that uses Claude Code.
+"""Install into, inspect and remove from the project of an agent.
 
 Formats confirmed on 2026-12-22 and 2026-12-23 (see ``hooks.py`` for the pages):
 
@@ -11,6 +11,9 @@ Formats confirmed on 2026-12-22 and 2026-12-23 (see ``hooks.py`` for the pages):
 
 Entries are inserted as text and the inserted text is recorded in the state directory. Removing
 exactly that text gives back the original bytes, also when other parts were edited meanwhile.
+
+Every agent gets the same three files: the server in ``.mcp.json``, a marked block of instructions in
+``AGENTS.md``, and the hooks in ``.claude/settings.json``, an extra that other agents ignore.
 """
 
 from __future__ import annotations
@@ -25,7 +28,7 @@ from json.decoder import scanstring
 from pathlib import Path
 from typing import Any
 
-from kblayer import store
+from kblayer import agents, store
 
 SERVER_NAME = "kblayer"
 #: Both shell tools, because on Windows an agent may have either or both.
@@ -72,8 +75,9 @@ def _stop_group(state_dir: Path) -> dict:
 
 
 def _server_entry(state_dir: Path) -> dict:
+    """``tools`` is what Copilot wants in addition; one entry serves every agent."""
     command, args = _launch("serve", state_dir)
-    return {"type": "stdio", "command": command, "args": args}
+    return {"type": "stdio", "command": command, "args": args, "tools": ["*"]}
 
 
 # --------------------------------------------------------------------------- editing JSON as text
@@ -158,11 +162,14 @@ class Entry:
 
 @dataclass(frozen=True)
 class Target:
-    """One configuration file and the entries that belong in it."""
+    """One file and what belongs in it: JSON entries or a marked block of text."""
 
     name: str
     path: Path
-    entries: tuple[Entry, ...]
+    entries: tuple[Entry, ...] = ()
+    kind: str = "json"          # "json" or "block"
+    text: str = ""              # the block, with "\n" line endings
+    optional: bool = False      # left alone with a note, instead of refusing the whole install
 
 
 def _targets(project_dir: Path, state_dir: Path) -> list[Target]:
@@ -174,6 +181,7 @@ def _targets(project_dir: Path, state_dir: Path) -> list[Target]:
         Target("mcp", project_dir / ".mcp.json", (
             Entry(("mcpServers",), _server_entry(state_dir), SERVER_NAME),
         )),
+        Target("instructions", project_dir / "AGENTS.md", kind="block", text=agents.BLOCK, optional=True),
     ]
 
 
@@ -255,27 +263,52 @@ def _add_entry(text: str, entry: Entry, path: Path) -> tuple[str, dict]:
     return new_text, _record_entry(entry, snippet, len(keys))
 
 
+def _fresh(target: Target, raw: bytes | None) -> dict:
+    """The plan for a JSON file that holds nothing but our entries."""
+    wanted: dict = {}
+    for entry in target.entries:
+        wanted, _, _ = _with_entry(wanted, entry)
+    text = json.dumps(wanted, indent=2, ensure_ascii=False) + "\n"
+    return {"target": target, "raw": raw, "after": text.encode("utf-8"), "created": True,
+            "entries": [_record_entry(entry, None) for entry in target.entries]}
+
+
+def _untouched(raw: bytes | None, recorded: dict | None) -> bool:
+    """Is the file as the last init left it?"""
+    return raw is not None and bool(recorded) and store.sha256_hex(raw) == recorded["after_sha256"]
+
+
+def _is_earlier_server(old: dict, target: Target) -> bool:
+    """A server entry written before ``tools`` was part of it: safe to replace."""
+    return any(entry.server_name and old["server_name"] == entry.server_name
+               and old["value"] == {key: entry.value[key] for key in ("type", "command", "args")}
+               for entry in target.entries)
+
+
 def _plan(target: Target, recorded: dict | None) -> dict:
     """Work out one file's change without writing anything."""
     raw = target.path.read_bytes() if target.path.exists() else None
+    if target.kind == "block":
+        return _plan_block(target, raw, recorded)
     plan = {"target": target, "raw": raw, "after": raw, "entries": [], "created": False}
     if raw is None:
-        wanted: dict = {}
-        for entry in target.entries:
-            wanted, _, _ = _with_entry(wanted, entry)
-        text = json.dumps(wanted, indent=2, ensure_ascii=False) + "\n"
-        return {**plan, "after": text.encode("utf-8"), "created": True,
-                "entries": [_record_entry(entry, None) for entry in target.entries]}
+        return _fresh(target, raw)
 
     text, value = _parse(raw, target.path)
     earlier = _recorded_entries(recorded)
     wanted_values = [entry.value for entry in target.entries]
-    if any(old["value"] not in wanted_values and _holds(value, _entry_of(old), target.path)
-           for old in earlier):
-        raise InstallError(
-            f"{target.path} holds an entry from an earlier init with different settings, "
-            "interpreter or state directory; run 'uninstall' first"
-        )
+    outdated = [old for old in earlier if old["value"] not in wanted_values
+                and _holds(value, _entry_of(old), target.path)]
+    for old in outdated:
+        if _is_earlier_server(old, target) and recorded["created"] and _untouched(raw, recorded):
+            return _fresh(target, raw)
+        removed = _text_removal(text, _entry_of(old), old["snippet"]) if _is_earlier_server(old, target) else None
+        if removed is None:
+            raise InstallError(
+                f"{target.path} holds an entry from an earlier init with different settings, "
+                "interpreter or state directory; run 'uninstall' first"
+            )
+        text, value = removed, json.loads(removed)
     kept = [old for old in earlier if old["value"] in wanted_values
             and _holds(value, _entry_of(old), target.path)]
     added = []
@@ -287,6 +320,56 @@ def _plan(target: Target, recorded: dict | None) -> dict:
         return plan
     bom = raw[:3] if raw.startswith(b"\xef\xbb\xbf") else b""
     return {**plan, "after": bom + text.encode("utf-8"), "entries": kept + added}
+
+
+# --------------------------------------------------------------------------- text files
+
+def _decode(raw: bytes, path: Path) -> str:
+    """The text of a file, byte order mark included, so that encoding it gives the bytes back."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise InstallError(f"{path} is not UTF-8 text, so it was left alone") from error
+
+
+def _lf(text: str) -> str:
+    return text.replace("\r\n", "\n")
+
+
+def _cut(text: str, snippet: str) -> str | None:
+    """``text`` without the inserted snippet, or None. Line endings may have been converted."""
+    unix = _lf(snippet)
+    for variant in (snippet, unix, unix.replace("\n", "\r\n")):
+        if variant and text.count(variant) == 1:
+            before, after = text.split(variant)
+            if before and after and not before.endswith("\n"):
+                before += "\r\n" if "\r\n" in variant else "\n"
+            return before + after
+    return None
+
+
+def _plan_block(target: Target, raw: bytes | None, recorded: dict | None) -> dict:
+    """Append the marked block; other text is never changed."""
+    plan = {"target": target, "raw": raw, "after": raw, "created": False, "snippet": None}
+    if raw is None:
+        snippet = target.text + "\n"
+        return {**plan, "after": snippet.encode("utf-8"), "created": True, "snippet": snippet}
+    text = _decode(raw, target.path)
+    if agents.BLOCK_START in text:
+        if target.text in _lf(text):
+            return plan
+        without = _cut(text, recorded["snippet"]) if recorded else None
+        if without is None or agents.BLOCK_START in without:
+            raise InstallError(f"{target.path} holds a different kblayer block, so it was left alone")
+        text = without
+    newline = "\r\n" if "\r\n" in text else "\n"
+    body = text.removeprefix("\ufeff")
+    if not body or body.endswith(newline * 2):
+        separator = ""
+    else:
+        separator = newline if body.endswith("\n") else newline * 2
+    snippet = separator + target.text.replace("\n", newline) + newline
+    return {**plan, "after": (text + snippet).encode("utf-8"), "snippet": snippet}
 
 
 # --------------------------------------------------------------------------- the install record
@@ -324,6 +407,41 @@ def _as_text(raw: bytes | None) -> str | None:
 
 # --------------------------------------------------------------------------- init
 
+def is_installed(project_dir: Path | str, state_dir: Path | str) -> bool:
+    """Has this state installed into the project?"""
+    project = store.posix(Path(project_dir).resolve())
+    return project in _read_record(Path(state_dir).resolve())["projects"]
+
+
+def _missing_folders(path: Path, project_dir: Path) -> list[str]:
+    """The folders below the project that writing ``path`` creates, deepest first."""
+    return [str(folder) for folder in path.parents
+            if project_dir in folder.parents and not folder.exists()]
+
+
+def _record_file(plan: dict, previous: dict | None, project_dir: Path) -> dict:
+    """What uninstall needs to know about one changed file; ``backup`` is filled in by the caller."""
+    target, raw = plan["target"], plan["raw"]
+    untouched = _untouched(raw, previous)
+    folders = _missing_folders(target.path, project_dir)
+    earlier = (previous or {}).get("created_folders", [])
+    record = {
+        "path": str(target.path),
+        "kind": target.kind,
+        "created": plan["created"] or (untouched and previous["created"]),
+        "created_folder": str(target.path.parent) in folders or bool((previous or {}).get("created_folder")),
+        "created_folders": [*folders, *(folder for folder in earlier if folder not in folders)],
+        "before_sha256": previous["before_sha256"] if untouched else None if raw is None else store.sha256_hex(raw),
+        "after_sha256": store.sha256_hex(plan["after"]),
+        "backup": None,
+    }
+    if target.kind == "json":
+        record["entries"] = plan["entries"]
+    else:
+        record["snippet"] = plan["snippet"]
+    return record
+
+
 def init(
     project_dir: Path | str,
     state_dir: Path | str,
@@ -332,7 +450,7 @@ def init(
     agent: str = "claude-code",
     dry_run: bool = False,
 ) -> dict:
-    """Add the hooks and the server to a project. Running it twice changes nothing more."""
+    """Add the hooks, the server and the instructions to a project. Running it twice changes nothing more."""
     if agent != "claude-code":
         raise InstallError(f"agent {agent!r} is not supported; only 'claude-code' is")
     project_dir, state_dir = Path(project_dir).resolve(), Path(state_dir).resolve()
@@ -343,30 +461,32 @@ def init(
     project = store.posix(project_dir)
     record = _read_record(state_dir)
     recorded_files = record["projects"].get(project, {}).get("files", {})
-    # Both files are planned before either is written.
-    plans = [_plan(t, recorded_files.get(t.name)) for t in _targets(project_dir, state_dir)]
+    # Every file is planned before any is written.
+    plans, notes = [], []
+    for wanted in _targets(project_dir, state_dir):
+        try:
+            plans.append(_plan(wanted, recorded_files.get(wanted.name)))
+        except InstallError as error:
+            if not wanted.optional:
+                raise
+            notes.append(f"{error}.")
     changes = [plan for plan in plans if plan["after"] != plan["raw"]]
 
     if not dry_run:
         state_dir.mkdir(parents=True, exist_ok=True)
         files = dict(recorded_files)
         for plan in changes:
-            target, raw = plan["target"], plan["raw"]
-            files[target.name] = {
-                "path": str(target.path),
-                "entries": plan["entries"],
-                "created": plan["created"],
-                "created_folder": not target.path.parent.exists(),
-                "before_sha256": None if raw is None else store.sha256_hex(raw),
-                "after_sha256": store.sha256_hex(plan["after"]),
-                "backup": None if raw is None else _back_up(state_dir, project, target, raw),
-            }
+            wanted, raw = plan["target"], plan["raw"]
+            files[wanted.name] = _record_file(plan, recorded_files.get(wanted.name), project_dir)
+            if raw is not None:
+                files[wanted.name]["backup"] = _back_up(state_dir, project, wanted, raw)
         record["projects"][project] = {
-            "agent": agent, "roots": [store.posix(root) for root in roots], "files": files,
+            "agent": agent,
+            "roots": [store.posix(root) for root in roots], "files": files,
         }
         _write_record(state_dir, record)
         for plan in changes:
-            plan["target"].path.parent.mkdir(exist_ok=True)
+            plan["target"].path.parent.mkdir(parents=True, exist_ok=True)
             plan["target"].path.write_bytes(plan["after"])
 
     return {
@@ -383,10 +503,11 @@ def init(
             }
             for plan in plans
         ],
+        "notes": notes,
         "next_steps": [
             "Run 'scan' for the roots if no scan exists yet.",
-            "The hooks apply to running sessions. The server needs a new session and, in an "
-            "interactive session, your approval.",
+            "Open the project in your agent, trust it and approve the server 'kblayer' when you are asked. "
+            "'doctor' checks that the server answers. Claude Code's hooks apply to running sessions.",
             "The entries hold paths of this machine. Review them before committing the files.",
         ],
     }
@@ -429,12 +550,31 @@ def _text_removal(text: str, entry: Entry, snippet: str | None) -> str | None:
     return None if _without_entry(value, entry) else remaining
 
 
+def _plan_text_removal(file: dict, path: Path, raw: bytes) -> dict:
+    """Removal from a text file that init wrote into or created."""
+    if file["created"] and store.sha256_hex(raw) == file["after_sha256"]:
+        return {"action": "deleted", "path": path, "message": "init had created this file."}
+    text = _decode(raw, path)
+    remaining = _cut(text, file["snippet"])
+    if remaining is None:
+        return {"action": "not_found", "path": path, "incomplete": True,
+                "message": "What init added is gone or was edited by hand, so the file was left alone."}
+    if file["created"] and not remaining.strip():
+        return {"action": "deleted", "path": path, "message": "init had created this file."}
+    after = remaining.encode("utf-8")
+    message = ("The file is byte-identical to before init." if store.sha256_hex(after) == file["before_sha256"]
+               else "Only the inserted text was removed; later edits were kept.")
+    return {"action": "restored", "path": path, "after": after, "message": message}
+
+
 def _plan_removal(file: dict) -> dict:
     """Decide what happens to one file: ``after`` is its new content, None means delete it."""
     path = Path(file["path"])
     if not path.is_file():
         return {"action": "missing", "path": path, "message": "The file no longer exists."}
     raw = path.read_bytes()
+    if file.get("kind", "json") != "json":
+        return _plan_text_removal(file, path, raw)
     if file["created"] and store.sha256_hex(raw) == file["after_sha256"]:
         return {"action": "deleted", "path": path, "message": "init had created this file."}
     text, _ = _parse(raw, path)
@@ -484,6 +624,16 @@ def _plan_removal(file: dict) -> dict:
     }
 
 
+def _remove_folders(files: list[dict]) -> None:
+    """Remove the folders that init created and that are empty now, the deepest first."""
+    created = {Path(folder) for file in files for folder in file.get("created_folders", [])}
+    # Records of the first version say only that the file's own folder was created.
+    created |= {Path(file["path"]).parent for file in files if file.get("created_folder")}
+    for folder in sorted(created, key=lambda path: len(path.parts), reverse=True):
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+
+
 def uninstall(project_dir: Path | str, state_dir: Path | str, *, dry_run: bool = False) -> dict:
     """Remove exactly what ``init`` added to a project. The index and trace are kept."""
     project_dir, state_dir = Path(project_dir).resolve(), Path(state_dir).resolve()
@@ -495,17 +645,15 @@ def uninstall(project_dir: Path | str, state_dir: Path | str, *, dry_run: bool =
             "ok": True, "dry_run": dry_run, "project": project, "files": [],
             "message": "Nothing to remove: init is not recorded for this project.",
         }
-    # Both files are planned before either is written.
+    # Every file is planned before any is written.
     plans = [(file, _plan_removal(file)) for file in installed["files"].values()]
     if not dry_run:
         for file, plan in plans:
             if plan["action"] == "deleted":
                 plan["path"].unlink()
-                folder = plan["path"].parent
-                if file["created_folder"] and not any(folder.iterdir()):
-                    folder.rmdir()
             elif "after" in plan:
                 plan["path"].write_bytes(plan["after"])
+        _remove_folders([file for file, _ in plans])
         del record["projects"][project]
         _write_record(state_dir, record)
     complete = not any(plan.get("incomplete") for _, plan in plans)
@@ -576,6 +724,23 @@ def _check_scan(state_dir: Path) -> dict:
     return _check("scan", "ok", message)
 
 
+def _check_text(target: Target) -> dict:
+    """Is the instruction block in place?"""
+    text = _lf(target.path.read_bytes().decode("utf-8", errors="replace")) if target.path.is_file() else ""
+    if target.text in text:
+        return _check(target.name, "ok", f"The instruction block is present in {target.path}.")
+    return _check(target.name, "warning", f"The instruction block is not in {target.path} as init writes it; run 'init'.")
+
+
+def _check_server(server: Target, state_dir: Path, project_dir: Path) -> dict:
+    """Run the server as ``.mcp.json`` says. Only an entry equal to ours is ever started."""
+    if not (state_dir / "index.sqlite").is_file():
+        return _check("server", "warning", "The server was not tried, because there is no index yet.")
+    value = server.entries[0].value
+    ok, message = agents.server_check(value["command"], value["args"], project_dir)
+    return _check("server", "ok" if ok else "problem", message)
+
+
 def _check_entry(target: Target) -> dict:
     """Is the entry for this state directory present in the project's file?"""
     label = "hook configuration" if target.name == "settings" else "MCP server"
@@ -619,7 +784,9 @@ def _check_trace(state_dir: Path, verify_chain: Any) -> dict:
 
 
 def doctor(project_dir: Path | str, state_dir: Path | str, *, verify_chain: Any = None) -> dict:
-    """Report the state of an installation without changing anything.
+    """Report the state of an installation without changing any file of the project.
+
+    The server is started once, and that call of ``kb_status`` is recorded in the trace.
 
     ``verify_chain`` replaces ``trace.verify_chain`` in tests.
     """
@@ -630,6 +797,12 @@ def doctor(project_dir: Path | str, state_dir: Path | str, *, verify_chain: Any 
     else:
         checks.append(_check("state_dir", "problem", f"The state directory {state_dir} does not exist."))
     checks.append(_check_scan(state_dir))
-    checks.extend(_check_entry(target) for target in _targets(project_dir, state_dir))
+    wanted = _targets(project_dir, state_dir)
+    checks.extend(_check_entry(one) if one.kind == "json" else _check_text(one) for one in wanted)
     checks.append(_check_trace(state_dir, verify_chain or _default_verify_chain))
+    server = next(one for one in wanted if one.name == "mcp")
+    if any(check["name"] == "mcp" and check["status"] == "ok" for check in checks):
+        checks.append(_check_server(server, state_dir, project_dir))
+    else:
+        checks.append(_check("server", "warning", "The server was not tried, because its entry is not in place."))
     return {"ok": all(check["status"] != "problem" for check in checks), "checks": checks}

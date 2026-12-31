@@ -3,12 +3,14 @@ id: GUIDE-MOUNTING
 type: guide
 title: "From folders to a governed agent"
 status: draft
-date: 2026-12-24
+date: 2026-12-31
 owner: maintainer
 author_kind: agent
 ---
 
 # From folders to a governed agent
+
+It is the same for every agent: GitHub Copilot, Claude Code or another one that reads `.mcp.json` and `AGENTS.md`. No live Copilot session has been run yet.
 
 Three commands. You need Python 3.12 and this repository; nothing else is installed. The layer reads your folders and never writes into them.
 
@@ -34,7 +36,30 @@ A reader is a language model, an agent or a person. It writes down what each fil
 $KB mount --state <state folder> --project <project folder>
 ```
 
-This adds hooks and a server to the project (see [claude-code-setup.md](claude-code-setup.md)). The project folder must not be one of the scanned folders, because `mount` writes nothing there. Start a new session, approve the server, and tell the agent:
+This adds three things to the project and changes no other text:
+
+- the server `kblayer` in `.mcp.json`;
+- a short marked block of instructions in `AGENTS.md`;
+- hooks in `.claude/settings.json` (see [claude-code-setup.md](claude-code-setup.md)). Notes at reading time come through these hooks, so only Claude Code has them today.
+
+The project folder must not be one of the scanned folders, because `mount` writes nothing there. The entries hold paths of your machine; review them before you commit them.
+
+Check that an agent can use it. This starts the server as the entry does, shakes hands and calls `kb_status` once:
+
+```bash
+$KB doctor --project <project folder>
+```
+
+In VS Code with Copilot:
+
+1. Open the project folder.
+2. Trust the folder when asked (Copilot CLI also asks before it loads project servers).
+3. Start the server `kblayer` when asked, or run "MCP: List Servers".
+4. Ask in Copilot Chat: "Which port does <one of your services> listen on? Give file and line."
+
+To take it out again: `$KB uninstall --project <project folder>`. What was added is removed, files that only `mount` created are deleted, and other text stays byte for byte. A block or file you edited is left alone and named.
+
+Then tell the agent:
 
 > Read what kblayer has not read yet: call kb_read_next, hand in what the file states with kb_read_submit, and repeat until nothing is left.
 
@@ -61,7 +86,7 @@ It takes in what was read, scans so that the readings are used, and reports what
 
 ## What you have now
 
-- **The agent** gets a note when it reads a page with an outdated statement, and can ask `kb_facts` what the source files say about a service, with file and line.
+- **The agent** can ask `kb_facts` what the source files say about a service, with file and line. In Claude Code it also gets a note when it reads a page with an outdated statement.
 - **You** can look at the same:
 
   ```bash
