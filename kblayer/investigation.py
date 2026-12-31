@@ -9,18 +9,18 @@ from __future__ import annotations
 import json
 import sqlite3
 
-from kblayer import coverage, trace, verdicts
+from kblayer import conclude, coverage, trace, verdicts
 
 MAX_ASKED = 300
 MAX_FILES_IN_A_STEP = 30
 
 
 def newest_session(trace_conn: sqlite3.Connection) -> str:
-    """The session of the newest row."""
-    row = trace_conn.execute("SELECT session_id FROM trace ORDER BY seq DESC LIMIT 1").fetchone()
-    if row is None:
+    """The session of the newest call."""
+    owned = trace.calls(trace_conn)
+    if not owned:
         raise ValueError("nothing has been recorded")
-    return row["session_id"]
+    return owned[-1][0]
 
 
 def sessions(trace_conn: sqlite3.Connection) -> dict:
@@ -28,15 +28,15 @@ def sessions(trace_conn: sqlite3.Connection) -> dict:
     found: dict[str, dict] = {}
     asked: dict[str, str] = {}      # the question of the first conclusion says more than the first search
     stored = trace.conclusions(trace_conn)
-    for row in trace_conn.execute("SELECT * FROM trace ORDER BY seq"):
-        entry = found.setdefault(row["session_id"], {
-            "session_id": row["session_id"], "agent": row["agent"], "calls": 0, "conclusions": 0,
+    for session, row in trace.calls(trace_conn):
+        entry = found.setdefault(session, {
+            "session_id": session, "agent": row["agent"], "calls": 0, "conclusions": 0,
             "first_at": row["ts"], "last_at": row["ts"], "first_question": ""})
         entry["calls"] += 1
         entry["last_at"] = row["ts"]
         entry["conclusions"] += len(stored.get(row["seq"], {}).get("conclusions", []))
         if question := stored.get(row["seq"], {}).get("question"):
-            asked.setdefault(row["session_id"], verdicts.one_line(question, MAX_ASKED))
+            asked.setdefault(session, verdicts.one_line(question, MAX_ASKED))
         if not entry["first_question"] and row["query_text"]:
             entry["first_question"] = verdicts.one_line(row["query_text"], MAX_ASKED)
     for session_id, question in asked.items():
@@ -46,16 +46,34 @@ def sessions(trace_conn: sqlite3.Connection) -> dict:
 
 def steps(trace_conn: sqlite3.Connection, index: sqlite3.Connection | None, session_id: str) -> dict:
     """The calls of one session in time order. Without an index, passages are counted per call only."""
-    rows = trace_conn.execute("SELECT * FROM trace WHERE session_id = ? ORDER BY seq", (session_id,)).fetchall()
+    session, rows, hooked = trace.session_rows(trace_conn, session_id)
     if not rows:
         raise ValueError("no such session in the trace; run 'trace --steps' to list the sessions")
     stored = trace.conclusions(trace_conn)
-    summary = trace.summarize(trace_conn, session_id)
+    summary = trace.summarize(trace_conn, session)
+    numbers = {row["seq"]: number for number, row in enumerate(rows, 1)}
+    listed = []
+    for number, row in enumerate(rows, 1):
+        conclusion = stored.get(row["seq"])
+        for one in (conclusion or {}).get("conclusions", []):       # numbered as this report numbers the calls
+            for place in one["evidence"]:
+                place["served_in"] = [numbers[seq] for seq in place.get("served_rows", []) if seq in numbers]
+        listed.append(_step(index, number, row, conclusion))
+    level, not_recorded = summary["coverage_level"], summary["not_recorded"]
+    if hooked and level == "mcp_only":      # the hooks did write here, whatever the server rows assumed
+        level = "mcp_file_and_shell_hooks"
+        not_recorded = trace.COVERAGE_LIMITS[level]
+    if not hooked and any(row["surface"] == "mcp" for row in rows):
+        # The installed marker speaks for the state folder, not for this agent.
+        level, not_recorded = "mcp_only", ("No hook wrote into this session: files the agent opened or searched by "
+                                           "itself were not recorded.")
     return {
-        "session_id": session_id,
-        "steps": [_step(index, number, row, stored.get(row["seq"])) for number, row in enumerate(rows, 1)],
-        "coverage_level": summary["coverage_level"],
-        "not_recorded": summary["not_recorded"],
+        "session_id": session,
+        "server_sessions": sorted({row["session_id"] for row in rows} - {session}),
+        "steps": listed,
+        "coverage_level": level,
+        "not_recorded": not_recorded,
+        "hooks_active": hooked,
         **_chain(trace_conn),
     }
 
@@ -124,6 +142,8 @@ def _session_lines(report: dict) -> list[str]:
 
 def _step_lines(report: dict) -> list[str]:
     lines = [f"Investigation of session {report['session_id']}: {len(report['steps'])} calls."]
+    if report["server_sessions"]:
+        lines.append(f"Joined with the MCP server session {', '.join(report['server_sessions'])}.")
     for step in report["steps"]:
         lines += ["", f"Step {step['step']}  {step['at']}  {step['agent']} via {step['surface']}: {step['tool']}"
                       + ("" if step["outcome"] == "ok" else f"  [{step['outcome']}]")]
@@ -139,14 +159,14 @@ def _step_lines(report: dict) -> list[str]:
         if step["statuses"]:
             lines.append(f"  statuses shown: {', '.join(step['statuses'])}")
         if "conclusion" in step:
-            lines += _conclusion_lines(step["conclusion"])
+            lines += _conclusion_lines(step["conclusion"], report["hooks_active"])
     lines += ["", f"Not seen by this trace: {report['not_recorded']}",
               "A served file was shown to the agent; the trace does not say what the agent read in it or used.",
               _chain_line(report)]
     return lines
 
 
-def _conclusion_lines(record: dict) -> list[str]:
+def _conclusion_lines(record: dict, hooked: bool) -> list[str]:
     one = verdicts.one_line
     lines = []
     for conclusion in record.get("conclusions", []):
@@ -156,7 +176,7 @@ def _conclusion_lines(record: dict) -> list[str]:
             lines.append(f"    value: {one(conclusion['value'], 200)}")
         for place in conclusion["evidence"]:
             served = place.get("served_in") or []
-            shown = f"file shown in step {', '.join(map(str, served))}" if served else "cited but never served in this session"
+            shown = f"file shown in step {', '.join(map(str, served))}" if served else conclude.not_served(hooked)
             if not place["found"]:
                 shown = f"not found: {one(place.get('problem', ''), 200)}"
             lines.append(f"    cites {one(place['path'], 300)} lines {place['lines']}  ({shown})")

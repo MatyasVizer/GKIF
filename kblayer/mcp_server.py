@@ -796,7 +796,7 @@ class Server:
             text = as_text(shown_payload)
         recorded = self._record(
             agent, name, arguments, outcome, scan_id, shown_payload, text, was_cut,
-            (payload.question, payload.record) if outcome == "ok" and name == "kb_conclude" else None,
+            payload.record if outcome == "ok" and name == "kb_conclude" else None,
         )
         if not recorded and as_text and outcome == "ok":
             text = f"trace: not recorded\n{text}"
@@ -875,7 +875,7 @@ class Server:
 
     def _record(
         self, agent: str, name: str, arguments: dict, outcome: str, scan_id: int | None,
-        payload: dict, text: str, was_cut: bool, concluded: tuple[str, dict] | None = None,
+        payload: dict, text: str, was_cut: bool, concluded: dict | None = None,
     ) -> bool:
         """Write the trace row. A failure is logged and reported, never raised."""
         try:
@@ -889,9 +889,9 @@ class Server:
                     agent=agent,
                     surface="mcp",
                     tool=name,
-                    query_text=concluded[0] if concluded else _query_text(name, arguments),
+                    query_text=trace.row_query(name, arguments),
                     store_query=trace.queries_kept(),
-                    conclusion=concluded[1] if concluded else None,
+                    conclusion=concluded,
                     paths=served["paths"],
                     passages=served["passages"],
                     verdicts=served["verdicts"],
@@ -958,17 +958,6 @@ def _list_tools(params: dict) -> dict:
     if params.get("cursor") is not None:  # there is only one page, so no cursor is valid
         raise ProtocolError(INVALID_PARAMS, "Invalid cursor")
     return {"tools": copy.deepcopy(TOOLS)}
-
-
-def _query_text(name: str, arguments: dict) -> str:
-    """What the agent asked, as one string. The trace keeps it unless ``KBLAYER_TRACE_QUERIES=0``."""
-    if not arguments:
-        return ""
-    if name == "kb_find" and isinstance(arguments.get("query"), str) and "version" not in arguments:
-        text = arguments["query"]
-    else:
-        text = json.dumps(arguments, ensure_ascii=False, sort_keys=True)
-    return text.encode("utf-8", "replace").decode("utf-8")
 
 
 def _internal_error(name: str, error: Exception) -> dict:

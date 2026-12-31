@@ -33,6 +33,8 @@ from kblayer import agents, store
 SERVER_NAME = "kblayer"
 #: Both shell tools, because on Windows an agent may have either or both.
 HOOK_MATCHER = "Read|Grep|Glob|Bash|PowerShell"
+#: This layer's own MCP tools; the hook before them joins the server's session to the agent's.
+OWN_MATCHER = f"mcp__{SERVER_NAME}__.*"
 #: Tells the hook command that shell reads are hooked too, for the trace's coverage level.
 SHELL_FLAG = "--shell-hooks"
 #: Seconds. The documented default is 600, far too long to hold up a read.
@@ -67,6 +69,11 @@ def _hook_handler(state_dir: Path) -> dict:
 def _read_group(state_dir: Path) -> dict:
     """Notes for the agent after a file read, a search or a shell command."""
     return {"matcher": HOOK_MATCHER, "hooks": [_hook_handler(state_dir)]}
+
+
+def _join_group(state_dir: Path) -> dict:
+    """Before a call of this layer: which agent session makes it."""
+    return {"matcher": OWN_MATCHER, "hooks": [_hook_handler(state_dir)]}
 
 
 def _stop_group(state_dir: Path) -> dict:
@@ -177,6 +184,7 @@ def _targets(project_dir: Path, state_dir: Path) -> list[Target]:
         Target("settings", project_dir / ".claude" / "settings.json", (
             Entry(("hooks", "PostToolUse"), _read_group(state_dir)),
             Entry(("hooks", "Stop"), _stop_group(state_dir)),
+            Entry(("hooks", "PreToolUse"), _join_group(state_dir)),
         )),
         Target("mcp", project_dir / ".mcp.json", (
             Entry(("mcpServers",), _server_entry(state_dir), SERVER_NAME),
@@ -748,13 +756,17 @@ def _check_entry(target: Target) -> dict:
         return _check(target.name, "warning", f"The {label} is not in place: {target.path} does not exist.")
     try:
         _, value = _parse(target.path.read_bytes(), target.path)
-        present = all(_holds(value, entry, target.path) for entry in target.entries)
+        held = [_holds(value, entry, target.path) for entry in target.entries]
+        present = all(held)
     except InstallError as error:
         return _check(target.name, "problem", f"{error}.")
     if present and target.name == "settings" and value.get("disableAllHooks") is True:
         return _check(target.name, "problem", f"The hooks are configured, but {target.path} disables all hooks.")
     if present:
         return _check(target.name, "ok", f"The {label} is present in {target.path}.")
+    if target.name == "settings" and held[:2] == [True, True]:
+        return _check(target.name, "warning", f"The hooks in {target.path} are from an earlier init: calls of the "
+                      "kb_ tools are not joined with the agent's own reads. Run 'init'.")
     return _check(
         target.name, "warning",
         f"The {label} for this interpreter and state directory is not in {target.path}; run 'init'.",
