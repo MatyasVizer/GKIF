@@ -362,3 +362,15 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **Top of a repository (`sysmap._declare_package`).** Where at least two folders of a repository are workloads, its top manifest (`go.mod`, `package.json` and the like) names the repository and makes no service, unless a workload or a folder has that name too. Files that belong to no folder of a service are then held by the repository. Folders that are not deployed on their own are no evidence: they may be parts of one application.
 - **`application.yaml` (`generic.harvest`).** A settings file (`sysmap.SETTINGS_FILE`) is no list of services by its file name. Its first keys are often those of a framework. A key inside it such as `services:` still counts, and so does a file named `applications.yaml`.
 - **Flags of an example command (`compare._is_flag`).** `--rate=10` in a code block of a page is recorded and not shown as a difference over an inferred link. Over a declared link it is compared as before.
+
+## Application formats (2026-12-31, `appformats.py`)
+
+Fixed rules for common application formats; no model, nothing executed. Tests: `tests_kblayer/test_appformats.py`.
+
+- Read as trees by the generic reader: JSON5 and `.jsonc` (a comment that is only a unit, directly above a number whose key names none, gives the unit), HOCON `.conf` (the roots `play`, `akka`, `pekko`, `ktor` are dropped from paths), Elixir `config/*.exs` (only applications that are known services; blocks under a condition are left out except `config_env() == :env`), Python `settings.py`, `config.py` and `settings/<environment>.py` (top-level upper-case literals, `timedelta`), `.properties` with `%profile.` prefixes and Spring `on-profile` documents (an unknown profile is left out).
+- A default that the environment may replace (`os.environ.get(NAME, default)`, `System.get_env`, `${?NAME}`) is recorded with a doubt.
+- A map of names to addresses gives calls with witness `address`, never a complete list.
+- Graphviz `digraph` and Structurizr relations are calls of a list. A label that says something else drops the edge and makes the caller's list incomplete; a dashed arrow, or a graph whose name speaks of data, events, deployment or order, gives a doubt.
+- API Blueprint, TypeSpec (`@route` with a verb; a file with `@autoRoute` gives nothing) and Go 1.22 route patterns give endpoints of the file's service; `os.Getenv("NAME")` gives a configuration key.
+- OpenAPI `info.contact.name` is an owner without a doubt only when it reads "<name> team" (or squad, crew, guild, tribe), is no support desk and no other source names an owner.
+- Durations spelled in full with a space (`10 seconds`, `5 minutes`) are now read; before, they gave nothing.
