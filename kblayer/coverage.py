@@ -894,7 +894,7 @@ def shell_reads(command: str, cwd: str, dialect: str = "bash") -> ShellReads:
 # --------------------------------------------------------------------------- exposure from the trace
 
 #: Tools whose answers name files or judge them without showing their text.
-_NO_CONTENT_TOOLS = _set("Glob kb_status kb_check kb_note kb_versions kb_facts status check versions facts")
+_NO_CONTENT_TOOLS = _set("Glob kb_status kb_check kb_note kb_versions kb_facts status check versions facts kb_conclude conclude")
 
 
 @dataclass

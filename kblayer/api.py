@@ -1284,6 +1284,15 @@ def _with_fewer_reasons(entry: dict, keep: int) -> dict:
             "reasons_omitted": entry.get("reasons_omitted", 0) + dropped, **rest}
 
 
+# --------------------------------------------------------------------------- conclude
+
+def conclude(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str, arguments: dict) -> dict:
+    """Check what an agent concluded against the places it cites (``kblayer.conclude``)."""
+    from kblayer import conclude as rules       # imported late: it uses this module
+
+    return rules.run(conn, trace_conn, session_id, arguments)
+
+
 # --------------------------------------------------------------------------- evidence
 
 def _by_prefix(conn: sqlite3.Connection, table: str, column: str, ref: str) -> list[str]:

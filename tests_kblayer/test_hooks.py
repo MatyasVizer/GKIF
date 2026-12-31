@@ -166,6 +166,11 @@ class HooksTest(TempCase):
                          [("Bash", "ok", "mcp_file_and_shell_hooks")] * 2)
         self.assertEqual([len(json.loads(r["paths_json"])) for r in rows], [1, 1])
 
+    def test_the_command_is_kept_with_each_row(self):
+        seen = []
+        hooks.handle(self.bash("cat a.md"), self.state, record=lambda conn, **row: seen.append(row))
+        self.assertEqual([(row["query_text"], row["store_query"]) for row in seen], [("cat a.md", True)])
+
     def test_powershell_tool(self):
         self.handle(self.bash("Get-Content docs\\b.md -TotalCount 3", tool="PowerShell"))
         self.assertEqual(Path(self.requests[0]["path"]), self.root / "docs" / "b.md")
