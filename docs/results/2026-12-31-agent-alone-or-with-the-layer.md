@@ -2,7 +2,7 @@
 id: RES-2026-12-31-02
 type: research
 title: "An agent alone, or with the layer"
-status: draft
+status: current
 date: 2026-12-31
 owner: maintainer
 author_kind: agent
@@ -58,7 +58,7 @@ Means for one agent. An agent of *told* or *plain* answers sixteen questions, on
 
 "Tokens processed" counts the whole context at every step, mostly from the cache; "new" is what was not in the cache.
 
-- **The layer costs more in most cases:** 16 to 26% more tokens processed with Sonnet, 62% more for a quick question with Haiku. Only for Haiku with many questions it costs less, by 26%.
+- **The layer costs more in most cases** ([issue 19](https://github.com/MatyasVizer/GKIF/issues/19)): 16 to 26% more tokens processed with Sonnet, 62% more for a quick question with Haiku. Only for Haiku with many questions it costs less, by 26%.
 - **The new tokens are fewer** in four of five cases, because the layer's answers are shorter than files.
 - **It took longer, 1.5 to 3 times.** Every call started a new Python process, and in the Sonnet runs each answer waited for a hard disk; the second is repaired. Over the MCP server a call takes 0.3 to 0.5 seconds. The machine was busy with other work, so the seconds are rough.
 
@@ -88,7 +88,7 @@ Trying the questions on the layer first, without an agent, showed where it would
 
 ## Limits
 
-- **Known material.** All eight companies were used to develop the layer, and the faults above were found on the same questions. No regression here does not show that there is none on a knowledge base the layer has never met. That needs a fresh one ([issue 1](https://github.com/MatyasVizer/GKIF/issues/1), [issue 2](https://github.com/MatyasVizer/GKIF/issues/2)).
+- **Known material.** All eight companies were used to develop the layer, and the faults above were found on the same questions. No regression here does not show that there is none on a knowledge base the layer has never met. That needs a fresh one, and agents that know nothing of the project ([issue 18](https://github.com/MatyasVizer/GKIF/issues/18)).
 - **A ceiling.** The agent alone makes almost no mistake here, so this test can show harm and cannot show much help. Services have unusual names that a search finds at once, and a thousand files is not much.
 - **The agents were not blind.** They were started from a session of this project, and the harness gives each of them the project's instruction file, which says that wikis go out of date. That probably helps the agent alone in the *plain* and *quick* briefs.
 - **The command line, not the MCP server.** The agents called the same functions through a shell command. Some spent calls on `--help`, which a client of the server does not need. No hooks were installed.

@@ -2,7 +2,7 @@
 id: RES-2026-12-31-01
 type: research
 title: "Where performance is lost, stage by stage"
-status: draft
+status: current
 date: 2026-12-31
 owner: maintainer
 author_kind: agent
