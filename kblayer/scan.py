@@ -179,6 +179,8 @@ CONFIG_NAMES = re.compile(
     r"|(?:.*[-_.])?(?:services?|components?|applications?|apps|systems?|catalog(?:ue)?|registry|inventory|owners?"
     r"|ownership|teams|dependencies)(?:[-_.].*)?\.[ct]sv", re.IGNORECASE)
 SOURCE_SUFFIXES = frozenset({".yaml", ".yml", ".json", ".toml", ".properties", ".env"}) | CONFIG_SUFFIXES
+# Application formats (appformats.py): settings, call graphs and API descriptions.
+SOURCE_SUFFIXES |= {".json5", ".jsonc", ".dot", ".gv", ".dsl", ".apib", ".tsp"}
 #: Manifests that their extension does not already identify.
 SOURCE_NAMES = re.compile(
     r"codeowners|requirements([-_.].+)?\.txt|go\.mod|pom\.xml|dockerfile(\..+)?|.+\.dockerfile"

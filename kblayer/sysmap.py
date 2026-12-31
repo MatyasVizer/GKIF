@@ -703,6 +703,8 @@ def _documents(file: _File, facts: _Facts) -> list[yamlite.Node]:
 
 def _read_files(files: list[_File], facts: _Facts) -> None:
     """Run every reader. Package manifests come first: they name services by folder."""
+    from kblayer import appformats     # imported late: it uses this module
+
     later = []
     config_maps = _ConfigMaps()
     for file in files:
@@ -730,7 +732,7 @@ def _read_files(files: list[_File], facts: _Facts) -> None:
             _guard(_read_toml_settings, file, facts)
         elif file.name.lower().endswith((".yaml", ".yml", ".json")):
             _guard(lambda f, x: _read_structured(f, x, config_maps), file, facts)
-        else:
+        elif not appformats.is_own(file.path):
             facts.unrecognised.append({"root": file.label, "path": file.path})
     config_maps.apply(facts)
     from kblayer import infra           # imported late: it uses this module
