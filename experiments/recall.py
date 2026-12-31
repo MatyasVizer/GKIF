@@ -31,7 +31,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from kblayer import api, store  # noqa: E402
+from kblayer import account, api, store  # noqa: E402
 
 STATES = ("shown", "to check", "not checked", "other fact", "reassured", "silent")
 FAILURES = ("other fact", "reassured", "silent")
@@ -98,7 +98,8 @@ def accounted(conn: sqlite3.Connection, root: str, line: dict) -> str:
     states = []
     for row in rows:
         value = _plain(row["value"])
-        if value and (value in quote or quote in value) or same_kind == row["kind"] and (
+        cut = len(row["value"]) >= account.MAX_VALUE_CHARS and quote[:20] in value       # a long value is kept shortened
+        if value and (value in quote or quote in value or cut) or same_kind == row["kind"] and (
                 kind in CALLS and row["service"] or words & set(re.findall(r"[a-z]{4,}", row["value"].lower()))):
             states.append(row["state"])
     for state, outcome in (("differs", "shown"), ("to check", "to check"), ("not checked", "not checked"), ("agrees", "reassured")):

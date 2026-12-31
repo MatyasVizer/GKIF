@@ -5,13 +5,14 @@ from __future__ import annotations
 import itertools
 import json
 import re
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
 from experiments import (
     detector_eval, facts_benchmark, estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, headtohead, label,
-    questions, run_brief, score, stage_report, values, workspace,
+    questions, recall, regression, run_brief, score, stage_report, values, workspace,
 )
 from experiments.estate_data import CHANGE_SET
 
@@ -478,6 +479,55 @@ class StageReportTest(unittest.TestCase):
         self.assertEqual(len(found["lost"]), sum(found["lost_at"].values()))
         self.assertEqual(served["in_overlay"], served["held"])
         self.assertEqual(sum(served["find_gives_it"].values()), served["held"])
+
+
+class RecallTest(unittest.TestCase):
+    """The measure of what is missed. An earlier one had the blind spots of what it measured."""
+
+    def accounted(self, line: dict, *entries: tuple[str, str, str, str]) -> str:
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        self.addCleanup(conn.close)
+        conn.execute("CREATE TABLE account (root, path, line, end_line, value, kind, service, state)")
+        conn.executemany("INSERT INTO account VALUES ('wiki', 'p.md', 7, 7, ?, ?, ?, ?)", entries)
+        return recall.accounted(conn, "wiki", {"page": "p.md", "line": 7, **line})
+
+    def test_only_what_is_said_of_the_value_itself_counts(self) -> None:
+        port = {"fact_id": "alpha.port", "quote": "8443"}
+        self.assertEqual(self.accounted(port, ("8443", "port", "alpha", "not checked")), "not checked")
+        self.assertEqual(self.accounted(port, ("9000", "port", "beta", "not checked")), "silent")
+        self.assertEqual(self.accounted(port, ("8443", "port", "alpha", "agrees"), ("30 s", "timeout", "alpha", "differs")), "reassured")
+        self.assertEqual(self.accounted(port, ("8443", "port", "alpha", "agrees"), ("8443", "port", "beta", "differs")), "shown")
+        self.assertEqual(self.accounted({"fact_id": "alpha.dependencies", "quote": "beta"}, ("beta, gamma", "calls", "alpha", "agrees")), "reassured")
+        self.assertEqual(self.accounted({"fact_id": "alpha.retries", "quote": "never retries"}, ("retries", "retries", "alpha", "to check")), "to check")
+        self.assertEqual(self.accounted(port), "silent")
+
+    def test_a_difference_about_another_fact_is_no_credit(self) -> None:
+        line = {"fact_id": "alpha.timeout.prod", "quote": "30 s"}
+        difference = {"check": "value", "value": "8443", "label": "port", "service": "alpha", "display": 1}
+        self.assertFalse(recall.about(difference, line))
+        self.assertTrue(recall.about({**difference, "value": "30 s", "label": "time limit"}, line))
+        self.assertFalse(recall.about({**difference, "check": "dependencies"}, line))
+        self.assertTrue(recall.about({**difference, "check": "dependencies"}, {"fact_id": "alpha.dependencies", "quote": "beta"}))
+
+    def test_every_line_of_the_key_is_on_its_page(self) -> None:
+        for estate in ESTATES:
+            key = json.loads((estate / recall.KEY).read_text(encoding="utf-8"))["lines"]
+            pages = {line["page"]: (estate / "wiki" / line["page"]).read_text(encoding="utf-8").split("\n") for line in key}
+            with self.subTest(estate.name):
+                self.assertEqual([line for line in key if line["quote"] not in pages[line["page"]][line["line"] - 1]], [])
+                self.assertEqual(len({(line["fact_id"], line["page"], line["line"]) for line in key}), len(key))
+
+    def test_floors_name_figures_that_exist(self) -> None:
+        floors = json.loads(regression.FLOORS.read_text(encoding="utf-8"))
+        self.assertEqual(set(floors), {f"{estate}-{mode}" for estate in regression.ESTATES for mode in ("reader", "rules")})
+        for name, limits in floors.items():
+            with self.subTest(name):
+                self.assertLessEqual({"warned", "unnoticed", "false_warned", "answered", "wrong", "find_leads", "unreached"}, set(limits))
+                good = dict(limits)
+                self.assertEqual(regression.compare({name: good}, {name: limits}), [])
+                self.assertEqual(len(regression.compare({name: {**good, "unnoticed": good["unnoticed"] + 1}}, {name: limits})), 1)
+                self.assertEqual(len(regression.compare({name: {**good, "warned": good["warned"] - 1}}, {name: limits})), 1)
 
 
 class HeadToHeadTest(unittest.TestCase):

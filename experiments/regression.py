@@ -1,4 +1,4 @@
-"""All measurements that need no model, on all eight estates, with a floor for each.
+"""All measurements that need no model, on the eight estates used for development, with a floor for each.
 
     py -3.12 -m experiments.regression [--estates a h] [--work DIR] [--out FILE] [--no-floors]
 
@@ -9,6 +9,8 @@ alarms are false, and what ``kb_facts`` and ``kb_find`` answer to the fact quest
 is worse than its floor in ``regression_floors.json``.
 
 The estates were used to develop the rules. A pass says that nothing got worse, not that the layer works elsewhere.
+For that there is estate I, which no rule was made for: ``--estates i``. It has no floor and is not part of the default
+run. Read its totals only; whoever looks at which lines were missed turns it into a ninth development estate.
 """
 
 from __future__ import annotations
@@ -25,6 +27,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FLOORS = Path(__file__).resolve().with_name("regression_floors.json")
 ESTATES = "abcdefgh"
+#: Not used for any rule; measured on request only.
+HELD_OUT = "i"
 #: Figures of which less is better.
 CEILINGS = ("unnoticed", "false_warned", "false_to_check", "wrong", "unreached")
 
@@ -55,16 +59,18 @@ def measure(estate: str, with_reader: bool, work: Path) -> dict:
     labels = home / ("labels_r3.json" if estate == "a" else "labels_r0.json")
     lines = json.loads(_run("-m", "experiments.recall", "--state", state, "--estate", home, "--out", place / "recall.json"))
     facts = json.loads(_run("-m", "experiments.facts_benchmark", "--state", state, "--estate", home))
-    stages = json.loads(_run("-m", "experiments.stage_report", "--state", state, "--estate", home, "--labels", labels, "--out", place / "stages.json"))
-    asked = stages["retrieval"]["find_gives_it"]
+    retrieval = {"find_gives_it": {}, "other_questions": 0, "other_unreached": 0}
+    if labels.exists():
+        retrieval = json.loads(_run("-m", "experiments.stage_report", "--state", state, "--estate", home, "--labels", labels,
+                                    "--out", place / "stages.json"))["retrieval"]
     outcomes = lines["outcomes"]
     return {"outdated": lines["outdated"], "warned": outcomes["shown"], "to_check": outcomes["to check"],
             "not_checked": outcomes["not checked"], "unnoticed": lines["unnoticed"], "false_warned": lines["false_shown"],
             "false_to_check": lines["false_to_check"], "values": sum(lines["account"].values()),
             "open_values": lines["account"].get("not checked", 0), "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
             "answered": facts["all"]["right"] + facts["all"]["offered"], "wrong": facts["all"]["wrong"],
-            "find_leads": asked.get("facts", 0), "others": stages["retrieval"]["other_questions"],
-            "unreached": stages["retrieval"]["other_unreached"]}
+            "find_leads": retrieval["find_gives_it"].get("facts", 0), "others": retrieval["other_questions"],
+            "unreached": retrieval["other_unreached"]}
 
 
 def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
@@ -98,7 +104,7 @@ def table(results: dict[str, dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--estates", nargs="*", default=list(ESTATES), choices=list(ESTATES))
+    parser.add_argument("--estates", nargs="*", default=list(ESTATES), choices=list(ESTATES + HELD_OUT))
     parser.add_argument("--work", type=Path, help="keep the states here; default: a temporary folder")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--workers", type=int, default=4)
