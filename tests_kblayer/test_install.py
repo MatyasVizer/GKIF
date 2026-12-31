@@ -7,8 +7,9 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
-from kblayer import install, store
+from kblayer import agents, install, pipeline, store
 from tests_kblayer.helpers import TempCase
 
 SETTINGS = [
@@ -54,7 +55,7 @@ class InstallTest(TempCase):
 
     def test_init_creates_both_files_in_the_documented_format(self):
         result = self.init()
-        self.assertEqual([f["before"] for f in result["files"]], [None, None])
+        self.assertEqual([f["before"] for f in result["files"]], [None, None, None])
         hooks = json.loads(self.settings.read_bytes())["hooks"]
         self.assertEqual(sorted(hooks), ["PostToolUse", "Stop"])
         (group,), (stop,) = hooks["PostToolUse"], hooks["Stop"]
@@ -88,7 +89,7 @@ class InstallTest(TempCase):
         once = self.snapshot()
         second = self.init()
         self.assertEqual(self.snapshot(), once)
-        self.assertEqual([f["changed"] for f in second["files"]], [False, False])
+        self.assertEqual([f["changed"] for f in second["files"]], [False, False, False])
         self.uninstall()
         self.assertEqual((self.settings.read_bytes(), self.mcp.read_bytes()), (SETTINGS[0], MCP[0]))
 
@@ -104,7 +105,7 @@ class InstallTest(TempCase):
         result = self.init(dry_run=True)
         self.assertEqual(self.snapshot(), before)
         self.assertEqual(list(self.state.iterdir()), state_before)
-        self.assertEqual([f["changed"] for f in result["files"]], [True, True])
+        self.assertEqual([f["changed"] for f in result["files"]], [True, True, True])
         self.init()
         self.assertEqual(result["files"][0]["after"].encode(), self.settings.read_bytes())
 
@@ -228,7 +229,7 @@ class InstallTest(TempCase):
         self.assertEqual(self.uninstall()["files"], [])
         self.init()
         before = self.snapshot()
-        self.assertEqual([f["action"] for f in self.uninstall(dry_run=True)["files"]], ["deleted"] * 2)
+        self.assertEqual([f["action"] for f in self.uninstall(dry_run=True)["files"]], ["deleted"] * 3)
         self.assertEqual(self.snapshot(), before)
 
     def test_marker_stays_while_another_project_is_installed(self):
@@ -239,6 +240,74 @@ class InstallTest(TempCase):
         self.assertTrue((self.state / "hooks_installed").exists())
         install.uninstall(other, self.state)
         self.assertFalse((self.state / "hooks_installed").exists())
+
+    # ---- one set of files for every agent
+
+    def test_server_entry_and_instructions_for_every_agent(self):
+        self.init()
+        server = json.loads(self.mcp.read_bytes())["mcpServers"]["kblayer"]
+        self.assertEqual((sorted(server), server["tools"]), (["args", "command", "tools", "type"], ["*"]))
+        block = (self.project / "AGENTS.md").read_text("utf-8")
+        self.assertEqual(block, agents.BLOCK + "\n")
+        self.assertLessEqual(len(block.splitlines()), 15)
+        self.assertFalse((self.project / ".vscode").exists() or (self.project / ".github").exists())
+
+    def test_other_instructions_and_servers_stay_byte_identical(self):
+        rules = self.project / "AGENTS.md"
+        for before in (b"# Rules\n", b"# Rules\r\n\r\n- one", b"\xef\xbb\xbf# R\n\n", b""):
+            with self.subTest(before=before):
+                rules.write_bytes(before)
+                self.write(mcp=MCP[0])
+                self.init()
+                once = self.snapshot()
+                self.init()
+                self.assertEqual(self.snapshot(), once)
+                self.assertTrue(rules.read_bytes().startswith(before))
+                self.assertEqual(rules.read_bytes().count(b"kblayer:start"), 1)
+                self.assertTrue(self.uninstall()["ok"])
+                self.assertEqual((rules.read_bytes(), self.mcp.read_bytes()), (before, MCP[0]))
+
+    def test_text_added_around_the_block_is_kept(self):
+        rules = self.project / "AGENTS.md"
+        rules.write_bytes(b"# Rules")
+        self.init()
+        rules.write_bytes(rules.read_bytes() + b"- later\n")
+        self.assertTrue(self.uninstall()["ok"])
+        self.assertEqual(rules.read_bytes(), b"# Rules\n- later\n")
+
+    def test_an_edited_block_is_left_alone(self):
+        self.init()
+        rules = self.project / "AGENTS.md"
+        rules.write_bytes(rules.read_bytes().replace(b"never 'none'", b"or none"))
+        edited = rules.read_bytes()
+        self.assertTrue(self.init()["notes"])
+        self.assertFalse(self.uninstall()["ok"])
+        self.assertEqual(rules.read_bytes(), edited)
+
+    def test_an_installation_without_tools_is_brought_up_to_date(self):
+        new_entry = install._server_entry
+        old_entry = lambda state: {k: v for k, v in new_entry(state).items() if k != "tools"}
+        for before in (None, MCP[0]):
+            with self.subTest(before=before):
+                self.write(mcp=before)
+                with mock.patch.object(install, "_server_entry", old_entry):
+                    self.init()
+                self.init()
+                self.assertEqual(json.loads(self.mcp.read_bytes())["mcpServers"]["kblayer"]["tools"], ["*"])
+                self.assertTrue(self.uninstall()["ok"])
+                self.assertEqual(self.mcp.read_bytes() if self.mcp.exists() else None, before)
+
+    def test_a_path_with_spaces_and_the_server_answers(self):
+        self.project = self.make_root("a project", {})
+        self.state = self.tmp / "a state"
+        source = self.make_root("the sources", {"cards/a.yaml": "port: 7411\n"})
+        pipeline.run(self.state, [source])
+        install.init(self.project, self.state, [source])
+        result = install.doctor(self.project, self.state)
+        checks = {check["name"]: check for check in result["checks"]}
+        self.assertEqual(checks["server"]["status"], "ok", checks["server"]["message"])
+        self.assertIn("2025-06-18", checks["server"]["message"])
+        self.assertTrue(result["ok"], result)
 
     # ---- doctor
 
@@ -261,7 +330,7 @@ class InstallTest(TempCase):
         self.assertTrue(ok)
         self.assertEqual(set(statuses.values()), {"ok"})
         self.assertEqual(set(statuses),
-                         {"python", "sqlite", "fts5", "state_dir", "scan", "settings", "mcp", "trace"})
+                         {"python", "sqlite", "fts5", "state_dir", "scan", "settings", "mcp", "instructions", "server", "trace"})
 
     def test_doctor_reports_what_is_missing_and_creates_nothing(self):
         absent = self.tmp / "absent"

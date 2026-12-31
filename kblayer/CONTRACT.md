@@ -374,3 +374,11 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **Short sheet.** A question (it ends with "?" or begins like one) that names one service and no kind gets, in `find`: owner, version, port, time limits, calls and `number_of_pages_that_differ`, within 3,500 characters. A sentence that is no question stays as before. A service whose name is an ordinary word gets the short sheet also when the word is used in its ordinary sense.
 - **Other names.** What the title of a service's page says beside the name ("Letter desk (name)", two words or more) counts when the text writes "service" or "app" after it. A name that two services share names both.
 - **Calls.** Before values of a list of calls are left out, their quoted lines and grounds go (`grounds_left_out`).
+
+## One mount for every agent (2026-12-31)
+
+- **No agent-specific mounting.** `mount` and `init` write the same for every agent: the server entry in `.mcp.json` (`type`, `command`, `args`, `tools: ["*"]`), a block between `<!-- kblayer:start -->` and `<!-- kblayer:end -->` in the project's `AGENTS.md`, and the Claude Code hooks, which other agents ignore. Formats from documentation read on 2026-12-31; no live Copilot session has been run.
+- **Exact removal.** The block is recorded as inserted text, like the JSON entries. Files and folders that only `init` created are removed. An edited block is left alone and reported; a block that differs from ours does not stop the install (`notes`). An entry written before `tools` existed is replaced.
+- **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
+- **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
+- **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.

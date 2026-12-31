@@ -441,15 +441,34 @@ def _init(args: argparse.Namespace) -> int:
     ))
 
 
+def _installing_state(project: str) -> Path | None:
+    """The one default state directory that has installed into this project."""
+    base = _default_base()
+    if not base.is_dir():
+        return None
+    install = _load("install")
+    found = [path for path in base.iterdir() if path.is_dir() and install.is_installed(project, path)]
+    return found[0] if len(found) == 1 else None
+
+
+def _project_state(args: argparse.Namespace) -> Path:
+    """``--state``, ``KBLAYER_STATE``, the state that installed here, or the one that covers it."""
+    if not (args.state or os.environ.get(STATE_VARIABLE)):
+        found = _installing_state(args.project)
+        if found:
+            return found
+    return resolve_state_dir(args.state, folder=Path(args.project))
+
+
 def _doctor(args: argparse.Namespace) -> int:
-    state_dir = resolve_state_dir(args.state, folder=Path(args.project))
+    state_dir = _project_state(args)
     return _emit(_load("install").doctor(args.project, state_dir))
 
 
 def _uninstall(args: argparse.Namespace) -> int:
     # Before the first scan an index has no roots to search by, so fall back to init's default.
     try:
-        state_dir = resolve_state_dir(args.state, folder=Path(args.project))
+        state_dir = _project_state(args)
     except UsageError:
         state_dir = default_state_dir([args.project])
         if not state_dir.is_dir():
@@ -509,7 +528,7 @@ def _build_parser() -> argparse.ArgumentParser:
     mount = add("mount", _mount, "Scan folders, take in what readers have written, say what is still unread and what to do "
                 "next. Run it again at any time.")
     mount.add_argument("roots", nargs="*", metavar="ROOT", help="default: the folders of the last time")
-    mount.add_argument("--project", metavar="DIR", help="also add the hooks and the server to this Claude Code project")
+    mount.add_argument("--project", metavar="DIR", help="also add the layer to this project of your agent")
     mount.add_argument("--json", action="store_true", help="print JSON instead of text")
     scan = add("scan", _scan, "Scan folders and build the index.")
     scan.add_argument("roots", nargs="+", metavar="ROOT")
@@ -586,7 +605,7 @@ def _build_parser() -> argparse.ArgumentParser:
     trace.add_argument("--session", default=None, help="only this session")
 
     for name, run, summary in (
-        ("init", _init, "Add the hooks and the server to a Claude Code project."),
+        ("init", _init, "Add the layer to the project of an agent."),
         ("doctor", _doctor, "Report the state of the installation."),
         ("uninstall", _uninstall, "Remove what init added."),
     ):

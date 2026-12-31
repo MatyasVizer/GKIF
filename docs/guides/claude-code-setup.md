@@ -31,13 +31,14 @@ $KB doctor --project "$PROJECT" --state "$STATE"
 
 On Windows, `py -3.12` instead of `python`. Python 3.12 is required.
 
-`init` adds three entries and keeps the rest of each file as it was:
+`init` adds the following and keeps the rest of each file as it was:
 
 | File | Entry | What it does |
 |---|---|---|
 | `.claude/settings.json` | `PostToolUse` for `Read\|Grep\|Glob\|Bash\|PowerShell` | A short note for the agent when a file it read has a problem, and a trace row |
 | `.claude/settings.json` | `Stop` | A summary for you when the agent has finished responding |
 | `.mcp.json` | server `kblayer` | Lookup tools for the agent |
+| `AGENTS.md` | a marked block | Says when to ask those tools; other agents read it too |
 
 The entries hold paths of your machine. Look at them before you commit the files. The MCP server needs a new session and your approval.
 
