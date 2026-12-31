@@ -162,6 +162,10 @@ TOOLS: list[dict] = [
                                "version of each document; a version or date such as 2.30.3 or "
                                "2024-06-15 keeps that one. Set it when the task is about one version.",
             },
+            "under": {
+                "type": "string", "minLength": 1, "maxLength": 300,
+                "description": "A root label or a path prefix: only files below it are searched. Leave out for all.",
+            },
         },
         ["query"],
     ),
@@ -202,7 +206,7 @@ TOOLS: list[dict] = [
         "kb_facts",
         "What the source files say about a service",
         "Returns, for one service, what its source files say: owner, version, port, time limits, retries, rate limit, "
-        "request body, memory, replicas, calls and endpoints, each value with environment, file, line and the file's own "
+        "request body, memory, replicas, calls, prohibitions, error codes and endpoints, each value with environment, file, line and the file's own "
         "line, and the pages that say something else. Use it for 'what is the timeout of X'. Call it first for any question about a value, limit, owner, address or "
         "call of a service, instead of searching pages: pages may be outdated. Also takes a team (what it owns) or an "
         "endpoint (who offers it).",
@@ -214,11 +218,16 @@ TOOLS: list[dict] = [
             "kind": {
                 "type": "string", "minLength": 1, "maxLength": 200,
                 "description": "Leave out for all. One of owner, version, port, timeout, retries, rate, body, memory, replicas, "
-                               "calls, callers, endpoints, setting; or the name of a configuration key.",
+                               "calls, callers, forbidden (whom it must not call), forbidden_callers (who must not call it), "
+                               "errors (its error codes), endpoints, setting; or the name of a configuration key.",
             },
             "environment": {
                 "type": "string", "minLength": 1, "maxLength": 60,
                 "description": "Leave out for all. For example production or staging.",
+            },
+            "under": {
+                "type": "string", "minLength": 1, "maxLength": 300,
+                "description": "A root label or a path prefix: only files below it are searched. Leave out for all.",
             },
         },
         ["subject"],
@@ -770,12 +779,13 @@ class Server:
         if name == "kb_status":
             return self._api.status(conn)
         if name == "kb_find":
-            wanted = {"version": arguments["version"]} if "version" in arguments else {}
+            wanted = {name: arguments[name] for name in ("version", "under") if name in arguments}
             return self._api.find(conn, arguments["query"], arguments.get("limit", 10), **wanted)
         if name == "kb_check":
             return self._api.check(conn, arguments["items"])
         if name == "kb_facts":
-            return self._api.facts(conn, arguments["subject"], arguments.get("kind"), arguments.get("environment"))
+            wanted = {"under": arguments["under"]} if "under" in arguments else {}
+            return self._api.facts(conn, arguments["subject"], arguments.get("kind"), arguments.get("environment"), **wanted)
         if name == "kb_read_next":
             wanted = arguments.get("instructions")
             if wanted is None and not self._instructed:

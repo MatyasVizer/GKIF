@@ -18,7 +18,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 
-from kblayer import conformance, generic, readings, store, sysmap, verdicts
+from kblayer import conformance, generic, prose, readings, store, sysmap, verdicts
 
 #: Kinds in the order of an answer: name, what a person calls it, words that ask for it.
 KINDS = (
@@ -33,9 +33,12 @@ KINDS = (
     ("replicas", "replicas", r"replicas?|replica[ _-]count|instances|copies"),
     ("calls", "calls", r"calls?|depend(?:s on|s|ency|encies)|downstream"),
     ("forbidden", "must not call", r"forbidden|must (?:not|never) call"),
+    ("forbidden_callers", "must not be called by", r"(?:forbidden|barred|banned) callers?|must not be called by"),
     ("endpoints", "endpoints", r"endpoints?|routes?|api|method and path"),
     ("callers", "called by", r"callers?|called by|who calls|upstream"),
     ("setting", "settings", r"settings?|config(?:uration)?(?:[ _-]keys?)?|keys?"),
+    ("errors", "error codes", r"error[ _-]?codes?|(?:log|fault|failure|exception)[ _-]codes?|errors|codes? (?:in|on) the logs?"
+                              r"|(?:which|what) (?:error|exception)"),
 )
 _TITLES = {name: title for name, title, _ in KINDS}
 #: Who the asker is in "how do I ...".
@@ -80,11 +83,28 @@ _ACTIONS = tuple((action, re.compile(rf"(?<![\w-])(?:{words})(?![\w-])")) for ac
     ("read", r"fetch(?:es)?|read(?:s)?|get(?:s)?|retrieves?|look(?:s)? up|view(?:s)?"),
 ))
 _CANCEL_PATH = re.compile(r"cancel|delete|withdraw|remove|revoke", re.I)
+#: A question about a prohibition, and the words that say which side of it is asked for.
+_BARRED = re.compile(
+    r"(?<![\w-])(?:forbidden|barred|banned|prohibited|off[ -]limits|(?:must|may|should|shall|can)(?: §)?(?: ?not| never|n't)"
+    r"|not (?:be )?(?:allowed|permitted)|keep(?:s|ing)? (?:[\w'§-]+ ){0,4}?away)(?![\w-])")
+_CALLING = re.compile(r"(?<![\w-])(?:call(?:s|ed|ing|ers?)?|invok\w*|reach\w*|talk\w*|contact\w*|depend\w*|connect\w*"
+                      r"|off[ -]limits|away)(?![\w-])")
+_TOWARDS = re.compile(
+    r"(?<![\w-])(?:(?:call(?:ing)?|invok(?:e|ing)|reach(?:ing)?|talk(?:ing)? to|contact(?:ing)?|connect(?:ing)? to"
+    r"|depend(?:ing)? (?:up)?on|away from) (?:the )?§|(?:forbidden|barred|banned) callers?"
+    r"|§ (?:[\w-]+ ){0,3}?(?:not|never) be (?:directly )?(?:called|invoked|reached|contacted))")
+_FROM = re.compile(r"(?:must|may|should|shall|can) § (?:not|never) (?:call|invoke|reach|talk|contact)"
+                   r"|§ (?:[\w'-]+ ){0,4}?(?:(?:not|never)(?: be)? (?:allowed to |permitted to )?(?:call|invoke|reach|talk|contact)"
+                   r"|(?:barred|banned|forbidden|prohibited) (?:from|to))|(?<![\w-])off[ -]limits (?:to|for) (?:the )?§")
 _QUESTION = re.compile(
     r"\s*(?:(?:what|which|who|whom|where|when|why|how|does|do|is|are|can|could|will|would|describe|explain)\b"
     r"|(?:tell|show|give) me\b|(?:under|with|after|at|in|for|to) (?:what|which|whom)\b)", re.I)
 #: Kinds that are given only when they are asked for.
-ON_REQUEST = ("callers", "setting")
+ON_REQUEST = ("callers", "setting", "errors")
+#: Kinds that are also read from the words of pages and files (``prose``).
+_BANS = ("forbidden", "forbidden_callers")
+#: Most error codes in one answer, and most files that are read for the words of a question.
+MAX_CODES, MAX_FILES_READ = 30, 300
 #: The names under which ``conformance`` knows the kinds that are values.
 _VALUES = {"version": "version", "timeout": "timeout", "retries": "retries", "rate": "rate",
            "body": "max_body", "memory": "memory_limit", "replicas": "replicas"}
@@ -127,6 +147,7 @@ class Question:
     wants_key: bool = False             # asks under which name a value is set
     action: str = ""                    # what is to be done through an endpoint: see ``_ACTIONS``
     mentioned: int | None = None        # the service that a sentence names only by an ordinary word
+    about: str = ""                     # the text without the names, for what a code is asked for
 
 
 def kinds_of(text: str) -> tuple[str, ...]:
@@ -156,11 +177,17 @@ def understand(known: conformance._Map, text: str, aliases: dict[str, set[int]] 
     rest = " ".join(rest.lower().split())
     wants_key = _ASKS_KEY.search(rest) is not None
     action = next((action for action, pattern in _ACTIONS if pattern.search(rest)), "")
+    about = rest
+    barred = _barred_kinds(rest)
     kinds, rest = _kinds_in(rest)
     if "callers" in kinds and re.search(r"(?<!\w)(?:called by|who calls|callers?|upstream)", plain.lower()):
         kinds = [kind for kind in kinds if kind not in ("calls", "owner")]
     if wants_key:
         kinds = [kind for kind in kinds if kind in _KEYED] or ["setting"]
+    if barred:
+        kinds = [kind for kind in kinds if kind not in ("calls", "callers", "owner", *_BANS)] + barred
+    if "errors" in kinds:       # "which error for the time limit" asks for the code, not for the limit
+        kinds, wants_key = ["errors"], False
     if "endpoints" not in kinds:
         action = ""
     left, environment = [], ""
@@ -178,10 +205,23 @@ def understand(known: conformance._Map, text: str, aliases: dict[str, set[int]] 
     key = next((word for word in left if "_" in (words := sysmap.key_words(conformance._last_part(word))) and words in held), "")
     if key:
         return Question(service, (), ("setting",), environment, len(left) == 1, key)
+    if not is_plain and (barred or kinds == ["errors"]):
+        is_plain = False
     if not is_plain and not kinds and not called and not any(name.is_strong for name in names):
         return Question(None, services, (), environment, mentioned=service)     # an ordinary word in a sentence
     return Question(service, (), _in_order(kinds), environment, is_plain,
-                    wants_key=wants_key and kinds != ["setting"], action=action)
+                    wants_key=wants_key and kinds != ["setting"], action=action, about=about)
+
+
+def _barred_kinds(rest: str) -> list[str]:
+    """Which side of a prohibition a text asks for: who must not call §, or whom § must not call."""
+    if not _BARRED.search(rest) or not (_CALLING.search(rest) or re.search(r"forbidden|barred", rest)):
+        return []
+    if _FROM.search(rest):
+        return ["forbidden"]
+    if _TOWARDS.search(rest):
+        return ["forbidden_callers"]
+    return ["forbidden", "forbidden_callers"]
 
 
 def _kinds_in(rest: str) -> tuple[list[str], str]:
@@ -287,13 +327,26 @@ def has_map(conn: sqlite3.Connection) -> bool:
 class Sheet:
     """Answers questions about the services of one scan."""
 
-    def __init__(self, conn: sqlite3.Connection) -> None:
+    def __init__(self, conn: sqlite3.Connection, allows: Callable[[int, str], bool] | None = None) -> None:
+        """``allows`` limits every answer to some files; services are still known from all."""
         self.conn = conn
+        self.allows = allows
         self.known = conformance._Map(conn)
         self.scan_id = store.latest_scan_id(conn)
         self.labels = {row["root_id"]: row["label"] for row in conn.execute("SELECT * FROM root")}
         self.files = {(row["root_id"], row["path"]): row for row in conn.execute(
             "SELECT * FROM item WHERE scan_id = ? AND state = 'captured'", (self.scan_id,))}
+        if allows:
+            self.files = {place: row for place, row in self.files.items() if allows(*place)}
+            for table in (self.known.owners, self.known.endpoints, self.known.ports, self.known.dependencies,
+                          self.known.values, self.known.settings):
+                for service in list(table):
+                    table[service] = [fact for fact in table[service] if allows(fact.root_id, fact.path)]
+                    if not table[service]:
+                        del table[service]
+        self._own: dict[int, set[tuple[int, str]]] = {}
+        self._titles: dict[tuple[int, str], int | None] = {}
+        self._bans: dict[int, list[tuple[int, conformance._Fact]]] = {}
         self._lines: dict[tuple[int, str], list[str]] = {}
         self._readers: dict[str, readings.Reading | None] = {}
         self._paths: dict[str, str] = {}        # by the place as shown
@@ -310,7 +363,7 @@ class Sheet:
         self.forbidden: dict[int, list[conformance._Fact]] = defaultdict(list)
         for row in conn.execute("SELECT * FROM sysmap_fact WHERE kind = 'forbidden' ORDER BY root_id, path, line"):
             service, target = self.known.group.get(row["service_id"]), self.known.group.get(row["target_id"])
-            if service is not None and target is not None:
+            if service is not None and target is not None and (not allows or allows(row["root_id"], row["path"])):
                 self.forbidden[service].append(conformance._Fact(
                     self.name(target), str(target), row["root_id"], row["path"], row["line"], "", target,
                     row["origin"], row["doubt"], row["witness"], row["key"], reading=row["reading"]))
@@ -343,6 +396,11 @@ class Sheet:
             if len(words) > 1:                  # one word is too ordinary to be a name
                 found[" ".join(words)].add(service)
         return found
+
+    def named_service(self, text: str) -> int | None:
+        """The one service that a query names, also by an ordinary word."""
+        question = understand(self.known, text, self.aliases(text))
+        return question.service if question.service is not None else question.mentioned
 
     def key_at(self, service: int, fact: conformance._Fact) -> str:
         """The name of the setting on the line of a fact, or ''."""
@@ -378,9 +436,18 @@ class Sheet:
 
     def own_files(self, service: int) -> set[tuple[int, str]]:
         """Captured files that are no documents and lie in a folder, or have a name, called like the service."""
+        if service not in self._own:
+            self._own[service] = self._named_like(service)
+        return self._own[service]
+
+    def own_pages(self, service: int) -> set[tuple[int, str]]:
+        """Documents that lie in a folder, or have a name, called like the service."""
+        return self._named_like(service, pages=True)
+
+    def _named_like(self, service: int, pages: bool = False) -> set[tuple[int, str]]:
         names = {self.known.nodes[node]["norm"] for node, one in self.known.group.items() if one == service}
         roots = {root for root, label in self.labels.items() if sysmap.canonical(label) in names}
-        return {place for place, row in self.files.items() if row["kind"] != "doc" and (
+        return {place for place, row in self.files.items() if (row["kind"] == "doc") is pages and (
             place[0] in roots or any(sysmap.canonical(part) in names for part in re.split(r"[/.]", place[1])))}
 
     def use_of(self, service: int, facts: list[conformance._Fact]) -> tuple | None:
@@ -415,7 +482,7 @@ class Sheet:
 
     def shorten(self, entry: dict) -> None:
         """Cut the quoted line of an entry further."""
-        if len(entry.get("text", "")) > SHORT_TEXT_CHARS:
+        if len(entry.get("text", "")) > SHORT_TEXT_CHARS and id(entry) in self._best:
             entry["text"] = self._text_at(self._best[id(entry)], SHORT_TEXT_CHARS)
 
     def _reading(self, fact: conformance._Fact) -> readings.Reading | None:
@@ -430,6 +497,8 @@ class Sheet:
             parts.append("declared as the original")
         if any(not fact.origin for fact in facts):
             parts.append("fixed rule")
+        if any(fact.origin == "words" for fact in facts):
+            parts.append("read from the words of the line, fixed rule")
         read = next((fact for fact in facts if fact.origin == "proposed"), None)
         if read is not None:
             reading = self._reading(read)
@@ -461,9 +530,134 @@ class Sheet:
             return fact.text, fact.norm
         return conformance._with_noun(name, atom), atom.norm
 
+    # ---- what the words of files say
+
+    def title_service(self, place: tuple[int, str]) -> int | None:
+        """The service that the first heading of a page is about."""
+        if place not in self._titles:
+            row = self.conn.execute(
+                "SELECT p.heading_path FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
+                " JOIN passage p ON p.doc_text_id = d.doc_text_id WHERE i.scan_id = ? AND i.root_id = ? AND i.path = ?"
+                " AND p.heading_path <> '' ORDER BY d.doc_text_id DESC, p.ord LIMIT 1", (self.scan_id, *place)).fetchone()
+            self._titles[place] = None if row is None else conformance._title_service(
+                self.known, row[0].split(" > ")[0], "", place[1])
+        return self._titles[place]
+
+    def subject_of(self, place: tuple[int, str]) -> int | None:
+        """The service that a file belongs to: by its title, else by a folder or its own name."""
+        row = self.files[place]
+        if row["kind"] == "doc" and (service := self.title_service(place)) is not None:
+            return service
+        parts = place[1].split("/")
+        for part in [parts[-1].split(".")[0], *reversed(parts[:-1]), self.labels[place[0]]]:
+            if (service := self.known.names.exactly(part)) is not None:
+                return service
+        return None
+
+    def naming(self, service: int) -> list[tuple[int, str]]:
+        """The service's own files, then the other captured files that hold its name."""
+        words = {tuple(re.findall(r"\w+", self.known.nodes[node]["norm"]))
+                 for node, one in self.known.group.items() if one == service}
+        expression = " OR ".join('"' + " ".join(name) + '"' for name in sorted(words) if name)
+        found = dict.fromkeys([*sorted(self.own_files(service)), *sorted(self.own_pages(service))])
+        if expression:
+            for row in self.conn.execute(
+                    "SELECT DISTINCT i.root_id, i.path FROM passage_fts JOIN body b ON b.body_id = passage_fts.rowid"
+                    " JOIN passage p ON p.body_hash = b.body_hash JOIN doc_text d ON d.doc_text_id = p.doc_text_id"
+                    " JOIN item i ON i.sha256 = d.sha256 AND i.scan_id = ? AND i.state = 'captured'"
+                    " WHERE passage_fts MATCH ? LIMIT ?", (self.scan_id, expression, MAX_FILES_READ)):
+                if (row["root_id"], row["path"]) in self.files:
+                    found[row["root_id"], row["path"]] = None
+        return list(found)[:MAX_FILES_READ]
+
+    def bans(self, service: int) -> list[tuple[int, conformance._Fact]]:
+        """(caller, fact) for what the words of files forbid and that concerns the service."""
+        if service not in self._bans:
+            found = []
+            for place in self.naming(service):
+                lines, subject = self._lines_of(place), self.subject_of(place)
+                text = "\n".join(lines)
+                is_doc = self.files[place]["kind"] == "doc"
+                for ban in [*prose.prohibitions(lines, is_doc, self.known.names.find, subject),
+                            *prose.denying_policies(place[1], text, self.known.names.find)]:
+                    if service in (ban.caller, ban.callee):
+                        found.append((ban.caller, conformance._Fact(
+                            self.name(ban.callee), str(ban.callee), *place, ban.line, "", ban.callee,
+                            origin="words", doubt=ban.doubt)))
+            self._bans[service] = found
+        return self._bans[service]
+
+    def _with_words(self, service: int, kind: str, facts: list[conformance._Fact]) -> list[conformance._Fact]:
+        """The map's prohibitions and those that the words of files state."""
+        stated = {(fact.root_id, fact.path, fact.line, fact.node_id) for fact in facts}
+        if kind == "forbidden":
+            return facts + [fact for caller, fact in self.bans(service)
+                            if caller == service and (fact.root_id, fact.path, fact.line, fact.node_id) not in stated]
+        stated = {(fact.root_id, fact.path, fact.line, fact.node_id) for fact in facts}
+        return facts + [replace(fact, text=self.name(caller), norm=str(caller), node_id=caller)
+                        for caller, fact in self.bans(service)
+                        if fact.node_id == service and (fact.root_id, fact.path, fact.line, caller) not in stated]
+
+    def errors(self, service: int, about: str) -> list[dict]:
+        """The error codes near the service, those that speak of what is asked first."""
+        own = self.own_files(service)
+        wanted = [prose.SUBJECTS[name][0] for name in prose.subjects_of(about)]
+        names = {self.known.nodes[node]["norm"] for node, one in self.known.group.items() if one == service}
+        named = re.compile(rf"(?<![\w-])(?:{'|'.join('[-_ ]?'.join(map(re.escape, n.split('-'))) for n in sorted(names))})(?![\w-])", re.I)
+        found: dict[str, list] = {}
+        for place in self.naming(service):
+            kind = self.files[place]["kind"]
+            whole = place in own or self.subject_of(place) == service
+            lines = self._lines_of(place)
+            if generic._is_tooling(place[1]):
+                continue
+            for code, line, words in prose.error_codes(lines, "doc" if kind == "doc" else kind):
+                if not whole and not named.search(words):
+                    continue
+                score = sum(bool(pattern.search(f"{code} {words}")) for pattern in wanted)
+                rank = (-score, kind == "doc", place, line)
+                if code not in found:
+                    found[code] = [rank, place, line, words, {(place, line)}]
+                else:
+                    found[code][4].add((place, line))
+                    if rank < found[code][0]:
+                        found[code][:4] = [rank, place, line, words]
+        entries = []
+        for code, (_, place, line, words, places) in sorted(found.items(), key=lambda item: (item[1][0], item[0])):
+            text = " ".join(verdicts.strip_controls(words).split())
+            start = max(0, min(text.find(code) - MAX_TEXT_CHARS // 3, len(text) - MAX_TEXT_CHARS))
+            entry = {"value": verdicts.one_line(code, 100), "at": self.at(*place, line),
+                     "text": verdicts.one_line(text[start:start + MAX_TEXT_CHARS], MAX_TEXT_CHARS)}
+            if self.files[place]["kind"] == "doc":
+                entry["only_a_page_says_so"] = True
+            if len(places) > 1:
+                entry["same_in_other_places"] = len(places) - 1
+            entries.append(entry)
+        return entries
+
+    def _limit_keys(self, service: int, listed: list[conformance._Fact]) -> list[conformance._Fact]:
+        """The keys under which a limit was read that are not among the settings, as settings."""
+        places = {(fact.root_id, fact.path, fact.line) for fact in listed}
+        plain = {"", *_VALUES.values(), *(name for names in conformance._SETTINGS_OF.values() for name in names)}
+        found = []
+        for kind in ("timeout", "retries", "rate", "body", "memory"):
+            for fact in self.facts_of(service, kind):
+                place = fact.root_id, fact.path, fact.line
+                key = fact.written or fact.key
+                if place not in places and key not in plain:
+                    places.add(place)
+                    found.append(replace(fact, key=key, text=self._value(kind, fact)[0]))
+        return found
+
     def facts_of(self, service: int, kind: str) -> list[conformance._Fact]:
         """The map's facts of one kind, with those that only the name of a key suggests marked by a doubt."""
         known = self.known
+        if kind == "errors":
+            return []                           # no facts of the map: see ``errors``
+        if kind == "forbidden_callers":
+            return [replace(fact, text=self.name(caller), norm=str(caller), node_id=caller)
+                    for caller, facts in self.forbidden.items() if caller != service
+                    for fact in facts if fact.node_id == service]
         if kind == "callers":
             return [replace(fact, text=self.name(caller), norm=str(caller), node_id=caller)
                     for caller, facts in known.dependencies.items() if caller != service
@@ -472,6 +666,8 @@ class Sheet:
                  "endpoints": known.endpoints, "setting": known.values}.get(kind)
         if table is not None:
             facts = list(table[service]) if service in table else []
+            if kind == "setting":
+                facts += self._limit_keys(service, facts)
             if kind == "owner" and service in known.owners:
                 facts = [replace(fact, doubt="only the line of CODEOWNERS for everything covers the service")
                          if not fact.origin and (fact.root_id, fact.path, fact.line) in known.catch_all
@@ -512,6 +708,8 @@ class Sheet:
     def groups(self, service: int, kind: str, environment: str = "") -> tuple[list[_Group], set[str]]:
         """One group for each value, and the environments that are known when the wanted one is not."""
         facts = self.facts_of(service, kind)
+        if kind in _BANS:
+            facts = self._with_words(service, kind, facts)
         if environment and facts:
             others = set().union(*(fact.environments for fact in facts))
             facts = conformance._in_environment(facts, [environment])
@@ -582,6 +780,8 @@ class Sheet:
         made["rests_on"] = self._rests_on([fact for fact in here if bool(fact.doubt) == bool(best.doubt)])
         if group.used_at:
             made["used_at"] = self.at(*group.used_at)
+        if kind in _BANS and all(self.files.get((f.root_id, f.path), {"kind": ""})["kind"] == "doc" for f in group.facts):
+            made["only_a_page_says_so"] = True
         if group.unsure:
             made["unsure"] = verdicts.one_line(group.unsure, 160)
         more = len(group.places) - 1
@@ -632,7 +832,7 @@ class Sheet:
         """What pages say where a shown finding says that it differs, by kind."""
         kinds: dict[tuple, str] = {}
         for kind, _, _ in KINDS:
-            if kind != "callers":
+            if kind not in ("callers", "forbidden_callers"):
                 for fact in self.facts_of(service, kind):
                     kinds.setdefault((fact.root_id, fact.path, fact.line), kind)
         others = {(f.root_id, f.path, f.line) for table in (self.known.settings, self.known.values, self.known.ports)
@@ -645,6 +845,8 @@ class Sheet:
             left, right = detail.get("left") or {}, detail.get("right") or {}
             page, source = detail.get("left_at") or {}, detail.get("right_at") or {}
             place = source.get("root_id"), source.get("path"), source.get("line")
+            if self.allows and not all(self.allows(at.get("root_id"), at.get("path", "")) for at in (source, page) if at.get("path")):
+                continue
             check = detail.get("check", "")
             if check:
                 if detail.get("node_id") != service:
@@ -695,7 +897,7 @@ class Sheet:
                 " JOIN item i ON i.root_id = f.root_id AND i.path = f.path AND i.sha256 = f.sha256 AND i.scan_id = ?"
                 " AND i.state = 'captured' WHERE f.role = 'statement' AND f.doubt = '' ORDER BY f.root_id, f.path, f.line",
                 (self.scan_id,)):
-            if row["service"] not in names or row["kind"] not in stored or not row["text"] \
+            if self.allows and not self.allows(row["root_id"], row["path"]) or row["service"] not in names or row["kind"] not in stored or not row["text"] \
                     or environment and row["environment"] not in ("", environment):
                 continue
             fact = conformance._Fact(row["text"], row["norm"], row["root_id"], row["path"], row["line"], row["kind"])
@@ -712,7 +914,7 @@ class Sheet:
         """How many of the service's source files have a current reading."""
         places = self.own_files(service)
         for kind, _, _ in KINDS:
-            if kind != "callers":
+            if kind not in ("callers", "forbidden_callers"):
                 places |= {(f.root_id, f.path) for f in self.facts_of(service, kind) if (f.root_id, f.path) in self.files}
         total = len(places)
         about = f"{total} source files name {verdicts.show_name(self.name(service))} in their path or gave a fact here"
@@ -768,6 +970,7 @@ def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None
     if kind:
         question = replace(question, wants_key=False, action="")
         kinds, key = kinds_of(kind), ""
+        question = replace(question, about=question.about or text.lower())
         if not kinds:
             kinds, key = ("setting",), kind
     result = {**head, "service": sheet.name(service), "meaning": MEANING, "read": sheet.reading_state(service)}
@@ -786,6 +989,18 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
     if not kinds and pages.get("setting"):
         asked += ("setting",)                   # only the settings about which a page says something else
     for kind in asked:
+        if kind == "errors":
+            entries = sheet.errors(service, question.about)
+            if entries:
+                block = {"kind": _TITLES[kind], "sources": entries[:MAX_CODES],
+                         "about": "Codes written near words about errors; choose by the words. Not compared with pages."}
+                if len(entries) > MAX_CODES:
+                    block["values_left_out"] = len(entries) - MAX_CODES
+                blocks.append((kind, block))
+            else:
+                nothing.append(_TITLES[kind])
+                silent.append((kind, set()))
+            continue
         groups, others = sheet.groups(service, kind, environment)
         differing = [entry for entry in pages.get(kind, ()) if not environment
                      or not entry.get("_environments") or environment in entry["_environments"]]
@@ -799,7 +1014,7 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
             places = {entry["_source"] for entry in differing}
             groups = [group for group in groups if group.places & places]
         if not groups and not (differing and not key):
-            if kinds or kind != "forbidden":    # few files say it, so its absence is no news
+            if kinds or kind not in _BANS:      # few files say it, so its absence is no news
                 nothing.append(_nothing(kind, others, key))
                 if kinds:
                     silent.append((kind, others))
@@ -841,6 +1056,7 @@ def _nothing(kind: str, others: set[str], key: str) -> str:
 
 
 _ASKED_AS = {"calls": "what it calls", "callers": "who calls it", "forbidden": "what it must not call",
+             "forbidden_callers": "who must not call it", "errors": "an error code",
              "endpoints": "an endpoint", "setting": "a setting"}
 
 
@@ -909,7 +1125,9 @@ def _fit(sheet: Sheet, result: dict, blocks: list[tuple[str, dict]], service: in
     while len(block["sources"]) > 1 and size(result) + _RESERVE + sum(len(one) + 4 for one in dropped[-25:]) > cap:
         dropped.append(block["sources"].pop().get("label", ""))
     missing = total - len(block["sources"])
-    if missing:
+    if missing and kind == "errors":
+        block["values_left_out"] = block.get("values_left_out", 0) + missing
+    elif missing:
         block["values_left_out"] = missing
         labels = sorted(dict.fromkeys(filter(None, dropped[-25:])))
         if kind == "setting" and labels:

@@ -411,3 +411,13 @@ All in `conformance.py`.
 - **Shapes.** "`key` = value" at the start of a line or cell, for a key of the sources, with at most a remark behind it. A list of calls ends before a sentence about another relation. "Caller | its limit | Callee | its limit": only columns that name their side ("caller", "callee", "its") state values. "Service | Method | Path": an empty service cell is the service above.
 - **Version.** What stands in brackets behind a version is something else. A version that only an API description gives is compared and shown when the line says it is from there, or when nothing else gives the service a version, the description lies in the service's folder and the number is no placeholder such as 1.0.0. Otherwise it stays hidden.
 - **Port.** A port under `Kestrel:Endpoints:*:Url` in an app settings file, or `play.server…port` and `quarkus.http.port` in an application settings file, is not doubted for standing under that block. Dotted keys of `.properties` and HOCON files that the system map does not read as ports are still not read.
+
+## Prohibitions, error codes, the search about a service, `under` (2026-12-31)
+
+- **`prose.py`.** Fixed rules over the captured text, applied when a question asks. Nothing is stored or compared, so it creates no finding.
+- **`forbidden` and `forbidden_callers`.** To the map's facts come those that words state: sentences ("must not call", "off limits for", "no direct calls from", "must go through", "keep away from" and the like), lists and tables under such a heading, comments, and policies that deny. A condition ("during", "unless") is a doubt in `unsure`. `only_a_page_says_so` marks what no other file says. A sentence the rules do not know is not seen.
+- **`errors`.** Codes written near words about errors, in sources, API descriptions and pages; HTTP status numbers are none. `value`, `at`, `text`. Those that speak of what is asked come first. At most 30. On request only.
+- **Search about a service (`api.find`).** When the query names one service and is no literal, passages about that service that hold what is asked about come first (`found_by.about`). Words of one subject count together (`prose.SUBJECTS`).
+- **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
+- **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
+- **Limit.** At most 300 files that name a service are read for one question.
