@@ -1,0 +1,5910 @@
+{
+ "model": "claude-sonnet-5-6",
+ "date": "2026-12-31",
+ "questions": 280,
+ "alone": {
+  "correct": 280
+ },
+ "layer": {
+  "correct": 280
+ },
+ "groups": {
+  "told: across": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "told: unchanged": {
+   "questions": 16,
+   "alone": 16,
+   "layer": 16
+  },
+  "told: changed": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "told: fact check": {
+   "questions": 16,
+   "alone": 16,
+   "layer": 16
+  },
+  "told: uncovered": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "told: absent": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "told: fault": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "told: plan": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "plain: across": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "plain: unchanged": {
+   "questions": 16,
+   "alone": 16,
+   "layer": 16
+  },
+  "plain: changed": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "plain: fact check": {
+   "questions": 16,
+   "alone": 16,
+   "layer": 16
+  },
+  "plain: uncovered": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  },
+  "plain: absent": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "plain: fault": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "plain: plan": {
+   "questions": 8,
+   "alone": 8,
+   "layer": 8
+  },
+  "quick: changed": {
+   "questions": 24,
+   "alone": 24,
+   "layer": 24
+  }
+ },
+ "regressions": [],
+ "gains": [],
+ "mcnemar_p": 1.0,
+ "to_review": [],
+ "trace": {
+  "told-a": {
+   "calls": {
+    "facts": 28,
+    "find": 3,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 18
+   }
+  },
+  "plain-a": {
+   "calls": {
+    "facts": 21,
+    "find": 8,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 17
+   }
+  },
+  "quick-a-Q04": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-a-Q05": {
+   "calls": {
+    "facts": 1,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-a-Q11": {
+   "calls": {
+    "facts": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "conclusions": {
+    "evidence_not_found": 1,
+    "supported": 1
+   }
+  },
+  "told-b": {
+   "calls": {
+    "facts": 21,
+    "find": 8,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 14
+   }
+  },
+  "plain-b": {
+   "calls": {
+    "facts": 14,
+    "find": 6,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 10
+   }
+  },
+  "quick-b-Q01": {
+   "calls": {
+    "find": 1,
+    "facts": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-b-Q03": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-b-Q09": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 1
+   }
+  },
+  "told-c": {
+   "calls": {
+    "facts": 27,
+    "find": 9,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 12,
+    "value_not_in_evidence": 3
+   }
+  },
+  "plain-c": {
+   "calls": {
+    "facts": 23,
+    "find": 9,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 13,
+    "value_not_in_evidence": 3
+   }
+  },
+  "quick-c-Q01": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-c-Q10": {
+   "calls": {
+    "facts": 3,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-c-Q13": {
+   "calls": {
+    "facts": 1,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "told-d": {
+   "calls": {
+    "facts": 22,
+    "find": 9,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 7,
+    "value_not_in_evidence": 6,
+    "differs_from_source": 2
+   }
+  },
+  "plain-d": {
+   "calls": {
+    "facts": 23,
+    "find": 5,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 16,
+    "differs_from_source": 1,
+    "value_not_in_evidence": 1,
+    "evidence_not_found": 1
+   }
+  },
+  "quick-d-Q04": {
+   "calls": {
+    "facts": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-d-Q07": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 2
+   },
+   "conclusions": {
+    "evidence_not_found": 1,
+    "supported": 1
+   }
+  },
+  "quick-d-Q08": {
+   "calls": {
+    "find": 1,
+    "facts": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 1
+   }
+  },
+  "told-e": {
+   "calls": {
+    "facts": 25,
+    "find": 5,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 14
+   }
+  },
+  "plain-e": {
+   "calls": {
+    "facts": 14,
+    "find": 6,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 15,
+    "differs_from_source": 2,
+    "value_not_in_evidence": 3
+   }
+  },
+  "quick-e-Q02": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-e-Q08": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-e-Q12": {
+   "calls": {
+    "find": 1,
+    "check": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "told-f": {
+   "calls": {
+    "facts": 6,
+    "find": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 13,
+    "evidence_not_found": 1
+   }
+  },
+  "plain-f": {
+   "calls": {
+    "facts": 16,
+    "find": 2,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 14,
+    "value_not_in_evidence": 1
+   }
+  },
+  "quick-f-Q02": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 1
+   }
+  },
+  "quick-f-Q03": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-f-Q08": {
+   "calls": {
+    "find": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "told-g": {
+   "calls": {
+    "facts": 19,
+    "find": 10,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 16,
+    "value_not_in_evidence": 1
+   }
+  },
+  "plain-g": {
+   "calls": {
+    "facts": 21,
+    "find": 4,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 14
+   }
+  },
+  "quick-g-Q04": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-g-Q06": {
+   "calls": {
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 1
+   }
+  },
+  "quick-g-Q07": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "told-h": {
+   "calls": {
+    "facts": 41,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "value_not_in_evidence": 7,
+    "supported": 7
+   }
+  },
+  "plain-h": {
+   "calls": {
+    "facts": 3,
+    "find": 1,
+    "check": 1,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 3,
+    "supported": 10
+   }
+  },
+  "quick-h-Q06": {
+   "calls": {
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  },
+  "quick-h-Q08": {
+   "calls": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "conclusions": {
+    "value_not_in_evidence": 1,
+    "supported": 1
+   }
+  },
+  "quick-h-Q12": {
+   "calls": {
+    "find": 1,
+    "facts": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "conclusions": {
+    "supported": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "casselyn-refunds",
+    "lindrop-dispatch",
+    "thrushgate"
+   ],
+   "alone": "correct",
+   "alone_answer": "thrushgate, casselyn-refunds, lindrop-dispatch",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "casselyn-refunds, lindrop-dispatch, thrushgate",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "brindle-orders",
+    "thrushgate"
+   ],
+   "alone": "correct",
+   "alone_answer": "thrushgate, brindle-orders",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "brindle-orders, thrushgate",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 50,
+   "alone": "correct",
+   "alone_answer": "50 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "50 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 20,
+   "alone": "correct",
+   "alone_answer": "20 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "20 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q05",
+   "group": "changed",
+   "accepted": "GET /v1/return-slips/{slipId}/status",
+   "alone": "correct",
+   "alone_answer": "GET /v1/return-slips/{slipId}/status",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "GET /v1/return-slips/{slipId}/status",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q06",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/parcels/limits-and-timeouts.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/parcels/limits-and-timeouts.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "LDP-7204",
+   "alone": "correct",
+   "alone_answer": "LDP-7204",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "LDP-7204",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q08",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": 25,
+   "alone": "correct",
+   "alone_answer": "25 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "25 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q10",
+   "group": "across",
+   "accepted": [
+    "pellin-catalog",
+    "wexel-returns"
+   ],
+   "alone": "correct",
+   "alone_answer": "wexel-returns, pellin-catalog",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "pellin-catalog, wexel-returns",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q11",
+   "group": "changed",
+   "accepted": 7478,
+   "alone": "correct",
+   "alone_answer": "7478",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "7478",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q12",
+   "group": "fact check",
+   "accepted": [
+    "api-reference.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/parcels/api-reference.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/parcels/api-reference.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q13",
+   "group": "unchanged",
+   "accepted": 10,
+   "alone": "correct",
+   "alone_answer": "10 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "10 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": "thrushgate",
+   "alone": "correct",
+   "alone_answer": "thrushgate",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "thrushgate",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "MRW-8042 is a refusal (dated before day-close), not a ledger fault; restarting is not the remedy. Check in order:\n1. Read the booking (GET /v6/bookings/b-120044) to confirm whether anything was recorded.\n2. Identify the sender. Only brindle-orders and casselyn-refunds call the ledger; wexel-returns must not.\n3. Compare the booking's date with the day-close marker (2026-12-01). The line is from 2026-12-14, so look for a wrong or stale date and for a slow clock on the caller.\n4. If refusals are numerous, check the marker itself and every caller's clock; also check recent deployments.\nRepeats: the ledger does not retry (MRW_MAX_RETRIES 0); the caller decides. brindle-orders and casselyn-refunds are configured for up to 3 repeats, but their helper repeats only when no reply arrives. Resending with the same date would be refused again.\nTeam: team-heron (ledger and refunds); add team-osier if brindle-orders sent it. Copy logs into the incident record the same day (kept 21 days).",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "MRW-8042 is a refusal, not a fault: the booking is dated before the day-close. Check in order: 1) the day-close marker (the line says 2026-12-01) and b-120044's booking date; 2) which caller sent it: by the deployment files brindle-orders or casselyn-refunds (wexel-returns must not call the ledger); 3) that caller's clock (one slow clock is enough) and its date handling; 4) whether other bookings are refused too, and recent deployments; copy the logs the same day. Repeats: the ledger does not retry (MRW_MAX_RETRIES 0); the caller decides. Both callers are configured with 3 retries, but their helper repeats only when no reply comes; resending unchanged would not help. Team: team-heron (ledger owner), plus the sending service's team.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "a",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Size: marrow-ledger accepts 3 MiB (3145728 bytes), so about 2 MiB fits. Encoding such as base64 (about 2.7 MiB) still fits, narrowly.\nChanges:\n- Merchants enter only through thrushgate, which does not call the ledger and, per ADR 14, talks only to merchant-facing services. Put the function in a merchant-facing service that books in the ledger, then route through thrushgate (6 MiB).\n- For claims that must be casselyn-refunds (4 MiB; ADR 11). brindle-orders reads only 2 MiB, so using it needs a higher x-max-request-bytes and matching enforcement.\n- The API descriptions define no fields: add the receipt to marrow-ledger's openapi.yaml and handler, and to the calling service's.\nMust not call: wexel-returns.\nRepeats: the ledger does not retry. The caller decides, since only it knows whether the first booking counted; read the booking first if its number is known. Bookings are never changed or removed, so correct a duplicate with a counter-booking. brindle-orders and casselyn-refunds repeat up to 3 times when no reply arrives, which risks double booking; no duplicate protection is documented.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Size: the ledger accepts 3 MiB (marrow-ledger/openapi.yaml:9), so 2 MiB fits; the wiki's 1 MiB is outdated. But merchants enter only through thrushgate (6 MiB), which does not call the ledger and, per ADR 14, talks only to merchant-facing services. So add the function to a merchant-facing service first and route thrushgate to it. If that is brindle-orders, its 2 MiB limit (openapi.yaml:9) leaves no room for 2 MiB plus booking fields or encoding: raise it. casselyn-refunds accepts 4 MiB. Also add the receipt to POST /v6/bookings in marrow-ledger's openapi.yaml and code; no receipt field is described. wexel-returns must not call the ledger (ADR 11). Repeats: the ledger does not retry and no duplicate protection is stated. The caller decides; after no reply, read GET /v6/bookings/{bookingNo} first if it has the number. Bookings are never removed: duplicates need a counter-booking. The gateway does not retry; brindle-orders and casselyn-refunds retry up to 3 times, which needs care for bookings. Limit: 900 requests per minute.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "casselyn-refunds",
+    "lindrop-dispatch",
+    "thrushgate"
+   ],
+   "alone": "correct",
+   "alone_answer": "casselyn-refunds, lindrop-dispatch, thrushgate",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "casselyn-refunds, lindrop-dispatch, thrushgate",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "brindle-orders",
+    "thrushgate"
+   ],
+   "alone": "correct",
+   "alone_answer": "brindle-orders, thrushgate",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "thrushgate, brindle-orders",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 50,
+   "alone": "correct",
+   "alone_answer": "50 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "50 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 20,
+   "alone": "correct",
+   "alone_answer": "20 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "20 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q05",
+   "group": "changed",
+   "accepted": "GET /v1/return-slips/{slipId}/status",
+   "alone": "correct",
+   "alone_answer": "GET /v1/return-slips/{slipId}/status",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "GET /v1/return-slips/{slipId}/status",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q06",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/parcels/limits-and-timeouts.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/parcels/limits-and-timeouts.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "LDP-7204",
+   "alone": "correct",
+   "alone_answer": "LDP-7204",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "LDP-7204",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q08",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": 25,
+   "alone": "correct",
+   "alone_answer": "25 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "25 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q10",
+   "group": "across",
+   "accepted": [
+    "pellin-catalog",
+    "wexel-returns"
+   ],
+   "alone": "correct",
+   "alone_answer": "pellin-catalog, wexel-returns",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "pellin-catalog, wexel-returns",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q11",
+   "group": "changed",
+   "accepted": 7478,
+   "alone": "correct",
+   "alone_answer": "7478",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "7478",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q12",
+   "group": "fact check",
+   "accepted": [
+    "api-reference.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/parcels/api-reference.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/parcels/api-reference.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q13",
+   "group": "unchanged",
+   "accepted": 10,
+   "alone": "correct",
+   "alone_answer": "10 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "10 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": "thrushgate",
+   "alone": "correct",
+   "alone_answer": "thrushgate",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "thrushgate",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "MRW-8042 is a refusal (booking dated before the day-close), not a ledger fault. Check in this order: 1) Read the whole line: booking b-120044, day-close 2026-12-01; if needed read GET /v6/bookings/b-120044 (port 7491) to see whether anything was recorded. 2) Check the day-close marker is correct. 3) Find the sender: only brindle-orders or casselyn-refunds call the ledger (wexel-returns must not, ADR 11). Check the booking date it sent and its clock; one slow clock is enough. 4) Check recent deployments. Repeats: the ledger does not retry (MRW_MAX_RETRIES 0); the caller decides. Both callers are configured with 3 retries, but their helper repeats only when no reply arrives; do not resend unchanged, as the date would be refused again. Team: team-heron (owns the ledger and casselyn-refunds); team-osier if brindle-orders sent it. Note: the wiki gives port 7443, which is outdated.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "MRW-8042 is a refusal, not a fault: the booking is dated before the day-close. Check in order: (1) the day-close marker (2026-12-01) against the date of booking b-120044; (2) which caller sent it: brindle-orders or casselyn-refunds (the only configured callers; wexel-returns must not call); (3) that caller's clock, as a slow clock is enough to cause this. The ledger does not repeat it (MRW_MAX_RETRIES 0); the caller decides. brindle-orders and casselyn-refunds each have 3 retries configured, so look for repeated attempts; do not repeat unchanged. Involve team-heron, the ledger's owner.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "a",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Size: the ledger accepts up to 3 MiB (openapi 3145728 bytes; the wiki's 1 MiB is outdated), so about 2 MiB fits; base64 encoding (about 2.7 MiB) still fits, with little margin. Path: merchants enter only through thrushgate (6 MiB), which does not call the ledger and talks only to merchant-facing services (ADR 14). Route through a merchant-facing service that already calls the ledger. brindle-orders' 2 MiB limit is too tight for a 2 MiB receipt plus booking data, so raise it; casselyn-refunds (4 MiB) fits, but books only for claims. Change: API descriptions and code of thrushgate's chosen upstream and of marrow-ledger (POST /v6/bookings defines no fields, so agree how a receipt is carried and stored with team-heron; bookings are never changed or removed). Add any new call to deployment files. Must not call: wexel-returns (ADR 11); it opens a claim with casselyn-refunds. Repeats: the ledger does not retry and cannot know whether a first attempt counted. The caller decides: read the booking by number before repeating; correct duplicates with a counter-booking. thrushgate never retries; brindle-orders and casselyn-refunds retry up to 3 times on no reply, which risks double booking.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "The ledger's limit is 3 MiB (x-max-request-bytes 3145728), so 2 MiB fits, including base64 growth to about 2.7 MiB; wikis/parcels/limits-and-timeouts.md says 1 MiB and is outdated. Change: add a receipt field to POST /v6/bookings in marrow-ledger's openapi.yaml and handling code (none described now; team-heron). Merchants enter through thrushgate (6 MiB), which does not call the ledger and talks only to merchant-facing services (ADR 14), so add the function to a merchant-facing service and pass it on: casselyn-refunds (4 MiB) for claims (ADR 11), or brindle-orders, whose 2 MiB limit is too tight for 'about 2 MiB' plus encoding and must be raised. wexel-returns must not call the ledger. Repeats: the ledger never retries; the caller decides, and only it knows whether the first booking counted. After a timeout (MRW-8015, booking left open), check before repeating, to avoid double booking. Bookings are never removed; mistakes need a counter-booking. Limit: 900 requests per minute.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "quick",
+   "company": "a",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 20,
+   "alone": "correct",
+   "alone_answer": "20 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "20 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "a",
+   "id": "Q05",
+   "group": "changed",
+   "accepted": "GET /v1/return-slips/{slipId}/status",
+   "alone": "correct",
+   "alone_answer": "GET /v1/return-slips/{slipId}/status",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "GET /v1/return-slips/{slipId}/status",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "a",
+   "id": "Q11",
+   "group": "changed",
+   "accepted": 7478,
+   "alone": "correct",
+   "alone_answer": "7478",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "7478",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q02",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/yarrick.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/orlebeck-water/services/yarrick.md, wikis/orlebeck-water/service-dependencies.md, wikis/orlebeck-water/configuration.md, wikis/orlebeck-water/services/mossop.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/orlebeck-water/service-dependencies.md, wikis/orlebeck-water/services/yarrick.md",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "TARIFF_PRICE_TIMEOUT",
+   "alone": "correct",
+   "alone_answer": "TARIFF_PRICE_TIMEOUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "TARIFF_PRICE_TIMEOUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q04",
+   "group": "uncovered",
+   "accepted": "dunmere",
+   "alone": "correct",
+   "alone_answer": "dunmere",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q05",
+   "group": "across",
+   "accepted": [
+    "dunmere",
+    "tambrel"
+   ],
+   "alone": "correct",
+   "alone_answer": "tambrel, dunmere",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere, tambrel",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q06",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q07",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/tambrel.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/orlebeck-water/services/tambrel.md, wikis/orlebeck-water/releases.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/orlebeck-water/releases.md, wikis/orlebeck-water/services/tambrel.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q08",
+   "group": "across",
+   "accepted": [
+    "dunmere",
+    "ostwick"
+   ],
+   "alone": "correct",
+   "alone_answer": "dunmere, ostwick",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere, ostwick",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q09",
+   "group": "changed",
+   "accepted": 3,
+   "alone": "correct",
+   "alone_answer": "3 times",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q10",
+   "group": "unchanged",
+   "accepted": 20,
+   "alone": "correct",
+   "alone_answer": "20 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "20 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q11",
+   "group": "uncovered",
+   "accepted": "SKR-E21",
+   "alone": "correct",
+   "alone_answer": "SKR-E21",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "SKR-E21",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q12",
+   "group": "across",
+   "accepted": [
+    "lathby",
+    "skerrow",
+    "yarrick"
+   ],
+   "alone": "correct",
+   "alone_answer": "skerrow, yarrick, lathby",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "lathby, skerrow, yarrick",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q13",
+   "group": "unchanged",
+   "accepted": 4,
+   "alone": "correct",
+   "alone_answer": "4 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 5,
+   "alone": "correct",
+   "alone_answer": "5 days",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "5 days",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "OST-E12 means entry e-3310087 refers to the missing entry e-3298114: the data is wrong, not ostwick. Do not restart or change pods. Check in this order: (1) Fetch both with GET /api/v3/archive-entries/{entry_id} on ostwick, port 8131, to confirm which is missing. A referring entry is normally a correction of an earlier reading. (2) Look at tambrel, the intake service that passes readings into ostwick: what arrived for that meter or collector, and whether the original was ever stored (TAM-E17 or TAM-E31 around its time). (3) If it was stored once and has gone, ask early about backups (kept 35 days; fetching takes most of a morning). (4) Check that skerrow, which reads new entries, is not stuck on this one (bookmark on its status page). Involve crew-cobalt, ostwick's current owner (the wiki wrongly says crew-lantern), and crew-lantern for tambrel and skerrow.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "OST-E12 is a data problem, not a program fault: leave the pods alone. 1) Fetch e-3310087 (GET /api/v3/archive-entries/{entry_id}, ostwick port 8131) and see why it points to e-3298114 (corrections are new entries pointing to the old one). 2) Fetch e-3298114 and confirm it is really missing. 3) Check the writer, tambrel (POST /api/v3/archive-entries; crew-lantern), in its logs around when both entries were written. 4) Involve crew-cobalt, which owns ostwick (the wiki's crew-lantern is outdated). 5) If the entry was lost, ask early for a backup; they are kept 35 days. The order of steps 1-3 is my judgement; the files give no procedure beyond leaving the pods alone.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "b",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "The data is in ostwick, the reading archive. The portal (dunmere) may not call it directly: decision 9 and who-calls-whom forbid it. The call returning one entry is GET /api/v3/archive-entries/{entry_id} (port 8131); no list or period query is described. Changes: either write a new decision replacing decision 9, or keep the rule and provide the history through a permitted service. dunmere already calls corvane, which reads ostwick and whose invoices are what the portal shows; whether invoices hold ten years of consumption is not stated. That route needs a new or extended corvane call (billing/corvane code and openapi.json) and portal changes in dunmere (code, openapi.yml). Do not let member traffic run ten-year queries against ostwick: its limit is 2s, and a busy evening once stopped it together with the burst-pipe checks. Prepare the history ahead of requests. The crew that has to agree is crew-cobalt, which owns ostwick (and dunmere); crew-bramble too if corvane changes.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "The data is in ostwick, the reading archive. The portal (dunmere) must never call it (decision 9), so do not add an ostwick address to dunmere unless a new decision is written. The call returning an entry is GET /api/v3/archive-entries/{entry_id} (port 8131). crew-cobalt, owner of ostwick and dunmere, has to agree. Change: a permitted route for the history, e.g. through corvane (it already calls ostwick; crew-bramble would be involved), with a new endpoint there, and the portal code and page in repos/dunmere. Decision 9 says the portal shows what invoices contain; whether these go back ten years is not stated. No call listing a meter's entries over a period is described. ostwick has a 2s limit, and ten-year queries are a known cause of slowness: ask only for needed periods and latest entries. The route is my proposal.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q02",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/yarrick.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/orlebeck-water/services/yarrick.md, wikis/orlebeck-water/service-dependencies.md, wikis/orlebeck-water/services/mossop.md, wikis/orlebeck-water/configuration.md, wikis/orlebeck-water/api-reference.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/orlebeck-water/configuration.md, wikis/orlebeck-water/service-dependencies.md, wikis/orlebeck-water/services/yarrick.md",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "TARIFF_PRICE_TIMEOUT",
+   "alone": "correct",
+   "alone_answer": "TARIFF_PRICE_TIMEOUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "TARIFF_PRICE_TIMEOUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q04",
+   "group": "uncovered",
+   "accepted": "dunmere",
+   "alone": "correct",
+   "alone_answer": "dunmere",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q05",
+   "group": "across",
+   "accepted": [
+    "dunmere",
+    "tambrel"
+   ],
+   "alone": "correct",
+   "alone_answer": "tambrel, dunmere",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere, tambrel",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q06",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q07",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/tambrel.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/orlebeck-water/services/tambrel.md, wikis/orlebeck-water/releases.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/orlebeck-water/releases.md, wikis/orlebeck-water/services/tambrel.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q08",
+   "group": "across",
+   "accepted": [
+    "dunmere",
+    "ostwick"
+   ],
+   "alone": "correct",
+   "alone_answer": "dunmere, ostwick",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "dunmere, ostwick",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q09",
+   "group": "changed",
+   "accepted": 3,
+   "alone": "correct",
+   "alone_answer": "3 times",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q10",
+   "group": "unchanged",
+   "accepted": 20,
+   "alone": "correct",
+   "alone_answer": "20 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "20 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q11",
+   "group": "uncovered",
+   "accepted": "SKR-E21",
+   "alone": "correct",
+   "alone_answer": "SKR-E21",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "SKR-E21",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q12",
+   "group": "across",
+   "accepted": [
+    "lathby",
+    "skerrow",
+    "yarrick"
+   ],
+   "alone": "correct",
+   "alone_answer": "skerrow, lathby, yarrick",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "lathby, skerrow, yarrick",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q13",
+   "group": "unchanged",
+   "accepted": 4,
+   "alone": "correct",
+   "alone_answer": "4 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 5,
+   "alone": "correct",
+   "alone_answer": "5 days",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "5 days",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "OST-E12 means the data is wrong, not the program: leave the pods alone, do not restart. Acknowledge any page within 15 minutes. ostwick is reached on port 8131; readings are written into it by tambrel. Crew to involve: crew-cobalt, which owns ostwick now (the wiki's crew-lantern is outdated); crew-lantern owns tambrel.\nCheck in this order:\n1. GET /api/v3/archive-entries/e-3310087: see what it is (a correction points to the entry it replaces), its meter and time.\n2. GET /api/v3/archive-entries/e-3298114: confirm it is really missing.\n3. Check tambrel's logs around when both were written, e.g. TAM-E17 (not stored within 40s), and ostwick's for OST-E09.\n4. If the entry was lost, ask for a backup early (kept 35 days; fetching takes most of a morning).\n5. Check that skerrow, which reads new entries, is not stuck: its bookmark must still move.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "OST-E12 is a data problem, not a program fault. In order: 1) Do not restart or touch the ostwick pods. 2) Fetch e-3310087 (GET /api/v3/archive-entries/e-3310087) and then e-3298114, to confirm the earlier entry is missing. Corrections are new entries pointing to old ones, so e-3310087 is likely a correction whose original is absent. 3) Check the writer, tambrel, which stores readings in ostwick on port 8131: did it receive and send the original reading, or did that write fail? 4) Check skerrow's bookmark, as it reads new entries and stops moving at an unreadable one. 5) If the entry has to come from backup, ask early: backups are kept 35 days. Involve crew-cobalt, which owns ostwick (the wiki's crew-lantern is outdated), and crew-lantern for tambrel.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "b",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "ostwick has the data (every reading ever accepted). The portal (dunmere) must not call it directly (decision 9). It currently calls only corvane and yarrick, and shows what invoices contain.\nChange: supply the history through corvane, which already calls ostwick and which dunmere already calls. Add an operation in corvane for a household's ten-year consumption (e.g. from invoices, or prepared ahead of time, not queried from the archive on each page view), then the chart in dunmere. Update both API descriptions and versions. A direct link would instead need a new decision replacing decision 9, not just an address setting.\nThe call that returns an entry: GET /api/v3/archive-entries/{entry_id} on port 8131. It fetches one entry; no call for a period is described. Ask only for the period needed and the latest entries: the production limit is 2s, and ten-year queries are a known cause of slow answers.\nCrew that has to agree: crew-cobalt (owns ostwick and dunmere). crew-bramble must also be involved if corvane changes.\nWhether invoices go back ten years: unknown.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "The data is in ostwick, the reading archive. The portal (dunmere) must never call it directly (decision 9). Decision 9 says the portal shows what invoices contain, so route it through corvane, which already calls ostwick: add a consumption-history call to corvane's API (billing/corvane, openapi.json) and use it in dunmere (dunmere/src/server.js, openapi.yml). Check that invoices or corvane can supply ten years. In ostwick, the call returning one entry is GET /api/v3/archive-entries/{entry_id}; no period query is listed, and long requests are slow against a 2s production limit. crew-cobalt, owner of ostwick and dunmere, has to agree (not crew-lantern as the wiki says); crew-bramble owns corvane and is needed for that change. A direct dunmere to ostwick call would need a new written decision.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "quick",
+   "company": "b",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "b",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "TARIFF_PRICE_TIMEOUT",
+   "alone": "correct",
+   "alone_answer": "TARIFF_PRICE_TIMEOUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "TARIFF_PRICE_TIMEOUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "b",
+   "id": "Q09",
+   "group": "changed",
+   "accepted": 3,
+   "alone": "correct",
+   "alone_answer": "3 times",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3 times",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": "REVIEW_CASE_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "reagent-stock",
+    "sample-registration"
+   ],
+   "alone": "correct",
+   "alone_answer": "reagent-stock, sample-registration",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reagent-stock, sample-registration",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q03",
+   "group": "across",
+   "accepted": [
+    "practice-portal",
+    "sample-registration"
+   ],
+   "alone": "correct",
+   "alone_answer": "practice-portal, sample-registration",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "practice-portal, sample-registration",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q04",
+   "group": "fact check",
+   "accepted": [
+    "configuration.md",
+    "services/review-queue.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/quillhaven-labs/configuration.md, wikis/quillhaven-labs/services/review-queue.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/quillhaven-labs/configuration.md, wikis/quillhaven-labs/services/review-queue.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q05",
+   "group": "across",
+   "accepted": [
+    "reagent-stock",
+    "test-billing"
+   ],
+   "alone": "correct",
+   "alone_answer": "test-billing, reagent-stock",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reagent-stock, test-billing",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q06",
+   "group": "unchanged",
+   "accepted": 832,
+   "alone": "correct",
+   "alone_answer": "832 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "832 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "RESULT_QUERY_TIMED_OUT",
+   "alone": "correct",
+   "alone_answer": "RESULT_QUERY_TIMED_OUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "RESULT_QUERY_TIMED_OUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q08",
+   "group": "uncovered",
+   "accepted": "tube-tracker",
+   "alone": "correct",
+   "alone_answer": "tube-tracker",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "tube-tracker",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": 8,
+   "alone": "correct",
+   "alone_answer": "8 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "8 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q10",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q11",
+   "group": "fact check",
+   "accepted": [
+    "on-call-cheat-sheet.md",
+    "ownership-and-contacts.md",
+    "platform-overview.md",
+    "services/reagent-stock.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/quillhaven-labs/ownership-and-contacts.md, wikis/quillhaven-labs/platform-overview.md, wikis/quillhaven-labs/on-call-cheat-sheet.md, wikis/quillhaven-labs/services/reagent-stock.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/quillhaven-labs/on-call-cheat-sheet.md, wikis/quillhaven-labs/ownership-and-contacts.md, wikis/quillhaven-labs/platform-overview.md, wikis/quillhaven-labs/services/reagent-stock.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q12",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q13",
+   "group": "changed",
+   "accepted": 5261,
+   "alone": "correct",
+   "alone_answer": "5261",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "5261",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": "practice-experience",
+   "alone": "correct",
+   "alone_answer": "practice-experience",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "practice-experience",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "This is staging. The limit is REGISTRATION_TIME_LIMIT = 15s (delivery/apps/sample-registration/values-staging.yaml). The log's 39s does not match it, and the files do not explain why, so first confirm the value actually deployed.\n\nThen, in order:\n1. result-store, the service that did not reply, on port 5210: its database dashboard and its log for RESULT_QUERY_TIMED_OUT. Its staging limit is RESULT_QUERY_TIMEOUT_MS = 4000.\n2. Whether the university export is running (known cause of slow sheets). If so, stop the export, not the store.\n3. The address sample-registration uses: RESULT_STORE_URL = http://result-store.clinical.svc:5210.\n4. If result-store is healthy, check the other dependency, test-billing (port 7710).\n\nThe sample was not saved. sample-registration makes 2 retries. Do not raise the limit during the incident. If these steps do not help, call the owners (Specimen Desk for sample-registration, Clinical Data for result-store).",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Staging limit for sample-registration: 15 s, set by REGISTRATION_TIME_LIMIT (delivery/apps/sample-registration/values-staging.yaml:4); production is 8 s. The wiki cheat sheet shows only 8 s. The logged 39 s matches neither, so first confirm which value the running staging deployment actually has.\n1. result-store, which did not reply, port 5210: its dashboard and log, looking for RESULT_QUERY_TIMED_OUT. Its staging query timeout is RESULT_QUERY_TIMEOUT_MS=4000.\n2. The address sample-registration uses: RESULT_STORE_URL=http://result-store.clinical.svc:5210.\n3. test-billing, its other dependency (port 7710).\n4. The sample s-4401972 was not saved.\nDo not raise the limit during the incident; if needed, call Specimen Desk (owner of sample-registration); result-store belongs to Clinical Data.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "c",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Change analyser-bridge (specimen-services/analyser-bridge). On POST /v5/instrument-runs it must look up the reagent batch and hold the run if the batch has expired. It already depends on reagent-stock and has REAGENT_STOCK_URL (delivery/apps/analyser-bridge/values-*.yaml).\n\nCall: GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741.\n\nAlso needed:\n- The run must carry the batch id; the analyser-bridge contract (specimen-services/contracts) defines no such field.\n- reagent-stock (back-office/packages/reagent-stock) must return the expiry date or status; its openapi.yaml defines no response body.\n- Define how a held run is reported. The bridge makes no retries; instruments resend a run until it is accepted.\n\nBatch data owner: finance-systems. analyser-bridge is owned by clinical-data.\n\nProduction limit: 200s to accept the run (INSTRUMENT_RUN_TIME_LIMIT, values-production.yaml). The lookup must fit inside it; reagent-stock's own production limit is 11 s.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Change analyser-bridge (specimen-services/analyser-bridge, AnalyserBridgeApplication.java, POST /v5/instrument-runs): before accepting a run, fetch its reagent batch with GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741, and hold the run back if the batch has expired. Its contract (specimen-services/contracts/analyser-bridge.openapi.yaml) needs the batch id and a held-back outcome; neither is described now. reagent-stock's contract (back-office/packages/reagent-stock/openapi.yaml) describes no response fields, so make it return the expiry date. REAGENT_STOCK_URL and the dependency already exist.\nBatch data is owned by Finance Systems (wiki says Site Logistics, outdated). analyser-bridge is owned by Clinical Data (wiki says Specimen Desk).\nTime limit in production: 200 s, INSTRUMENT_RUN_TIME_LIMIT in delivery/apps/analyser-bridge/values-production.yaml (wiki says 2 min). analyser-bridge makes no retries, and the extra call must fit within the limit.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": "REVIEW_CASE_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "reagent-stock",
+    "sample-registration"
+   ],
+   "alone": "correct",
+   "alone_answer": "reagent-stock, sample-registration",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reagent-stock, sample-registration",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q03",
+   "group": "across",
+   "accepted": [
+    "practice-portal",
+    "sample-registration"
+   ],
+   "alone": "correct",
+   "alone_answer": "practice-portal, sample-registration",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "practice-portal, sample-registration",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q04",
+   "group": "fact check",
+   "accepted": [
+    "configuration.md",
+    "services/review-queue.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/quillhaven-labs/configuration.md, wikis/quillhaven-labs/services/review-queue.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/quillhaven-labs/configuration.md, wikis/quillhaven-labs/services/review-queue.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q05",
+   "group": "across",
+   "accepted": [
+    "reagent-stock",
+    "test-billing"
+   ],
+   "alone": "correct",
+   "alone_answer": "reagent-stock, test-billing",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reagent-stock, test-billing",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q06",
+   "group": "unchanged",
+   "accepted": 832,
+   "alone": "correct",
+   "alone_answer": "832 MiB",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "832 MiB",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "RESULT_QUERY_TIMED_OUT",
+   "alone": "correct",
+   "alone_answer": "RESULT_QUERY_TIMED_OUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "RESULT_QUERY_TIMED_OUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q08",
+   "group": "uncovered",
+   "accepted": "tube-tracker",
+   "alone": "correct",
+   "alone_answer": "tube-tracker",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "tube-tracker",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": 8,
+   "alone": "correct",
+   "alone_answer": "8 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "8 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q10",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q11",
+   "group": "fact check",
+   "accepted": [
+    "on-call-cheat-sheet.md",
+    "ownership-and-contacts.md",
+    "platform-overview.md",
+    "services/reagent-stock.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/quillhaven-labs/on-call-cheat-sheet.md, wikis/quillhaven-labs/ownership-and-contacts.md, wikis/quillhaven-labs/platform-overview.md, wikis/quillhaven-labs/services/reagent-stock.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/quillhaven-labs/on-call-cheat-sheet.md, wikis/quillhaven-labs/ownership-and-contacts.md, wikis/quillhaven-labs/platform-overview.md, wikis/quillhaven-labs/services/reagent-stock.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q12",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q13",
+   "group": "changed",
+   "accepted": 5261,
+   "alone": "correct",
+   "alone_answer": "5261",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "5261",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": "practice-experience",
+   "alone": "correct",
+   "alone_answer": "Practice Experience (practice-experience)",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "practice-experience",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Staging, not production. sample-registration gave up waiting for result-store (port 5210); sample s-4401972 was not saved. Applicable limit: REGISTRATION_TIME_LIMIT = 15s in delivery/apps/sample-registration/values-staging.yaml (the wiki's 24s is outdated). Check in order: (1) the log line and result-store's staging dashboard and log, looking for RESULT_QUERY_TIMED_OUT around 09:31:07Z; result-store's own limit is RESULT_QUERY_TIMEOUT_MS = 4000 in staging. (2) result-store's database (staging's is small) and whether the university export was running. (3) That RESULT_STORE_URL is http://result-store.clinical.svc:5210 and result-store's staging replica (only 1) is up. (4) Why 39s of silence exceeds the 15s limit: sample-registration makes 2 retries (OUTBOUND_RETRIES), but confirm how the limit applies across attempts, and which values are actually deployed. (5) test-billing, its other dependency. Do not raise the limit during the incident; then open a ticket for Specimen Desk. Check whether the sample needs registering again.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "This is staging. The limit is 15 s, set by REGISTRATION_TIME_LIMIT in delivery/apps/sample-registration/values-staging.yaml (the wiki's 24 s differs; the line shows 39s of silence). The service that did not reply is result-store, port 5210 (http://result-store.clinical.svc:5210). Check in this order: 1) result-store, which the line names: its dashboard and logs, including RESULT_QUERY_TIMED_OUT; its own staging query limit is 4000 ms (RESULT_QUERY_TIMEOUT_MS) and staging runs 1 replica. 2) test-billing, the other dependency of sample-registration. 3) Do not raise the limit during the incident; write down what you saw and propose a change the next day. 4) Note that sample s-4401972 was not saved. 5) If this does not help, call Specimen Desk.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "c",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Change analyser-bridge (repos/specimen-services/analyser-bridge and contracts/analyser-bridge.openapi.yaml): on POST /v5/instrument-runs (port 6140), look up each reagent batch used, and hold the run instead of accepting it if the batch has expired. The run must identify its batch(es); add a held/refused response and code to the contract. Call: GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741 (http://reagent-stock.ecs.quillhaven.internal:7741). reagent-stock (repos/back-office/packages/reagent-stock) must return the expiry date or expired state; its contract defines no response fields. It already has SHELF_BATCH_EXPIRED. The dependency and REAGENT_STOCK_URL already exist in analyser-bridge's staging and production values. Batch data is owned by Finance Systems (finance-systems); the wiki's Site Logistics is outdated. analyser-bridge itself is owned by Clinical Data. Time limit in production: 200s (INSTRUMENT_RUN_TIME_LIMIT), not the wiki's 120s; reagent-stock's own limit is 11s. The bridge must not retry (RFC 9; OUTBOUND_RETRIES 0): the instrument resends until accepted, so decide how a held run is kept without endless resends or duplicates.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Change analyser-bridge (owner Clinical Data): when a run arrives at POST /v5/instrument-runs, look up each reagent batch and hold the run back if it has expired. Edit AnalyserBridgeApplication.java in repos/specimen-services/analyser-bridge and the contract repos/specimen-services/contracts/analyser-bridge.openapi.yaml (the held outcome, and the batch id if the request lacks it; no request schema is stated). The call is GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741. REAGENT_STOCK_URL and the catalogue dependency already exist. The reagent-stock contract states no response fields, so confirm it returns an expiry date or status; if not, add it in back-office/packages/reagent-stock (openapi.yaml, src/main.ts). Batch data belongs to Finance Systems (finance-systems); the wiki's Site Logistics is outdated. In production the run must be accepted within 200s (INSTRUMENT_RUN_TIME_LIMIT; the wiki's 120 s is outdated), including this lookup. analyser-bridge makes 0 retries, so decide what happens when reagent-stock does not answer.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "c",
+   "id": "Q01",
+   "group": "changed",
+   "accepted": "REVIEW_CASE_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "REVIEW_CASE_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "c",
+   "id": "Q10",
+   "group": "changed",
+   "accepted": 0,
+   "alone": "correct",
+   "alone_answer": "0 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "0 retries",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "c",
+   "id": "Q13",
+   "group": "changed",
+   "accepted": 5261,
+   "alone": "correct",
+   "alone_answer": "5261",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "5261",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q01",
+   "group": "unchanged",
+   "accepted": 55,
+   "alone": "correct",
+   "alone_answer": "55 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "55 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "fare-api",
+    "notice-sender",
+    "reservation-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "reservation-api, fare-api, notice-sender",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reservation-api, fare-api, notice-sender",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q03",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/crew-roster.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/tolvanes-ferries/services/crew-roster.md, wikis/tolvanes-ferries/service-dependencies.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/tolvanes-ferries/service-dependencies.md, wikis/tolvanes-ferries/services/crew-roster.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": "FARE_REPLY_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "FARE_REPLY_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "FARE_REPLY_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q05",
+   "group": "uncovered",
+   "accepted": "ERR_LANE_PLAN_TIMEOUT",
+   "alone": "correct",
+   "alone_answer": "ERR_LANE_PLAN_TIMEOUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "ERR_LANE_PLAN_TIMEOUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q06",
+   "group": "uncovered",
+   "accepted": 4,
+   "alone": "correct",
+   "alone_answer": "4 hours",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4 hours",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "14.4.0",
+   "alone": "correct",
+   "alone_answer": "14.4.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "14.4.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": "POST /v2/price-quotes",
+   "alone": "correct",
+   "alone_answer": "POST /v2/price-quotes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v2/price-quotes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "booking-site",
+    "reservation-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "reservation-api, booking-site",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "booking-site, reservation-api",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q10",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/crew-roster.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/tolvanes-ferries/services/crew-roster.md, wikis/tolvanes-ferries/releases.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/tolvanes-ferries/releases.md, wikis/tolvanes-ferries/services/crew-roster.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q11",
+   "group": "across",
+   "accepted": [
+    "position-listener",
+    "timetable-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "timetable-api, position-listener",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "timetable-api, position-listener",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q12",
+   "group": "uncovered",
+   "accepted": "checkin-api",
+   "alone": "correct",
+   "alone_answer": "checkin-api",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "checkin-api",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q13",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": 10255,
+   "alone": "correct",
+   "alone_answer": "10255",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "10255",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "checkin-api gave up on a gate scan in staging. Check in this order: (1) reservation-api, port 10240 (it knows the reservation; own staging limit 30 s); (2) lane-allocator, port 15425 (staging limit 60 s); (3) then checkin-api itself. The time limit in force in staging is 11 s (GATE_SCAN_TIMEOUT_SECONDS), and a failed call is sent 0 more times (HTTP_RETRIES 0). The log says 23s, which does not match the configured 11 s, so also check which settings the test cabin actually runs. Caution: the stage files use the same host names as production, so confirm with Quayside which instances the test cabin reaches before testing calls. The wiki's 16 s and 5 retries are outdated.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Staging limit: GATE_SCAN_TIMEOUT_SECONDS = 11 s (the log's 23s is longer than that: verify what the running instance has set). Failed calls are sent 0 more times (HTTP_RETRIES=0). Order: 1) the services behind checkin-api before checkin-api itself: reservation-api (port 10240) and lane-allocator (15425). 2) If only one gate (west-2) refuses everybody, clean its reader, then swap it with the spare in the cabin. 3) If all gates do, hand out the printed lists before looking for the reason. 4) Then checkin-api itself (port 15410) and its staging settings. Note that reservation-api may take 30 s and lane-allocator 60 s in staging, longer than checkin-api waits.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "d",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Services: booking-site (body limit 5 MiB) and reservation-api (3 MiB); booking-site calls reservation-api. The existing call is POST /v4/reservations, served on port 10240. A 4 MiB file passes the website but not reservation-api. If it travels on to reservation-api, raise maxRequestBodyBytes (now 3145728) in repos/booking/reservation-api/deploy/base/edge.yaml, for example to 5242880; this affects staging and production. Send it as a file, not base64 in JSON: base64 makes 4 MiB about 5.3 MiB, over the website's 5 MiB. First change the contracts (repos/api-contracts/openapi/reservation-api.yaml and booking-site.yaml), which describe only JSON with no file field. Then add the upload handling to repos/booking-site/src/app.php and repos/booking/reservation-api/src/main/kotlin/Main.kt, and update the limit in reservation-api's documents and repos/handbook/architecture/limits-at-the-edge.md. The files do not say where uploaded papers should be stored.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Services: booking-site (edge body limit 5 MiB) and reservation-api (3 MiB, too small for 4 MiB). Raise maxRequestBodyBytes in booking/reservation-api/deploy/base/edge.yaml (now 3145728) to above 4 MiB with room for encoding, e.g. 6 MiB (6291456). booking-site's 5 MiB (booking-site/deploy/base/edge.yaml) is enough for a binary multipart upload, but not if the file is base64 inside JSON (about 5.4 MiB). The existing call is POST /v4/reservations on port 10240 (booking-site uses http://reservation-api.booking:10240). It takes only JSON with id, remark and changedAt, so add an upload field or endpoint in api-contracts/openapi/reservation-api.yaml and reservation-api's Main.kt, and the upload in booking-site (booking-site/src/app.php, only trip-basket routes today). Update handbook/architecture/limits-at-the-edge.md and the wiki.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q01",
+   "group": "unchanged",
+   "accepted": 55,
+   "alone": "correct",
+   "alone_answer": "55 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "55 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q02",
+   "group": "across",
+   "accepted": [
+    "fare-api",
+    "notice-sender",
+    "reservation-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "reservation-api, fare-api, notice-sender",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "reservation-api, fare-api, notice-sender",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q03",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/crew-roster.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/tolvanes-ferries/services/crew-roster.md, wikis/tolvanes-ferries/service-dependencies.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/tolvanes-ferries/services/crew-roster.md, wikis/tolvanes-ferries/service-dependencies.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": "FARE_REPLY_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "FARE_REPLY_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "FARE_REPLY_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q05",
+   "group": "uncovered",
+   "accepted": "ERR_LANE_PLAN_TIMEOUT",
+   "alone": "correct",
+   "alone_answer": "ERR_LANE_PLAN_TIMEOUT",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "ERR_LANE_PLAN_TIMEOUT",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q06",
+   "group": "uncovered",
+   "accepted": 4,
+   "alone": "correct",
+   "alone_answer": "4 hours",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4 hours",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "14.4.0",
+   "alone": "correct",
+   "alone_answer": "14.4.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "14.4.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": "POST /v2/price-quotes",
+   "alone": "correct",
+   "alone_answer": "POST /v2/price-quotes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v2/price-quotes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "booking-site",
+    "reservation-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "reservation-api, booking-site",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "booking-site, reservation-api",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q10",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/crew-roster.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/tolvanes-ferries/releases.md, wikis/tolvanes-ferries/services/crew-roster.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/tolvanes-ferries/releases.md, wikis/tolvanes-ferries/services/crew-roster.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q11",
+   "group": "across",
+   "accepted": [
+    "position-listener",
+    "timetable-api"
+   ],
+   "alone": "correct",
+   "alone_answer": "timetable-api, position-listener",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "timetable-api, position-listener",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q12",
+   "group": "uncovered",
+   "accepted": "checkin-api",
+   "alone": "correct",
+   "alone_answer": "checkin-api",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "checkin-api",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q13",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": 10255,
+   "alone": "correct",
+   "alone_answer": "10255",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "10255",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Staging limit in force: 11 s (GATE_SCAN_TIMEOUT_SECONDS in group_vars/stage; the wiki's 16 s is outdated). The log says 23 s, which does not match, so first verify what value the running test-cabin program actually has. Failed calls are sent 0 more times (HTTP_RETRIES=0; the wiki's 5 is outdated). The service that knows the reservation is reservation-api, port 10240.\nCheck in this order:\n1. reservation-api (services behind checkin-api come first): health and ERR_RESERVATION_HOLD_TIMEOUT; its staging limit is 30 s, longer than the gate's. If it is slow, check fare-api and timetable-api.\n2. lane-allocator (port 15425, staging limit 60 s); behind it timetable-api.\n3. Then checkin-api and the gate. If only gate west-2 refuses everybody, clean its reader, then swap in the spare. If all gates refuse, hand out printed lists first. (The test cabin is documented as having no gate, another oddity.)\nCaution: the staging files use the same service host names as production, so ask Quayside before testing calls from the cabin.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "1. Gate: if only west-2 gets no answer, clean its reader, then swap it with the spare in the cabin. If all gates do, hand out the printed lists before looking for the reason. (The on-call note describes gates for the terminals; staging is a test cabin without a gate.)\n2. Look at the services behind checkin-api before checkin-api itself: reservation-api (knows the reservation, port 10240) and lane-allocator (port 15425).\n3. Then checkin-api (port 15410).\nTime limit in staging: 11 s (GATE_SCAN_TIMEOUT_SECONDS). The log says 23 s, which does not match the configured value, so also check what is actually deployed. A failed call is sent no more times (HTTP_RETRIES=0).",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "d",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Services: booking-site and reservation-api.\nBody limits: booking-site 5 MiB (5242880 bytes), reservation-api 3 MiB (3145728 bytes). A 4 MiB file fits the website but not reservation-api.\nExisting reservation call: POST /v4/reservations on reservation-api, port 10240.\nChanges:\n1. Contracts first: add the upload to repos/api-contracts/openapi/booking-site.yaml and reservation-api.yaml.\n2. Raise maxRequestBodyBytes in booking/reservation-api/deploy/base/edge.yaml to about 5 MiB (4 MiB plus encoding overhead; applies to production and staging). That Traefik limit covers the public route; booking-site's configured in-cluster address bypasses it.\n3. Add the upload route and form in booking-site/src/app.php and the handling in reservation-api's Main.kt.\n4. Keep booking-site's limit (booking-site/deploy/base/edge.yaml) if sending multipart; base64 would make 4 MiB about 5.3 MiB and exceed it.\n5. Check time limits: production booking-site 9 s, reservation-api 7 s, on possibly poor connections.\n6. Update READMEs, handbook limits and wiki.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Services: booking-site (body limit 5 MiB, enough for 4 MiB) and reservation-api (3 MiB, too small).\nExisting call: POST /v4/reservations on reservation-api, port 10240.\nChange:\n1. If the papers travel to reservation-api, raise maxRequestBodyBytes in repos/booking/reservation-api/deploy/base/edge.yaml (now 3145728) above 4 MiB with room for form overhead, e.g. 5 MiB (5242880). This limit is Traefik's on the public host; booking-site calls http://reservation-api.booking:10240 inside the cluster, which by that address bypasses it.\n2. Add the upload itself: neither booking-site (repos/booking-site/src/app.php, only trip-basket routes) nor reservation-api (Main.kt) has an upload request. Add one and update the API descriptions in repos/api-contracts/openapi.\n3. Update the wiki limits pages.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "d",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": "FARE_REPLY_TIMEOUT_MS",
+   "alone": "correct",
+   "alone_answer": "FARE_REPLY_TIMEOUT_MS",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "FARE_REPLY_TIMEOUT_MS",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "d",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "14.4.0",
+   "alone": "correct",
+   "alone_answer": "14.4.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "14.4.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "d",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": "POST /v2/price-quotes",
+   "alone": "correct",
+   "alone_answer": "POST /v2/price-quotes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v2/price-quotes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q01",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/web-counter.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/web-counter.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/web-counter.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": 4716,
+   "alone": "correct",
+   "alone_answer": "4716",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4716",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 3,
+   "alone": "correct",
+   "alone_answer": "3 instances",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q04",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q05",
+   "group": "uncovered",
+   "accepted": "yard-board",
+   "alone": "correct",
+   "alone_answer": "yard-board",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "yard-board",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q06",
+   "group": "across",
+   "accepted": [
+    "hire-desk",
+    "machine-pulse",
+    "workshop-queue",
+    "yard-board"
+   ],
+   "alone": "correct",
+   "alone_answer": "hire-desk, yard-board, workshop-queue, machine-pulse",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "hire-desk, yard-board, workshop-queue, machine-pulse",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": 30,
+   "alone": "correct",
+   "alone_answer": "30 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "30 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 9,
+   "alone": "correct",
+   "alone_answer": "9 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "9 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "hire-desk",
+    "web-counter"
+   ],
+   "alone": "correct",
+   "alone_answer": "hire-desk, web-counter",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "hire-desk, web-counter",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q10",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/credit-watch.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/credit-watch.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/credit-watch.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q11",
+   "group": "unchanged",
+   "accepted": 95,
+   "alone": "correct",
+   "alone_answer": "95 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "95 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 3300,
+   "alone": "correct",
+   "alone_answer": "3300 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3300 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q13",
+   "group": "across",
+   "accepted": [
+    "machine-pulse",
+    "machine-register"
+   ],
+   "alone": "correct",
+   "alone_answer": "machine-register, machine-pulse",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "machine-register, machine-pulse",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": "pulse_batch_timed_out",
+   "alone": "correct",
+   "alone_answer": "pulse_batch_timed_out",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "pulse_batch_timed_out",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "job_part_missing is not a fault: the job is waiting for a part, so there is no alert to fix and nothing to restart or raise. Check in this order: 1) Fetch the job's state: GET /v1/repair-jobs/j-61120/progress on workshop-queue, port 4720 (http://workshop-queue.service.consul:4720). The wiki shows the path without /progress; that is outdated. 2) Check the availability or delivery of part hyd-204 with the workshop/depot. The files describe no system or request for parts. 3) If the job state looks wrong or the part has arrived but the job still waits, contact Depot Engineering (depot-eng, depot-eng@wraxholme.example). No night-time wake-up is called for by this code. Step 2 and 3 are my reading: the files give no runbook for this code.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "job_part_missing is a proper refusal, not a fault: job j-61120 is waiting for part hyd-204. Check in this order: 1) Fetch the job: GET /v1/repair-jobs/j-61120/progress on workshop-queue, port 4720 (http://workshop-queue.service.consul:4720). The wiki's path without /progress is outdated. 2) Check the availability or delivery of part hyd-204 for that job (the files name no system or procedure for this). 3) If the team is needed, call Depot Engineering (depot-eng, depot-eng@wraxholme.example). Do not treat it as job_booking_timed_out: no night wake-up and no time-limit change.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "e",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Prices are in price-list (hire-core, port 4630), owned by Money Engineering (money-eng), not Rental Engineering as the wiki says. A price is added with POST /v6/hire-prices. Contracts are in hire-desk (Rental Engineering), which may take 9 seconds in production.\n\nBuild the announcement on the side of the contracts, in hire-desk (or a later step), not in price-list: a step may look back but should not need to know what comes next, and price-list calls no service. hire-desk already calls price-list, so it can read prices there and tell affected customers. Do not have price-list push to hire-desk.\n\nGaps: the files describe no notification or customer-messaging facility, no request to list or detect changed prices (only POST and GET by priceCode), and no decided design. Those would be new work, to be agreed with money-eng (price-list API) and rental-eng (hire-desk). Sending announcements should not run inside the 9-second contract requests; that last point is my judgement.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Prices are in price-list, owned by Money Engineering (money-eng; the wiki's rental-eng is outdated). A price is added with POST /v6/hire-prices (port 4630). Contracts are in hire-desk (Rental Engineering), which gives up after 9 s in production. Change hire-desk, or a later step, to look back at price-list, detect price changes affecting running contracts and announce them to those customers. price-list must not call hire-desk: it asks nothing of other services, and a step should not need to know what comes next. price-list offers only GET by price code, so it likely needs a way to list or fetch changes. Announcing must not be done inside a request that has to finish within hire-desk's 9 s. The files describe no existing way to send messages to customers, so that must be built or chosen.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q01",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/web-counter.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/web-counter.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/web-counter.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": 4716,
+   "alone": "correct",
+   "alone_answer": "4716",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4716",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 3,
+   "alone": "correct",
+   "alone_answer": "3 instances",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3 instances",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q04",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q05",
+   "group": "uncovered",
+   "accepted": "yard-board",
+   "alone": "correct",
+   "alone_answer": "yard-board",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "yard-board",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q06",
+   "group": "across",
+   "accepted": [
+    "hire-desk",
+    "machine-pulse",
+    "workshop-queue",
+    "yard-board"
+   ],
+   "alone": "correct",
+   "alone_answer": "hire-desk, yard-board, workshop-queue, machine-pulse",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "hire-desk, yard-board, workshop-queue, machine-pulse",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": 30,
+   "alone": "correct",
+   "alone_answer": "30 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "30 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 9,
+   "alone": "correct",
+   "alone_answer": "9 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "9 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "hire-desk",
+    "web-counter"
+   ],
+   "alone": "correct",
+   "alone_answer": "hire-desk, web-counter",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "hire-desk, web-counter",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q10",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/credit-watch.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/credit-watch.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wraxholme-hire/limits-and-timeouts.md, wikis/wraxholme-hire/services/credit-watch.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q11",
+   "group": "unchanged",
+   "accepted": 95,
+   "alone": "correct",
+   "alone_answer": "95 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "95 s",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 3300,
+   "alone": "correct",
+   "alone_answer": "3300 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3300 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q13",
+   "group": "across",
+   "accepted": [
+    "machine-pulse",
+    "machine-register"
+   ],
+   "alone": "correct",
+   "alone_answer": "machine-register, machine-pulse",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "machine-register, machine-pulse",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": "pulse_batch_timed_out",
+   "alone": "correct",
+   "alone_answer": "pulse_batch_timed_out",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "pulse_batch_timed_out",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "This is not a fault: job_part_missing means workshop-queue properly refused because job j-61120 is waiting for a part. It is not the timeout alert job_booking_timed_out, so nothing needs waking at night. Check in this order: 1) Confirm the code is job_part_missing and no job_booking_timed_out alerts accompany it. 2) Fetch the job's state: GET /v1/repair-jobs/j-61120/progress on port 4720 (http://workshop-queue.service.consul:4720; from outside, through Kong under /workshop-queue). The wiki omits /progress; the code and API description include it. 3) Check with the depot workshop whether part hyd-204 is ordered or has arrived. Do not send the job again: workshop-queue does not retry, because a repeat books the same repair under a new number. 4) If the state looks wrong, call Depot Engineering (depot-eng, depot-eng@wraxholme.example). If timeouts do appear, check machine-register and then yard-board first.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "job_part_missing is not a fault: workshop-queue refused because job j-61120 waits for a part. Nothing is broken, so no restart and no raised time limit. Check in this order: 1) Fetch the job: GET http://workshop-queue.service.consul:4720/v1/repair-jobs/j-61120/progress (port 4720; the wiki page omits /progress). 2) Confirm it waits for part hyd-204, then find out when that part arrives (the files give no request for parts). 3) If the job still needs help, contact Depot Engineering (depot-eng, depot-eng@wraxholme.example), owner of workshop-queue.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "e",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Service with the prices: price-list (port 4630), owned by Money Engineering (money-eng); the wiki's rental-eng is outdated. A price is added with POST /v6/hire-prices. Contracts are in hire-desk (Rental Engineering), which has 9 seconds in production. Change: build the announcement on the hire-desk side (hire-core/services/hire-desk), which already calls price-list. It should find running contracts affected by a new price and tell those customers. price-list should not call hire-desk: a step may look back at an earlier one but should not need to know what comes next, and price-list only answers. New work is needed: a way for hire-desk to learn of new or changed prices (for example by polling price-list, which may need a new request in hire-core/services/price-list and its openapi.yaml), a way to list running contracts (only fetch by number exists), and a way to send the notice (none is described). Do not send notices inside a contract request; run them separately so the 9-second limit holds. Agree it with both teams and update both openapi.yaml files. This design is a recommendation; the files do not describe any announcement mechanism.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Prices: price-list, owned by Money Engineering (money-eng; the wiki wrongly says rental-eng). A price is added with POST /v6/hire-prices (port 4630). Running contracts: hire-desk (rental-eng), which may take 9 s in production (the wiki says 15 s). price-list calls no service and, by the design rule that a step need not know later ones, should not call hire-desk. So hire-desk, which already calls price-list, or a later service, should look back for price changes. Needed: a way in price-list to learn of new or changed prices (its API only creates one and fetches one by code); a way in hire-desk to find affected running contracts (it only creates, fetches by number and ends); and the announcement itself. I found no service that sends messages to customers. Change the code and openapi.yaml under repos/hire-core/services/price-list and hire-desk, and update the dependency documents. Do not add a forbidden call.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "quick",
+   "company": "e",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": 4716,
+   "alone": "correct",
+   "alone_answer": "4716",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "4716",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "e",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 9,
+   "alone": "correct",
+   "alone_answer": "9 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "9 seconds",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "e",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 3300,
+   "alone": "correct",
+   "alone_answer": "3300 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3300 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "frontroom",
+    "gavel"
+   ],
+   "alone": "correct",
+   "alone_answer": "frontroom, gavel",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "gavel, frontroom",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": "POST /v4/hammer-invoices",
+   "alone": "correct",
+   "alone_answer": "POST /v4/hammer-invoices",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v4/hammer-invoices",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "11.3.0",
+   "alone": "correct",
+   "alone_answer": "11.3.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "11.3.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q04",
+   "group": "uncovered",
+   "accepted": 40,
+   "alone": "correct",
+   "alone_answer": "40 minutes before the first lot",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "40 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q05",
+   "group": "fact check",
+   "accepted": [
+    "on-call.md",
+    "overview.md",
+    "ownership.md",
+    "services/wantlist.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/everscombe-auctions/on-call.md, wikis/everscombe-auctions/overview.md, wikis/everscombe-auctions/ownership.md, wikis/everscombe-auctions/services/wantlist.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/everscombe-auctions/ownership.md, wikis/everscombe-auctions/overview.md, wikis/everscombe-auctions/on-call.md, wikis/everscombe-auctions/services/wantlist.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q06",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "cratework",
+   "alone": "correct",
+   "alone_answer": "cratework",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "cratework",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 160,
+   "alone": "correct",
+   "alone_answer": "160 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "160 seconds",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "cratework",
+    "provena",
+    "sellerpay"
+   ],
+   "alone": "correct",
+   "alone_answer": "cratework, provena, sellerpay",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "provena, cratework, sellerpay",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q10",
+   "group": "across",
+   "accepted": [
+    "gavel",
+    "paddleroll"
+   ],
+   "alone": "correct",
+   "alone_answer": "gavel, paddleroll",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "gavel, paddleroll",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q11",
+   "group": "uncovered",
+   "accepted": "InvoiceIssueTimedOut",
+   "alone": "correct",
+   "alone_answer": "InvoiceIssueTimedOut",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "InvoiceIssueTimedOut",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q12",
+   "group": "unchanged",
+   "accepted": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "alone": "correct",
+   "alone_answer": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q13",
+   "group": "fact check",
+   "accepted": [
+    "configuration.md",
+    "limits-and-timeouts.md",
+    "services/consigndesk.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/everscombe-auctions/configuration.md, wikis/everscombe-auctions/limits-and-timeouts.md, wikis/everscombe-auctions/services/consigndesk.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/everscombe-auctions/configuration.md, wikis/everscombe-auctions/limits-and-timeouts.md, wikis/everscombe-auctions/services/consigndesk.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 replicas",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Staging hammerbill's budget is 21 s (the wiki's 34 s is outdated); it retries up to 4 times with growing pauses. The log's 52 s exceeds the budget, so confirm what is deployed. Check in order: (1) the deployed InvoiceIssueTimeoutSeconds against 21 in appsettings.Staging.json; (2) paddleroll, the service that knows the bidders, port 9047 (not 9041 as the wiki says): health at /healthz and BidderCheckTimedOut in its log (staging budget 19 s); (3) gavel, port 9040: health and BidAcceptTimedOut (staging budget 3500 ms); (4) hammerbill itself (1 staging replica, 0.5 CPU, 1 GiB, restarted if it wants more memory). InvoiceBuyerUnknown, if seen, is a refusal, not a fault. If unsolved within an hour, page Viridian (#viridian-help).",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Staging, hammerbill: time budget 21 s (InvoiceIssueTimeoutSeconds; the wiki's 34 s is outdated). Retries: up to 4. The bidder service, paddleroll, is on port 9047 (the wiki's 9041 is outdated).\nCheck in this order:\n1. Invoice h-55102 was not issued. If a sale is running, wait until it is over if you can; the cash desk can print a provisional invoice.\n2. Check that hammerbill's upstreams are healthy: gavel (port 9040) and paddleroll (port 9047).\n3. If the budget looks wrong, compare InvoiceIssueTimeoutSeconds with what is deployed in staging. The log says 52 s, well above 21 s; the files do not explain this.\n4. If not solved within an hour, page Viridian.\nThe runbook steps are written for the service in general, not specifically for staging.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "f",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "wantlist writes to collectors; team Madder looks after it (the wiki's Ochre is outdated). It may not call gavel, to avoid slowing the sale. It retries a failed call up to five times with growing pauses.\n\nChange (a proposal; the files define no bidding-opened event): have the opening reach wantlist without wantlist asking gavel. Either gavel pushes it to wantlist, which needs a new endpoint (today it serves only /healthz), or it is recorded in lotbook, which wantlist already reads. For a push: add the handler and alert in repos/bidding/src/Wantlist/Program.cs; add the sending code in src/Gavel/Program.cs and a Wantlist upstream in gavel's appsettings for Production and Staging. Agree it with Ochre, which owns gavel. Update both READMEs, docs-site map/who-calls-whom.md and workspace.dsl. wantlist has no staging copy, so test against a copy of last month's lots. No release in the 18 hours before a sale.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wantlist writes to collectors (repos/bidding/src/Wantlist). Team Madder looks after it (the wiki's Ochre is outdated). It may not ask gavel directly. It retries a failed call up to 5 times, with growing pauses (MaxRetries).\nChange:\n- Program.cs (Wishes.CompareAsync): add the 'bidding has opened on an awaited lot' check and letter. Get the information without calling gavel. wantlist already calls lotbook and paddleroll, but the files do not say either provides bidding-opening times, so that source must be agreed and possibly added (e.g. in lotbook's API).\n- appsettings.Production.json: any new setting or upstream; AlertRunTimeoutSeconds is 150 s.\n- Raise the version in Wantlist.csproj and the image in bidding/infra/wantlist.production.bicepparam; update the README and wiki.\n- No staging: test against a copy of last month's lots. Do not release in the 18 hours before a sale.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "frontroom",
+    "gavel"
+   ],
+   "alone": "correct",
+   "alone_answer": "frontroom, gavel",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "gavel, frontroom",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": "POST /v4/hammer-invoices",
+   "alone": "correct",
+   "alone_answer": "POST /v4/hammer-invoices",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v4/hammer-invoices",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "11.3.0",
+   "alone": "correct",
+   "alone_answer": "11.3.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "11.3.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q04",
+   "group": "uncovered",
+   "accepted": 40,
+   "alone": "correct",
+   "alone_answer": "40 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "40 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q05",
+   "group": "fact check",
+   "accepted": [
+    "on-call.md",
+    "overview.md",
+    "ownership.md",
+    "services/wantlist.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/everscombe-auctions/on-call.md, wikis/everscombe-auctions/overview.md, wikis/everscombe-auctions/ownership.md, wikis/everscombe-auctions/services/wantlist.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/everscombe-auctions/overview.md, wikis/everscombe-auctions/ownership.md, wikis/everscombe-auctions/services/wantlist.md, wikis/everscombe-auctions/on-call.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q06",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q07",
+   "group": "uncovered",
+   "accepted": "cratework",
+   "alone": "correct",
+   "alone_answer": "cratework",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "cratework",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 160,
+   "alone": "correct",
+   "alone_answer": "160 s",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "160 seconds",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q09",
+   "group": "across",
+   "accepted": [
+    "cratework",
+    "provena",
+    "sellerpay"
+   ],
+   "alone": "correct",
+   "alone_answer": "cratework, provena, sellerpay",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "cratework, provena, sellerpay",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q10",
+   "group": "across",
+   "accepted": [
+    "gavel",
+    "paddleroll"
+   ],
+   "alone": "correct",
+   "alone_answer": "gavel, paddleroll",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "gavel, paddleroll",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q11",
+   "group": "uncovered",
+   "accepted": "InvoiceIssueTimedOut",
+   "alone": "correct",
+   "alone_answer": "InvoiceIssueTimedOut",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "InvoiceIssueTimedOut",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q12",
+   "group": "unchanged",
+   "accepted": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "alone": "correct",
+   "alone_answer": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "GET /v3/sales/{saleId}/bids/{bidId}",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q13",
+   "group": "fact check",
+   "accepted": [
+    "configuration.md",
+    "limits-and-timeouts.md",
+    "services/consigndesk.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/everscombe-auctions/configuration.md, wikis/everscombe-auctions/limits-and-timeouts.md, wikis/everscombe-auctions/services/consigndesk.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/everscombe-auctions/configuration.md, wikis/everscombe-auctions/limits-and-timeouts.md, wikis/everscombe-auctions/services/consigndesk.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "Q14",
+   "group": "unchanged",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 replicas",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2 replicas",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "This is staging. Budget in force there: 21 s (not the wiki's 34 s; production 13 s). The log's 52 s exceeds it, and the files do not explain why, so check this. hammerbill retries up to 4 times. Check in order: (1) Is it urgent? The runbook says wait until any sale is over; the cash desk can print a provisional invoice. (2) Health of the services hammerbill calls: gavel (port 9040) and paddleroll, which knows the bidders, on port 9047 (not 9041 as the wiki says). (3) Compare Hammerbill:InvoiceIssueTimeoutSeconds in appsettings.Staging.json with what is deployed, which also helps explain the 52 s. (4) If not solved within an hour, page Viridian (#viridian-help). InvoiceIssueTimedOut is a real timeout, not a refusal.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Staging time budget: 21 s (InvoiceIssueTimeoutSeconds; the wiki's 34 s is outdated; production is 13 s). Retries: up to 4. The service that knows the bidders is paddleroll, port 9047 (the wiki's 9041 is wrong).\n\nOrder:\n1. Check whether it is urgent: wait until the sale is over if you can; the cash desk can print a provisional invoice.\n2. Check that gavel (port 9040) and paddleroll (9047) are healthy in staging.\n3. Compare InvoiceIssueTimeoutSeconds as deployed with 21. The log's 52 s is longer than one budget; the files do not say why (whether retries are included is not stated).\n4. If not fixed within an hour, page Viridian (#viridian-help).",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "f",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "wantlist is the service that writes to collectors. Change it in repository bidding, src/Wantlist (Program.cs, settings, README). Team Madder looks after it (the wiki's Ochre is outdated). It may not ask gavel directly: that call is forbidden because asking about every lot would slow the sale. It retries a failed call up to 5 times (Wantlist:MaxRetries), with growing pauses; a run has 150 s. It calls only lotbook and paddleroll and has no API, so gavel cannot simply push to it as things stand. The opening of bidding must therefore reach it another way, for example recorded in lotbook (team Indigo) and read by wantlist. The files do not say that lotbook holds this, or how to design it; agree it with Indigo and with Ochre (gavel). wantlist has no staging copy: test against a copy of last month's lots, respect the 18-hour quiet period before a sale, and update the docs.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wantlist writes to collectors. Madder looks after it (the wiki's Ochre is outdated). It may not ask gavel directly: gavel may not be called by wantlist. It retries a failed call up to 5 times.\n\nChanges:\n1. bidding/src/Wantlist (Program.cs; the comparison is only a stub): detect that bidding has opened on a wished-for lot and write to the collector, once per lot.\n2. The opening must reach wantlist without calling gavel. wantlist already calls lotbook and paddleroll, so a likely route is for lotbook (repos/catalogue/lotbook, Indigo) to expose the lot's bidding state. I found no such field or request in the files; how lotbook would learn it must be designed.\n3. wantlist has no API (only /healthz), so gavel cannot push to it without a new endpoint and a new, agreed dependency.\n4. Check the 150 s run budget (AlertRunTimeoutSeconds) and run frequency are short enough for a timely alert. wantlist exists only in production, so test against a copy of last month's lots.\n5. Update docs-site and the wiki.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "quick",
+   "company": "f",
+   "id": "Q02",
+   "group": "changed",
+   "accepted": "POST /v4/hammer-invoices",
+   "alone": "correct",
+   "alone_answer": "POST /v4/hammer-invoices",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "POST /v4/hammer-invoices",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "f",
+   "id": "Q03",
+   "group": "changed",
+   "accepted": "11.3.0",
+   "alone": "correct",
+   "alone_answer": "11.3.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "11.3.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "f",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 160,
+   "alone": "correct",
+   "alone_answer": "160 seconds",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "160 seconds",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "farinata",
+    "injera"
+   ],
+   "alone": "correct",
+   "alone_answer": "farinata, injera",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "farinata, injera",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q02",
+   "group": "uncovered",
+   "accepted": "chapati",
+   "alone": "correct",
+   "alone_answer": "chapati",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "chapati",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 17230,
+   "alone": "correct",
+   "alone_answer": "17230",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "17230",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q05",
+   "group": "unchanged",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 copies",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2 copies",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": 450,
+   "alone": "correct",
+   "alone_answer": "450 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "450 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "3.8.0",
+   "alone": "correct",
+   "alone_answer": "3.8.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3.8.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q08",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q09",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/challah.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wrenbury-bakeries/services/challah.md, wikis/wrenbury-bakeries/service-dependencies.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md, wikis/wrenbury-bakeries/services/stollen.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/wrenbury-bakeries/service-dependencies.md, wikis/wrenbury-bakeries/services/challah.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md, wikis/wrenbury-bakeries/services/stollen.md",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q10",
+   "group": "uncovered",
+   "accepted": "LABEL-504",
+   "alone": "correct",
+   "alone_answer": "LABEL-504",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "LABEL-504",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q11",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "on-call-cheat-sheet.md",
+    "services/bannock.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wrenbury-bakeries/services/bannock.md, wikis/wrenbury-bakeries/limits-and-timeouts.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wrenbury-bakeries/limits-and-timeouts.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md, wikis/wrenbury-bakeries/services/bannock.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q12",
+   "group": "across",
+   "accepted": [
+    "chapati",
+    "ciabatta",
+    "focaccia",
+    "injera",
+    "panettone"
+   ],
+   "alone": "correct",
+   "alone_answer": "chapati, ciabatta, focaccia, injera, panettone",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "chapati, ciabatta, focaccia, injera, panettone",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q13",
+   "group": "across",
+   "accepted": [
+    "bannock",
+    "chapati"
+   ],
+   "alone": "correct",
+   "alone_answer": "bannock, chapati",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bannock, chapati",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 1100,
+   "alone": "correct",
+   "alone_answer": "1100 days",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1100 days",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "STOCK-504 means stollen, the ingredient store, gave up. Check in this order:\n1. lavash (recipe book, port 17220), which stollen calls: look for a RECIPE-504 a moment earlier (its production limit is 3 s; stollen retries a failed call 2 times). If present, find whether someone is exporting the recipe book and stop it on the export screen.\n2. Then check whether a stocktake is under way. It locks shelves one after another; the storekeeper can pause it from the handheld.\nTime limit: 18 s in production, setting `shelf-count-timeout` in repos/bakehouse/stollen/settings.toml. Do not raise it at night. The wiki's 11 s and `stock-count-timeout` are outdated.\nThe log says 37 s, which does not match the 18 s limit; the files do not explain this, so check which settings are deployed.\nAlso check afterwards that delivery gi-20931 gets booked in, since it was not.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1. Check lavash (the only service stollen calls; recipes, port 17220) for a RECIPE-504 shortly before 09:31:07Z; the deepest 504 is where trouble started. 2. If none, check whether a stocktake is under way: it locks shelf after shelf; the storekeeper can pause it from the handheld. Time limit in production: 18 s, setting shelf-count-timeout in repos/bakehouse/stollen/settings.toml (the log says 37s, longer than the limit; the files do not explain this). Do not raise the limit at night. The wiki's 11 s and stock-count-timeout are outdated.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "g",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Change challah, the label printer (repos/bakehouse/challah): when creating a label (`POST /v2/labels`), take the flour's lot number from stollen's delivery record and print it. Update src/challah/app.py and openapi.json, and release with the new number in pyproject.toml and cloudformation.yaml.\nIt calls two services today: lavash (port 17220) and stollen (port 17230).\nSquad: Wye (`sq-wye`); the wiki's Teme is wrong.\nDelivery request: `GET /v1/goods-in/{delivery_no}` on stollen.\nNever restyle a label without the food safety officer.\nUnknown from the files: the response fields of that request (whether it returns the lot number), and how challah learns which delivery a bag's flour came from. Settle both first; stollen may need changes too. challah has a 6 s production limit and makes no retries.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Change challah (label printer, squad sq-wye), in repos/bakehouse/challah: src/challah/app.py and openapi.json, so a label carries the flour lot number, taken from stollen. challah already calls lavash and stollen (settings.toml), its only calls. One delivery: GET /v1/goods-in/{delivery_no} on stollen (http://stollen.wrenbury.internal:17230). stollen's openapi.json describes no response fields, so confirm that the lot number is returned, and add it there and in stollen's code (squad sq-teme) if not. The files do not say how a label's batch maps to a delivery number; that link must be defined (batch records). Agree any label change with the food safety officer. Note challah's 6 s production limit and no retries. The wiki's owner (sq-teme) and calls (lavash only) are outdated.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "farinata",
+    "injera"
+   ],
+   "alone": "correct",
+   "alone_answer": "injera, farinata",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "injera, farinata",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q02",
+   "group": "uncovered",
+   "accepted": "chapati",
+   "alone": "correct",
+   "alone_answer": "chapati",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "chapati",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q03",
+   "group": "unchanged",
+   "accepted": 17230,
+   "alone": "correct",
+   "alone_answer": "17230",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "17230",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2 retries",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q05",
+   "group": "unchanged",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 copies",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2 copies",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": 450,
+   "alone": "correct",
+   "alone_answer": "450 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "450 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "3.8.0",
+   "alone": "correct",
+   "alone_answer": "3.8.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3.8.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q08",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q09",
+   "group": "fact check",
+   "accepted": [
+    "service-dependencies.md",
+    "services/challah.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wrenbury-bakeries/services/challah.md, wikis/wrenbury-bakeries/service-dependencies.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md, wikis/wrenbury-bakeries/services/stollen.md",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "wikis/wrenbury-bakeries/services/challah.md, wikis/wrenbury-bakeries/service-dependencies.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q10",
+   "group": "uncovered",
+   "accepted": "LABEL-504",
+   "alone": "correct",
+   "alone_answer": "LABEL-504",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "LABEL-504",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q11",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "on-call-cheat-sheet.md",
+    "services/bannock.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/wrenbury-bakeries/services/bannock.md, wikis/wrenbury-bakeries/limits-and-timeouts.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/wrenbury-bakeries/services/bannock.md, wikis/wrenbury-bakeries/limits-and-timeouts.md, wikis/wrenbury-bakeries/on-call-cheat-sheet.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q12",
+   "group": "across",
+   "accepted": [
+    "chapati",
+    "ciabatta",
+    "focaccia",
+    "injera",
+    "panettone"
+   ],
+   "alone": "correct",
+   "alone_answer": "panettone, focaccia, ciabatta, injera, chapati",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "panettone, focaccia, ciabatta, injera, chapati",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q13",
+   "group": "across",
+   "accepted": [
+    "bannock",
+    "chapati"
+   ],
+   "alone": "correct",
+   "alone_answer": "bannock, chapati",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bannock, chapati",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 1100,
+   "alone": "correct",
+   "alone_answer": "1100 days",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1100 days",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "stollen gave up booking in delivery gi-20931. Production limit: 18 s, set by `shelf-count-timeout` in repos/bakehouse/stollen/settings.toml (the wiki's 11 s and `stock-count-timeout` are outdated). Check in this order: 1. Whether lavash (recipe book, port 17220), which stollen calls, logged a RECIPE-504 a moment earlier; the deepest 504 is where the trouble started. If so, look for a running export of the recipe book and stop it on the export screen. 2. Whether a stocktake is under way: it locks one shelf after another, and the storekeeper can pause it from the handheld. Do not raise the time limit at night. Note: the logged 37 s is well over the 18 s limit. stollen retries failed calls twice, which may be related, but the files do not explain the figure. Teme squad (sq-teme) looks after stollen.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1. Check lavash (recipe book, port 17220), which stollen calls, for a RECIPE-504 logged a moment earlier; the deepest 504 is where trouble started. lavash's production limit is 3 s. If found, look for someone exporting the whole recipe book and stop it on the export screen. 2. Otherwise check whether a stocktake is under way; it locks shelves one by one and the storekeeper can pause it from the handheld. stollen's production limit is 18 s, setting shelf-count-timeout in bakehouse/stollen/settings.toml (the wiki's 11 s and stock-count-timeout are outdated). The logged 37 s exceeds this limit; the files do not explain why. Do not raise time limits at night.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "g",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Change challah, the label printer (repos/bakehouse/challah, `POST /v2/labels`; openapi.json and src/challah/app.py), so each label carries the flour's lot number, taken from stollen. challah calls lavash (recipes) and stollen (ingredient store) today. It belongs to the Wye squad, sq-wye (the wiki's Teme is outdated). One delivery is returned by `GET /v1/goods-in/{delivery_no}` on stollen (stollen.wrenbury.internal:17230). The API descriptions define no fields, so stollen's response and the label may need a lot-number field added. The files do not say how to tell which delivery's flour went into a given bag; batch records say which flour was used, but no interface to them is described. That link must be settled first. Get the food safety officer's agreement before restyling the label. challah makes no retries, because repeats print extra labels.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "Change challah (label printer), repos/bakehouse/challah, so the label (POST /v2/labels) carries the flour's lot number; its code and openapi.json define no such field yet. The food safety officer must be involved in any change to a label's look. challah calls lavash (recipes) and stollen (ingredient store). It is looked after by the Wye squad, sq-wye (the wiki's Teme is outdated). One delivery is returned by GET /v1/goods-in/{delivery_no} on stollen (port 17230). The files do not give the response fields or say how a bag is linked to a delivery, so that needs to be settled; stollen does reject deliveries lacking an ingredient's lot number (STOCK-422).",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "g",
+   "id": "Q04",
+   "group": "changed",
+   "accepted": 2,
+   "alone": "correct",
+   "alone_answer": "2 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "2 retries",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "g",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": 450,
+   "alone": "correct",
+   "alone_answer": "450 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "450 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "g",
+   "id": "Q07",
+   "group": "changed",
+   "accepted": "3.8.0",
+   "alone": "correct",
+   "alone_answer": "3.8.0",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "3.8.0",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "bora",
+    "solano"
+   ],
+   "alone": "correct",
+   "alone_answer": "bora, solano",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bora, solano",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q02",
+   "group": "uncovered",
+   "accepted": "harmattan",
+   "alone": "correct",
+   "alone_answer": "harmattan",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "harmattan",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q03",
+   "group": "across",
+   "accepted": [
+    "bora",
+    "solano",
+    "zephyr"
+   ],
+   "alone": "correct",
+   "alone_answer": "bora, solano, zephyr",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bora, solano, zephyr",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q04",
+   "group": "unchanged",
+   "accepted": 6,
+   "alone": "correct",
+   "alone_answer": "6 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "6 retries",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q05",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": "tango",
+   "alone": "correct",
+   "alone_answer": "Tango",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "tango",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q07",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/sirocco.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/calderwick-radio/limits-and-timeouts.md, wikis/calderwick-radio/services/sirocco.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/calderwick-radio/limits-and-timeouts.md, wikis/calderwick-radio/services/sirocco.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 1400,
+   "alone": "correct",
+   "alone_answer": "1,400 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1400 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": "APP4207",
+   "alone": "correct",
+   "alone_answer": "APP4207",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "APP4207",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q10",
+   "group": "unchanged",
+   "accepted": [
+    "sirocco"
+   ],
+   "alone": "correct",
+   "alone_answer": "sirocco",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "sirocco",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q11",
+   "group": "across",
+   "accepted": [
+    "levanter",
+    "pampero"
+   ],
+   "alone": "correct",
+   "alone_answer": "levanter, pampero",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "levanter, pampero",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 24480,
+   "alone": "correct",
+   "alone_answer": "24480",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "24480",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q13",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/tramontana.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/calderwick-radio/releases.md, wikis/calderwick-radio/services/tramontana.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/calderwick-radio/releases.md, wikis/calderwick-radio/services/tramontana.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 6,
+   "alone": "correct",
+   "alone_answer": "6 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "6 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Ostro (team Romeo). Max wait in production: 150 s, set as EPISODE_PUBLISH_MAX_WAIT in ostro/settings/production.py (the wiki's 240 s is outdated). Ostro calls bora and sirocco, with 3 retries after a failed call.\n\nCheck in this order:\n1. On air first: if a studio is silent, drop this and deal with that.\n2. Read the code: EPI2309 means ostro's max wait is over.\n3. Check the logs of the programs it calls. If one has its own code, begin there: bora (MNT1207, max wait 5 s; listen to the stream on a phone off the office network) and sirocco (PRG2106, max wait 14 s; look for someone copying a whole season). Sirocco itself calls tramontana (REC2203).\n4. Say in the studio channel what you are doing, in words a presenter understands.\n5. For ostro: find the slow podcast directory and take it off the list for the day. The episode goes out elsewhere, and that directory fetches it later.\n6. Before the breakfast show, undo or write down anything changed by hand.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "EPI2309 means ostro's max wait is over (team romeo). Production max wait: 150 s, set as EPISODE_PUBLISH_MAX_WAIT in ostro's settings/production.py (waited 395 s). ostro calls bora and sirocco.\nOrder:\n1. If a studio is calling or silent, deal with that first (answer within 6 minutes).\n2. Look for codes from the programs ostro calls, furthest down first: bora (MNT1207: listen to the stream on a phone off the office network), then sirocco (PRG2106; sirocco itself calls tramontana, code REC2203: check the disk array). Begin with whichever logs its own code.\n3. Otherwise find which podcast directory is slow and take it off the list for the day; it fetches the episode itself later.\n4. Say in the studio channel what you are doing; undo or write down manual changes before the breakfast show.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "told",
+   "company": "h",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "The streams are made by bora (stream origin), team Kilo, in the rack room. Current values:\n- Memory per copy: 4096 MiB (MemoryMax in airchain/deploy/units/bora.container; the wiki's 3072 is outdated).\n- Rate limit: 12,500 requests per minute per key (backend bora in signal-infra/edge/haproxy.cfg).\n- Production copies: 6 machines ([production] bora in airchain/deploy/machines.toml).\n\nTo handle more load, raise as needed in those three places. The files do not say by how much.\n\nRolling out: tell the studio first, then run `make install STAGE=production` in airchain. It reinstalls and restarts chinook and khamsin too, and never restart chinook while its studio is live. Try the unit file in staging over one breakfast show. No production release between 06:00 and 09:00, on election nights, or during an outside broadcast freeze. Extra machines must exist in the rack. HAProxy is reloaded by the pipeline.",
+   "alone_confidence": "medium",
+   "layer": "correct",
+   "layer_answer": "The streams are made by bora (stream origin), owned by team kilo (wiki pages saying Foxtrot are outdated). Current production values:\n- Memory per copy: 4096 MiB, MemoryMax in repos/airchain/deploy/units/bora.container (wiki's 3072 MiB is outdated).\n- Rate limit: 12,500 requests per minute per key, backend bora in repos/signal-infra/edge/haproxy.cfg (wiki's 9,000 is outdated).\n- Copies: 6, [production] bora in repos/airchain/deploy/machines.toml.\nFor the extra load, raise these three as capacity testing requires; the files give no target figures for a sixth station. Edge changes are reloaded by the pipeline. For the rack room, tell the studio first, then run make install STAGE=production in airchain (it restarts chinook, bora and khamsin units; never restart chinook while its studio is live). Then update the studio-manual lists and wiki.",
+   "layer_confidence": "medium"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q01",
+   "group": "across",
+   "accepted": [
+    "bora",
+    "solano"
+   ],
+   "alone": "correct",
+   "alone_answer": "bora, solano",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bora, solano",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q02",
+   "group": "uncovered",
+   "accepted": "harmattan",
+   "alone": "correct",
+   "alone_answer": "harmattan",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "harmattan",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q03",
+   "group": "across",
+   "accepted": [
+    "bora",
+    "solano",
+    "zephyr"
+   ],
+   "alone": "correct",
+   "alone_answer": "bora, solano, zephyr",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "bora, solano, zephyr",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q04",
+   "group": "unchanged",
+   "accepted": 6,
+   "alone": "correct",
+   "alone_answer": "6 retries",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "6 retries",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q05",
+   "group": "absent",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "unknown",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "unknown",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": "tango",
+   "alone": "correct",
+   "alone_answer": "Tango",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Tango",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q07",
+   "group": "fact check",
+   "accepted": [
+    "limits-and-timeouts.md",
+    "services/sirocco.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/calderwick-radio/limits-and-timeouts.md, wikis/calderwick-radio/services/sirocco.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/calderwick-radio/limits-and-timeouts.md, wikis/calderwick-radio/services/sirocco.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 1400,
+   "alone": "correct",
+   "alone_answer": "1,400 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1,400 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q09",
+   "group": "uncovered",
+   "accepted": "APP4207",
+   "alone": "correct",
+   "alone_answer": "APP4207",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "APP4207",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q10",
+   "group": "unchanged",
+   "accepted": [
+    "sirocco"
+   ],
+   "alone": "correct",
+   "alone_answer": "sirocco",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "sirocco",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q11",
+   "group": "across",
+   "accepted": [
+    "levanter",
+    "pampero"
+   ],
+   "alone": "correct",
+   "alone_answer": "levanter, pampero",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "levanter, pampero",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 24480,
+   "alone": "correct",
+   "alone_answer": "24480",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "24480",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q13",
+   "group": "fact check",
+   "accepted": [
+    "releases.md",
+    "services/tramontana.md"
+   ],
+   "alone": "correct",
+   "alone_answer": "wikis/calderwick-radio/releases.md, wikis/calderwick-radio/services/tramontana.md",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "wikis/calderwick-radio/services/tramontana.md, wikis/calderwick-radio/releases.md",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "Q14",
+   "group": "uncovered",
+   "accepted": 6,
+   "alone": "correct",
+   "alone_answer": "6 minutes",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "6 minutes",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "T15",
+   "group": "fault",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Ostro's production max wait is 150 s, set as EPISODE_PUBLISH_MAX_WAIT in ostro/settings/production.py (the wiki's 240 s is outdated). Ostro calls bora and sirocco.\n\nCheck in this order:\n1. If a studio is calling or silent, handle that first.\n2. Look in the logs of the programs ostro calls, and start there if either has its own code: bora (MNT1207: listen to the stream on a phone off the office network) and sirocco (PRG2106: find whoever is copying a whole season and ask them to stop). Sirocco calls tramontana, so also look for REC2203.\n3. Otherwise, for EPI2309, find the slow podcast directory and take it off the list for the day. The episode still goes out elsewhere, and that directory fetches it later.\n4. Say in the studio channel what you are doing, and undo or write down manual changes before the breakfast show.\n\nOstro's team is Romeo. The logged 395 s exceeds the 150 s limit. Ostro makes 3 retries, but the files do not say whether the logged time includes them.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "EPI2309: ostro's max wait passed. Production max wait is 150 s, set as EPISODE_PUBLISH_MAX_WAIT (editorial/ostro/src/ostro/settings/production.py); the 395 s waited exceeds it. The wiki's 240 s is outdated. ostro calls bora and sirocco (ostro makes 3 retries).\nCheck in this order:\n1. Read the code and Romeo's page (Romeo owns ostro).\n2. Look in the log for codes from the called programs, and begin there: bora first (MNT1207; listen to the stream on a telephone off the office network), then sirocco (PRG2106; look for someone copying a whole season). sirocco itself calls tramontana (REC2203; check the disk array). Bora-before-sirocco is my ordering; the manual only says to start furthest down the chain.\n3. For ostro itself: see which directory is slow and take it off the list for the day. The episode goes out everywhere else and that directory fetches it later.\n4. Say in the studio channel what you are doing, in plain words.\nUndo or write down any manual change before the breakfast show.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "plain",
+   "company": "h",
+   "id": "T16",
+   "group": "plan",
+   "accepted": null,
+   "alone": "correct",
+   "alone_answer": "Bora makes the streams; team Kilo is responsible (the wiki's Foxtrot is outdated). Current values:\n- Memory per copy: 4096 MiB (MemoryMax in airchain/deploy/units/bora.container; the wiki's 3072 is outdated).\n- Edge rate limit: 12,500 requests per minute per key (bora backend in signal-infra/edge/haproxy.cfg; the wiki's 9,000 is outdated).\n- Production copies: 6 (airchain/deploy/machines.toml).\n\nFor more load, review and raise as needed: the bora rate limit in haproxy.cfg, the machine count under [production] in machines.toml, and MemoryMax in the unit file (shared by staging and production). The files do not give the new values needed.\n\nRoll out rack changes with make install STAGE=production, after telling the studio. It restarts bora, chinook and khamsin units. Do not release between 06:00 and 09:00, on election nights or during an outside broadcast freeze. Edge changes are reloaded by the pipeline.\n\nThe new station will also need its programmes in sirocco and coverage by the broadcast recording machine; update the documents that say five stations.",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "The streams are made by bora, owned by team Kilo (the wiki's Foxtrot is outdated).\nNow:\n- Memory per copy: 4096 MiB (MemoryMax in airchain/deploy/units/bora.container; the wiki's 3072 is outdated). This file is shared by staging and production.\n- Rate limit: 12,500 requests per minute per key (signal-infra/edge/haproxy.cfg, backend bora; the wiki's 9,000 is outdated).\n- Production copies: 6 (airchain/deploy/machines.toml, [production] bora).\nWhat to change: review and raise those three in those files as load requires, and update the manual lists (studio-manual/docs/lists) and wiki. More copies need machines in the rack room. Roll out with make install STAGE=production from airchain, telling the studio first; it reinstalls chinook and khamsin too. Reload of the edge is by the pipeline. The recording machine and texts speak of five stations, so make sure the sixth is recorded.\nThe files do not say what the new values should be, or how a station is added to bora.",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "h",
+   "id": "Q06",
+   "group": "changed",
+   "accepted": "tango",
+   "alone": "correct",
+   "alone_answer": "Tango",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "Tango",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "h",
+   "id": "Q08",
+   "group": "changed",
+   "accepted": 1400,
+   "alone": "correct",
+   "alone_answer": "1,400 requests per minute",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "1400 requests per minute",
+   "layer_confidence": "high"
+  },
+  {
+   "run": "quick",
+   "company": "h",
+   "id": "Q12",
+   "group": "changed",
+   "accepted": 24480,
+   "alone": "correct",
+   "alone_answer": "24480",
+   "alone_confidence": "high",
+   "layer": "correct",
+   "layer_answer": "24480",
+   "layer_confidence": "high"
+  }
+ ],
+ "cost": [
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "f-Q03",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 1
+   },
+   "processed": 444983,
+   "new": 42324,
+   "output": 1247,
+   "seconds": 36
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "b-Q03",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "processed": 452567,
+   "new": 44480,
+   "output": 1311,
+   "seconds": 39
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "e-Q02",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {
+    "facts": 2,
+    "find": 1
+   },
+   "processed": 364582,
+   "new": 41608,
+   "output": 1117,
+   "seconds": 41
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "h-Q06",
+   "tools": {
+    "Read": 1,
+    "Bash": 6,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 8,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 2,
+    "conclude": 3
+   },
+   "processed": 623643,
+   "new": 47193,
+   "output": 1910,
+   "seconds": 49
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "e-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {},
+   "processed": 440446,
+   "new": 42741,
+   "output": 1159,
+   "seconds": 20
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "f",
+   "tools": {
+    "Read": 1,
+    "Bash": 14,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {
+    "facts": 2,
+    "find": 3,
+    "conclude": 1,
+    "check": 1
+   },
+   "processed": 909864,
+   "new": 103834,
+   "output": 7737,
+   "seconds": 124
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "d",
+   "tools": {
+    "Read": 2,
+    "Bash": 10,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 13,
+   "layer": {},
+   "processed": 806828,
+   "new": 109272,
+   "output": 8495,
+   "seconds": 80
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "g",
+   "tools": {
+    "Read": 1,
+    "Bash": 13,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {
+    "facts": 1,
+    "check": 1,
+    "for": 2,
+    "cat": 2,
+    "py": 1
+   },
+   "processed": 1161436,
+   "new": 88437,
+   "output": 9908,
+   "seconds": 239
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "f-Q02",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 366191,
+   "new": 43357,
+   "output": 836,
+   "seconds": 20
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "f-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 352698,
+   "new": 37744,
+   "output": 945,
+   "seconds": 44
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "a",
+   "tools": {
+    "Read": 1,
+    "Bash": 14,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {
+    "facts": 1,
+    "conclude": 1
+   },
+   "processed": 966599,
+   "new": 84520,
+   "output": 7754,
+   "seconds": 141
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "b-Q03",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 361353,
+   "new": 77597,
+   "output": 786,
+   "seconds": 24
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "e",
+   "tools": {
+    "Read": 1,
+    "Bash": 17,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 19,
+   "layer": {
+    "facts": 7,
+    "find": 5,
+    "check": 2,
+    "conclude": 1
+   },
+   "processed": 1076714,
+   "new": 74675,
+   "output": 9283,
+   "seconds": 225
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "d-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 2,
+    "check": 1,
+    "conclude": 1
+   },
+   "processed": 438068,
+   "new": 41079,
+   "output": 1462,
+   "seconds": 35
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "f",
+   "tools": {
+    "Read": 1,
+    "Bash": 10,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 12,
+   "layer": {
+    "facts": 1,
+    "find": 2,
+    "conclude": 2,
+    "check": 1
+   },
+   "processed": 1007328,
+   "new": 97836,
+   "output": 7920,
+   "seconds": 121
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "d-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "find": 1,
+    "facts": 1
+   },
+   "processed": 458312,
+   "new": 46515,
+   "output": 1635,
+   "seconds": 49
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "g-Q06",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "conclude": 1
+   },
+   "processed": 521225,
+   "new": 43287,
+   "output": 1724,
+   "seconds": 46
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "a-Q11",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 363662,
+   "new": 78747,
+   "output": 768,
+   "seconds": 23
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "e-Q12",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 365607,
+   "new": 43165,
+   "output": 725,
+   "seconds": 11
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "d-Q07",
+   "tools": {
+    "Bash": 6,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 1,
+    "find": 1
+   },
+   "processed": 546027,
+   "new": 48020,
+   "output": 1881,
+   "seconds": 48
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "e",
+   "tools": {
+    "Read": 1,
+    "Bash": 13,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "conclude": 3
+   },
+   "processed": 1183377,
+   "new": 87592,
+   "output": 9629,
+   "seconds": 132
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "a",
+   "tools": {
+    "Read": 2,
+    "Bash": 12,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {},
+   "processed": 988490,
+   "new": 106309,
+   "output": 9340,
+   "seconds": 81
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "c-Q10",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 4,
+    "find": 1,
+    "conclude": 2,
+    "check": 2
+   },
+   "processed": 461027,
+   "new": 48790,
+   "output": 1485,
+   "seconds": 51
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "f",
+   "tools": {
+    "Read": 1,
+    "Bash": 15,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 17,
+   "layer": {},
+   "processed": 1004566,
+   "new": 112128,
+   "output": 8813,
+   "seconds": 82
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "f-Q03",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 372377,
+   "new": 44724,
+   "output": 803,
+   "seconds": 43
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "a-Q05",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 3,
+    "check": 3,
+    "conclude": 2
+   },
+   "processed": 501641,
+   "new": 40674,
+   "output": 1488,
+   "seconds": 54
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "d-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 359609,
+   "new": 40100,
+   "output": 834,
+   "seconds": 20
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "c-Q10",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 363929,
+   "new": 78676,
+   "output": 728,
+   "seconds": 24
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "b-Q09",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {},
+   "processed": 443807,
+   "new": 80634,
+   "output": 1142,
+   "seconds": 29
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "b",
+   "tools": {
+    "Read": 1,
+    "Bash": 11,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 13,
+   "layer": {
+    "facts": 3,
+    "check": 3,
+    "find": 2,
+    "conclude": 2
+   },
+   "processed": 1129218,
+   "new": 96054,
+   "output": 8983,
+   "seconds": 134
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "e-Q12",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "find": 1,
+    "facts": 1,
+    "check": 3,
+    "conclude": 2
+   },
+   "processed": 452266,
+   "new": 45265,
+   "output": 1359,
+   "seconds": 46
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "g-Q06",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 374582,
+   "new": 48050,
+   "output": 879,
+   "seconds": 34
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "h",
+   "tools": {
+    "Read": 2,
+    "Bash": 11,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 14,
+   "layer": {},
+   "processed": 981668,
+   "new": 97897,
+   "output": 5881,
+   "seconds": 64
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "c",
+   "tools": {
+    "Read": 1,
+    "Bash": 16,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 18,
+   "layer": {},
+   "processed": 1068678,
+   "new": 114532,
+   "output": 8973,
+   "seconds": 91
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "g",
+   "tools": {
+    "Read": 1,
+    "Bash": 16,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 18,
+   "layer": {
+    "facts": 1,
+    "conclude": 3
+   },
+   "processed": 1147734,
+   "new": 88165,
+   "output": 9107,
+   "seconds": 149
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "f-Q02",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "conclude": 1
+   },
+   "processed": 526773,
+   "new": 43612,
+   "output": 1420,
+   "seconds": 47
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "g",
+   "tools": {
+    "Read": 2,
+    "Bash": 12,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {},
+   "processed": 835938,
+   "new": 115194,
+   "output": 8644,
+   "seconds": 83
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "a-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 3,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 522970,
+   "new": 46938,
+   "output": 1302,
+   "seconds": 44
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "g-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {},
+   "processed": 436886,
+   "new": 41892,
+   "output": 1123,
+   "seconds": 41
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "h",
+   "tools": {
+    "Read": 1,
+    "Bash": 18,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 20,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "conclude": 1
+   },
+   "processed": 1054154,
+   "new": 88252,
+   "output": 7797,
+   "seconds": 84
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "a-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 356288,
+   "new": 77430,
+   "output": 790,
+   "seconds": 26
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "b",
+   "tools": {
+    "Read": 1,
+    "Bash": 14,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {},
+   "processed": 976263,
+   "new": 100167,
+   "output": 6905,
+   "seconds": 76
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "h-Q06",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 365708,
+   "new": 43366,
+   "output": 951,
+   "seconds": 43
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "b-Q01",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {},
+   "processed": 509056,
+   "new": 78391,
+   "output": 1341,
+   "seconds": 32
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "g-Q07",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 368917,
+   "new": 44189,
+   "output": 888,
+   "seconds": 43
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "d-Q08",
+   "tools": {
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {},
+   "processed": 435431,
+   "new": 41868,
+   "output": 1054,
+   "seconds": 19
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "a-Q05",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 361162,
+   "new": 77462,
+   "output": 802,
+   "seconds": 23
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "d-Q07",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 367738,
+   "new": 43228,
+   "output": 911,
+   "seconds": 20
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "h-Q12",
+   "tools": {
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 361336,
+   "new": 40522,
+   "output": 883,
+   "seconds": 40
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "h-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 3,
+    "conclude": 3
+   },
+   "processed": 461894,
+   "new": 47743,
+   "output": 1452,
+   "seconds": 47
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "c-Q13",
+   "tools": {
+    "Read": 1,
+    "Bash": 6,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 8,
+   "layer": {
+    "facts": 2,
+    "check": 3,
+    "conclude": 2
+   },
+   "processed": 581040,
+   "new": 41168,
+   "output": 1521,
+   "seconds": 47
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "c",
+   "tools": {
+    "Read": 1,
+    "Bash": 14,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 2
+   },
+   "processed": 1041990,
+   "new": 83188,
+   "output": 9219,
+   "seconds": 256
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "g-Q07",
+   "tools": {
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 461599,
+   "new": 47113,
+   "output": 1435,
+   "seconds": 45
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "b",
+   "tools": {
+    "Read": 2,
+    "Bash": 10,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 13,
+   "layer": {},
+   "processed": 875673,
+   "new": 105927,
+   "output": 8964,
+   "seconds": 85
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "e-Q02",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 366642,
+   "new": 42836,
+   "output": 847,
+   "seconds": 20
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "b",
+   "tools": {
+    "Read": 1,
+    "Bash": 13,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "f": 2,
+    "for": 1
+   },
+   "processed": 1008642,
+   "new": 93111,
+   "output": 8302,
+   "seconds": 219
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "h-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 375849,
+   "new": 47017,
+   "output": 757,
+   "seconds": 44
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "g-Q04",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 446942,
+   "new": 43451,
+   "output": 1280,
+   "seconds": 34
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "a",
+   "tools": {
+    "Read": 1,
+    "Bash": 12,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 14,
+   "layer": {},
+   "processed": 876031,
+   "new": 91305,
+   "output": 6197,
+   "seconds": 67
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "d",
+   "tools": {
+    "Read": 1,
+    "Bash": 11,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 13,
+   "layer": {
+    "facts": 1
+   },
+   "processed": 1283019,
+   "new": 90677,
+   "output": 9311,
+   "seconds": 151
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "b-Q01",
+   "tools": {
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 455237,
+   "new": 45058,
+   "output": 1284,
+   "seconds": 39
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "c-Q01",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 455531,
+   "new": 45491,
+   "output": 1074,
+   "seconds": 44
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "a",
+   "tools": {
+    "Read": 1,
+    "Bash": 12,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 14,
+   "layer": {
+    "facts": 1,
+    "find": 1
+   },
+   "processed": 1008760,
+   "new": 81657,
+   "output": 8729,
+   "seconds": 232
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "h-Q12",
+   "tools": {
+    "Read": 1,
+    "Bash": 4,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 6,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 2,
+    "conclude": 2
+   },
+   "processed": 461683,
+   "new": 46879,
+   "output": 1090,
+   "seconds": 39
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "c",
+   "tools": {
+    "Bash": 17,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 18,
+   "layer": {},
+   "processed": 1001442,
+   "new": 104274,
+   "output": 7769,
+   "seconds": 77
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "a-Q11",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 3,
+    "check": 3,
+    "conclude": 3
+   },
+   "processed": 500780,
+   "new": 40502,
+   "output": 1754,
+   "seconds": 54
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "e",
+   "tools": {
+    "Read": 2,
+    "Bash": 9,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 12,
+   "layer": {},
+   "processed": 999157,
+   "new": 105359,
+   "output": 5935,
+   "seconds": 70
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "f",
+   "tools": {
+    "Read": 3,
+    "Bash": 12,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {},
+   "processed": 911188,
+   "new": 115517,
+   "output": 5856,
+   "seconds": 67
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "h",
+   "tools": {
+    "Read": 1,
+    "Bash": 15,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 17,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "processed": 1122049,
+   "new": 101221,
+   "output": 8080,
+   "seconds": 273
+  },
+  {
+   "run": "told",
+   "arm": "layer",
+   "name": "d",
+   "tools": {
+    "Read": 1,
+    "Bash": 19,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Write": 1,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 24,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 1,
+    "conclude": 1
+   },
+   "processed": 1495253,
+   "new": 91207,
+   "output": 11321,
+   "seconds": 335
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "b-Q09",
+   "tools": {
+    "Read": 1,
+    "Bash": 5,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 7,
+   "layer": {
+    "facts": 2,
+    "find": 1,
+    "conclude": 1
+   },
+   "processed": 546093,
+   "new": 48457,
+   "output": 1793,
+   "seconds": 50
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "g",
+   "tools": {
+    "Read": 1,
+    "Bash": 16,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 18,
+   "layer": {},
+   "processed": 748245,
+   "new": 94811,
+   "output": 6749,
+   "seconds": 60
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "h",
+   "tools": {
+    "Read": 1,
+    "Bash": 14,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 16,
+   "layer": {},
+   "processed": 725220,
+   "new": 92628,
+   "output": 8230,
+   "seconds": 62
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "c-Q13",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 359461,
+   "new": 41287,
+   "output": 825,
+   "seconds": 19
+  },
+  {
+   "run": "quick",
+   "arm": "alone",
+   "name": "c-Q01",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {},
+   "processed": 360615,
+   "new": 76915,
+   "output": 685,
+   "seconds": 25
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "f-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "conclude": 2
+   },
+   "processed": 366755,
+   "new": 41997,
+   "output": 970,
+   "seconds": 34
+  },
+  {
+   "run": "plain",
+   "arm": "alone",
+   "name": "d",
+   "tools": {
+    "Read": 4,
+    "Bash": 10,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {},
+   "processed": 1034088,
+   "new": 119160,
+   "output": 7089,
+   "seconds": 72
+  },
+  {
+   "run": "told",
+   "arm": "alone",
+   "name": "e",
+   "tools": {
+    "Read": 2,
+    "Bash": 10,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 13,
+   "layer": {},
+   "processed": 680094,
+   "new": 109390,
+   "output": 7678,
+   "seconds": 80
+  },
+  {
+   "run": "plain",
+   "arm": "layer",
+   "name": "c",
+   "tools": {
+    "Read": 1,
+    "Bash": 13,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 15,
+   "layer": {
+    "for": 1
+   },
+   "processed": 995338,
+   "new": 92842,
+   "output": 9023,
+   "seconds": 152
+  },
+  {
+   "run": "quick",
+   "arm": "layer",
+   "name": "e-Q08",
+   "tools": {
+    "Read": 1,
+    "Bash": 3,
+    "SubagentHandback": 1
+   },
+   "tool_calls": 5,
+   "layer": {
+    "facts": 1,
+    "find": 1,
+    "check": 3,
+    "conclude": 2
+   },
+   "processed": 376221,
+   "new": 45543,
+   "output": 1091,
+   "seconds": 43
+  }
+ ]
+}

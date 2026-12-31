@@ -28,6 +28,8 @@ Dated notes are not rewritten. A correction stands at the end of the note it cor
 
 | Note | What it says |
 |---|---|
+| [An agent alone, or with the layer](results/2026-12-31-agent-alone-or-with-the-layer.md) | The comparison the tool is judged by: no regression, no gain in right answers, and what it costs |
+| [Where performance is lost](results/2026-12-31-where-it-is-lost.md) | Which stage loses what, and what was repaired |
 | [A model reads, fixed rules check](results/2026-12-24-assisted-reader.md) | Three held-out tests with an assisted reader; the source of the table in the README. **Read its correction of 2026-12-31** |
 | [Phase 0: repairs and the gate](results/2026-12-23-phase-0.md) | Fixed rules alone on fresh estates: the first failed attempts at the gate |
 | [Benchmark with and without the layer](results/2026-12-23-benchmark.md) | Two public datasets and two estates, including where the layer changes nothing |

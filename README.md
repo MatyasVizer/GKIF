@@ -1,20 +1,35 @@
 # GKIF
 
-**A governance layer between a knowledge base and the agents that read it.**
+**A governance layer between a knowledge base and the agents that search it.**
 
-A wiki is written once and the systems it describes keep changing. An agent that reads the wiki repeats what has become wrong, with full confidence, and nothing tells it or you which answers to distrust.
+GitHub Copilot, Claude Code and Codex search a knowledge base by trial: they list, grep and open files until something looks like an answer. It mostly works, and afterwards nobody can say what was looked at, why, or what the answer rests on. And where a wiki has fallen behind the systems it describes, an agent repeats what has become wrong, with full confidence.
 
-`kblayer`, the current work in this repository, reads the wiki *and* the code, configuration and specifications it describes. It compares the two by fixed rules and gives an agent the values the source files state, each with file, line and quoted text. Where a page says something else, the agent and you are told. Every answer it serves is recorded.
+`kblayer`, the current work in this repository, is mounted onto the folders you have. The same agent then searches through it:
 
-- **Local.** Python 3.12 and its standard library. No service to run, nothing to install, no model inside.
-- **Read-only.** It never writes into the folders it scans.
-- **For agents first.** Hooks for Claude Code, an MCP server and a command line. For people: alerts, a report and browsable pages.
+- **Retrieval.** One question gives the values the source files state, each with file, line and quoted text, for one service or compared across all.
+- **Fact checking.** Pages are compared with the code, configuration and specifications they describe, by fixed rules. Where a page says something else, the agent and you are told.
+- **A record.** Each question, what was served for it, and what the agent concluded from which lines is kept, and each conclusion is checked against the lines it cites. `kblayer trace --steps` prints the whole investigation.
 
-> **Status: research prototype.** The results below come from fictional companies written by a language model. The project's own quality gate is **not passed**. There is no licence yet, see [Licence](#licence).
+It is **the same for every agent**: one command adds an MCP server and a short text of instructions, which Copilot and Claude Code both read. It is **local** (Python 3.12 and its standard library, no service, no model inside), runs on **Windows, Linux and macOS** (the last by automatic tests only), and is **read-only** towards your folders.
+
+> **Status: research prototype.** The results below come from fictional companies written by a language model. The project's own quality gate is **not passed**. No live session with GitHub Copilot has been run yet. There is no licence, see [Licence](#licence).
 
 ## What has been measured
 
-The main test uses an invented company the layer had never met: 6 repositories, 117 source files and a wiki of 21 pages. After the wiki was written, 22 facts in the sources were changed. A small model then answered 60 questions, 23 of them affected by the changes.
+### The same agent, alone and with the layer
+
+This is the comparison the tool is judged by: it must never make an agent worse than its own search. All eight invented companies stand in one knowledge base of 1,043 files. 432 answers on each side, over every kind of investigation: values, lists across services, outdated pages, rules, faults, plans, and things no file states.
+
+| | Questions | Alone | With the layer |
+|---|---|---|---|
+| Sonnet 5.6 | 280 | 280 | 280 |
+| Haiku 5.5 | 152 | 150 | 152 |
+
+**No question was answered worse with the layer, and it is not shown that answers get better**: two errors are too few to tell from chance. A good model finds what it needs among a thousand files. What the layer adds there is the record, the check of each conclusion and the list of what is out of date. It cost 16 to 26% more tokens with Sonnet. All eight companies had been used to develop the layer. [Everything about this test](docs/results/2026-12-31-agent-alone-or-with-the-layer.md).
+
+### An agent that only has the wiki
+
+This test uses an invented company the layer had never met: 6 repositories, 117 source files and a wiki of 21 pages. After the wiki was written, 22 facts in the sources were changed. A small model then answered 60 questions, 23 of them affected by the changes.
 
 | What the agent had | Affected questions right | Wrong with high confidence | Unaffected questions right |
 |---|---|---|---|
@@ -26,13 +41,13 @@ Each row was run twice with the same counts. Wiki against wiki with layer: exact
 
 **Read this before you quote it**
 
-- **An agent that reads the source files does as well as one with the layer**, for about the same number of tokens at this size. The layer is meant for estates too large to read, for agents that do not look, and for telling people. That it helps on a large estate has not been measured.
+- **An agent that can read the source files does as well as one with the layer.** At this size the layer adds a record and a list of what is outdated, not better answers. That it helps on an estate too large to search has not been measured.
 - **Its findings on real repositories are unproven.** In the same test the layer showed five differences in a real public repository, and all five were judged false. The causes are repaired. It now shows no difference in ten public repositories, so it has not yet found a real error in one either.
 - **The quality gate asks for under 10% false findings at the upper end of the interval.** The result was 6 of 64, upper bound 17.7%.
-- **Without a reader it finds much less.** Fixed rules alone catch 72 of 163 outdated statements (44%) on the four estates whose file formats were new to them, and 142 of 146 on the four they were tuned on.
+- **Without a reader it finds less.** Fixed rules alone catch 266 of 309 outdated statements on the eight companies, and 306 with a reader. All eight have been used for tuning. On the four whose formats were new to the rules it was 72 of 163 (44%) before those formats were added, and that is the figure to expect on formats the rules do not know. [Where performance is lost](docs/results/2026-12-31-where-it-is-lost.md) goes through it stage by stage.
 - **One family of models** wrote the companies, read the files, answered and judged. No worker was blind to the project.
 
-Rules, deviations and every attempt, including the failed ones: [pre-registration](bench/PREREGISTRATION.md). Results: [the latest note](docs/results/2026-12-24-assisted-reader.md) and [all documents](docs/README.md).
+Rules, deviations and every attempt, including the failed ones: [pre-registration](bench/PREREGISTRATION.md). Results: [an agent alone or with the layer](docs/results/2026-12-31-agent-alone-or-with-the-layer.md), [the held-out tests](docs/results/2026-12-24-assisted-reader.md) and [all documents](docs/README.md).
 
 ## Try it
 
@@ -75,7 +90,7 @@ py -3.12 -m kblayer check wiki/api-reference.md --state $state
 py -3.12 -m kblayer overlay --state $state --out "$HOME\.kblayer\demo-pages"
 ```
 
-The first gives the time limits of a service with file and line. The second says which lines of a page differ from their source. The third writes one page per service and team; open `index.md`, or look at [this example](docs/results/2026-12-24-overlay-estate-h/index.md).
+The first gives the time limits of a service with file and line; `facts "*" --kind timeout` compares all services. The second says which lines of a page differ from their source. The third writes one page per service and team; open `index.md`, or look at [this example](docs/results/2026-12-24-overlay-estate-h/index.md).
 
 ## Use it on your own folders
 
@@ -83,7 +98,7 @@ The first gives the time limits of a service with file and line. The second says
 py -3.12 -m kblayer mount <repository> <repository> <wiki> --state <state folder> --project <project folder of your agent>
 ```
 
-This scans the folders, adds hooks and the MCP server to the agent's project, and says what to do next. `uninstall` takes the entries out again.
+This scans the folders and adds three things to the agent's project: the MCP server in `.mcp.json`, a short marked text in `AGENTS.md` that tells an agent to search through the layer first, and hooks that only Claude Code uses. It is the same for GitHub Copilot, Claude Code and any other agent that reads the first two. `doctor` checks that the server answers, and `uninstall` takes everything out again.
 
 The files still have to be read once. Your agent can do that: the layer hands it one file at a time and checks each line it hands back. The whole path is in the [mounting guide](docs/guides/mounting.md). Before you start:
 
@@ -97,21 +112,23 @@ The files still have to be read once. Your agent can do that: the layer hands it
 2. **Read.** Fixed rules read the formats they know. For the rest a reader (a model, an agent or a person) proposes facts that point at a file, a line and a quote. The layer keeps a proposal only when that text stands there. It cannot check that the reader understood it.
 3. **Compare.** Fixed rules bring together statements about the same service, kind of fact and environment. Doubtful differences are recorded and not shown.
 4. **Serve.** An agent asks for the facts of a service, or gets a note when it opens a page that differs. Each value says what it rests on.
-5. **Trace.** Each answer is recorded, so you can see what an agent was shown, and which files it was not.
+5. **Conclude.** Before it answers, the agent hands in what it concluded and the lines that show it. The layer checks that the lines exist, hold the value and are not known to be outdated. It does not judge the reasoning.
+6. **Trace.** Every question, everything that was served and every conclusion is kept in a chain of digests, so a later change to the record is noticed. `kblayer trace --steps --session last` prints the investigation step by step. What an agent opens by itself is recorded only in Claude Code, through the hooks.
 
 | Tool for the agent | What it answers |
 |---|---|
-| `kb_facts` | What the source files say about a service, and which pages differ |
+| `kb_facts` | What the source files say about a service, or one kind of fact across all services, and which pages differ |
 | `kb_check` | Whether a page or some of its lines differ from their source |
 | `kb_find` | Where a name, endpoint, key or error is described |
 | `kb_evidence` | Both sides of a difference, quoted |
+| `kb_conclude` | Whether the lines an agent cites hold what it concluded; kept in the record |
 | `kb_versions`, `kb_changes` | Which version of a document is current, and what changed |
 | `kb_read_next`, `kb_read_submit` | The next unread file, and a check of what the agent found in it |
 | `kb_status` | How much was scanned, and when |
 
-It covers owners, versions, ports, time limits, retries, rate and body limits, memory, replicas, calls, endpoints and settings. It does not cover error codes, company rules, or who must not call a service. A page without a note is unverified, not right.
+It compares pages with sources for owners, versions, ports, time limits, retries, rate and body limits, memory, replicas, calls, endpoints and settings. For error codes and for who must not call a service it gives the places but compares nothing. Company rules are found as text only. A page without a note is unverified, not right.
 
-Tried with Claude Code. GitHub Copilot and other MCP clients have not been tried.
+Tried in live sessions of Claude Code. GitHub Copilot reads the same two files by its documentation; no live session has been run ([issue 12](https://github.com/MatyasVizer/GKIF/issues/12)).
 
 ## What comes next
 

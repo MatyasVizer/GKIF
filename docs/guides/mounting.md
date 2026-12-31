@@ -40,7 +40,9 @@ This adds three things to the project and changes no other text:
 
 - the server `kblayer` in `.mcp.json`;
 - a short marked block of instructions in `AGENTS.md`;
-- hooks in `.claude/settings.json` (see [claude-code-setup.md](claude-code-setup.md)). Notes at reading time come through these hooks, so only Claude Code has them today.
+- hooks in `.claude/settings.json` (see [claude-code-setup.md](claude-code-setup.md)). Notes at reading time, and the record of files an agent opens by itself, come through these hooks, so only Claude Code has them today.
+
+Claude Code reads `AGENTS.md` only where the project has no `CLAUDE.md`. If yours has one, add the line `@AGENTS.md` to it; `mount` says so when it is needed.
 
 The project folder must not be one of the scanned folders, because `mount` writes nothing there. The entries hold paths of your machine; review them before you commit them.
 
@@ -86,8 +88,15 @@ It takes in what was read, scans so that the readings are used, and reports what
 
 ## What you have now
 
-- **The agent** can ask `kb_facts` what the source files say about a service, with file and line. In Claude Code it also gets a note when it reads a page with an outdated statement.
-- **You** can look at the same:
+- **The agent** searches through the layer first: `kb_facts` says what the source files state about a service, or one kind of fact across all services, with file and line; `kb_find` takes any question in words. Before it answers it hands its conclusions to `kb_conclude`, which checks them against the lines they cite. In Claude Code it also gets a note when it reads a page with an outdated statement.
+- **You** can see how an answer came about: every question, what was served for it, and each conclusion with the lines it rests on and whether they hold it:
+
+  ```bash
+  $KB trace --steps --session last --state <state folder>
+  ```
+
+  Without `--session` it lists the sessions with their first question. The texts of the questions are kept; set the environment variable `KBLAYER_TRACE_QUERIES=0` to keep only a digest of them. "Supported" says that the cited text is there, not that the reasoning is right.
+- **You** can also look at what is known:
 
   ```bash
   $KB overlay --state <state folder> --out <folder>

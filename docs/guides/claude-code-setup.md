@@ -38,7 +38,10 @@ On Windows, `py -3.12` instead of `python`. Python 3.12 is required.
 | `.claude/settings.json` | `PostToolUse` for `Read\|Grep\|Glob\|Bash\|PowerShell` | A short note for the agent when a file it read has a problem, and a trace row |
 | `.claude/settings.json` | `Stop` | A summary for you when the agent has finished responding |
 | `.mcp.json` | server `kblayer` | Lookup tools for the agent |
+| `.claude/settings.json` | `PreToolUse` for `mcp__kblayer__.*` | Joins the calls of the server and the files the agent opened into one record |
 | `AGENTS.md` | a marked block | Says when to ask those tools; other agents read it too |
+
+Claude Code reads `AGENTS.md` only where the project has no `CLAUDE.md`. If yours has one, add the line `@AGENTS.md` to it; `mount` and `doctor` say so.
 
 The entries hold paths of your machine. Look at them before you commit the files. The MCP server needs a new session and your approval.
 

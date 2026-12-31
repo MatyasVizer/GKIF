@@ -2,7 +2,27 @@
 
 Does it change an agent's answers when a layer tells it which wiki values match their source? This folder holds eight fictional estates, a way to let a wiki about one age, frozen questions, and scorers. Python 3.12, standard library only. Run everything from the repository root.
 
-## Order of work
+## Two commands that answer the main questions
+
+**Is the tool worse than an agent that searches by itself?** The same agents, the same knowledge base of all eight companies (1,043 files), the same 128 questions, with and without the layer:
+
+```
+py -3.12 -m experiments.headtohead stage --work <a folder outside the repository>
+```
+
+Give each brief under `briefs/<told|plain|quick>/<alone|layer>/` to a fresh agent, then score. The score names every question that only the agent alone got right:
+
+```
+py -3.12 -m experiments.headtohead score --work <the same folder> --decisions experiments/headtohead_runs/decisions-sonnet.json
+```
+
+**Did a change make the layer worse?** Needs no model and takes three to four minutes; GitHub runs it on every push:
+
+```
+py -3.12 -m experiments.regression
+```
+
+## Order of work for one estate
 
 1. Make the wiki: [pipeline/README.md](pipeline/README.md).
 2. Label the round, with a person's review: `py -3.12 experiments/label.py --round 3`.
@@ -35,8 +55,12 @@ The scripts work on `experiments/estate` unless `--estate experiments/estate_b` 
 | `score.py` | Outcomes, Wilson intervals, comparison table |
 | `detector_eval.py` | Which outdated statements of a wiki the layer flags. Needs no model |
 | `facts_benchmark.py` | Which fact questions `kblayer facts` could answer. Needs no model |
+| `stage_report.py` | At which stage each missed difference and each unanswered question was lost. Needs no model |
+| `regression.py`, `regression_floors.json` | All of these on all estates, with the figures that must not get worse |
+| `headtohead.py`, `headtohead_questions.json` | An agent alone against the same agent with the layer: folders, briefs and scores |
+| `headtohead_runs/` | Every answer of the runs of 2026-12-31 with its score and cost, and the verdicts on the answers the rules left open |
 | `reading_run.py` | Stages an estate for a reader and measures it afterwards |
-| `estate_h/readings/` | What the reader wrote for estate H in the fifth test |
+| `estate*/readings/` | What readers wrote for each estate, so that nothing has to be read again |
 | `agentic.py`, `analysis/` | Arms of agents with file tools, and scripts for their cost and paths |
 | `pipeline/` | Briefs for the wiki's writer and maintainers |
 | `pairing_trial.py`, `pairing/` | A separate trial, not part of this kit |
