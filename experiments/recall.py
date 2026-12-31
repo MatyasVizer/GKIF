@@ -83,7 +83,7 @@ def has_account(conn: sqlite3.Connection) -> bool:
 
 
 def accounted(conn: sqlite3.Connection, root: str, line: dict) -> str:
-    """What the layer says of the outdated value itself: 'not checked', 'reassured', or 'silent'.
+    """What the layer says of the outdated value itself: one of ``STATES`` but 'other fact'.
 
     Another value on the line that is said to be unchecked does not count. For a list of calls the list is the value.
     """
@@ -97,9 +97,10 @@ def accounted(conn: sqlite3.Connection, root: str, line: dict) -> str:
         states = [row["state"] for row in rows if row["kind"] == "calls" and (row["service"] or _plain(row["value"]) in quote)]
     else:
         states = [row["state"] for row in rows if (value := _plain(row["value"])) and (value in quote or quote in value)]
-    if "not checked" in states:
-        return "not checked"
-    return "reassured" if "agrees" in states else "silent"
+    for state, outcome in (("differs", "shown"), ("to check", "to check"), ("not checked", "not checked"), ("agrees", "reassured")):
+        if state in states:         # the same passage on two pages has one finding, but an entry on each
+            return outcome
+    return "silent"
 
 
 def measure(state: Path, estate: Path, root: str = "wiki") -> dict:
