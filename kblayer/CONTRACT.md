@@ -382,3 +382,11 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
+
+## Infrastructure formats (2026-12-31, `infra.py`)
+
+Fixed rules for public formats. Where the service, the unit or the meaning is not clear, nothing is recorded, or a fact with a doubt.
+
+- **Read.** Quadlet `.container` units and drop-ins (`ContainerName` or unit name, `PublishPort`, `Environment`, `Memory`, `MemoryMax`, the tag of an image built for the service). HAProxy (ports of `server` lines; request rate from a stick table with a `deny`; body limit). Kong (port of `url`, `rate-limiting`, `request-size-limiting`). KrakenD (`qos/ratelimit/router`; a limit that does not cover every endpoint of a host has a doubt). API Management policies (`set-backend-service`, `rate-limit`, `rate-limit-by-key`; document types and entities are refused). CloudFormation ECS (memory in MiB, container port, environment, desired count without a scaler, owner tags). Terraform maps from services to teams under a key that says who owns, runs or is on call. `.bicepparam` files are read by `records.py` and then by the generic reader; a bare word is a reference and is dropped.
+- **Services by name only (`infra.service_names`).** A Quadlet unit, a HAProxy backend, an ECS service, `cmd/<name>/` where a repository has two or more such programs, and `<folder>/Dockerfile` with `ENTRYPOINT` or `CMD`. Products (`nginx`, `postgres`), words for a purpose (`build`, `docker`, `migrate`) and `GENERIC_NAMES` are no services.
+- **Not read.** Template functions of CloudFormation, Kong route scoping beyond a doubt, HAProxy rules in `defaults` or in a front end with several back ends, policies that are not `.xml` files.

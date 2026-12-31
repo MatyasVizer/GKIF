@@ -171,7 +171,8 @@ DOC_SUFFIXES = frozenset({".md", ".markdown", ".txt", ".rst"})
 #: Unit files, host inventories, web server and proxy configuration, and job descriptions. A file
 #: of these types with a secret that ``redact`` cannot withhold is not captured (rule 12a).
 CONFIG_SUFFIXES = frozenset(
-    {".ini", ".cfg", ".cnf", ".conf", ".service", ".socket", ".timer", ".container", ".hcl", ".nomad", ".tfvars"})
+    {".ini", ".cfg", ".cnf", ".conf", ".service", ".socket", ".timer", ".container", ".hcl", ".nomad", ".tfvars",
+     ".bicepparam"})
 CONFIG_NAMES = re.compile(
     r"caddyfile|hosts|inventory|.+\.(?:conf|cfg|ini|service|env|properties)\.(?:j2|jinja2?|tmpl|tpl|tftpl|template|erb)"
     # Tables are captured only when their name says that they list the parts of the estate.

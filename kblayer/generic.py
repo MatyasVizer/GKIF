@@ -459,6 +459,8 @@ class Reader:
 
     def _load(self, file) -> _File | None:
         self.file = file
+        if (file.root_id, file.path) in self.facts.claimed:
+            return None                 # read whole by ``infra``
         if file.name in sysmap.PACKAGE_FILES or _is_tooling(file.path):
             return None                 # what packages say about versions needs their reader
         if not records.format_of(file.path) or _is_api_description(file.text):

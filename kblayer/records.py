@@ -42,6 +42,8 @@ _BY_SUFFIX = {
     "service": "keys", "socket": "keys", "timer": "keys", "container": "keys",
     "hcl": "blocks", "tf": "blocks", "tfvars": "blocks", "nomad": "blocks", "gradle": "blocks",
     "csv": "table", "tsv": "table",
+    # Infrastructure formats.
+    "bicepparam": "bicepparam",
 }
 _BY_NAME = {"caddyfile": "blocks", "hosts": "keys", "inventory": "keys"}
 #: Values that are filled in elsewhere: ``{{ port }}``, ``${PORT}``, ``var.port``, ``%(port)s``.
@@ -70,6 +72,8 @@ def read(path: str, text: str) -> list[Node]:
         kind = _sniff(text)
     if kind == "yaml":
         return _read_yaml(text)
+    if kind == "bicepparam":
+        return [_read_bicepparam(text)]
     if kind == "json":
         return [yamlite.load_json(text)]
     readers = {"toml": _Toml, "keys": _Keys, "blocks": _Blocks, "sections": _Sections}
@@ -488,6 +492,29 @@ class _Blocks:
         is_plain = kind == "string" or re.fullmatch(r"[\w./:@%+*$~-]+", text)
         return scalar(self._text(kind, text), line, "double" if kind == "string" else
                       "plain" if is_plain else "expression")
+
+
+# --------------------------------------------------------------------------- Bicep parameters
+
+def _read_bicepparam(text: str) -> Node:
+    """``param name = value`` as entries. A bare word is a reference, so it says nothing."""
+    plain = "\n".join("" if re.match(r"using\b", line) else re.sub(r"^param[ \t]+(?=[A-Za-z_])", "", line)
+                      for line in text.split("\n"))
+    root = _Blocks(plain).read()
+
+    def drop(node: Node) -> None:
+        node.entries = [(key, value) for key, value in node.entries
+                        if value.kind != "scalar" or value.style == "double"
+                        or re.fullmatch(r"-?\d+|true|false", value.text)]
+        node.positions = {}
+        for index, (key, value) in enumerate(node.entries):
+            node.positions.setdefault(key.text, index)
+            drop(value)
+        for item in node.items:
+            drop(item)
+
+    drop(root)
+    return root
 
 
 # --------------------------------------------------------------------------- tables
