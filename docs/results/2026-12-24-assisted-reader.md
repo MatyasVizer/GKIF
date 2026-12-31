@@ -101,7 +101,33 @@ The small model answers sixty fact questions; 23 concern a changed fact. Scored 
 
 Runs by the lead on known material (development figures, not evidence). `[verified]` unless marked.
 
-- **"No finding at all" needs a condition.** The four public repositories with readings show no difference, as written above; they do show confirmations (2 to 14 `values_match`). Scanned **without** readings, `podinfo` still showed four differences, all false by the lead's reading: the flags of an example command in `docs/podcli.md` against the arguments of two deployments. Such flags are no longer shown over an inferred link. Eight of the ten public repositories were scanned again without readings after this rule and show no difference. `opentelemetry-demo` and `train-ticket` were not; they showed none before it.
-- **Item 5 of the open list (things taken for services that are none) is repaired for the known cases.** `airchain` was the module name at the top of a repository of three services. `ktor` was the first key of an `application.yaml`, which was read as a list of applications; `spring` and `logging` on estate F had the same cause. All four are gone, and so is `opentelemetry-demo` as a service of itself. The overlay example of 2026-12-24 is left as it was written.
+- **"No finding at all" needs a condition.** The four public repositories with readings show no difference, as written above; they do show confirmations (2 to 14 `values_match`). Scanned **without** readings, `podinfo` still showed four differences, all false by the lead's reading: the flags of an example command in `docs/podcli.md` against the arguments of two deployments. Such flags are no longer shown over an inferred link. After this rule all ten public repositories show no difference when scanned without readings.
+- **Item 5 of the open list (things taken for services that are none) is repaired for the known cases.** `airchain` was the module name at the top of a repository of three services. `ktor` was the first key of an `application.yaml`, which was read as a list of applications; `spring` and `logging` on estate F had the same cause. With readings all four are gone, and so is `opentelemetry-demo` as a service of itself. **Without readings `airchain` is still listed** on estate H, because the fixed rules do not know its unit files and so see no second workload there `[corrected later the same day: this line first said that all four were gone]`. The overlay example of 2026-12-24 is left as it was written.
 - **Nothing else moved.** Estates A to H with their saved readings: 21 of 22, 43 of 45, 41 of 41, 38 of 38, 40 of 40, 41 of 42, 35 of 38, 43 of 43, which confirms the engineer's figures above. Every shown finding on the eight estates is the same before and after, with and without readings.
 - **What this does not show.** The rules were written while looking at this material. No real error in a real repository has been found yet, and nobody but the lead judged the four findings.
+
+### The measuring script undercounted (found on 2026-12-31)
+
+`experiments/detector_eval.py` credited a finding only to the page that the finding names. When the same table stands word for word on two pages, the layer keeps one finding for both, and the second page counted as missed. An answer on the line after its question was missed as well. The script is corrected. The states kept from the tests were measured again, unchanged `[verified]`:
+
+| State of the test | Published | Corrected | Needed |
+|---|---|---|---|
+| Estate F, small model reads | 32 of 42 | 32 of 42 | 35 |
+| Estate F, mid model reads | 34 of 42 | 34 of 42 | 35 |
+| Estate G, small model reads (the condition named in advance) | 29 of 38 | **31 of 38** | 32 |
+| Estate G, mid model reads | 34 of 38 | **37 of 38** | 32 |
+| Estate H, mid model reads | 42 of 43 | 42 of 43 | 36 |
+
+No decision changes: estate G still falls short in the condition named in advance. The table under "Detection of outdated wiki statements at first meeting" is left as published. Not measured again: the state of estate G without readings (published: 13 of 38), which was not kept.
+
+### Benchmarks that need no agent, run again with the present code
+
+Everything here was looked at while rules were written, so it shows that nothing broke and where the layer falls short. It is not evidence for unseen material. `[verified]`
+
+- **Outdated statements caught with a reader, estates A to H:** 21 of 22, 44 of 45, 41 of 41, 38 of 38, 40 of 40, 41 of 42, 38 of 38, 43 of 43; together 306 of 309.
+- **Fixed rules alone:** 142 of 146 on A to D (97%, 95% interval 93 to 99) and 72 of 163 on E to H (44%, 37 to 52). The rules were first written on A to D. In formats they had not met they lose more than half of their reach.
+- **What `kb_facts` holds** (`experiments/facts_benchmark.py`, new: a fixed rule asks and compares, no agent). With readings, 398 of the 480 questions are of a kind the layer has. For 395 it gives the ledger's value, alone (301) or among several that the question chooses between (94). For the other 3 no source file was found and a page's value is given as unconfirmed. No wrong value was given. All 165 changed facts are among the 395. Without readings: 295 of 398, three incomplete lists of calls marked as such, two sizes without a unit marked as such, one wrong key, and nothing for 97.
+- **Kinds the layer does not have:** 82 of 480 questions: 32 on company rules, 26 on error codes, 24 on who must not call a service.
+- **Public data (track H):** the alert figures of all four tables are the same as those committed.
+- **Saved answers of the agents** (gates 4 and 5), scored again: identical.
+- **Scan times** on one machine, two scans at a time: `podinfo` 22 s, `opentelemetry-demo` 27 s, `train-ticket` 38 s. About a third to a half of it goes into finding values in text (`atoms`).

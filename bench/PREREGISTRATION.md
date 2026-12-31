@@ -370,3 +370,13 @@ Fifth attempt (deviation 28, freeze 8), on estate H, which the layer had never m
 - The scan of `podinfo` after the import took 1,034 seconds; recorded as a defect.
 
 Estate H and `podinfo` are development data from here on. Raw results: `bench/results/gate-5/`.
+
+### 2026-12-31, correction of the measuring script
+
+No test was run. `experiments/detector_eval.py` undercounted in two cases: a passage that stands word for word on two pages (the layer keeps one finding for both and names one page), and an answer on the line after the line the label names. The corrected script was run on the states kept from the third, fourth and fifth attempt, which were not changed.
+
+- **Estate G:** small model reading 31 of 38 (published 29), mid model reading 37 of 38 (published 34). The gate needs 32 in the condition named in advance, the small model, so the fourth attempt stays **not passed**.
+- **Estates F and H:** the same as published.
+- **False findings:** the reviewers' verdicts stand. Of the findings on G that count as true by the labels now, two in the small-model state and three in the mid-model state had been given to the reviewer before; they were not judged again.
+- `detector_eval.py` was outside the freeze digest and listed by its own digest in deviation 29 (`26751405…`). Results of later attempts are measured with the corrected script.
+- `README.md` and `docs/` of the repository were rewritten the same day. Links in this file to `docs/planning/` lead to notes that are not published.

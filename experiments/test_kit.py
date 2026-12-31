@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 from experiments import (
-    estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, label,
+    detector_eval, facts_benchmark, estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, label,
     questions, run_brief, score, values, workspace,
 )
 from experiments.estate_data import CHANGE_SET
@@ -412,6 +412,48 @@ class WorkspaceTest(KitCase):
                 workspace.stage_arm(arm, estate / "wiki_rounds" / "r0", dest, False, estate)
                 self.assertEqual({p.name for p in dest.iterdir()}, folders)
                 self.assertFalse(list(dest.rglob("ledger.json")))
+
+
+class DetectorEvalTest(unittest.TestCase):
+    """Which labelled statement a finding covers."""
+
+    TABLE = "| Service | Memory |\n|---|---|\n| quillfin | 2048 |\n"
+
+    @staticmethod
+    def finding(path: str, first: int, text: str, value: str, cited: int) -> dict:
+        detail = {"left": {"start": text.index(value)}, "left_at": {"path": "elsewhere.md", "line": cited}}
+        return {"path": path, "start_line": first, "end_line": first + text.count("\n"), "text": text, "detail_json": json.dumps(detail)}
+
+    def test_one_text_on_two_pages(self) -> None:
+        """The layer keeps one finding for both and cites one of them; it covers each on its own line."""
+        for page, first in (("limits.md", 74), ("on-call.md", 52)):
+            found = self.finding(page, first, self.TABLE, "2048", cited=76)
+            self.assertTrue(detector_eval.covers(found, {"page": page, "line": first + 2, "found": "2048"}))
+            self.assertFalse(detector_eval.covers(found, {"page": page, "line": first + 1, "found": ""}))
+        self.assertFalse(detector_eval.covers(found, {"page": "limits.md", "line": 54, "found": "2048"}))
+
+    def test_answer_on_the_line_after_its_question(self) -> None:
+        text = "**Can I delete it?**\nYes: `DELETE /v1/x/{id}`.\nIt was `DELETE /v0/x/{id}`.\n"
+        found = self.finding("faq.md", 10, text, "DELETE /v1", cited=11)
+        self.assertTrue(detector_eval.covers(found, {"page": "faq.md", "line": 10, "found": "DELETE /v1/x/{id}"}))
+        self.assertFalse(detector_eval.covers(found, {"page": "faq.md", "line": 10, "found": "DELETE /v0/x/{id}"}))
+        self.assertFalse(detector_eval.covers(found, {"page": "faq.md", "line": 10, "found": ""}))
+
+
+class FactsBenchmarkTest(unittest.TestCase):
+    def outcome(self, fact: str, kind: str, accepted, sources, unit=None) -> str:
+        return facts_benchmark.outcome({"ledger_id": f"desk.{fact}", "type": kind, "accepted": accepted, "unit": unit,
+                                        "service": "desk"}, sources)
+
+    def test_outcomes(self) -> None:
+        limit = lambda *found, **more: self.outcome("timeout.production", "duration", 5, [{"value": v, **more} for v in found], "s")   # noqa: E731
+        self.assertEqual([limit("5 s"), limit("5 s", "9 s"), limit("9 s"), limit(), limit("5 s", page_only=True)],
+                         ["right", "offered", "wrong", "nothing", "page only"])
+        self.assertEqual(self.outcome("payload_limit", "size", 3, [{"value": "3145728", "unsure": "the file gives no unit"}], "MiB"), "unclear")
+        calls = lambda *names: self.outcome("dependencies", "service_list", ["till", "yard-board"], [{"value": n} for n in names])     # noqa: E731
+        self.assertEqual([calls("till", "yard_board"), calls("till"), calls("till", "other")], ["right", "part", "wrong"])
+        self.assertEqual(self.outcome("endpoint.read", "endpoint", "GET /v1/x/{id}", [{"value": "GET /v1/x/{key}"}]), "offered")
+        self.assertEqual(self.outcome("error_code", "identifier", "E-1", None), "not a kind")
 
 
 class ScoreTest(KitCase):

@@ -57,9 +57,10 @@ def load_findings(state: Path, wiki_root: str) -> list[dict]:
         ).fetchone()[0]
         rows = conn.execute(
             f"""
-            SELECT f.finding_id, f.type, f.detail_json, i.path, p.start_line, p.end_line
+            SELECT DISTINCT f.finding_id, f.type, f.detail_json, i.path, p.start_line, p.end_line, b.text
             FROM finding f
             JOIN passage p ON p.body_hash = f.left_hash
+            JOIN body b ON b.body_hash = p.body_hash
             JOIN doc_text d ON d.doc_text_id = p.doc_text_id
             JOIN item i ON i.sha256 = d.sha256 AND i.scan_id = ?
             JOIN root r ON r.root_id = i.root_id
@@ -74,8 +75,15 @@ def load_findings(state: Path, wiki_root: str) -> list[dict]:
 
 
 def atom_line(finding: dict) -> int | None:
-    """The line of the differing value inside the wiki passage, when the detail gives it."""
+    """The line of the differing value on this page, when the detail gives it.
+
+    One text can stand on several pages. The layer keeps one finding for it and names one of the
+    pages, so the line is counted from the passage on the page in hand, not taken from ``left_at``.
+    """
     detail = json.loads(finding["detail_json"])
+    start = (detail.get("left") or {}).get("start")
+    if isinstance(start, int):
+        return finding["start_line"] + finding["text"].count("\n", 0, start)
     line = (detail.get("left_at") or {}).get("line")
     return line if isinstance(line, int) else None
 
@@ -84,9 +92,23 @@ def covers(finding: dict, statement: dict) -> bool:
     if finding["path"] != statement["page"]:
         return False
     exact = atom_line(finding)
-    if exact is not None:
-        return exact == statement["line"]
-    return finding["start_line"] <= statement["line"] <= finding["end_line"]
+    if exact is None:
+        return finding["start_line"] <= statement["line"] <= finding["end_line"]
+    return exact == value_line(finding, statement)
+
+
+def value_line(finding: dict, statement: dict) -> int:
+    """The line on which the value of a labelled statement stands.
+
+    A label names the line where the statement begins. In "**Can I delete it?**" with the answer on
+    the next line that is the question. When the value the labeller found does not stand there, the
+    first later line of the same passage that holds it counts.
+    """
+    first, found = statement["line"], statement["found"]
+    if not found or not finding["start_line"] <= first <= finding["end_line"]:
+        return first
+    lines = finding["text"].split("\n")[first - finding["start_line"]:]
+    return next((first + i for i, line in enumerate(lines) if found in line), first)
 
 
 def evaluate(statements: list[dict], findings: list[dict], bad_outcomes: tuple[str, ...] = BAD_OUTCOMES) -> dict:
