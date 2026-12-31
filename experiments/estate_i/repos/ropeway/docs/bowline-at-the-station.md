@@ -1,10 +1,10 @@
 # bowline: at the station
 
-Last looked at: 2026-09-07
+Last looked at: 2026-12-18
 
 ## `bw:stop-unconfirmed`
 
-Means the time budget ran out. Cut-off: 800 milliseconds in production, 2500 milliseconds in staging.
+Means the time budget ran out. Cut-off: 1200 milliseconds in production, 2500 milliseconds in staging.
 Set by `LIFT_STOP_CUTOFF` in `nix/environments/`.
 
 Ring the station on the fixed line and ask what the operator sees. The operator decides, not the screen.
@@ -17,6 +17,6 @@ A refusal or a warning, not a crash. Read the rest of the line.
 
 - memory ceiling per host: 704 MiB
 - instances in production: 2
-- re-sends: no retries
+- re-sends: 2 retries
 
-It does not try again when a call fails. A stop order that arrives twice can release a brake that was applied by hand in between.
+When a call fails it tries again, up to two times.

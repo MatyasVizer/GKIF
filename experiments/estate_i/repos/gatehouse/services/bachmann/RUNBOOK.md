@@ -1,10 +1,10 @@
 # Runbook: bachmann
 
-Last looked at: 2026-09-07
+Last looked at: 2026-12-18
 
 | | production | staging |
 |---|---|---|
-| Cut-off | 12 sec | 29 sec |
+| Cut-off | 17 sec | 29 sec |
 | Instances | 5 | 1 |
 
 Memory ceiling for each task: 1664 MiB. The cut-off is configured as `passSaleCutoff`.
@@ -14,4 +14,4 @@ Memory ceiling for each task: 1664 MiB. The cut-off is configured as `passSaleCu
 | `ba:sale-unsettled` | Sell paper vouchers at the windows and turn them into passes later. Check the card printer before anything else. |
 | `ba:card-spoiled` | Read the line. It names the thing that was refused. |
 
-When a call fails it tries again, up to four times.
+It does not try again when a call fails. A repeated sale once charged families twice over a half-term week.

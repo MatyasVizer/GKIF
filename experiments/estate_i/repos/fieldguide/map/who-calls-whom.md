@@ -1,6 +1,6 @@
 ---
 title: Who calls whom
-checked: 2026-09-07
+checked: 2026-12-18
 ---
 
 # Who calls whom
@@ -10,19 +10,19 @@ graph LR
   bowline --> carrick
   sheetbend --> bowline
   carrick --> bowline
-  carrick --> munter
   prusik --> sheepshank
   klemheist --> sheepshank
+  klemheist --> bowline
   clovehitch --> prusik
   clovehitch --> klemheist
   munter --> bachmann
   bachmann --> sheepshank
+  bachmann --> constrictor
   turkshead --> bachmann
   turkshead --> constrictor
   zeppelin --> bachmann
   zeppelin --> carrick
   zeppelin --> prusik
-  constrictor --> bachmann
   constrictor --> sheepshank
 ```
 
@@ -30,15 +30,15 @@ graph LR
 
 - bowline reaches out to carrick.
 - sheetbend reaches out to bowline.
-- carrick reaches out to bowline and munter.
+- carrick reaches out to bowline.
 - prusik reaches out to sheepshank.
-- klemheist reaches out to sheepshank.
+- klemheist reaches out to sheepshank and bowline.
 - clovehitch reaches out to prusik and klemheist.
 - munter reaches out to bachmann.
-- bachmann reaches out to sheepshank.
+- bachmann reaches out to sheepshank and constrictor.
 - turkshead reaches out to bachmann and constrictor.
 - zeppelin reaches out to bachmann, carrick and prusik.
-- constrictor reaches out to bachmann and sheepshank.
+- constrictor reaches out to sheepshank.
 - sheepshank reaches out to nothing else of ours.
 
 ## Not allowed

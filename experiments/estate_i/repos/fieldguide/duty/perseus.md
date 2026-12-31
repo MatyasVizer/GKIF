@@ -1,11 +1,15 @@
 ---
 title: Duty card, Perseus group
-checked: 2026-09-07
+checked: 2026-12-18
 ---
 
 # Duty card, Perseus group
 
 Passes, gates and the money they bring.
+
+## carrick
+
+Cabin tracker. Stewards: Perseus group. Its cut-off code is `ca:fix-overdue`, and it listens on socket 6330.
 
 ## munter
 

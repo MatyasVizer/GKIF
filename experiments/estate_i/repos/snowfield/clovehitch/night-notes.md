@@ -1,11 +1,11 @@
 # Night notes for clovehitch
 
-Last looked at: 2026-09-07
+Last looked at: 2026-12-18
 
 **The log says `cl:plan-unfinished`. What now?**
 
 Something took longer than the cut-off, which is 420 seconds in production and 780 seconds in staging.
-The key in the pillar is `groomPlanCutoff`. Give the drivers yesterday's sheet. It is pinned in the workshop and is nearly always good enough.
+The key in the pillar is `routePlanCutoff`. Give the drivers yesterday's sheet. It is pinned in the workshop and is nearly always good enough.
 
 **And `cl:slope-closed`?**
 

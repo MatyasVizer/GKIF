@@ -3,6 +3,6 @@ component:
   name: sheepshank
   description: "Sends text messages and electronic mail: storm warnings, receipts and the odd lost glove."
   type: service
-  owner: grp-draco
+  owner: grp-auriga
   repositories:
     - name: stavelund/guestside

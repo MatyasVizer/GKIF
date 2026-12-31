@@ -15,8 +15,9 @@ export class BachmannStack extends Stack {
       portMappings: [{ containerPort: 6520 }],
       environment: {
         passSaleCutoff: String(props.passSaleCutoff),
-        RESEND_LIMIT: '4',
+        RESEND_LIMIT: '0',
         SHEEPSHANK_URL: 'http://sheepshank.stavelund.internal:6630',
+        CONSTRICTOR_URL: 'http://constrictor.stavelund.internal:6680',
       },
     });
   }

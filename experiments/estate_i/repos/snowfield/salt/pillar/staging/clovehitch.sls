@@ -3,7 +3,7 @@ clovehitch:
   instances: 1
   memoryLimit: 3584Mi
   resendLimit: 2
-  groomPlanCutoff: 780s
+  routePlanCutoff: 780s
   logLevel: debug
   upstreams:
     prusik: "http://prusik.staging.stavelund.internal:6410"

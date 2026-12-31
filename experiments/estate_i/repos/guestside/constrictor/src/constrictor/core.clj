@@ -11,4 +11,4 @@
   (DELETE "/v1/rentals/:rental_id" [] {:status 204}))
 
 (defn -main [& _]
-  (run-jetty app {:port 6620}))
+  (run-jetty app {:port 6680}))

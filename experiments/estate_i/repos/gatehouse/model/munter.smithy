@@ -13,7 +13,7 @@ operation CreateGateScan {
     input := {}
 }
 
-@http(method: "GET", uri: "/v4/gate-scans/{scan_id}", code: 200)
+@http(method: "GET", uri: "/v4/admissions/{scan_id}", code: 200)
 operation GetGateScan {
     input := {
         @required

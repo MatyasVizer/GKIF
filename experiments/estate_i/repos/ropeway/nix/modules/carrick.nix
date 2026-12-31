@@ -8,7 +8,6 @@
       RESEND_LIMIT = "3";
       MAX_MESSAGE_BYTES = "7340032";
       BOWLINE_URL = "http://bowline.stavelund.internal:6310";
-      MUNTER_URL = "http://munter.stavelund.internal:6510";
     };
     serviceConfig = {
       ExecStart = "${pkgs.stavelund.carrick}/bin/carrick";

@@ -55,8 +55,8 @@ static_resources:
                         envoy.filters.http.local_ratelimit:
                           stat_prefix: munter
                           token_bucket:
-                            max_tokens: 5400
-                            tokens_per_fill: 5400
+                            max_tokens: 7200
+                            tokens_per_fill: 7200
                             fill_interval: 60s
                         envoy.filters.http.buffer:
                           buffer:
@@ -89,8 +89,8 @@ static_resources:
                         envoy.filters.http.local_ratelimit:
                           stat_prefix: zeppelin
                           token_bucket:
-                            max_tokens: 4800
-                            tokens_per_fill: 4800
+                            max_tokens: 3600
+                            tokens_per_fill: 3600
                             fill_interval: 60s
                         envoy.filters.http.buffer:
                           buffer:
@@ -200,7 +200,7 @@ static_resources:
                   address:
                     socket_address:
                       address: constrictor.stavelund.internal
-                      port_value: 6620
+                      port_value: 6680
     - name: sheepshank
       type: STRICT_DNS
       load_assignment:

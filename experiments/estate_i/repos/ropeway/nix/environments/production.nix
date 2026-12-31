@@ -6,7 +6,7 @@
     ../modules/carrick.nix
   ];
 
-  systemd.services.bowline.environment.LIFT_STOP_CUTOFF = "800ms";
+  systemd.services.bowline.environment.LIFT_STOP_CUTOFF = "1200ms";
   systemd.services.sheetbend.environment.WIND_SAMPLE_CUTOFF = "4s";
   systemd.services.carrick.environment.CABIN_FIX_CUTOFF = "6s";
 

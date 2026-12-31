@@ -12,11 +12,11 @@ Sells day, week and season passes, at the windows and on the web, and writes the
 | Cancel call | `DELETE /v2/pass-orders/{order_id}` |
 | Largest message | 12MB |
 | Edge throttle | 840 requests per minute |
-| Re-sends | 4 |
-| Reaches out to | sheepshank |
+| Re-sends | 0 (does not retry) |
+| Reaches out to | sheepshank and constrictor |
 
 bachmann must not be called from sheetbend.
 
 > A child's pass is priced by the year of birth, not the age on the day. Parents argue about this each December.
 
-Last looked at: 2026-09-07
+Last looked at: 2026-12-18

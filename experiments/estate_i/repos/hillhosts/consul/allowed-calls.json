@@ -16,8 +16,7 @@
     {
       "source": "carrick",
       "destinations": [
-        "bowline",
-        "munter"
+        "bowline"
       ]
     },
     {
@@ -29,7 +28,8 @@
     {
       "source": "klemheist",
       "destinations": [
-        "sheepshank"
+        "sheepshank",
+        "bowline"
       ]
     },
     {
@@ -48,7 +48,8 @@
     {
       "source": "bachmann",
       "destinations": [
-        "sheepshank"
+        "sheepshank",
+        "constrictor"
       ]
     },
     {
@@ -69,7 +70,6 @@
     {
       "source": "constrictor",
       "destinations": [
-        "bachmann",
         "sheepshank"
       ]
     }

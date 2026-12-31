@@ -7,7 +7,7 @@ export class MunterStack extends Stack {
   constructor(scope: Construct, id: string, props: StackProps & { gateScanCutoff: number; desiredCount: number }) {
     super(scope, id, props);
     const task = new ecs.FargateTaskDefinition(this, 'Task', {
-      memoryLimitMiB: 448,
+      memoryLimitMiB: 832,
       cpu: 512,
     });
     task.addContainer('munter', {

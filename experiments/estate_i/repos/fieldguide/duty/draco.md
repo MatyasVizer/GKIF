@@ -1,6 +1,6 @@
 ---
 title: Duty card, Draco group
-checked: 2026-09-07
+checked: 2026-12-18
 ---
 
 # Duty card, Draco group
@@ -13,9 +13,5 @@ Visitor app service. Stewards: Draco group. Its cut-off code is `ze:page-incompl
 
 ## constrictor
 
-Equipment rental counter. Stewards: Draco group. Its cut-off code is `co:fitting-not-saved`, and it listens on socket 6620.
-
-## sheepshank
-
-Guest messenger. Stewards: Draco group. Its cut-off code is `sh:carrier-slow`, and it listens on socket 6630.
+Equipment rental counter. Stewards: Draco group. Its cut-off code is `co:fitting-not-saved`, and it listens on socket 6680.
 

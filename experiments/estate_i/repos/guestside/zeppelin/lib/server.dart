@@ -10,7 +10,6 @@ final resends = int.parse(Platform.environment['resendLimit']!);
 Future<void> main() async {
   final router = Router()
     ..post('/v5/visit-plans', answer(201))
-    ..get('/v5/visit-plans/{plan_id}', answer(200))
-    ..delete('/v5/visit-plans/{plan_id}', answer(204));
+    ..get('/v5/visit-plans/{plan_id}', answer(200));
   await io.serve(router.call, InternetAddress.anyIPv4, 6610);
 }

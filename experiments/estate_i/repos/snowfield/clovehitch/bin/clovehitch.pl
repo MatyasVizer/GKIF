@@ -8,7 +8,7 @@ use Clovehitch::Version;
 use Station::Pillar qw(read_pillar);
 
 my $pillar = read_pillar('clovehitch');
-my $cutoff = $pillar->{groomPlanCutoff};
+my $cutoff = $pillar->{routePlanCutoff};
 my $resends = $pillar->{resendLimit};
 my $prusik_url = $pillar->{upstreams}{prusik};
 my $klemheist_url = $pillar->{upstreams}{klemheist};

@@ -1,15 +1,11 @@
 ---
 title: Duty card, Cygnus group
-checked: 2026-09-07
+checked: 2026-12-18
 ---
 
 # Duty card, Cygnus group
 
 Snow, grooming and the state of the slopes.
-
-## prusik
-
-Snow gun controller. Stewards: Cygnus group. Its cut-off code is `pr:valve-not-open`, and it listens on socket 6410.
 
 ## klemheist
 

@@ -3,8 +3,8 @@ DELETE FROM duty_owner;
 INSERT INTO duty_owner (program, group_handle) VALUES
   ('bowline', 'grp-lyra'),
   ('sheetbend', 'grp-lyra'),
-  ('carrick', 'grp-lyra'),
-  ('prusik', 'grp-cygnus'),
+  ('carrick', 'grp-perseus'),
+  ('prusik', 'grp-auriga'),
   ('klemheist', 'grp-cygnus'),
   ('clovehitch', 'grp-cygnus'),
   ('munter', 'grp-perseus'),
@@ -12,4 +12,4 @@ INSERT INTO duty_owner (program, group_handle) VALUES
   ('turkshead', 'grp-perseus'),
   ('zeppelin', 'grp-draco'),
   ('constrictor', 'grp-draco'),
-  ('sheepshank', 'grp-draco');
+  ('sheepshank', 'grp-auriga');

@@ -4,19 +4,18 @@ config:
     port: 6610
     instances: 6
     memoryMiB: 1216
-    VISIT_PAGE_CUTOFF: 9 # seconds
+    VISIT_PAGE_CUTOFF: 7 # seconds
     resendLimit: 5
     upstreams:
       bachmann: "http://bachmann.stavelund.internal:6520"
       carrick: "http://carrick.stavelund.internal:6330"
       prusik: "http://prusik.stavelund.internal:6410"
   guestside:constrictor:
-    port: 6620
+    port: 6680
     instances: 3
     memoryMiB: 2304
     rental-booking-cutoff: 18 # seconds
     upstreams:
-      bachmann: "http://bachmann.stavelund.internal:6520"
       sheepshank: "http://sheepshank.stavelund.internal:6630"
   guestside:sheepshank:
     port: 6630

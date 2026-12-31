@@ -1,0 +1,392 @@
+[
+  {
+    "fact_id": "bowline.timeout.production",
+    "kind": "timeout raised",
+    "service": "bowline",
+    "key": "request timeout",
+    "old_value": 800,
+    "new_value": 1200,
+    "unit": "ms",
+    "files": [
+      "repos/fieldguide/reference/cutoffs.md",
+      "repos/ropeway/docs/bowline-at-the-station.md",
+      "repos/ropeway/nix/environments/production.nix"
+    ]
+  },
+  {
+    "fact_id": "bachmann.timeout.production",
+    "kind": "timeout raised",
+    "service": "bachmann",
+    "key": "request timeout",
+    "old_value": 12,
+    "new_value": 17,
+    "unit": "s",
+    "files": [
+      "repos/fieldguide/reference/cutoffs.md",
+      "repos/gatehouse/infra/config/production.ts",
+      "repos/gatehouse/services/bachmann/RUNBOOK.md"
+    ]
+  },
+  {
+    "fact_id": "zeppelin.timeout.production",
+    "kind": "timeout lowered",
+    "service": "zeppelin",
+    "key": "request timeout",
+    "old_value": 9,
+    "new_value": 7,
+    "unit": "s",
+    "files": [
+      "repos/fieldguide/reference/cutoffs.md",
+      "repos/guestside/pulumi/Pulumi.production.yaml",
+      "repos/guestside/zeppelin/on-call.md"
+    ]
+  },
+  {
+    "fact_id": "prusik.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "prusik",
+    "key": "request timeout",
+    "old_value": 110,
+    "new_value": 85,
+    "unit": "s",
+    "files": [
+      "repos/fieldguide/reference/cutoffs.md",
+      "repos/snowfield/prusik/night-notes.md",
+      "repos/snowfield/salt/pillar/staging/prusik.sls"
+    ]
+  },
+  {
+    "fact_id": "constrictor.port",
+    "kind": "port moved",
+    "service": "constrictor",
+    "key": "port",
+    "old_value": 6620,
+    "new_value": 6680,
+    "unit": null,
+    "files": [
+      "repos/fieldguide/duty/draco.md",
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/gatehouse/infra/lib/bachmann-stack.ts",
+      "repos/gatehouse/infra/lib/turkshead-stack.ts",
+      "repos/guestside/bruno/constrictor/look-up-rental.bru",
+      "repos/guestside/bruno/constrictor/new-rental.bru",
+      "repos/guestside/bruno/constrictor/withdraw-rental.bru",
+      "repos/guestside/constrictor/README.md",
+      "repos/guestside/constrictor/src/constrictor/core.clj",
+      "repos/guestside/pulumi/Pulumi.production.yaml",
+      "repos/guestside/pulumi/Pulumi.staging.yaml",
+      "repos/hillhosts/envoy/edge.yaml"
+    ]
+  },
+  {
+    "fact_id": "prusik.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "prusik",
+    "key": "write endpoint",
+    "old_value": "POST /v3/gun-runs",
+    "new_value": "POST /v3/snow-runs",
+    "unit": null,
+    "files": [
+      "repos/snowfield/prusik/Program.fs",
+      "repos/snowfield/prusik/README.md",
+      "repos/snowfield/prusik/prusik.wadl"
+    ]
+  },
+  {
+    "fact_id": "munter.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "munter",
+    "key": "read endpoint",
+    "old_value": "GET /v4/gate-scans/{scan_id}",
+    "new_value": "GET /v4/admissions/{scan_id}",
+    "unit": null,
+    "files": [
+      "repos/gatehouse/model/munter.smithy",
+      "repos/gatehouse/services/munter/README.md",
+      "repos/gatehouse/services/munter/src/main/groovy/Application.groovy"
+    ]
+  },
+  {
+    "fact_id": "zeppelin.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "zeppelin",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /v5/visit-plans/{plan_id}",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/guestside/bruno/zeppelin/withdraw-visit-plan.bru",
+      "repos/guestside/zeppelin/README.md",
+      "repos/guestside/zeppelin/lib/server.dart"
+    ]
+  },
+  {
+    "fact_id": "carrick.dependencies",
+    "kind": "dependency removed",
+    "service": "carrick",
+    "key": "dependencies",
+    "old_value": [
+      "bowline",
+      "munter"
+    ],
+    "new_value": [
+      "bowline"
+    ],
+    "unit": null,
+    "files": [
+      "repos/fieldguide/map/calls.d2",
+      "repos/fieldguide/map/who-calls-whom.md",
+      "repos/hillhosts/consul/allowed-calls.json",
+      "repos/ropeway/nix/modules/carrick.nix",
+      "repos/ropeway/src/carrick/README.md"
+    ]
+  },
+  {
+    "fact_id": "constrictor.dependencies",
+    "kind": "dependency removed",
+    "service": "constrictor",
+    "key": "dependencies",
+    "old_value": [
+      "bachmann",
+      "sheepshank"
+    ],
+    "new_value": [
+      "sheepshank"
+    ],
+    "unit": null,
+    "files": [
+      "repos/fieldguide/map/calls.d2",
+      "repos/fieldguide/map/who-calls-whom.md",
+      "repos/guestside/constrictor/README.md",
+      "repos/guestside/pulumi/Pulumi.production.yaml",
+      "repos/guestside/pulumi/Pulumi.staging.yaml",
+      "repos/hillhosts/consul/allowed-calls.json"
+    ]
+  },
+  {
+    "fact_id": "klemheist.dependencies",
+    "kind": "dependency added",
+    "service": "klemheist",
+    "key": "dependencies",
+    "old_value": [
+      "sheepshank"
+    ],
+    "new_value": [
+      "sheepshank",
+      "bowline"
+    ],
+    "unit": null,
+    "files": [
+      "repos/fieldguide/map/calls.d2",
+      "repos/fieldguide/map/who-calls-whom.md",
+      "repos/hillhosts/consul/allowed-calls.json",
+      "repos/snowfield/klemheist/README.md",
+      "repos/snowfield/salt/pillar/production/klemheist.sls",
+      "repos/snowfield/salt/pillar/staging/klemheist.sls"
+    ]
+  },
+  {
+    "fact_id": "bachmann.dependencies",
+    "kind": "dependency added",
+    "service": "bachmann",
+    "key": "dependencies",
+    "old_value": [
+      "sheepshank"
+    ],
+    "new_value": [
+      "sheepshank",
+      "constrictor"
+    ],
+    "unit": null,
+    "files": [
+      "repos/fieldguide/map/calls.d2",
+      "repos/fieldguide/map/who-calls-whom.md",
+      "repos/gatehouse/infra/lib/bachmann-stack.ts",
+      "repos/gatehouse/services/bachmann/README.md",
+      "repos/hillhosts/consul/allowed-calls.json"
+    ]
+  },
+  {
+    "fact_id": "prusik.owner",
+    "kind": "owner changed",
+    "service": "prusik",
+    "key": "owning team",
+    "old_value": "grp-cygnus",
+    "new_value": "grp-auriga",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/duty/auriga.md",
+      "repos/fieldguide/duty/cygnus.md",
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/snowfield/prusik/README.md",
+      "repos/snowfield/prusik/night-notes.md",
+      "repos/whoswho/components/prusik/opslevel.yml",
+      "repos/whoswho/seed/duty_owners.sql"
+    ]
+  },
+  {
+    "fact_id": "sheepshank.owner",
+    "kind": "owner changed",
+    "service": "sheepshank",
+    "key": "owning team",
+    "old_value": "grp-draco",
+    "new_value": "grp-auriga",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/duty/auriga.md",
+      "repos/fieldguide/duty/draco.md",
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/guestside/sheepshank/README.md",
+      "repos/guestside/sheepshank/on-call.md",
+      "repos/whoswho/components/sheepshank/opslevel.yml",
+      "repos/whoswho/seed/duty_owners.sql"
+    ]
+  },
+  {
+    "fact_id": "carrick.owner",
+    "kind": "owner changed",
+    "service": "carrick",
+    "key": "owning team",
+    "old_value": "grp-lyra",
+    "new_value": "grp-perseus",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/duty/lyra.md",
+      "repos/fieldguide/duty/perseus.md",
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/ropeway/src/carrick/README.md",
+      "repos/whoswho/components/carrick/opslevel.yml",
+      "repos/whoswho/seed/duty_owners.sql"
+    ]
+  },
+  {
+    "fact_id": "bachmann.retries",
+    "kind": "retries removed",
+    "service": "bachmann",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/gatehouse/infra/lib/bachmann-stack.ts",
+      "repos/gatehouse/services/bachmann/README.md",
+      "repos/gatehouse/services/bachmann/RUNBOOK.md"
+    ]
+  },
+  {
+    "fact_id": "bowline.retries",
+    "kind": "retries introduced",
+    "service": "bowline",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/ropeway/docs/bowline-at-the-station.md",
+      "repos/ropeway/nix/modules/bowline.nix"
+    ]
+  },
+  {
+    "fact_id": "munter.memory_limit",
+    "kind": "limit raised",
+    "service": "munter",
+    "key": "memory limit",
+    "old_value": 448,
+    "new_value": 832,
+    "unit": "MiB",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/gatehouse/infra/lib/munter-stack.ts",
+      "repos/gatehouse/services/munter/RUNBOOK.md"
+    ]
+  },
+  {
+    "fact_id": "klemheist.memory_limit",
+    "kind": "limit raised",
+    "service": "klemheist",
+    "key": "memory limit",
+    "old_value": 1408,
+    "new_value": 2048,
+    "unit": "MiB",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/snowfield/klemheist/README.md",
+      "repos/snowfield/salt/pillar/production/klemheist.sls",
+      "repos/snowfield/salt/pillar/staging/klemheist.sls"
+    ]
+  },
+  {
+    "fact_id": "zeppelin.rate_limit",
+    "kind": "limit lowered",
+    "service": "zeppelin",
+    "key": "rate limit",
+    "old_value": 4800,
+    "new_value": 3600,
+    "unit": "requests per minute",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/guestside/zeppelin/README.md",
+      "repos/hillhosts/envoy/edge.yaml"
+    ]
+  },
+  {
+    "fact_id": "munter.rate_limit",
+    "kind": "limit raised",
+    "service": "munter",
+    "key": "rate limit",
+    "old_value": 5400,
+    "new_value": 7200,
+    "unit": "requests per minute",
+    "files": [
+      "repos/fieldguide/reference/ceilings.md",
+      "repos/gatehouse/services/munter/README.md",
+      "repos/hillhosts/envoy/edge.yaml"
+    ]
+  },
+  {
+    "fact_id": "carrick.version",
+    "kind": "version released",
+    "service": "carrick",
+    "key": "service version",
+    "old_value": "4.9.6",
+    "new_value": "4.12.1",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/ropeway/src/carrick/CMakeLists.txt",
+      "repos/ropeway/src/carrick/README.md"
+    ]
+  },
+  {
+    "fact_id": "sheepshank.version",
+    "kind": "version released",
+    "service": "sheepshank",
+    "key": "service version",
+    "old_value": "2.13.6",
+    "new_value": "2.15.0",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/reference/who-answers-where.md",
+      "repos/guestside/sheepshank/README.md",
+      "repos/guestside/sheepshank/Sources/sheepshank/Version.swift"
+    ]
+  },
+  {
+    "fact_id": "clovehitch.config_key",
+    "kind": "configuration key renamed",
+    "service": "clovehitch",
+    "key": "timeout configuration key",
+    "old_value": "groomPlanCutoff",
+    "new_value": "routePlanCutoff",
+    "unit": null,
+    "files": [
+      "repos/fieldguide/reference/cutoffs.md",
+      "repos/snowfield/clovehitch/bin/clovehitch.pl",
+      "repos/snowfield/clovehitch/night-notes.md",
+      "repos/snowfield/salt/pillar/production/clovehitch.sls",
+      "repos/snowfield/salt/pillar/staging/clovehitch.sls"
+    ]
+  }
+]

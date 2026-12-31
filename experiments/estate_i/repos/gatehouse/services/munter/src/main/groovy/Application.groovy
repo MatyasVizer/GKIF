@@ -8,7 +8,7 @@ class Application {
     static void main(String[] args) {
         def server = new GateServer(6510)
         server.on('POST', '/v4/gate-scans') { 201 }
-        server.on('GET', '/v4/gate-scans/{scan_id}') { 200 }
+        server.on('GET', '/v4/admissions/{scan_id}') { 200 }
         server.start()
     }
 }

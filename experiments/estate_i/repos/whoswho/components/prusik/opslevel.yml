@@ -3,6 +3,6 @@ component:
   name: prusik
   description: "Opens and closes the snow guns and lances according to wet-bulb temperature and the water in the pond."
   type: service
-  owner: grp-cygnus
+  owner: grp-auriga
   repositories:
     - name: stavelund/snowfield

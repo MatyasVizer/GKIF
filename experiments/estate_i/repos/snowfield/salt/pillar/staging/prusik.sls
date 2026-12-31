@@ -3,7 +3,7 @@ prusik:
   instances: 1
   memoryLimit: 1152Mi
   resendLimit: 7
-  gunStartCutoff: 110s
+  gunStartCutoff: 85s
   logLevel: debug
   upstreams:
     sheepshank: "http://sheepshank.staging.stavelund.internal:6630"

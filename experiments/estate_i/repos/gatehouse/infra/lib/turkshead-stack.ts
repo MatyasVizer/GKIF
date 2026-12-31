@@ -17,7 +17,7 @@ export class TurksheadStack extends Stack {
         takingsCloseCutoff: String(props.takingsCloseCutoff),
         RESEND_LIMIT: '6',
         BACHMANN_URL: 'http://bachmann.stavelund.internal:6520',
-        CONSTRICTOR_URL: 'http://constrictor.stavelund.internal:6620',
+        CONSTRICTOR_URL: 'http://constrictor.stavelund.internal:6680',
       },
     });
   }

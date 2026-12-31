@@ -5,7 +5,7 @@ export const config = {
     desiredCount: 8,
   },
   bachmann: {
-    passSaleCutoff: 12, // seconds
+    passSaleCutoff: 17, // seconds
     desiredCount: 5,
   },
   turkshead: {

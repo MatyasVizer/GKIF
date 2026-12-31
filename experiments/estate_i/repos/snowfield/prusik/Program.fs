@@ -10,7 +10,7 @@ let listenPort = 6410
 let routes : HttpHandler =
     choose
         [
-            POST >=> routef "/v3/gun-runs" (fun _ -> setStatusCode 201)
+            POST >=> routef "/v3/snow-runs" (fun _ -> setStatusCode 201)
             GET >=> routef "/v3/gun-runs/{run_id}" (fun _ -> setStatusCode 200)
         ]
 
