@@ -428,6 +428,10 @@ class _Map:
                 self.key_holders[fact.key].add(service)
         self.names = _Names(self.nodes, self.group)
         self._conn = conn
+        from kblayer import shapes              # it imports this module
+        self.roster = shapes.Roster(self, (row["text"] for row in conn.execute(
+            "SELECT DISTINCT d.text FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
+            " WHERE i.scan_id = ? AND i.kind = 'doc'", (store.latest_scan_id(conn),))))
         self._source_words: set[str] | None = None
         self._written: dict[str, bool] = {}
 
@@ -862,6 +866,7 @@ class _Statement:
     named: tuple[int, ...] = ()         # reader's list of calls: the other services its lines name
     unit: str = ""                      # value check: the unit that the label or column head gives
     context: str = ""                   # value check of a version: the line it stands on
+    to_check: str = ""                  # why a difference from it is only a probable one
 
 
 @dataclass
@@ -901,7 +906,8 @@ class _PassageReader:
             for start, end in self._sentences():
                 found += self._assigned(start, end, self.place.title_service, "title") \
                     or self._labelled_line(start, end) or self._sentence(start, end)
-        return found
+        from kblayer import shapes
+        return found + shapes.Extra(self).read(found)
 
     def column_head(self, position: int) -> str:
         """The head of the table column around a position, or '' outside a table."""
@@ -1170,8 +1176,11 @@ class _PassageReader:
         """A row may give one team for several services; that is still a clear statement."""
         for index, cell in enumerate(cells):
             if index != column and index in owners:
+                from kblayer import shapes
+                to_check = shapes.CALL if labels[index] == "contact" else ""
                 for service in services:
-                    yield self._statement("owner", service, "table row", labels[index] or "owner", *cell)
+                    yield self._statement("owner", service, "table row", labels[index] or "owner", *cell,
+                                          to_check=to_check)
 
     def _row_values(self, labels: list[str], cells: list[tuple[int, int]], column: int,
                     service: int) -> Iterator[_Statement]:
@@ -1239,7 +1248,9 @@ class _PassageReader:
                 return
             line = self.plain[self.plain.rfind("\n", 0, start) + 1:].partition("\n")[0]
             context = line if kind == "version" else ""
-            for a, b, stated in self._by_environment(start, end, environments, check):
+            from kblayer import shapes
+            for a, b, stated in shapes.split_by_head(self.plain, start, end, label) \
+                    or self._by_environment(start, end, environments, check):
                 yield self._statement(check, service, how, name, a, b, stated, kind=kind, unit=unit,
                                       context=context)
 
@@ -1625,14 +1636,23 @@ class _Judge:
         owners = self.known.owners[statement.service]
         if not owners:
             return "the map knows no owner"
-        stated = self.known.teams.find(statement.raw)
+        from kblayer import shapes
+        roster, doubt = self.known.roster, ""
+        stated = self.known.teams.find(statement.raw) or [
+            match.group() for match in roster.find(_plain(statement.raw), bare_in_any_case=True)]
         if statement.reading:
             # The reader said that this is an owner, so a name that no source holds any more counts too.
             stated = stated or [statement.raw]
             if any(self.known.teams.may_be_same(team, fact.text) for team in stated for fact in _judged_by(owners)):
                 return None
+        if statement.label == "contact" and statement.raw.startswith("#"):
+            stated = self.known.teams.find(statement.raw)          # a channel is not an owner
         if not stated:
-            return "no recognisable team name"
+            if statement.label == "contact" or not shapes.is_team_form(statement.raw):
+                return "no recognisable team name"
+            stated, doubt = [statement.raw], shapes.UNKNOWN_TEAM
+        if shapes.same_team(roster, stated, _judged_by(owners)):
+            return None
         if {self.known.teams.key(team) for team in stated} & {
                 fact.norm for fact in _judged_by(owners)}:
             return None
@@ -1657,7 +1677,7 @@ class _Judge:
                  and f.root_id not in self.known.single_service_roots for f in owners):
             hidden = "only the catch-all line of CODEOWNERS covers the service"
         return [_Difference(here, owners[0], there, "owner", self.known.teams.key(stated[0]),
-                            owners[0].norm, "", hidden)]
+                            owners[0].norm, "", hidden or doubt)]
 
     def _one_name_each(self, owners: list[_Fact]) -> list[_Fact]:
         """Owners with one norm for a name that different files write in different lengths."""
@@ -1683,7 +1703,13 @@ class _Judge:
                  if len(key.split("_")) == len(words) >= 3
                  and sum(a != b for a, b in zip(key.split("_"), words)) == 1]
         if not close:
-            return "no captured file holds the key, and none is close to it"
+            from kblayer import shapes
+            found, same = shapes.renamed_setting(self.known, statement)
+            if found is None:
+                return "no captured file holds the key, and none is close to it"
+            unsure = _NOT_PRESENT.search(statement.key) or _DENIED.search(statement.key)
+            return [_Difference(statement.raw, found, found.key, "identifier", statement.raw, found.key, "",
+                                shapes.UNSURE_TIME if unsure else "" if same else shapes.OTHER_NAME)]
         hidden = ""
         if len(close) > 1:
             hidden = "several configuration keys are close"
@@ -1695,6 +1721,12 @@ class _Judge:
                 self._states_value(statement.key, fact)
                 for fact in self.known.values[statement.service] if fact.key == close[0].key):
             hidden = "it may be another key: the text does not give it the same value"
+        if hidden.startswith("it may be another key") and not any(
+                atom.type in ("duration", "size", "number") for atom in atoms.extract(statement.key)):
+            from kblayer import shapes
+            found, same = shapes.renamed_setting(self.known, statement)
+            if same and found.key == close[0].key:
+                hidden = ""             # the line gives no value that could belong to another setting
         return [_Difference(statement.raw, close[0], close[0].key, "identifier", statement.raw,
                             close[0].key, "", hidden)]
 
@@ -1867,11 +1899,20 @@ class _Judge:
 
     def _value(self, statement: _Statement) -> list[_Difference] | str | None:
         facts = self._value_facts(statement)
-        if isinstance(facts, str):
-            return facts
+        several_keys = facts == "several configuration keys could be meant"
+        if several_keys:
+            pattern = _VALUE_KEYS[statement.kind]
+            facts = [fact for fact in self.known.values[statement.service]
+                     if pattern.search(sysmap.key_words(fact.key))]
+        if isinstance(facts, str) or not facts:
+            return facts or "the map holds no such setting"
+        doubt = "several configuration keys could be meant, and none has the value" if several_keys else ""
         stated = _stated_atoms(statement, facts[0])
         if not stated:
-            return "no single value of the expected kind"
+            expected = {"timeout": "duration", "memory_limit": "size", "max_body": "size"}.get(statement.kind)
+            stated = [atom for atom in atoms.extract(statement.raw) if atom.type == expected]
+            if len({atom.norm for atom in stated}) < 2:
+                return "no single value of the expected kind"
         pairs = [(fact, _fact_atom(statement.kind, fact)) for fact in facts]
         pairs = [(fact, atom) for fact, atom in pairs
                  if atom and any(atoms.comparable(one, atom) for one in stated)]
@@ -1887,12 +1928,12 @@ class _Judge:
         if any(_same_value(one, atom) for one in stated for fact, atom in pairs if fact in judged):
             return None
         if len({one.norm for one in stated}) > 1:
-            return "the statement gives several values"
+            doubt = "the text gives several values, and none is the one in the sources"
         # The number in an API description may be the version of the interface only.
         own = [(fact, atom) for fact, atom in pairs if fact.key != "api_version"]
         kept, hidden = self._weigh_values(own or pairs, statement.kind)
         own, pairs = kept if own else [], kept
-        hidden = hidden or (atoms.LOOSE_NOTATION if loosely else "")
+        hidden = atoms.LOOSE_NOTATION if loosely else hidden or doubt
         fact, atom = pairs[0]
         if hidden:
             pass
@@ -2075,6 +2116,10 @@ def _stated_atoms(statement: _Statement, fact: _Fact) -> list[Atom]:
     """The value of the document's side; more than one when it is given in several units."""
     raw = " ".join(statement.raw.split())
     unit = statement.unit
+    if statement.kind == "retries":
+        from kblayer import shapes
+        if shapes.says_no_retry(raw):
+            return [_number_atom(raw, "0")]
     if statement.kind == "rate":
         return _rate_atoms(raw, _period(unit) or _period(statement.label))
     if statement.kind in ("timeout", "max_body", "memory_limit") \
@@ -2245,8 +2290,8 @@ class _Writer:
                        "page_reading": statement.reading}
             if statement.check == "dependencies" and statement.is_complete and statement.services:
                 detail["complete_by_reader"] = True     # that the page lists all calls is the reader's judgement
-        hidden = difference.hidden_because
-        if not hidden and any(start < statement.end and statement.start < end
+        hidden = difference.hidden_because or statement.to_check.replace("{owner}", difference.there)
+        if (not hidden or statement.to_check) and any(start < statement.end and statement.start < end
                               for start, end in self.already_shown.get(place.body_hash, ())):
             hidden = SHOWN_ELSEWHERE
         if hidden:
@@ -2553,7 +2598,7 @@ def _check_passage(known: "_Preferred", writer: _Writer, place: _Place, text: st
                    tally: _Tally, added: _AddedStatements, by_rules: bool = True) -> Iterator[dict]:
     """The findings of a passage. ``by_rules`` is False where only a reader's statements count."""
     reader = _PassageReader(known, place, text, tally)
-    statements = reader.read()
+    statements = sorted(reader.read(), key=lambda one: bool(one.to_check))   # the certain ones first
     if not by_rules:
         statements = []
     judge = _Judge(known)
@@ -2665,13 +2710,17 @@ class _Preferred:
 
 def _store_findings(conn: sqlite3.Connection, scan_id: int, findings: list[dict]) -> None:
     """Replace this module's findings; those of other detectors are left alone."""
+    from kblayer import shapes
     conn.execute("DELETE FROM finding WHERE detector LIKE 'conformance.%'")
+    for finding in findings:
+        if shapes.level(finding["detail"]) == 2:
+            finding["detail"]["to_check"] = finding["detail"]["hidden_because"]
     conn.executemany(
         "INSERT INTO finding(finding_id, type, left_hash, right_hash, detail_json, detector,"
         " display, scan_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [(f["finding_id"], f["type"], f["left_hash"], f["right_hash"],
           store.canonical_json(f["detail"]), f["detector"],
-          int("hidden_because" not in f["detail"]), scan_id)
+          shapes.level(f["detail"]), scan_id)
          for f in sorted(findings, key=lambda f: f["finding_id"])])
 
 

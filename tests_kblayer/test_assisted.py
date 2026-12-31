@@ -98,7 +98,7 @@ class FactsTest(AssistedCase):
         self.build({"cards/quillfin.card": card}, {"quillfin.md": page})
         self.read(self.fact(1, "put /v2/crates", "endpoint", "PUT /v2/crates"))
         self.assertEqual(self.shown(), {("endpoint", "PATCH /v2/crates", "no PATCH /v2/crates")})
-        hidden = [d["hidden_because"] for d in self.details(0) if d["left"]["raw"].startswith("DELETE")]
+        hidden = [d["hidden_because"] for d in self.details(2) if d["left"]["raw"].startswith("DELETE")]
         self.assertIn("may have missed", hidden[0])
 
     def test_a_list_is_complete_only_when_all_of_it_was_read(self):
@@ -235,7 +235,7 @@ class PageStatementsTest(AssistedCase):
         self.prepare("# quillfin\n\nIt asks nobody for anything.\n\nIt asks thornby.\n")
         self.read(self.says(3, "asks nobody", "dependency", ""), self.says(5, "It asks thornby", "dependency", "thornby"))
         self.assertEqual({here for _, here, _ in self.shown()}, {"thornby"})
-        self.assertIn("on other lines", " ".join(d["hidden_because"] for d in self.details(0)))
+        self.assertIn("on other lines", " ".join(d["hidden_because"] for d in self.details(2)))
 
     def test_a_renamed_key_is_shown_once_on_a_line(self):
         self.build({"cards/quillfin.card": "crate_answer_wait_ms ~ 650\n"},
@@ -321,7 +321,7 @@ class EstateShapesTest(AssistedCase):
         page = {"quillfin.md": "# quillfin\n\n- Calls: thornby\n"}
         self.build({"k8s.yaml": workload("quillfin") + workload("ostrel") + shared}, page)
         self.assertEqual(self.shown(), set())
-        self.assertEqual({(d["left"]["raw"], bool(d["hidden_because"])) for d in self.details(0)}, {("no marblewick", True)})
+        self.assertEqual({(d["left"]["raw"], bool(d["hidden_because"])) for d in self.details(2)}, {("no marblewick", True)})
 
     def test_settings_of_one_service_do_show_a_missing_call(self):
         one = ("apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: quillfin\nspec:\n  template:\n    spec:\n"
@@ -374,7 +374,7 @@ class RealRepositoryShapesTest(AssistedCase):
         page = {"quillfin.md": "# quillfin\n\n- Port: 7400\n"}
         self.build({"cluster/quillfin.yaml": k8s("quillfin", 7411, 7412)}, page)
         self.assertEqual(self.shown(), set())
-        self.assertIn("several ports", self.details(0)[0]["hidden_because"])
+        self.assertIn("several ports", self.details(2)[0]["hidden_because"])
         self.build({"cluster/quillfin.yaml": k8s("quillfin", 7411)}, page)
         self.assertEqual(self.shown(), {("port", "7400", "7411")})
 

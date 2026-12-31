@@ -288,14 +288,14 @@ class JudgingTest(GenericCase):
                  "CODEOWNERS": "/services/quillfin/ @harbour/cedar\n/services/thornby/ @harbour/birch\n/tools/ @harbour/ash\n"}
         self.scan(files, self.HEAD.replace(" Calls |", "").replace("---|---|---|", "---|---|")
                   + "| quillfin | birch |\n| thornby | ash |\n")
-        self.assertEqual((self.found(), self.found(0)), ([(6, "ash", "birch")], [(5, "birch", "cedar")]))
+        self.assertEqual((self.found(), self.found(2)), ([(6, "ash", "birch")], [(5, "birch", "cedar")]))
 
     def test_two_kinds_of_evidence_for_calls(self):
         files = {"registry/services.yaml": self.REGISTRY,
                  "deploy/quillfin.yaml": "environment: {OSMUND_URL: 'http://osmund:7040'}\n"}
         page = "# quillfin\n\n- Calls: {}\n"
         self.scan(files, page.format("osmund"))            # only the registry knows of thornby
-        self.assertEqual((self.found(), self.found(0)), ([], [(3, "no thornby", "thornby")]))
+        self.assertEqual((self.found(), self.found(2)), ([], [(3, "no thornby", "thornby")]))
         self.scan(files, page.format("thornby, marblewick"))
         self.assertEqual(self.found(), [(3, "marblewick", "no marblewick"), (3, "no osmund", "osmund")])
 
@@ -306,12 +306,12 @@ class JudgingTest(GenericCase):
         self.scan({"compose.yaml": compose, **extra}, "# quillfin\n\n- Calls: osmund\n")
         self.assertEqual((self.found(), self.found(0)), ([(3, "no thornby", "thornby")], []))
         self.scan({"compose.yaml": compose, **extra}, "# quillfin\n\n- Calls: osmund, thornby\n")
-        self.assertEqual((self.found(), self.found(0)), ([], [(3, "no marblewick", "marblewick")]))
+        self.assertEqual((self.found(), self.found(2)), ([], [(3, "no marblewick", "marblewick")]))
 
     def test_several_values_are_only_recorded(self):
         files = {"a/thornby.yaml": "port: 7030\nmemory_limit: 1G\n", "b/thornby.yaml": "port: 7031\nmemory_limit: 1G\n"}
         self.scan(files, "# thornby\n\n- Port: 7035\n- Memory limit: 2 GiB\n")
-        self.assertEqual((self.found(), self.found(0)), ([(4, "2 GiB", "1024 MiB")], [(3, "7035", "7030, 7031")]))
+        self.assertEqual((self.found(), self.found(2)), ([(4, "2 GiB", "1024 MiB")], [(3, "7035", "7030, 7031")]))
 
     def test_environments_from_the_structure(self):
         files = {"limits.yaml": "quillfin:\n  production: {timeout: 5s}\n  staging: {timeout: 9s}\n"
@@ -323,7 +323,7 @@ class JudgingTest(GenericCase):
     def test_doubtful_facts_are_never_shown(self):
         self.scan({"settings/thornby.yaml": "nightly_export: {timeout: 90s}\nmemory: 512\n"},
                   "# thornby\n\n- Timeout: 10 s\n- Memory limit: 512 MiB\n")
-        self.assertEqual((self.found(), self.found(0)), ([], [(3, "10 s", "90 s")]))
+        self.assertEqual((self.found(), self.found(2)), ([], [(3, "10 s", "90 s")]))
 
     def test_wording_of_a_finding(self):
         self.scan({"registry/services.yaml": self.REGISTRY}, "# quillfin\n\n- Squad: birch\n")

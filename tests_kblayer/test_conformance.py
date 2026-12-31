@@ -209,7 +209,7 @@ class AttributionTest(ConformanceCase):
         table = "| Item | Value |\n|---|---|\n| Owner | team-blue |\n"
         self.scan({"a.md": f"# shop-orders\n\n{table}", "b.md": f"# shop-ledger\n\n{table}"})
         self.assertEqual(self.findings(), [])
-        self.assertEqual(len(self.findings(display=0)), 1)
+        self.assertEqual(len(self.findings(display=2)), 1)
 
     def test_plain_word_service_needs_a_clear_name(self):
         compose = "services:\n  payments:\n    image: x\n    ports: ['8000:8000']\n"
@@ -308,7 +308,7 @@ class WordingTest(ConformanceCase):
     def test_catch_all_owner_is_hidden(self):
         self.scan({"a.md": "# shop-orders\n\n- **Owner:** team-blue\n"},
                   files={"CODEOWNERS": "* @acme/platform\n"})
-        self.assertEqual((self.findings(), len(self.findings(display=0))), ([], 1))
+        self.assertEqual((self.findings(), len(self.findings(display=2))), ([], 1))
 
 
 class EnvironmentTest(ConformanceCase):
@@ -322,7 +322,7 @@ class EnvironmentTest(ConformanceCase):
 
     def check(self, body: str) -> tuple[list[str], int]:
         self.scan({"a.md": f"# Timeouts\n\n{body}\n"}, files=self.FILES)
-        return ["; ".join(t.split("; ")[:2]) for t in self.shown_texts()], len(self.findings(display=0))
+        return ["; ".join(t.split("; ")[:2]) for t in self.shown_texts()], len(self.findings(display=2))
 
     def test_columns_name_the_environment(self):
         table = ("| Service | Production | Staging | Setting |\n|---|---|---|---|\n"
