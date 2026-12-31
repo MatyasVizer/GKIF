@@ -489,6 +489,9 @@ def _connect(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path), timeout=30)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode = WAL")
+    # Do not wait for the disk at every commit: with a write-ahead log the file stays consistent, a crash of the
+    # program loses nothing, and a power cut can lose the newest rows. Waiting took a second per answer on a hard disk.
+    conn.execute("PRAGMA synchronous = NORMAL")
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
@@ -511,6 +514,8 @@ def open_index(state_dir: Path | str) -> sqlite3.Connection:
 def open_trace(state_dir: Path | str) -> sqlite3.Connection:
     """Open (creating if needed) ``trace.sqlite`` in the state directory."""
     conn = _connect(Path(state_dir) / "trace.sqlite")
+    # Every hook call opens and closes this file; moving the log into it at each close would wait for the disk again.
+    conn.setconfig(sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, True)
     conn.executescript(TRACE_SCHEMA)
     conn.commit()
     return conn

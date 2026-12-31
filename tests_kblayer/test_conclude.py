@@ -94,12 +94,12 @@ class SupportTests(ConcludeCase):
     def test_the_source_value_beside_the_differing_page_is_supported(self):
         entry = self.one("30 seconds", SPEC_LINE, PAGE_LINE)
         self.assertEqual(entry["support"], "supported")
-        self.assertIn("your value is the source's", " ".join(entry["reasons"]))
+        self.assertIn("your value gives the source", " ".join(entry["reasons"]))
 
     def test_a_difference_about_another_type_of_value_does_not_count(self):
         entry = self.one("3", PAGE_LINE)
         self.assertEqual(entry["support"], "supported")
-        self.assertIn("about another value", " ".join(entry["reasons"]))
+        self.assertIn("about a value that yours does not state", " ".join(entry["reasons"]))
         self.assertEqual(self.one(None, PAGE_LINE)["support"], "differs_from_source")
 
     def test_a_file_changed_since_the_scan_is_said(self):

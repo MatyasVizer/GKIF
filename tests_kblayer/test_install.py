@@ -293,6 +293,17 @@ class InstallTest(TempCase):
                 self.assertTrue(self.uninstall()["ok"])
                 self.assertEqual((rules.read_bytes(), self.mcp.read_bytes()), (before, MCP[0]))
 
+    def test_a_project_with_its_own_claude_file_is_told_to_import_the_instructions(self):
+        """Claude Code reads AGENTS.md only where no CLAUDE.md stands. The file belongs to the project: nothing is changed."""
+        rules = self.project / "CLAUDE.md"
+        rules.write_bytes(b"# Ours\n")
+        self.assertIn("Add the line @AGENTS.md", " ".join(self.init()["notes"]))
+        self.assertEqual(rules.read_bytes(), b"# Ours\n")
+        found = {check["name"]: check for check in install.doctor(self.project, self.state)["checks"]}
+        self.assertEqual(found["instructions"]["status"], "warning")
+        rules.write_bytes(b"@AGENTS.md\n")
+        self.assertEqual(self.init()["notes"], [])
+
     def test_text_added_around_the_block_is_kept(self):
         rules = self.project / "AGENTS.md"
         rules.write_bytes(b"# Rules")

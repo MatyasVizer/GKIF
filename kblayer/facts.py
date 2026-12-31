@@ -156,11 +156,19 @@ def kinds_of(text: str) -> tuple[str, ...]:
     return tuple(name for name, title, words in KINDS if flat in (name, title) or re.fullmatch(words, flat))
 
 
+#: Ends the key of an other name that counts wherever a text says it, not only before "service" or "app".
+WHOLE = "\0"
+#: Words beside a service's name that say what the page is, not what the service is called.
+_KIND_OF_PAGE = re.compile(
+    r"\b(?:release|notes|changelog|runbook|readme|reference|guide|overview|manual|operations|configuration|settings|limits"
+    r"|architecture|design|decisions?|faq|questions|introduction|history|status|checklist|migration|incidents?|on call)\b")
+
+
 def understand(known: conformance._Map, text: str, aliases: dict[str, set[int]] | None = None) -> Question:
     """The service, kinds and environment that a query names.
 
-    ``aliases``: other names of services, from the titles of pages. One counts only where the
-    text says "... service" or "... app".
+    ``aliases``: other names of services, from the titles of pages (``Sheet.aliases``). A part of a title
+    counts only where the text says "... service" or "... app".
     """
     plain = conformance._plain(text).strip()
     whole = known.names.exactly(plain.strip(" ?.!,:;'\""))
@@ -245,10 +253,17 @@ def _kinds_in(rest: str) -> tuple[list[str], str]:
 
 def _by_alias(plain: str, aliases: dict[str, set[int]], named: list[tuple]) -> list[tuple[int, int, int]]:
     """Places where the text says another name of a service before "service" or "app"."""
-    if not aliases:
-        return []
-    names = "|".join("[-_ ]+".join(map(re.escape, alias.split())) for alias in sorted(aliases, key=lambda a: (-len(a), a)))
     found = []
+    for alias in sorted((alias for alias in aliases if alias.endswith(WHOLE)), key=lambda a: (-len(a), a)):
+        words = r"\W+(?:the |a |an |our )?".join(map(re.escape, alias.removesuffix(WHOLE).split()))
+        for match in re.finditer(rf"(?<![\w-]){words}(?![\w-])", plain, re.I):
+            if not any(start < match.end() and match.start() < end for start, end, _ in [*named, *found]):
+                found += [(match.start(), match.end(), service) for service in sorted(aliases[alias])]
+    aliases = {alias: services for alias, services in aliases.items() if not alias.endswith(WHOLE)}
+    if not aliases:
+        return found
+    named = [*named, *found]
+    names = "|".join("[-_ ]+".join(map(re.escape, alias.split())) for alias in sorted(aliases, key=lambda a: (-len(a), a)))
     for match in re.finditer(rf"(?<![\w-])({names})(?=[ -](?:service|app)(?![\w-]))", plain, re.I):
         if any(start < match.end() and match.start() < end for start, end, _ in named):
             continue
@@ -383,20 +398,55 @@ class Sheet:
             yield root_id, path, title, conformance._title_service(self.known, title, "", path)
 
     def aliases(self, text: str) -> dict[str, set[int]]:
-        """Other names of services: what the title of a service's page says beside the name."""
-        if not re.search(r"(?<![\w])(?:service|app)(?![\w])", text, re.I):
-            return {}                           # no other name can count: see ``understand``
+        """Other names of services: what the title of a service's page says beside the name.
+
+        A title that sets the other name apart, as in "Solano, the app backend" or "Letter desk (fenwright)", gives
+        it whole, under a key that ends with ``WHOLE``.
+        """
+        short = re.search(r"(?<![\w])(?:service|app)(?![\w])", text, re.I) is not None
+        said = f" {' '.join(re.findall(r'\w+', text.lower()))} "
         found: dict[str, set[int]] = defaultdict(set)
         for _, _, title, service in self.titles():
             if service is None:
                 continue
             rest = conformance._plain(title)
+            whole = self._set_apart(rest)
+            if whole and f" {whole} " in said:
+                found[whole + WHOLE].add(service)
+            if not short:
+                continue                        # see ``understand``
             for name in reversed(self.known.names.find(rest)):
                 rest = rest[:name.start] + " " + rest[name.end:]
             words = [word for word in re.findall(r"\w+", rest.lower()) if word not in ("the", "a", "an", "service", "app")]
             if len(words) > 1:                  # one word is too ordinary to be a name
                 found[" ".join(words)].add(service)
         return found
+
+    def _set_apart(self, title: str) -> str:
+        """The other name of a service in a title, two words or more, or ''."""
+        names = self.known.names.find(title)
+        if len(names) != 1:
+            return ""
+        before, after = title[:names[0].start].strip(), title[names[0].end:].strip()
+        if after[:1] in (",", ":", "(", "-", "\u2013", "\u2014") and not before:
+            other = after[1:]
+        elif before.endswith(("(", ":", ",", "-", "\u2013", "\u2014")) and after in ("", ")"):
+            other = before[:-1]
+        else:
+            return ""
+        words = [word for word in re.findall(r"\w+", other.lower()) if word not in ("the", "a", "an", "our")]
+        return " ".join(words) if 2 <= len(words) <= 4 and not _KIND_OF_PAGE.search(" ".join(words)) else ""
+
+    def understood_from(self, text: str, service: int) -> dict:
+        """Says so when only the title of a page led from the text to the service; {} when the text names it."""
+        plain = conformance._plain(text).strip()
+        if self.known.names.exactly(plain.strip(" ?.!,:;'\"")) == service \
+                or any(name.service == service for name in self.known.names.find(plain)):
+            return {}
+        for root_id, path, title, own in self.titles():
+            if own == service and self._set_apart(conformance._plain(title)):
+                return {"understood_from": f'the title of a page: "{verdicts.one_line(title, 100)}", {self.at(root_id, path, 0)}'}
+        return {}
 
     def named_service(self, text: str) -> int | None:
         """The one service that a query names, also by an ordinary word."""
@@ -990,7 +1040,8 @@ def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None
         question = replace(question, about=question.about or text.lower())
         if not kinds:
             kinds, key = ("setting",), kind
-    result = {**head, "service": sheet.name(service), "meaning": MEANING, "read": sheet.reading_state(service)}
+    result = {**head, "service": sheet.name(service), **sheet.understood_from(text, service), "meaning": MEANING,
+              "read": sheet.reading_state(service)}
     if wanted:
         result["environment"] = _ENVIRONMENT_NAMES.get(wanted, wanted)
         result["about_environment"] = "Values that name no environment are given too; they may hold for all."
@@ -1209,7 +1260,7 @@ def lead(sheet: Sheet, query: str, cap: int, size: Callable[[dict], int]) -> dic
     if question.service is None or not (question.is_plain or question.kinds):
         service = question.service if question.service is not None else question.mentioned
         return _short_sheet(sheet, service, question.environment, cap, size) if service is not None and asks(query) else None
-    result = {"service": sheet.name(question.service), "meaning": MEANING}
+    result = {"service": sheet.name(question.service), **sheet.understood_from(query, question.service), "meaning": MEANING}
     if question.environment:
         result["environment"] = _ENVIRONMENT_NAMES.get(question.environment, question.environment)
     filled = _fill(sheet, result, question.service, question.kinds, question.key, question.environment, cap, size, question)

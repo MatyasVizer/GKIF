@@ -259,9 +259,21 @@ def parse_check_target(target: str) -> dict:
     return {"path": match["path"], "lines": match["lines"]}
 
 
+def _from_here(conn: sqlite3.Connection, items: list[dict]) -> list[dict]:
+    """A path that the layer does not know as written is also tried from the current directory."""
+    for item in items:
+        here = Path.cwd() / str(item.get("path", ""))
+        if here.is_file() and not Path(item["path"]).is_absolute():
+            from kblayer import api
+
+            if api._resolve(conn, item["path"]).problem:
+                item["path"] = str(here)
+    return items
+
+
 def _check(args: argparse.Namespace) -> int:
     items = [parse_check_target(target) for target in args.paths]
-    return _serve_status(args, "\n".join(args.paths), lambda api, conn: api.check(conn, items))
+    return _serve_status(args, "\n".join(args.paths), lambda api, conn: api.check(conn, _from_here(conn, items)))
 
 
 def _facts(args: argparse.Namespace) -> int:
@@ -276,15 +288,24 @@ def _evidence(args: argparse.Namespace) -> int:
     return _serve_status(args, args.ref, lambda api, conn: api.evidence(conn, args.ref))
 
 
+#: The whole shape of a conclusion in one line, for the message about one that does not fit it.
+CONCLUSION_SHAPE = ('{"question": "...", "conclusions": [{"claim": "...", "value": "30 s", "evidence": '
+                    '[{"path": "...", "lines": "2-4", "quote": "optional"}]}], "not_found": ["optional"]}')
+
+
 def _conclude(args: argparse.Namespace) -> int:
     from kblayer import mcp_server
 
-    data = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
     try:
-        arguments = json.loads(data.decode("utf-8-sig"))
+        if args.file.lstrip().startswith("{"):
+            text = args.file
+        else:
+            data = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
+            text = data.decode("utf-8-sig")
+        arguments = json.loads(text)
         mcp_server.validate(arguments, mcp_server.CONCLUDE_SCHEMA)
     except (ValueError, mcp_server.InvalidArguments) as error:
-        raise UsageError(f"not a conclusion: {error}") from error
+        raise UsageError(f"not a conclusion: {error}. Give: {CONCLUSION_SHAPE}") from error
     state_dir = resolve_state_dir(args.state)
     conn = _open_index(state_dir)
     try:
@@ -292,6 +313,8 @@ def _conclude(args: argparse.Namespace) -> int:
             raise FileNotFoundError(f"no finished scan in {state_dir}; run 'scan' first")
         trace_conn = store.open_trace(state_dir)
         try:
+            for conclusion in arguments["conclusions"]:
+                _from_here(conn, conclusion.get("evidence", []))
             result = _load("api").conclude(conn, trace_conn, args.session, arguments)
         finally:
             trace_conn.close()
@@ -670,7 +693,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "One JSON object:\n"
         '  {"question": "What is the timeout?", "conclusions": [{"claim": "The timeout is 30 s.", "value": "30 s",\n'
         '    "evidence": [{"path": "svc/config.yaml", "lines": "2"}]}], "not_found": ["a staging value"]}')
-    conclude.add_argument("file", nargs="?", default="-", metavar="FILE", help="the JSON; - or nothing: standard input")
+    conclude.add_argument("file", nargs="?", default="-", metavar="JSON|FILE",
+                          help="the JSON itself or a file that holds it; - or nothing: standard input")
 
     for name, run, summary in (
         ("init", _init, "Add the layer to the project of an agent."),

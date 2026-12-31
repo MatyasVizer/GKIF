@@ -486,6 +486,8 @@ def init(
             if not wanted.optional:
                 raise
             notes.append(f"{error}.")
+    if passed_over := agents.passed_over(project_dir):
+        notes.append(passed_over)
     changes = [plan for plan in plans if plan["after"] != plan["raw"]]
 
     if not dry_run:
@@ -744,7 +746,9 @@ def _check_text(target: Target) -> dict:
     """Is the instruction block in place?"""
     text = _lf(target.path.read_bytes().decode("utf-8", errors="replace")) if target.path.is_file() else ""
     if target.text in text:
-        return _check(target.name, "ok", f"The instruction block is present in {target.path}.")
+        passed_over = agents.passed_over(target.path.parent)
+        return _check(target.name, "warning" if passed_over else "ok", " ".join(
+            filter(None, (f"The instruction block is present in {target.path}.", passed_over))))
     return _check(target.name, "warning", f"The instruction block is not in {target.path} as init writes it; run 'init'.")
 
 
