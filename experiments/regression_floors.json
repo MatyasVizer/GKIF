@@ -1,0 +1,114 @@
+{
+ "a-reader": {
+  "caught": 21,
+  "shown": 27,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 50
+ },
+ "a-rules": {
+  "caught": 21,
+  "shown": 27,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 50
+ },
+ "b-reader": {
+  "caught": 44,
+  "shown": 65,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 46
+ },
+ "b-rules": {
+  "caught": 44,
+  "shown": 58,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 46
+ },
+ "c-reader": {
+  "caught": 41,
+  "shown": 60,
+  "answered": 48,
+  "wrong": 0,
+  "find_leads": 45
+ },
+ "c-rules": {
+  "caught": 40,
+  "shown": 56,
+  "answered": 44,
+  "wrong": 0,
+  "find_leads": 41
+ },
+ "d-reader": {
+  "caught": 38,
+  "shown": 63,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 46
+ },
+ "d-rules": {
+  "caught": 37,
+  "shown": 47,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 46
+ },
+ "e-reader": {
+  "caught": 40,
+  "shown": 51,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 50
+ },
+ "e-rules": {
+  "caught": 27,
+  "shown": 30,
+  "answered": 44,
+  "wrong": 0,
+  "find_leads": 44
+ },
+ "f-reader": {
+  "caught": 41,
+  "shown": 56,
+  "answered": 48,
+  "wrong": 0,
+  "find_leads": 48
+ },
+ "f-rules": {
+  "caught": 35,
+  "shown": 44,
+  "answered": 42,
+  "wrong": 0,
+  "find_leads": 42
+ },
+ "g-reader": {
+  "caught": 38,
+  "shown": 57,
+  "answered": 49,
+  "wrong": 0,
+  "find_leads": 49
+ },
+ "g-rules": {
+  "caught": 27,
+  "shown": 33,
+  "answered": 46,
+  "wrong": 0,
+  "find_leads": 46
+ },
+ "h-reader": {
+  "caught": 43,
+  "shown": 60,
+  "answered": 50,
+  "wrong": 0,
+  "find_leads": 49
+ },
+ "h-rules": {
+  "caught": 35,
+  "shown": 38,
+  "answered": 39,
+  "wrong": 1,
+  "find_leads": 36
+ }
+}

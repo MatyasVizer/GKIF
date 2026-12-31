@@ -13,7 +13,9 @@ first stage that failed:
     display         the difference was found and is hidden; the layer's reason is given
 
 **Retrieval.** For every fact question of a kind the layer has: does the map hold the value (``facts`` with the
-right arguments), does ``find`` give it for the question as it is worded, and does the overlay hold it?
+right arguments), does ``find`` give it for the question as it is worded, and does the overlay hold it? For the
+questions of other kinds (error codes, forbidden callers, company rules): does any line that ``find`` returns hold the
+answer? A plain text search would find those, so a miss there is a place where the layer is worse than no layer.
 
 The order of the stages is the order in which the layer works, so a loss is charged to the earliest one.
 """
@@ -127,6 +129,15 @@ def _found(conn: sqlite3.Connection, question: dict) -> str:
                          for text in texts for line in text.split("\n") if line.strip()) else ""
 
 
+def _reached(conn: sqlite3.Connection, question: dict) -> bool:
+    """Whether the answer to a question of another kind stands on a line that ``find`` returns."""
+    result = api.find(conn, question["question"], limit=10)
+    lines = [line for hit in result["hits"] for text in (hit["text"], (hit.get("following") or {}).get("text", "")) for line in text.split("\n")]
+    lines += [f"{source.get('value', '')} {source.get('text', '')}" for fact in (result.get("service_facts") or {}).get("facts", [])
+              for source in fact["sources"]]
+    return any(compare_answer(question, line) in ("correct", "review") and _names(question, line) for line in lines if line.strip())
+
+
 def _names(question: dict, line: str) -> bool:
     accepted = question["accepted"]
     return all(str(one) in line for one in (accepted if isinstance(accepted, list) else [accepted]))
@@ -141,10 +152,13 @@ def retrieval(conn: sqlite3.Connection, estate: Path) -> dict:
     on_pages: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for one in written["facts"]:
         on_pages[one["service"].removeprefix("service:"), one["kind"]].append(one)
-    rows = []
+    rows, others, unreached = [], 0, []
     for question in questions:
         held = facts_benchmark.given(conn, question, scopes[question["ledger_id"]])
         if held is None:
+            others += 1
+            if not _reached(conn, question):
+                unreached.append({"fact": question["ledger_id"], "question": question["question"]})
             continue
         service, key = question["ledger_id"].split(".")[:2]
         shown = [one for one in on_pages[service.replace("_", "-"), facts_benchmark.KINDS[key]]
@@ -152,7 +166,7 @@ def retrieval(conn: sqlite3.Connection, estate: Path) -> dict:
         rows.append({"fact": question["ledger_id"], "question": question["question"], "changed": question["changed_by_change_set"],
                      "held": _holds(question, held), "overlay": _holds(question, shown), "find": _found(conn, question)})
     held = [row for row in rows if row["held"]]
-    return {"questions": len(rows), "held": len(held), "in_overlay": sum(row["overlay"] for row in held),
+    return {"other_questions": others, "other_unreached": len(unreached), "other_misses": unreached, "questions": len(rows), "held": len(held), "in_overlay": sum(row["overlay"] for row in held),
             "find_gives_it": Counter(row["find"] or "no" for row in held),
             "find_misses": [row for row in held if not row["find"]], "overlay_misses": [row for row in held if not row["overlay"]]}
 

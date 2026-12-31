@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 FLOORS = Path(__file__).resolve().with_name("regression_floors.json")
 ESTATES = "abcdefgh"
 #: Figures of which less is better.
-CEILINGS = ("wrong", "shown")
+CEILINGS = ("wrong", "shown", "unreached")
 
 
 def folder(estate: str) -> Path:
@@ -60,7 +60,8 @@ def measure(estate: str, with_reader: bool, work: Path) -> dict:
     return {"outdated": found["recall"]["of"], "caught": found["recall"]["caught"], "shown": found["shown_findings"],
             "on_correct": found["false_alarms"], "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
             "answered": facts["all"]["right"] + facts["all"]["offered"], "wrong": facts["all"]["wrong"],
-            "find_leads": asked.get("facts", 0), "lost_at": stages["detection"]["lost_at"]}
+            "find_leads": asked.get("facts", 0), "others": stages["retrieval"]["other_questions"],
+            "unreached": stages["retrieval"]["other_unreached"], "lost_at": stages["detection"]["lost_at"]}
 
 
 def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
@@ -77,7 +78,7 @@ def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
 
 
 def table(results: dict[str, dict]) -> str:
-    head = ("Estate", "Outdated caught", "Shown", "On correct lines", "Facts answered", "Wrong", "find leads with it", "Lost at")
+    head = ("Estate", "Outdated caught", "Shown", "On correct lines", "Facts answered", "Wrong", "find leads with it", "Other kinds not reached", "Lost at")
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for mode in ("rules", "reader"):
         rows = {name: row for name, row in results.items() if name.endswith(mode)}
@@ -88,7 +89,7 @@ def table(results: dict[str, dict]) -> str:
         for name, row in [*rows.items(), (f"all, {mode}", total)]:
             lost = ", ".join(f"{stage} {count}" for stage, count in row["lost_at"].items() if count) or "-"
             lines.append(f"| {name} | {row['caught']}/{row['outdated']} | {row['shown']} | {row['on_correct']} | {row['answered']}/{row['questions']} "
-                         f"| {row['wrong']} | {row['find_leads']} | {lost} |")
+                         f"| {row['wrong']} | {row['find_leads']} | {row['unreached']}/{row['others']} | {lost} |")
     return "\n".join(lines)
 
 
