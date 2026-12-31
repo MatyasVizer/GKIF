@@ -138,7 +138,7 @@ TOOLS: list[dict] = [
     _tool(
         "kb_find",
         "Find documents by name or error",
-        "Returns the passages that concern a service name, file path, endpoint, configuration "
+        "For the value of something of a service ('what is the timeout of X') use kb_facts. This one returns the passages that concern a service name, file path, endpoint, configuration "
         "key, error line or phrase, each with path, lines, text and status. When the query names a service, alone or with "
         "a word such as timeout or owner, 'service_facts' comes first: what the source files say, as kb_facts gives it. A short passage also "
         "has 'following': the text after it in the same file, with its lines and, under "
@@ -203,7 +203,7 @@ TOOLS: list[dict] = [
         "What the source files say about a service",
         "Returns, for one service, what its source files say: owner, version, port, time limits, retries, rate limit, "
         "request body, memory, replicas, calls and endpoints, each value with environment, file, line and the file's own "
-        "line, and the pages that say something else. Call it first for any question about a value, limit, owner, address or "
+        "line, and the pages that say something else. Use it for 'what is the timeout of X'. Call it first for any question about a value, limit, owner, address or "
         "call of a service, instead of searching pages: pages may be outdated. Also takes a team (what it owns) or an "
         "endpoint (who offers it).",
         {

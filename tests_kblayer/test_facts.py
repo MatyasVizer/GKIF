@@ -230,6 +230,144 @@ class LimitsAndSafetyTest(FactsCase):
         self.assertNotIn("kblayer: all", shown)
 
 
+QUILL_SETTINGS = (
+    "[production]\nport = 7411\nrequest-timeout = \"45s\"\nmax-retries = 3\nmax-body-size = \"2MB\"\n"
+    "rate-limit-per-minute = 90\nreplicas = 4\n\n[production.services]\nthornby = \"http://thornby.lan:80\"\n"
+    "ostrel = \"http://ostrel.lan:80\"\n\n[staging]\nrequest-timeout = \"70s\"\n")
+QUILL_API = (
+    "openapi: 3.0.0\ninfo:\n  title: quillfin\n  version: 2.1.0\npaths:\n"
+    "  /v1/letters:\n    get:\n      summary: a\n    post:\n      summary: b\n"
+    "  /v1/letters/{id}:\n    get:\n      summary: c\n    delete:\n      summary: d\n")
+QUILL_PAGE = "# Letter desk (quillfin)\n\n- Port: 7999\n"
+
+
+class QuestionCase(FactsCase):
+    def quill(self) -> None:
+        self.build({"services/quillfin/settings.toml": QUILL_SETTINGS, "services/quillfin/openapi.yaml": QUILL_API,
+                    "CODEOWNERS": "services/quillfin/ @acme/ash-crew\n",
+                    "services/thornby/settings.toml": "[default]\nport = 7500\n",
+                    "services/ostrel/settings.toml": "[default]\nport = 7600\n"}, {"services/quillfin.md": QUILL_PAGE})
+
+    def led(self, query: str) -> dict:
+        found = api.find(self.conn, query)
+        self.assertIn("service_facts", found, query)
+        self.assertEqual(found["service_facts"]["service"], "quillfin", query)
+        self.assertLessEqual(api.rendered_size(found["service_facts"]), api.FIND_FACTS_CAP, query)
+        return found["service_facts"]
+
+    def kinds(self, query: str) -> list[str]:
+        return [block["kind"] for block in self.led(query)["facts"]]
+
+
+class WordsTest(QuestionCase):
+    def test_words_for_a_time_limit(self):
+        self.quill()
+        for query in ("After what time does quillfin abort a request or job in production?",
+                      "What is the time budget for one piece of work in quillfin production?",
+                      "max wait for the letter desk (quillfin) in production",
+                      "How long may a request take in the letter desk service in prod?",
+                      "When does quillfin give up in production?", "quillfin production cut off",
+                      "What deadline does quillfin have in production?"):
+            with self.subTest(query):
+                [block] = self.led(query)["facts"]
+                self.assertEqual((block["kind"], [e["value"] for e in block["sources"]]), ("time limit", ["45 s"]))
+
+    def test_the_name_under_which_a_value_is_set(self):
+        self.quill()
+        for query, key, value in (
+                ("Under what name is the time limit of quillfin set in production?", "request-timeout", "45 s"),
+                ("Which key holds the retry count of quillfin?", "max-retries", "3 retries"),
+                ("Which variable sets the port of quillfin?", "port", "7411"),
+                ("What setting holds the largest upload of the letter desk service?", "max-body-size", "")):
+            with self.subTest(query):
+                [block] = self.led(query)["facts"]
+                [entry] = block["sources"]
+                self.assertEqual(entry["label"], key)
+                self.assertIn(value, entry["value"])
+                self.assertRegex(entry["at"], r"settings\.toml:\d+$")
+
+    def test_words_for_the_other_kinds(self):
+        self.quill()
+        for kind, queries in {
+                "owner": ("Who do I call about quillfin?", "who is on call for quillfin", "whom should we contact about quillfin"),
+                "replicas": ("How many copies of quillfin run?", "how many instances has quillfin", "how many pods for quillfin"),
+                "retries": ("How often does quillfin try again?", "how many times is quillfin retried", "quillfin tries again how often"),
+                "largest request body": ("largest upload of quillfin", "What is the biggest request body quillfin takes?",
+                                         "how large may a payload to quillfin be"),
+                "rate limit": ("How many requests per minute does quillfin take?", "quillfin requests a minute",
+                               "when does quillfin throttle"),
+                "version": ("Which release of quillfin runs?", "which version runs for quillfin", "quillfin image tag"),
+                "calls": ("What does quillfin depend on?", "what does quillfin call", "what does quillfin talk to"),
+        }.items():
+            for query in queries:
+                with self.subTest(query):
+                    self.assertEqual(self.kinds(query), [kind])
+        for query in ("who calls quillfin", "Which services depend on quillfin?", "who uses quillfin"):
+            with self.subTest(query):
+                self.assertNotIn("calls", [block["kind"] for block in self.led(query)["facts"]])
+                self.assertNotIn("owner", [block["kind"] for block in self.led(query)["facts"]])
+
+    def test_the_endpoint_whose_method_fits_comes_first(self):
+        self.quill()
+        for query, first in (
+                ("With which method and path does one create an item in quillfin?", "POST /v1/letters"),
+                ("which method and path does one use to fetch an item of quillfin", "GET /v1/letters/{id}"),
+                ("How do I cancel an item at quillfin?", "DELETE /v1/letters/{id}"),
+                ("What path does one call to list the items of quillfin?", "GET /v1/letters")):
+            with self.subTest(query):
+                [block] = self.led(query)["facts"]
+                self.assertEqual((block["kind"], block["sources"][0]["value"]), ("endpoints", first))
+
+    def test_a_kind_that_no_source_states_is_said_in_one_line(self):
+        self.quill()
+        for query in ("What is the memory limit of quillfin?", "how much ram has quillfin", "quillfin memory"):
+            with self.subTest(query):
+                sheet = self.led(query)
+                self.assertEqual(sheet["facts"], [])
+                self.assertEqual(sheet["no_source"], "For quillfin, no source file read so far states the memory limit.")
+        other = self.ask("quillfin", "timeout", "sandbox")["no_source"]
+        self.assertIn("It is stated only for production, staging", other)
+        self.assertNotIn("no_source", self.led("quillfin timeout"))
+
+    def test_a_question_without_a_kind_gets_a_short_sheet(self):
+        self.quill()
+        for query in ("What should I know about quillfin?", "Why is quillfin slow?", "What happens in quillfin at night?",
+                      "How does the letter desk service work?"):
+            with self.subTest(query):
+                sheet = self.led(query)
+                self.assertEqual([block["kind"] for block in sheet["facts"]],
+                                 ["owner", "version", "port", "time limit", "calls"])
+                self.assertEqual(sheet["number_of_pages_that_differ"], 1)
+                self.assertIn("kblayer facts quillfin", sheet["all_facts"])
+
+    def test_a_list_of_calls_is_whole_when_it_fits(self):
+        names = [f"thorn-{number:02}" for number in range(14)]
+        rows = "".join(f'{name} = "http://{name}.lan:80"\n' for name in names)
+        others = {f"services/{name}/settings.toml": "[default]\nport = 7500\n" for name in names}
+        self.build({"services/quillfin/settings.toml": "[default.services]\n" + rows, **others}, {"a.md": "# A\n"})
+        for query in ("what does quillfin call", "What does quillfin depend on?", "which dependencies has quillfin"):
+            with self.subTest(query):
+                [block] = self.led(query)["facts"]
+                self.assertEqual(sorted(entry["value"] for entry in block["sources"]), names)
+
+    def test_what_gets_no_single_answer(self):
+        self.quill()
+        for query in ("What is the time budget for one piece of work?", "who do I call about it?",
+                      "After what time does the harbour service abort a job?", "max wait of quillfin and thornby",
+                      "Which key holds the retry count of quillfin or ostrel?", "the letter desk: how long may a request take",
+                      "no crate found near quillfin yesterday", "What should I know?"):
+            with self.subTest(query):
+                self.assertNotIn("service_facts", api.find(self.conn, query))
+        self.assertNotIn("facts", self.ask("letter desk"))
+        self.assertEqual(self.ask("the letter desk service")["service"], "quillfin")
+
+    def test_another_name_that_two_services_share_names_neither(self):
+        self.build({"services/quillfin/settings.toml": QUILL_SETTINGS, "services/pennant/settings.toml": "[default]\nport = 7500\n"},
+                   {"services/quillfin.md": QUILL_PAGE, "services/pennant.md": "# Letter desk (pennant)\n"})
+        self.assertNotIn("service_facts", api.find(self.conn, "What is the time limit of the letter desk service?"))
+        self.assertCountEqual(self.ask("letter desk service")["services"], ["pennant", "quillfin"])
+
+
 class ServedTest(FactsCase):
     def test_find_leads_with_the_facts_that_are_asked_for(self):
         self.standard()
