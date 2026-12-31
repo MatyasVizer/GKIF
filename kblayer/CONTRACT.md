@@ -474,3 +474,21 @@ What pages say about who calls whom, beside "Calls: a, b". `conformance.py` call
 - **Changed behaviour.** Differences that were hidden because the files do not agree on whom a service calls, or because of a doubt about its calls, are now to check. An address that several services load stays hidden.
 - **Not read.** "A is a caller of B", "B receives requests from A", `graph` (undirected) in DOT, `C4`/Structurizr blocks on pages, images, ASCII boxes, arrows that span lines, arrows between nodes that name no known service.
 - **Not measured.** Only tests on invented services; no run on an estate.
+
+## 2026-12-31: the account of every line
+
+Why: a match of some values was reported as a match of the passage, one wrong row marked a whole table, and what was not decided was not mentioned. Module `account.py`.
+
+**Table `account`** (written at the end of the conformance stage; `meta.account_scan_id` says for which scan):
+`root_id, root, path, line, end_line, offset_line, start, end, body_hash, value, service, kind, state, reason, source, finding_id`.
+`state` is `agrees` (compared, with the place in `source`), `differs` (a finding with `display = 1`), `to check` (a finding with `display = 2`, with `to_check` in its detail) or `not checked` (with a reason). One row per value a page states; `start`/`end` are offsets in the passage. A read adds the findings stored now, so a finding's `display` is current. `compare.run` also writes `compare_matched(left_hash, start, end, root_id, path, line)`: the values equal to one of a linked source, none over a weak link, and over an inferred link only with equal labels.
+
+**Left out**: front matter, code blocks that show example data, dates, list and heading numbers, times of day, "section 4.2" and similar, HTTP status codes in prose or a code column, ordinal columns. In doubt a text stays in as `not checked`.
+
+**Rules for every output**
+- `VALUES_MATCH_SOURCE` only when every value on the lines, passage or file asked about is `agrees`. Otherwise, without a shown problem, `UNVERIFIED` with how many agree and which do not. A file without an account keeps a match only when the comparison matched every value of the passage.
+- `kb_check` with `lines` judges those lines; a difference elsewhere in the passage is named in `elsewhere`. Entries carry `to_check`, `not_checked` and `agree` (with lines: places; without: a count). Lists cut by size say how many places are missing and name `kblayer unchecked PATH`.
+- Notes: differences, then to-check entries, then one `not checked:` line, which is left out first when the room is short.
+- `kb_facts`: `pages_to_check` and `pages_not_checked` beside `pages_that_differ`. `status`, `mount`, alerts and the overlay give the totals. `kblayer unchecked [PAGE]` lists every open value.
+
+**Limits.** `agrees` means that the value equals one that a source states at the named place; meaning is not checked. What is a value is decided by fixed patterns, so a statement in words without a number, a name the map does not know outside ownership or call wording, and omissions are not listed. The all-services table (`kb_facts` with service `*`) does not carry the three lists.

@@ -18,7 +18,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 
-from kblayer import conformance, generic, prose, readings, store, sysmap, verdicts
+from kblayer import account, conformance, generic, prose, readings, store, sysmap, verdicts
 
 #: Kinds in the order of an answer: name, what a person calls it, words that ask for it.
 KINDS = (
@@ -899,8 +899,9 @@ class Sheet:
                 "SELECT * FROM finding WHERE type IN ('value_differs', 'contested', 'stale')"
                 " AND (detector LIKE 'conformance.%' OR display = 1 AND detector = 'compare.values')"):
             detail = json.loads(row["detail_json"])
-            if row["display"] != 1 and detail.get("hidden_because") != conformance.SHOWN_ELSEWHERE:
+            if row["display"] not in (1, 2) and detail.get("hidden_because") != conformance.SHOWN_ELSEWHERE:
                 continue
+            to_check = row["display"] == 2
             left, right = detail.get("left") or {}, detail.get("right") or {}
             page, source = detail.get("left_at") or {}, detail.get("right_at") or {}
             place = source.get("root_id"), source.get("path"), source.get("line")
@@ -922,6 +923,10 @@ class Sheet:
             if kind == "calls":
                 value = f"does not name {value[3:]}" if value.startswith("no ") else f"names {value}"
             made = {"at": "", "value": value, "_source": place}
+            if to_check:
+                made["_to_check"] = True
+                if detail.get("to_check"):
+                    made["why"] = verdicts.one_line(str(detail["to_check"]), MAX_TEXT_CHARS)
             stated = ((detail.get("scope") or {}).get("left") or {}).get("environment") or []
             stated = [stated] if isinstance(stated, str) else stated
             if stated:
@@ -932,6 +937,22 @@ class Sheet:
             for at in self._everywhere(row["left_hash"], page):
                 found[kind].setdefault((at, value), {**made, "at": at})
         return {kind: sorted(entries.values(), key=lambda entry: entry["at"]) for kind, entries in found.items()}
+
+    def not_checked(self, service: int) -> dict[str, list[dict]]:
+        """What pages say about the service on lines that were not checked, by kind ('' where it is not known)."""
+        if not account.built(self.conn, self.scan_id):
+            return {}
+        found: dict[str, dict[tuple, None]] = defaultdict(dict)
+        for row in self.conn.execute(
+                "SELECT root_id, path, line, value, kind FROM account WHERE service = ? AND state = ?"
+                " ORDER BY root, path, line, start", (self.known.nodes[service]["name"], account.NOT_CHECKED)):
+            if self.allows and not self.allows(row["root_id"], row["path"]):
+                continue
+            found[row["kind"]].setdefault((row["root_id"], row["path"], row["line"], row["value"]))
+        # Only the places that can be shown are written out; the others are counted.
+        return {kind: [{"at": self.at(*place[:3]), "value": verdicts.one_line(place[3], MAX_TEXT_CHARS),
+                        "_page": place[:2]} if number < MAX_PAGES else {"_page": place[:2]}
+                       for number, place in enumerate(places)] for kind, places in found.items()}
 
     def _everywhere(self, body_hash: str, page: dict) -> list[str]:
         """All pages that hold the passage of a finding; the finding itself names one of them."""
@@ -1053,6 +1074,7 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
     """Add the facts, and cut from the end what does not fit."""
     asked = kinds or tuple(name for name, _, _ in KINDS if name not in ON_REQUEST)
     pages = sheet.pages(service)
+    unchecked = sheet.not_checked(service)
     blocks, nothing, only_pages, silent = [], [], [], []
     if not kinds and pages.get("setting"):
         asked += ("setting",)                   # only the settings about which a page says something else
@@ -1072,6 +1094,7 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
         groups, others = sheet.groups(service, kind, environment)
         differing = [entry for entry in pages.get(kind, ()) if not environment
                      or not entry.get("_environments") or environment in entry["_environments"]]
+        open_lines = [] if key else unchecked.get(kind, [])
         if key:
             wanted = sysmap.key_words(key)
             groups = [group for group in groups if wanted in (
@@ -1089,6 +1112,11 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
                 claims = [] if key or others else sheet.only_on_pages(service, kind, environment)
                 if claims:
                     only_pages.append({"kind": _TITLES[kind], "pages": claims})
+            if open_lines:          # no source, but pages say something that was not checked
+                block = {"kind": _TITLES[kind], "sources": [],
+                         "about": "No source read so far states it; these lines were not checked."}
+                _add_pages(block, "pages_not_checked", open_lines)
+                blocks.append((kind, block))
             continue
         if question.action and kind == "endpoints":
             groups = sorted(groups, key=lambda group: _fit_of(question.action, group.facts[0].text))
@@ -1096,10 +1124,9 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
         remark = sheet.remark(kind, groups, service)
         if remark:
             block["about"] = remark
-        if differing:
-            block["pages_that_differ"] = [{k: v for k, v in entry.items() if k[0] != "_"} for entry in differing[:MAX_PAGES]]
-            if len(differing) > MAX_PAGES:
-                block["more_pages_that_differ"] = len(differing) - MAX_PAGES
+        _add_pages(block, "pages_that_differ", [e for e in differing if "_to_check" not in e])
+        _add_pages(block, "pages_to_check", [e for e in differing if "_to_check" in e])
+        _add_pages(block, "pages_not_checked", open_lines)
         blocks.append((kind, block))
     if silent:
         result["no_source"] = _no_source(sheet.name(service), silent, key)
@@ -1114,6 +1141,15 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
         result["on_request"] = (f"Settings and callers: {commands(sheet.name(service), 'setting')}, kind callers, or the name of a key "
                                 "as the kind. One environment: --environment production.")
     return _fit(sheet, result, blocks, service, key, cap, size)
+
+
+def _add_pages(block: dict, name: str, entries: list[dict]) -> None:
+    if not entries:
+        return
+    block[name] = [{k: v for k, v in entry.items() if k[0] != "_"} for entry in entries[:MAX_PAGES]]
+    if len(entries) > MAX_PAGES:
+        block[f"more_{name}"] = len(entries) - MAX_PAGES
+        block["all_of_them"] = "kblayer unchecked" if name != "pages_that_differ" else "kblayer alerts"
 
 
 def _nothing(kind: str, others: set[str], key: str) -> str:
@@ -1158,6 +1194,15 @@ def _fit(sheet: Sheet, result: dict, blocks: list[tuple[str, dict]], service: in
         return result
     for claim in result.get("only_pages_say", ()):
         claim["pages"] = claim["pages"][:2]
+    for most in (3, 1):
+        if size(result) <= cap:
+            return result
+        for _, block in blocks:
+            for name in ("pages_not_checked", "pages_to_check", "pages_that_differ"):
+                if len(block.get(name, ())) > most:
+                    block[f"more_{name}"] = block.get(f"more_{name}", 0) + len(block[name]) - most
+                    block[name] = block[name][:most]
+                    block["all_of_them"] = "kblayer unchecked"
     for least in (4, 2):
         for kind, block in blocks:
             if kind in ("endpoints", "calls", "callers", "setting") and len(block["sources"]) >= least \
@@ -1291,9 +1336,12 @@ def _short_sheet(sheet: Sheet, service: int, environment: str, cap: int, size: C
         blocks.append(block)
     if not blocks:
         return None
-    pages = {entry["at"].rsplit(":", 1)[0] for entries in sheet.pages(service).values() for entry in entries}
+    pages = {entry["at"].rsplit(":", 1)[0] for entries in sheet.pages(service).values() for entry in entries
+             if "_to_check" not in entry}
+    open_pages = {entry["_page"] for entries in sheet.not_checked(service).values() for entry in entries}
     result = {"service": sheet.name(service), "meaning": MEANING, "facts": blocks, "not_found": nothing,
-              "number_of_pages_that_differ": len(pages), "all_facts": commands(sheet.name(service))}
+              "number_of_pages_that_differ": len(pages),
+              **({"number_of_pages_with_unchecked_lines": len(open_pages)} if open_pages else {}), "all_facts": commands(sheet.name(service))}
     # Values of the other kinds go before calls, so that the list of calls stays whole.
     while size(result) > cap:
         longest = max((b for b in blocks if b["kind"] != _TITLES["calls"]), key=lambda b: len(b["sources"]), default=None)
