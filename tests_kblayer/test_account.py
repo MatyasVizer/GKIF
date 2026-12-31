@@ -83,6 +83,13 @@ class EveryLineTest(AccountCase):
         self.assertEqual((entry["value"], entry["service"], entry["state"]),
                          ("orders wait, directly and through the till", "shop-mail", "not checked"))
 
+    def test_a_row_about_an_unknown_service(self):
+        """The first name that the sources know need not be what the row is about."""
+        table = "# Alarms\n\n| Alarm | Service | Look first at |\n|---|---|---|\n| late | shop-tills | shop-mail |\n| full | shop-ledger | nothing |\n"
+        self.scan({"alarms.md": HEAD + table})
+        entries = [(entry["value"], entry["service"], entry["state"]) for entry in account.rows_of_page(self.conn, self.wiki_root(), "alarms.md")]
+        self.assertIn(("shop-mail", "", "not checked"), entries)
+
     def test_what_the_sources_do_not_know_is_named(self):
         """An owner, a caller or a setting that no source holds is where "not checked" is needed most."""
         body = ("# Things\n\n| Service | Squad | Is called by | Notes |\n|---|---|---|---|\n| shop-orders | Zebra | the tills | busy in May |\n\n"

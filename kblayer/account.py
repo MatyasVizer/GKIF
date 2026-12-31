@@ -100,6 +100,8 @@ _SERVICE_IN_WORDS = re.compile(r"\bthe\s+(?:[\w-]+\s+){1,4}(?:services?|apps?)\b
 _MARKED_NAME = re.compile(r"`([a-z][a-z0-9]*(?:[-_][a-z0-9]+){1,6})`")
 _NOTHING = re.compile(r"[\s\u2013\u2014-]*|n/?a|none|nobody|nothing|-", re.I)
 _LABELLED = re.compile(r"^\s*(?:[-*+]\s+)?(?P<label>[A-Z][\w '/-]{1,40}?)\s*:\s+(?P<rest>\S.*)$")
+#: Head of the column that says which service a row is about.
+_SUBJECT_HEAD = re.compile(r"\b(?:services?|programs?|apps?|applications?|components?|systems?|modules?|names?|who|what)\b|^\W*$", re.I)
 #: Lines that only lead to other pages.
 _LEADS_ON = re.compile(r"^\W*(?:see(?: also)?|more(?: in| on| about)?|related|back to|read|next|previous)\b", re.I)
 _CODE_COLUMN = re.compile(r"\b(?:code|status|http)\b", re.I)
@@ -373,10 +375,15 @@ def _mentions(passage: _Passage, place, known, made: dict, title: str, history: 
         texts = known.nodes
         for name in names:
             span = (name.start, name.end)
-            if name.service in (own, subject) or any(a < span[1] and span[0] < b for a, b in made) \
-                    or texts[name.service]["name"] in {entry["service"] for entry in here.values()}:
+            if passage.kind == "table" and name.service == subject != own and not line[:name.start - begin].strip(" |`*[_") == "" \
+                    and not _SUBJECT_HEAD.search(passage.column_head(name.start)):
+                subject_name = ""       # the row may be about something that the sources do not know
+            elif name.service in (own, subject):
                 continue
-            made[span] = _entry(*span, passage.plain[span[0]:span[1]], texts[subject]["name"] if subject is not None else "",
+            if any(a < span[1] and span[0] < b for a, b in made) \
+                    or name.service != subject and texts[name.service]["name"] in {entry["service"] for entry in here.values()}:
+                continue
+            made[span] = _entry(*span, passage.plain[span[0]:span[1]], subject_name,
                                 "calls", NOT_CHECKED, history or MENTION)
         for team in known.roster.find(passage.plain, begin, end):
             if not any(a < team.end() and team.start() < b for a, b in made):
