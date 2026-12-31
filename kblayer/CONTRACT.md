@@ -382,3 +382,14 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
+
+## Windows, macOS and Linux (2026-12-31)
+
+Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on macOS**; a file system that ignores case was stood in for by patching the two helpers below.
+
+- **Letter case (`store.ignores_case`, `name_key`, `relative_under`).** Asked of each root's file system, once per process, not taken from `os.name`. Where case is ignored (Windows, macOS by default) a path finds its entry in any spelling; outside Windows composed and decomposed letters count as one there too. Elsewhere names are exact.
+- **One folder, two spellings (`store.same_file`, `is_within`).** The check that the state folder and outputs lie outside every root, the roots of a state, and the projects of the install record compare the folders themselves, not their text.
+- **PowerShell.** A backslash in a path of a cmdlet or of `Set-Location` is a separator on every system. In bash and in inline Python it stays part of the name.
+- **Commands for a person (`store.command`, `store.quoted`).** `py` on Windows, else the running interpreter, quoted for the shell. The hook and server entries are argument lists, which no shell reads.
+- **State folder.** Outside Windows the databases are 0600, and folders the layer makes (or an empty one it is given) are 0700. A folder that holds other things keeps its mode. Output written elsewhere (`--out`) follows the user's umask.
+- **Closed pipe.** Outside Windows the server ends with code 0 when the client has gone. On Windows it still ends with code 120 and a note on stderr.

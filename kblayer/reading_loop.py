@@ -50,7 +50,7 @@ MCP = Surface("call kb_read_next", 'call kb_read_submit with packet "{packet}", 
 
 def shell(command: str, state: str) -> Surface:
     """The surface of someone who types commands. ``command`` starts this program."""
-    at = f'--state "{state}"'
+    at = f"--state {store.quoted(state)}"
     return Surface(f"{command} read-next {at}",
                    f"{command} read-submit {at} --reader YOUR-NAME --packet {{packet}} FILE   (or - and the lines on standard input)",
                    f"{command} read-next {at} --instructions", f"{command} read-next {at} --from-line {{line}}")

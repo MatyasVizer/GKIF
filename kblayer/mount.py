@@ -13,9 +13,7 @@ exception is the installation, and it is refused when the project is itself scan
 
 from __future__ import annotations
 
-import os
 import sqlite3
-import sys
 from collections.abc import Callable, Iterable
 from contextlib import closing
 from pathlib import Path
@@ -53,7 +51,7 @@ def _import_all(conn: sqlite3.Connection, out: Path) -> tuple[list[dict], list[d
 
 
 def _is_below(path: Path, folders: Iterable[Path]) -> bool:
-    return any(path == folder or folder in path.parents for folder in folders)
+    return any(store.is_within(path, folder) for folder in folders)
 
 
 def mount(roots: list[Path], state_dir: Path, project: Path | None = None, *,
@@ -68,6 +66,8 @@ def mount(roots: list[Path], state_dir: Path, project: Path | None = None, *,
         raise ValueError(f"no such folder: {', '.join(missing)}")
     store.assert_outside_roots(state_dir, roots)
     known = recorded_roots(state_dir)
+    # A folder of an earlier scan keeps its earlier spelling.
+    roots = [next((old for old in known if store.same_file(old, root)), root) for root in roots]
     left_out = [store.posix(root) for root in known if root not in roots]
     if left_out:
         raise ValueError(f"this state also holds {', '.join(left_out)}; name all folders, or use another --state")
@@ -84,7 +84,7 @@ def mount(roots: list[Path], state_dir: Path, project: Path | None = None, *,
     say(f"Scanning {len(roots)} folder{'s' if len(roots) > 1 else ''} ...")
     complete = scan()
     folder = state_dir / READING
-    (folder / OUT).mkdir(parents=True, exist_ok=True)
+    store.private_dir(folder / OUT)
     with closing(store.open_index(state_dir)) as conn:
         if store.latest_scan_id(conn) is None:
             raise ValueError("the scan did not finish, so nothing was mounted; run 'kblayer scan' to see why")
@@ -120,17 +120,14 @@ def _install(project: Path, state_dir: Path, roots: list[Path]) -> dict:
 
 
 def command() -> str:
-    """How this program is started on this machine, for commands that a person copies."""
-    main = store.posix(Path(__file__).resolve().parent / "__main__.py")
-    if os.name == "nt":
-        return f'py -{sys.version_info[0]}.{sys.version_info[1]} "{main}"'
-    return f'"{sys.executable}" "{main}"'
+    """See ``store.command``."""
+    return store.command()
 
 
 def _next(result: dict) -> list[str]:
     """What a person does now: at most three steps, the same for every agent."""
     folder, unread = result["reading_folder"], result["unread"]
-    state = f'--state "{result["state"]}"'
+    state = f'--state {store.quoted(result["state"])}'
     again = f"run this again: {command()} mount {state}"
     again = f"Correct the reading files named above, then {again}" if result["not_imported"] else f"Then {again}"
     waiting = unread["files"] or unread["pages"]
@@ -140,7 +137,7 @@ def _next(result: dict) -> list[str]:
     project = result.get("project", {})
     if project.get("ok"):
         steps = [f"Open {project['project']} in your agent, trust it and approve the server 'kblayer' when asked. "
-                 f'Check: {command()} doctor --project "{project["project"]}" {state}']
+                 f'Check: {command()} doctor --project {store.quoted(project["project"])} {state}']
         if waiting:
             steps += [f"Tell the agent: {ask} ({count})", again]
         else:

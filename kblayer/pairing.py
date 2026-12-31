@@ -621,9 +621,9 @@ def _resolve_source(
         return None, "external address, not a captured file"
     path = value.replace("\\", "/").split("#", 1)[0]
     for root in estate.roots.values():
-        prefix = root["path"].rstrip("/") + "/"
-        if path.lower().startswith(prefix.lower()):
-            item = estate.items.get((root["root_id"], path[len(prefix):]))
+        relative = store.relative_under(path, root["path"])
+        if relative not in (None, "."):
+            item = estate.items.get((root["root_id"], relative))
             return _captured_or_reason(item, "absolute path")
     folder = posixpath.dirname(doc_path)
     bases = [""]

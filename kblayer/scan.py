@@ -288,7 +288,11 @@ def _check_roots(conn: sqlite3.Connection, roots: list[Path]) -> list[str]:
     database = next(row[2] for row in conn.execute("PRAGMA database_list") if row[1] == "main")
     if database:  # '' for an in-memory database
         store.assert_outside_roots(Path(database).parent, roots)
-    return sorted({store.posix(root) for root in roots})
+    found: list[str] = []
+    for root in sorted({store.posix(root) for root in roots}):
+        if not any(store.same_file(root, other) for other in found):
+            found.append(root)
+    return found
 
 
 def _run(conn: sqlite3.Connection, roots: list[str], max_bytes: int) -> dict:
@@ -336,7 +340,11 @@ def _register_root(conn: sqlite3.Connection, path: str) -> tuple[int, str]:
     row = conn.execute("SELECT root_id, label FROM root WHERE path = ?", (path,)).fetchone()
     if row is not None:
         return row["root_id"], row["label"]
-    taken = {row["label"] for row in conn.execute("SELECT label FROM root")}
+    known = conn.execute("SELECT root_id, path, label FROM root").fetchall()
+    for row in known:       # the same folder, spelled differently
+        if store.same_file(row["path"], path):
+            return row["root_id"], row["label"]
+    taken = {row["label"] for row in known}
     parts = path.rstrip("/").split("/")
     label = next(
         (name for name in (parts[-1], "/".join(parts[-2:])) if name and name not in taken), path
@@ -865,7 +873,7 @@ def _locate(
     for form in forms:
         inside = []
         for root in roots:
-            relative = _relative_to(form, root["path"])
+            relative = store.relative_under(form, root["path"])
             if relative is not None:
                 inside.append((root["root_id"], relative))
         if inside:
@@ -873,31 +881,31 @@ def _locate(
     return None
 
 
-def _relative_to(path: str, root: str) -> str | None:
-    """Root-relative part of an absolute path, or None if it lies outside."""
-    prefix = root.rstrip("/") + "/"
-    if os.path.normcase(path) == os.path.normcase(root):
-        return "."
-    if os.path.normcase(path[:len(prefix)]) == os.path.normcase(prefix):
-        return path[len(prefix):]
-    return None
-
-
 def _with_items(
     conn: sqlite3.Connection, places: list[tuple[int, str]]
 ) -> list[tuple[int, str]]:
     """Those places that have an item in the latest scan, spelled as they were scanned."""
-    collation = "COLLATE NOCASE" if os.name == "nt" else ""
+    paths = {row["root_id"]: row["path"] for row in conn.execute("SELECT root_id, path FROM root")}
     scan_id = store.latest_scan_id(conn)
     found = []
     for root_id, relative in places:
-        if current_item(conn, root_id, relative) is not None:
-            found.append((root_id, relative))
-            continue
-        row = conn.execute(
-            f"SELECT path FROM item WHERE scan_id = ? AND root_id = ? AND path = ? {collation}",
-            (scan_id, root_id, relative),
-        ).fetchone()
-        if row is not None:
-            found.append((root_id, row["path"]))
+        known = recorded_path(conn, scan_id, root_id, paths[root_id], relative)
+        if known is not None:
+            found.append((root_id, known))
     return found
+
+
+def recorded_path(conn: sqlite3.Connection, scan_id: int | None, root_id: int, root_path: str,
+                  relative: str) -> str | None:
+    """A path as the scan spelled it. Another letter case counts where the file system says so."""
+    query = "SELECT path FROM item WHERE scan_id = ? AND root_id = ?"
+    for collation in ("", " COLLATE NOCASE") if os.name == "nt" else ("",):
+        row = conn.execute(f"{query} AND path = ?{collation}", (scan_id, root_id, relative)).fetchone()
+        if row is not None:
+            return row["path"]
+    if os.name == "nt" or not store.ignores_case(root_path):
+        return None
+    key = store.name_key(root_path)
+    wanted = key(relative)
+    found = [row["path"] for row in conn.execute(query, (scan_id, root_id)) if key(row["path"]) == wanted]
+    return found[0] if len(found) == 1 else None

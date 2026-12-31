@@ -91,7 +91,7 @@ def _find_state_dir(folder: Path) -> Path:
     candidates = sorted(path for path in base.iterdir() if path.is_dir()) if base.is_dir() else []
     matches = [
         candidate for candidate in candidates
-        if any(root == folder or root in folder.parents for root in _registered_roots(candidate))
+        if any(store.is_within(folder, root) for root in _registered_roots(candidate))
     ]
     if len(matches) == 1:
         return matches[0]

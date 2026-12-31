@@ -21,7 +21,7 @@ import json
 import os
 import re
 import sqlite3
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Iterable
 
@@ -561,11 +561,13 @@ class _Analysis:
     def __init__(self, cwd: str, found: Found) -> None:
         self.base: str | None = cwd
         self.found = found
+        self.dialect = "bash"
 
     def run(self, command: str, dialect: str, depth: int = 0) -> None:
         if depth > MAX_DEPTH:
             self.found.gap("commands are nested too deeply")
             return
+        outer, self.dialect = self.dialect, dialect
         reader = _Reader(command, dialect).read()
         for nested in reader.nested:
             before = self.base
@@ -574,7 +576,7 @@ class _Analysis:
         if dialect == "powershell":
             for match in _DOTNET_READ.finditer(command):
                 literal = match["single"] or match["double"]
-                self._read(Word(literal) if literal else Word("", dynamic=True))
+                self._read(self._separated(Word(literal)) if literal else Word("", dynamic=True))
         saved: list[str | None] = []
         for part in reader.pipelines:
             if part == "(":
@@ -584,6 +586,7 @@ class _Analysis:
                 self.base = before if dialect == "bash" else self.base
             else:
                 self._pipeline(part, dialect, depth)
+        self.dialect = outer
 
     def _pipeline(self, stages: list[Stage], dialect: str, depth: int) -> None:
         shown = self.found
@@ -672,7 +675,7 @@ class _Analysis:
         if target is None or target.dynamic or target.glob or target.text == "-":
             self.base = None
         elif self.base is not None or _is_absolute(target.text):
-            self.base = str(Path(self.base or ".") / _native(target.text))
+            self.base = str(Path(self.base or ".") / _native(self._separated(target).text))
 
     def _delegated(self, words: list[Word], reason: str) -> None:
         """A program that another program starts with file names of its own."""
@@ -705,7 +708,7 @@ class _Analysis:
         if not paths and piped and (cmdlet is not _SELECT_STRING or upstream in _LISTERS):
             self.found.gap("the file names came through a pipe")
         for word in paths:
-            self._read(word)
+            self._read(self._separated(word))
 
     def _findstr(self, arguments: list[Word], piped: bool) -> None:
         options = [w.text.lower().replace("//", "/") for w in arguments if w.text.startswith("/")]
@@ -718,7 +721,7 @@ class _Analysis:
             self.found.gap("a search went through a folder")
             return
         for word in operands:
-            self._read(Word(word.text, word.dynamic, "*" in word.text or "?" in word.text))
+            self._read(self._separated(Word(word.text, word.dynamic, "*" in word.text or "?" in word.text)))
 
     def _git(self, arguments: list[Word]) -> None:
         texts = [word.text for word in arguments]
@@ -788,6 +791,12 @@ class _Analysis:
             self.run(" ".join(values), "powershell", depth + 1)
 
     # ---- one path
+
+    def _separated(self, word: Word) -> Word:
+        """PowerShell takes a backslash as a separator on every system; bash and programs do not."""
+        if self.dialect != "powershell" or os.name == "nt":
+            return word
+        return replace(word, text=word.text.replace("\\", "/"))
 
     def _read(self, word: Word, recursive: bool = False) -> None:
         text = word.text
