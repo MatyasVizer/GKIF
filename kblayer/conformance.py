@@ -130,6 +130,8 @@ _VALUE_WORDS: dict[str, tuple[tuple[str, ...], frozenset[str]]] = {
     "version": (("version", "release"), frozenset(
         ["current", "latest", "deployed", "running", "released", "service", "the", "in", "now"])),
 }
+#: Why a difference is not shown a second time. It is true all the same, and lists of pages count it.
+SHOWN_ELSEWHERE = "the comparison stage already shows a difference here"
 #: Configuration keys (in the form of ``sysmap.key_words``) that hold these values.
 _VALUE_KEYS = {
     "timeout": re.compile(r"(?:^|_)(?:TIMEOUT|DEADLINE|TIME_LIMIT)(?:_IN)?(?:_[A-Z]+)?$"),
@@ -2246,7 +2248,7 @@ class _Writer:
         hidden = difference.hidden_because
         if not hidden and any(start < statement.end and statement.start < end
                               for start, end in self.already_shown.get(place.body_hash, ())):
-            hidden = "the comparison stage already shows a difference here"
+            hidden = SHOWN_ELSEWHERE
         if hidden:
             detail["hidden_because"] = hidden
         kind = "contested" if is_original else "value_differs"

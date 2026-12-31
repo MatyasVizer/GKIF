@@ -839,9 +839,11 @@ class Sheet:
                   for one, facts in table.items() if one != service for f in facts}
         found: dict[str, dict[tuple, dict]] = defaultdict(dict)
         for row in self.conn.execute(
-                "SELECT * FROM finding WHERE display = 1 AND type IN ('value_differs', 'contested', 'stale')"
-                " AND (detector LIKE 'conformance.%' OR detector = 'compare.values')"):
+                "SELECT * FROM finding WHERE type IN ('value_differs', 'contested', 'stale')"
+                " AND (detector LIKE 'conformance.%' OR display = 1 AND detector = 'compare.values')"):
             detail = json.loads(row["detail_json"])
+            if not row["display"] and detail.get("hidden_because") != conformance.SHOWN_ELSEWHERE:
+                continue
             left, right = detail.get("left") or {}, detail.get("right") or {}
             page, source = detail.get("left_at") or {}, detail.get("right_at") or {}
             place = source.get("root_id"), source.get("path"), source.get("line")
