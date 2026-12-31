@@ -26,3 +26,6 @@ bench/runs/
 docs/planning/
 docs/research/
 docs/questions.md
+
+# Worktrees and settings of coding agents on this machine
+.claude/
