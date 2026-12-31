@@ -49,7 +49,7 @@ _ASKER = r"(?:i|we|one|you|a client)"
 _PHRASES = tuple((kind, re.compile(rf"(?<![\w-])(?:{words})(?![\w-])")) for kind, words in (
     ("owner", rf"(?:who|whom) (?:do|should|can|would|must) {_ASKER} (?:call|ask|contact|page|phone|ping|reach|tell)(?: about)?"
               r"|who(?:m)? to (?:call|ask|contact|page|reach)|who(?:'s| is)? on[ -]call|on[ -]call|who handles|point of contact"),
-    ("callers", r"(?:which|what)(?: other)?(?: services?| apps?)? (?:calls?|uses?|depends? (?:up)?on) §"
+    ("callers", r"(?:which|what|how many)(?: of (?:our|the))?(?: other)?(?: services?| apps?| programs?)? (?:calls?|uses?|depends? (?:up)?on) §"
                 r"|who (?:uses|depends (?:up)?on)"),
     ("calls", r"depend(?:s|ed|ing)? (?:up)?on|talks? to"),
     ("timeout", r"time budget|(?:max(?:imum)?|longest) wait(?:ing)?(?: time)?|wait(?:s)? (?:at most|for at most|no longer than)"
@@ -350,6 +350,7 @@ class Sheet:
         self._lines: dict[tuple[int, str], list[str]] = {}
         self._readers: dict[str, readings.Reading | None] = {}
         self._paths: dict[str, str] = {}        # by the place as shown
+        self.row_paths: list[str] = []          # the files of the rows of a table (``across``)
         #: Addresses and settings that a file gives to several services at once.
         holders: dict[tuple, set[int]] = defaultdict(set)
         for table in (self.known.dependencies, self.known.values):
@@ -402,6 +403,9 @@ class Sheet:
         question = understand(self.known, text, self.aliases(text))
         return question.service if question.service is not None else question.mentioned
 
+    def name_of_owner(self, service: int) -> str:
+        return next((verdicts.one_line(fact.text, 80) for fact in self.known.owners.get(service, ()) if not fact.doubt), "")
+
     def key_at(self, service: int, fact: conformance._Fact) -> str:
         """The name of the setting on the line of a fact, or ''."""
         place = fact.root_id, fact.path, fact.line
@@ -419,6 +423,9 @@ class Sheet:
 
     def served(self, value: object) -> list[str]:
         """The files whose lines are in a finished answer, in its order."""
+        return list(dict.fromkeys([*self._served(value), *self.row_paths]))
+
+    def _served(self, value: object) -> list[str]:
         if isinstance(value, dict):
             own = [self._paths[value[key]] for key in ("at", "used_at") if value.get(key) in self._paths]
             value = value.values()
@@ -426,7 +433,7 @@ class Sheet:
             own = []
         else:
             return []
-        return list(dict.fromkeys([*own, *(path for item in value for path in self.served(item))]))
+        return list(dict.fromkeys([*own, *(path for item in value for path in self._served(item))]))
 
     def _lines_of(self, place: tuple[int, str]) -> list[str]:
         if place not in self._lines:
@@ -955,9 +962,17 @@ def commands(subject: str, kind: str = "") -> str:
 
 
 def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None, cap: int,
-           size: Callable[[dict], int], head: dict) -> dict:
+           size: Callable[[dict], int], head: dict, skip: int = 0) -> dict:
     """The result of ``api.facts`` on top of ``head``, at most ``cap`` characters by ``size``."""
     known, text = sheet.known, " ".join(verdicts.strip_controls(subject).split())
+    from kblayer import across          # imported late: it uses this module
+
+    if text.lower().strip(" \"'") in across.EVERY and known.names.exactly(text) is None:
+        kinds = kinds_of(kind) if kind else ()
+        if len(kinds) != 1 or kinds[0] not in across.KINDS:
+            return {**head, "message": f"For all services give one kind: {', '.join(across.KINDS)}.", "truncated": False}
+        wanted = environment and (sysmap.environment_word(environment) or environment.strip().lower())
+        return across.table(sheet, kinds[0], wanted or "", cap, size, head, skip=max(0, skip))
     question = understand(known, text, sheet.aliases(text))
     if environment and not (wanted := sysmap.environment_word(environment)):
         wanted = environment.strip().lower()
@@ -1184,7 +1199,11 @@ def lead(sheet: Sheet, query: str, cap: int, size: Callable[[dict], int]) -> dic
 
     A question that names one service and no kind of fact gets a short sheet of that service.
     """
+    from kblayer import across          # imported late: it uses this module
+
     question = understand(sheet.known, query, sheet.aliases(query))
+    if question.service is None and not question.several:
+        return across.lead(sheet, query, question, cap, size)
     if question.service is None or not (question.is_plain or question.kinds):
         service = question.service if question.service is not None else question.mentioned
         return _short_sheet(sheet, service, question.environment, cap, size) if service is not None and asks(query) else None

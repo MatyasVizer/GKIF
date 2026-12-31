@@ -260,7 +260,7 @@ def _check(args: argparse.Namespace) -> int:
 
 
 def _facts(args: argparse.Namespace) -> int:
-    wanted = {} if args.under is None else {"under": args.under}
+    wanted = {name: getattr(args, name) for name in ("under", "skip") if getattr(args, name)}
     return _serve_status(args, args.subject,
                          lambda api, conn: api.facts(conn, args.subject, args.kind, args.environment, **wanted))
 
@@ -540,7 +540,8 @@ def _build_parser() -> argparse.ArgumentParser:
     find.add_argument("query", metavar="QUERY")
     find.add_argument("--limit", type=int, default=10)
     find.add_argument("--version", help="'latest', or one version or date (default: every version)")
-    find.add_argument("--under", metavar="FOLDER", help="a root label or a path prefix: search only below it")
+    find.add_argument("--under", metavar="FOLDER", action="append",
+                      help="a root label or a path prefix: search only below it; may be repeated")
     versions = add_status("versions", _versions, "Show the versions of a document.")
     versions.add_argument("document", metavar="DOCUMENT")
     changes = add_status("changes", _changes, "Show what changed between two versions of a document.")
@@ -551,10 +552,12 @@ def _build_parser() -> argparse.ArgumentParser:
     check.add_argument("paths", nargs="+", metavar="PATH[:START-END]")
     facts = add_status("facts", _facts, "Show what the source files say about a service: owner, port, limits, calls, endpoints, "
                        "each with file and line.")
-    facts.add_argument("subject", metavar="SUBJECT", help="a service; also a team or an endpoint")
+    facts.add_argument("subject", metavar="SUBJECT", help='a service; also a team, an endpoint, or "*" for all services')
     facts.add_argument("--kind", metavar="KIND", help="such as owner, port, timeout, retries, rate, body, memory, replicas, "
                        "version, calls, callers, forbidden, forbidden_callers, errors, endpoints, setting, or the name of a configuration key")
-    facts.add_argument("--under", metavar="FOLDER", help="a root label or a path prefix: only what files below it say")
+    facts.add_argument("--under", metavar="FOLDER", action="append",
+                       help="a root label or a path prefix: only what files below it say; may be repeated")
+    facts.add_argument("--skip", type=int, metavar="N", help='with subject "*": rows that were given before')
     facts.add_argument("--environment", metavar="ENV", help="such as production or staging")
     evidence = add_status("evidence", _evidence, "Show both sides of a finding or passage. Their text is quoted "
                           "from scanned files.")

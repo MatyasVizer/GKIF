@@ -163,8 +163,9 @@ TOOLS: list[dict] = [
                                "2024-06-15 keeps that one. Set it when the task is about one version.",
             },
             "under": {
-                "type": "string", "minLength": 1, "maxLength": 300,
-                "description": "A root label or a path prefix: only files below it are searched. Leave out for all.",
+                "type": "array", "minItems": 1, "maxItems": 20,
+                "items": {"type": "string", "minLength": 1, "maxLength": 300},
+                "description": "Root labels or path prefixes: only files below them are searched. Leave out for all.",
             },
         },
         ["query"],
@@ -213,7 +214,8 @@ TOOLS: list[dict] = [
         {
             "subject": {
                 "type": "string", "minLength": 1, "maxLength": 300,
-                "description": "The service, by its name or as people write it; or a team, or an endpoint such as GET /v1/orders.",
+                "description": "The service, by its name or as people write it; or a team, or an endpoint such as GET /v1/orders; "
+                               "or * for one kind across all services (kind is then required).",
             },
             "kind": {
                 "type": "string", "minLength": 1, "maxLength": 200,
@@ -226,8 +228,13 @@ TOOLS: list[dict] = [
                 "description": "Leave out for all. For example production or staging.",
             },
             "under": {
-                "type": "string", "minLength": 1, "maxLength": 300,
-                "description": "A root label or a path prefix: only files below it are searched. Leave out for all.",
+                "type": "array", "minItems": 1, "maxItems": 20,
+                "items": {"type": "string", "minLength": 1, "maxLength": 300},
+                "description": "Root labels or path prefixes: only files below them are searched. Leave out for all.",
+            },
+            "skip": {
+                "type": "integer", "minimum": 0, "maximum": 100000,
+                "description": "With subject *: rows that were given before.",
             },
         },
         ["subject"],
@@ -784,7 +791,7 @@ class Server:
         if name == "kb_check":
             return self._api.check(conn, arguments["items"])
         if name == "kb_facts":
-            wanted = {"under": arguments["under"]} if "under" in arguments else {}
+            wanted = {name: arguments[name] for name in ("under", "skip") if name in arguments}
             return self._api.facts(conn, arguments["subject"], arguments.get("kind"), arguments.get("environment"), **wanted)
         if name == "kb_read_next":
             wanted = arguments.get("instructions")
