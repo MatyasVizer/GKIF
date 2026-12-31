@@ -8,7 +8,6 @@ Exit codes: 0 success, 1 the command ran but found a problem or could not finish
 from __future__ import annotations
 
 import importlib
-import inspect
 import json
 import os
 import re
@@ -52,6 +51,8 @@ def _function(module: str, name: str, parameter: str = "") -> Callable[..., Any]
     try:
         function = getattr(_load(module), name)
         if parameter:
+            import inspect      # imported late: every hook call starts through this module
+
             inspect.signature(function).bind_partial(**{parameter: None})
     except (ModuleNotFoundError, AttributeError, TypeError) as error:
         wanted = f"{module}.{name}" + (f" with '{parameter}'" if parameter else "")
@@ -568,8 +569,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
     def add_status(name: str, run: Callable[[Any], int], summary: str) -> argparse.ArgumentParser:
         command = add(name, run, summary)
-        command.add_argument("--session", default="cli", help="any word that groups the calls of one task in the trace, which "
-                             "records what was served (default: cli)")
+        # Claude Code gives its shell tools this variable (seen on 2026-12-31, not documented), so that the
+        # commands an agent runs belong to the session its hooks record.
+        command.add_argument("--session", default=os.environ.get("CLAUDE_CODE_SESSION_ID") or "cli",
+                             help="any word that groups the calls of one task in the trace, which records what was served "
+                             "(default: the agent's session where it is known, else cli)")
         return command
 
     mount = add("mount", _mount, "Scan folders, take in what readers have written, say what is still unread and what to do "

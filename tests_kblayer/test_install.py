@@ -57,7 +57,9 @@ class InstallTest(TempCase):
         result = self.init()
         self.assertEqual([f["before"] for f in result["files"]], [None, None, None])
         hooks = json.loads(self.settings.read_bytes())["hooks"]
-        self.assertEqual(sorted(hooks), ["PostToolUse", "Stop"])
+        self.assertEqual(sorted(hooks), ["PostToolUse", "PreToolUse", "Stop"])
+        (join,) = hooks["PreToolUse"]
+        self.assertEqual((join["matcher"], join["hooks"]), ("mcp__kblayer__.*", hooks["PostToolUse"][0]["hooks"]))
         (group,), (stop,) = hooks["PostToolUse"], hooks["Stop"]
         self.assertEqual(group["matcher"], "Read|Grep|Glob|Bash|PowerShell")
         self.assertEqual(stop, {"hooks": group["hooks"]})
@@ -224,6 +226,30 @@ class InstallTest(TempCase):
         self.assertTrue(self.uninstall()["ok"])
         self.assertEqual(self.settings.read_bytes(), before)
         self.init()
+
+    def test_an_installation_without_the_joining_hook_is_reported_and_upgraded(self):
+        for before in (None, SETTINGS[0]):
+            with self.subTest(before=before is not None):
+                self.write(settings=before)
+                join = install._join_group
+                only_old = lambda state_dir: tuple(
+                    install.Target(t.name, t.path, t.entries[:2]) if t.name == "settings" else t
+                    for t in targets(self.project.resolve(), state_dir))
+                targets = install._targets
+                with mock.patch.object(install, "_targets", lambda project, state: only_old(state)):
+                    self.init()
+                self.assertNotIn("PreToolUse", json.loads(self.settings.read_bytes())["hooks"])
+                check = next(c for c in install.doctor(self.project, self.state)["checks"] if c["name"] == "settings")
+                self.assertEqual(check["status"], "warning")
+                self.assertIn("from an earlier init", check["message"])
+                self.assertTrue(self.init()["ok"])
+                groups = json.loads(self.settings.read_bytes())["hooks"]["PreToolUse"]
+                self.assertEqual(groups, [join(self.state.resolve())])
+                self.assertTrue(self.uninstall()["ok"])
+                if before is None:
+                    self.assertFalse(self.settings.exists())
+                else:
+                    self.assertEqual(self.settings.read_bytes(), before)
 
     def test_uninstall_dry_run_and_without_init(self):
         self.assertEqual(self.uninstall()["files"], [])

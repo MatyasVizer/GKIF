@@ -8,7 +8,7 @@ import json
 import os
 from unittest import mock
 
-from kblayer import api, cli, conclude, coverage, investigation, mcp_server, pipeline, store, trace
+from kblayer import api, cli, conclude, coverage, hooks, investigation, mcp_server, pipeline, store, trace
 from tests_kblayer.helpers import TempCase
 
 SPEC = (
@@ -116,8 +116,8 @@ class ServedTests(ConcludeCase):
         other._legacy_ready = True
         other._call_tool({"name": "kb_check", "arguments": {"items": [PAGE_LINE]}}, "other")
         answer = self.concluded({"claim": "a", "evidence": [SPEC_LINE]}, {"claim": "b", "evidence": [PAGE_LINE]})
-        self.assertNotIn("never served", " ".join(answer["conclusions"][0].get("reasons", [])))
-        self.assertIn("never served", " ".join(answer["conclusions"][1]["reasons"]))
+        self.assertNotIn("served it", " ".join(answer["conclusions"][0].get("reasons", [])))
+        self.assertIn("served it", " ".join(answer["conclusions"][1]["reasons"]))
         kept = trace.conclusions(self.trace())[3]["conclusions"]
         self.assertEqual([c["evidence"][0]["served_in"] for c in kept], [[1], []])
 
@@ -125,6 +125,119 @@ class ServedTests(ConcludeCase):
         self.one(None, PAGE_LINE)
         receipt = coverage.receipt(self.index(), self.trace(), self.server.session_id, ["specs/*"])
         self.assertEqual(receipt["exposed"], [])
+
+
+class JoinedTests(ConcludeCase):
+    """Hooks and the server write under two ids; one investigation is one session."""
+
+    def hook(self, host, event, tool, tool_input, **more):
+        payload = {"session_id": host, "hook_event_name": event, "tool_name": tool, "tool_input": tool_input,
+                   "cwd": str(self.root), **more}
+        return hooks.handle(payload, self.state, shell_hooks=True)
+
+    def read(self, host, path):
+        self.hook(host, "PostToolUse", "Read", {"file_path": str(self.root / path)}, tool_response={})
+
+    def kb(self, host, server, name, arguments) -> dict:
+        """A kb_ call as Claude Code makes it: the hook first, then the server."""
+        self.assertEqual(self.hook(host, "PreToolUse", f"mcp__kblayer__{name}", arguments), {})
+        result = server._call_tool({"name": name, "arguments": arguments}, "claude-code")
+        return json.loads(result["content"][0]["text"])
+
+    def new_server(self):
+        server = mcp_server.Server(self.state)
+        server._legacy_ready = True
+        return server
+
+    def conclusion(self, *paths):
+        lines = {"specs/pay.md": SPEC_LINE, "docs/pay.md": PAGE_LINE}
+        return {"question": "Timeout?", "conclusions": [{"claim": "c", "evidence": [lines[p] for p in paths]}]}
+
+    def test_a_conclusion_as_the_first_call_sees_the_reads_before_it(self):
+        self.read("host-a", "specs/pay.md")
+        answer = self.kb("host-a", self.server, "kb_conclude", self.conclusion("specs/pay.md", "docs/pay.md"))
+        reasons = answer["conclusions"][0]["reasons"]
+        self.assertNotIn("specs/pay.md", " ".join(r for r in reasons if "served" in r))
+        self.assertIn("docs/pay.md: no recorded call of this session served it", reasons)
+
+    def test_either_id_gives_the_whole_investigation(self):
+        self.read("host-a", "docs/pay.md")
+        self.kb("host-a", self.server, "kb_check", {"items": [SPEC_LINE]})
+        self.read("host-a", "conf/pay.yaml")
+        self.kb("host-a", self.server, "kb_conclude", self.conclusion("specs/pay.md", "docs/pay.md"))
+        for session in ("host-a", self.server.session_id):
+            with self.subTest(session=session):
+                report = investigation.steps(self.trace(), self.index(), session)
+                self.assertEqual(report["session_id"], "host-a")
+                self.assertEqual([s["tool"] for s in report["steps"]], ["Read", "kb_check", "Read", "kb_conclude"])
+                self.assertEqual(report["server_sessions"], [self.server.session_id])
+                self.assertEqual(trace.summarize(self.trace(), session)["rows"], 4)
+                receipt = coverage.receipt(self.index(), self.trace(), session, ["**/*"])
+                self.assertEqual(sorted(e["path"] for e in receipt["exposed"]), ["conf/pay.yaml", "docs/pay.md"])
+                self.assertEqual([e["path"] for e in receipt["named_only"]], ["specs/pay.md"])     # kb_check
+        text = investigation.as_text(report)
+        self.assertIn("file shown in step 2", text)
+        self.assertIn("file shown in step 1", text)
+        self.assertEqual(report["coverage_level"], "mcp_file_and_shell_hooks")
+        self.assertEqual(investigation.newest_session(self.trace()), "host-a")
+        (listed,) = investigation.sessions(self.trace())["sessions"]
+        self.assertEqual((listed["session_id"], listed["calls"]), ("host-a", 4))
+        self.assertEqual(trace.summarize(self.trace())["sessions"], 1)
+        self.assertEqual(trace.verify_chain(self.trace()), (True, 6, None))
+
+    def test_two_agents_are_not_mixed_up(self):
+        other = self.new_server()
+        self.read("host-a", "specs/pay.md")
+        self.read("host-b", "docs/pay.md")
+        self.kb("host-a", self.server, "kb_find", {"query": "timeout"})
+        self.kb("host-b", other, "kb_find", {"query": "retries"})
+        for host, server in (("host-a", self.server), ("host-b", other)):
+            self.assertEqual(trace.session_rows(self.trace(), server.session_id)[0], host)
+            self.assertEqual(trace.summarize(self.trace(), host)["rows"], 2)
+
+    def test_the_same_call_by_two_agents_at_once_joins_neither(self):
+        other = self.new_server()
+        arguments = {"query": "timeout"}
+        for host in ("host-a", "host-b"):
+            self.hook(host, "PreToolUse", "mcp__kblayer__kb_find", arguments)
+        for server in (other, self.server):
+            server._call_tool({"name": "kb_find", "arguments": arguments}, "claude-code")
+        for server in (other, self.server):
+            self.assertEqual(trace.session_rows(self.trace(), server.session_id)[0], server.session_id)
+
+    def test_a_server_that_outlives_the_agents_session_is_joined_anew(self):
+        self.kb("host-a", self.server, "kb_find", {"query": "timeout"})
+        self.kb("host-b", self.server, "kb_find", {"query": "timeout"})
+        for host in ("host-a", "host-b"):
+            self.assertEqual(trace.summarize(self.trace(), host)["rows"], 1)
+
+    def test_a_hook_row_whose_call_never_came_is_dropped_after_a_while(self):
+        with mock.patch.object(store, "utc_now", return_value="2026-01-01T00:00:00Z"):
+            self.hook("host-a", "PreToolUse", "mcp__kblayer__kb_find", {"query": "timeout"})
+        self.call("kb_find", {"query": "timeout"})
+        self.assertEqual(trace.session_rows(self.trace(), self.server.session_id)[0], self.server.session_id)
+
+    def test_without_hooks_it_says_what_is_not_known(self):
+        answer = self.concluded({"claim": "c", "evidence": [PAGE_LINE]})
+        self.assertIn("does not mean that it did not read it", " ".join(answer["conclusions"][0]["reasons"]))
+        (self.state / "hooks_installed").write_text("another project\n")
+        self.call("kb_find", {"query": "timeout"})
+        report = investigation.steps(self.trace(), None, self.server.session_id)
+        self.assertEqual(report["coverage_level"], "mcp_only")
+        self.assertIn("opened or searched by itself were not recorded", investigation.as_text(report))
+
+    def test_the_command_line_takes_the_agents_session(self):
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "host-a"}):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(cli.main(["check", "specs/pay.md:8", "--state", str(self.state)]), 0)
+        self.read("host-a", "docs/pay.md")
+        self.assertEqual(trace.summarize(self.trace(), "host-a")["rows"], 2)
+
+    def test_the_summary_for_the_person_counts_both(self):
+        self.read("host-a", "docs/pay.md")
+        self.kb("host-a", self.server, "kb_find", {"query": "request timeout"})
+        message = self.hook("host-a", "Stop", None, {})["systemMessage"]
+        self.assertIn("3 scanned files", message)
 
 
 class StoredTests(ConcludeCase):
@@ -208,7 +321,7 @@ class ReportTests(ConcludeCase):
         text = investigation.as_text(report)
         self.assertTrue(text.isascii())
         for part in ("Step 1", "kb_check", "asked: What is the timeout?", "conclusion 1: supported",
-                     "file shown in step 1", "| The request timeout is 30 seconds", "cited but never served in this session",
+                     "file shown in step 1", "| The request timeout is 30 seconds", "no recorded call of this session served it",
                      "not found: a staging value", "Not seen by this trace", "Trace chain: intact"):
             self.assertIn(part, text)
         listed = investigation.sessions(self.trace())

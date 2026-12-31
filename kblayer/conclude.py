@@ -45,7 +45,7 @@ MAX_SHOWN_REASON = 260
 
 def run(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str, arguments: dict) -> dict:
     """Check the conclusions of one call. ``arguments`` fit ``mcp_server.CONCLUDE_SCHEMA``."""
-    served = _Served(conn, trace_conn, session_id)
+    served = _Served(conn, trace_conn, session_id, arguments["question"])
     checked = [_conclusion(conn, served, number, given)
                for number, given in enumerate(arguments["conclusions"], 1)]
     question, kept = _clean(arguments["question"]), trace.queries_kept()
@@ -54,6 +54,7 @@ def run(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: st
         "conclusions": checked,
         "not_found": [_clean(text) for text in arguments.get("not_found") or []],
         "scan_id": store.latest_scan_id(conn),
+        "hooks_active": served.hooked,
     }
     if not kept:
         record["question_hash"] = store.sha256_hex(question.encode("utf-8"))
@@ -67,7 +68,7 @@ def run(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: st
     if any(c["support"] != SUPPORTED for c in checked):
         answer["next"] = "Correct the answer where support is not 'supported', before you give it."
     result = api.Served(verdicts.neutral_payload(answer))
-    result.record, result.question = record, question
+    result.record, result.question = record, arguments["question"]
     return result
 
 
@@ -142,7 +143,7 @@ def _conclusion(conn: sqlite3.Connection, served: "_Served", number: int, given:
     for place in found:
         reasons += [f"{place['path']} {place['lines']}: {note}" for note in place["notes"]]
         if not place["served_in"]:
-            reasons.append(f"{place['path']} was cited but never served in this session")
+            reasons.append(f"{place['path']}: {not_served(served.hooked)}")
     if places and value is None and support == SUPPORTED:
         reasons.append("no value was given, so only the places were checked")
 
@@ -153,6 +154,15 @@ def _conclusion(conn: sqlite3.Connection, served: "_Served", number: int, given:
     if advice:
         entry["what_to_do"] = advice
     return entry
+
+
+def not_served(hooked: bool) -> str:
+    """What is known about a cited file that no recorded call of the session served."""
+    text = "no recorded call of this session served it"
+    if hooked:
+        return text
+    return text + ("; files the agent opened by itself are not recorded here, so this does not mean that it "
+                   "did not read it")
 
 
 def _advice(support: str, against: list[dict]) -> str:
@@ -178,7 +188,7 @@ def _place(conn: sqlite3.Connection, served: "_Served", item: dict, value: str |
     """What is at one cited place. The path, the lines and the quote are read as ``check`` reads them."""
     given, asked = str(item["path"]), str(item["lines"])
     place: dict = {"path": verdicts.one_line(given, 300), "lines": asked, "found": False,
-                   "differences": [], "notes": [], "served_in": []}
+                   "differences": [], "notes": [], "served_in": [], "served_rows": []}
     if item.get("quote") is not None:
         place["quote"] = _clean(item["quote"])
     target = api._resolve(conn, given)
@@ -197,7 +207,9 @@ def _place(conn: sqlite3.Connection, served: "_Served", item: dict, value: str |
         place["problem"] = f"the file has {count} lines, so lines {asked} are not there"
         return place
     first, last = lines
-    place["served_in"] = served.calls(target.root_id, target.path)
+    for number, seq in served.calls(target.root_id, target.path):
+        place["served_in"].append(number)
+        place["served_rows"].append(seq)
 
     start = sum(len(line) + 1 for line in held[: first - 1])
     segment = "\n".join(held[first - 1: last])
@@ -331,11 +343,12 @@ def _value_line(text: str, value: str, start: int, end: int) -> int | None:
 # --------------------------------------------------------------------------- what was served before
 
 class _Served:
-    """The earlier calls of this session that showed something of a file."""
+    """The earlier calls of this session that showed something of a file, under either of its ids."""
 
-    def __init__(self, conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str) -> None:
-        self.files: dict[tuple[int, str], list[int]] = {}
-        rows = trace_conn.execute("SELECT * FROM trace WHERE session_id = ? ORDER BY seq", (session_id,))
+    def __init__(self, conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str, question: str) -> None:
+        asked = trace.row_query("kb_conclude", {"question": question})
+        _, rows, self.hooked = trace.session_rows(trace_conn, session_id, ("kb_conclude", asked))
+        self.files: dict[tuple[int, str], list[tuple[int, int]]] = {}
         located: dict[str, Any] = {}
         for number, row in enumerate(rows, 1):
             if row["outcome"] != "ok" or row["tool"] in SHOWS_NOTHING:
@@ -351,9 +364,9 @@ class _Served:
                 place = located[path]
                 if not isinstance(place, str):
                     calls = self.files.setdefault(place, [])
-                    if number not in calls:
-                        calls.append(number)
+                    if (number, row["seq"]) not in calls:
+                        calls.append((number, row["seq"]))
 
-    def calls(self, root_id: int, path: str) -> list[int]:
-        """The numbers, within the session, of the calls that served this file."""
+    def calls(self, root_id: int, path: str) -> list[tuple[int, int]]:
+        """(number within the session, row) of the calls that served this file."""
         return self.files.get((root_id, path), [])
