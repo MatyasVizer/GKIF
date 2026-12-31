@@ -27,6 +27,8 @@ BLOCK = "\n".join((
     "anything else, such as a question in words or an error line.",
     "- Open or search files yourself only for what these do not answer.",
     "- Before you rely on a page, use `kb_check`.",
+    "- A value on a page may differ, be to check (probably differs) or be not checked: look a 'not checked' line up "
+    "in the source before you use it.",
     "- Answer with the source's value and its file and line, and say when a page differs.",
     "- 'Not found' means not read or not stated, never 'none'.",
     "- When an answer rests on the knowledge base, call `kb_conclude` once at the end, before giving the answer, with the "

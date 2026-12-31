@@ -290,7 +290,9 @@ class ValueTests(EstateCase):
                 [b] = self.add_file("source.md", THIRTY)
                 self.link(a, b, relation=relation)
                 self.compare()
-                self.assertEqual(len(self.findings("value_missing", shown=True)), expected)
+                shown = self.findings("value_missing", shown=True)
+                self.assertEqual(len(shown), expected)
+                self.assertTrue(all(f["display"] == 2 and "to_check" in f["detail"] for f in shown), shown)
 
     def test_value_found_elsewhere_in_the_source_file_is_not_reported(self):
         [a] = self.add_file("a.md", SIXTY)

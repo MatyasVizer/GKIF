@@ -78,7 +78,7 @@ from difflib import SequenceMatcher
 from fractions import Fraction
 from typing import Iterable, Iterator
 
-from kblayer import atoms, compare, generic, readings, revisions, store, sysmap, verdicts
+from kblayer import account, atoms, compare, generic, readings, relations, revisions, store, sysmap, verdicts
 from kblayer.model import Atom
 
 PREFIX = "conformance."
@@ -428,6 +428,10 @@ class _Map:
                 self.key_holders[fact.key].add(service)
         self.names = _Names(self.nodes, self.group)
         self._conn = conn
+        from kblayer import shapes              # it imports this module
+        self.roster = shapes.Roster(self, (row["text"] for row in conn.execute(
+            "SELECT DISTINCT d.text FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
+            " WHERE i.scan_id = ? AND i.kind = 'doc'", (store.latest_scan_id(conn),))))
         self._source_words: set[str] | None = None
         self._written: dict[str, bool] = {}
 
@@ -862,6 +866,8 @@ class _Statement:
     named: tuple[int, ...] = ()         # reader's list of calls: the other services its lines name
     unit: str = ""                      # value check: the unit that the label or column head gives
     context: str = ""                   # value check of a version: the line it stands on
+    to_check: str = ""                  # why a difference from it is only a probable one (``relations``, ``shapes``)
+    raw_count: int | None = None        # callers: a number that the page gives without names
 
 
 @dataclass
@@ -871,6 +877,12 @@ class _Tally:
     skipped: Counter = field(default_factory=Counter)
     agree: Counter = field(default_factory=Counter)
     undecided: list[dict] = field(default_factory=list)
+    #: For ``account``: by (root, path, first line of the passage), what was done there.
+    notes: dict = field(default_factory=dict)
+    known: "_Map | None" = None
+
+    def noted(self, place: _Place) -> dict:
+        return self.notes.setdefault((place.root_id, place.path, place.start_line), {"statements": [], "skips": []})
 
     def skip(self, reason: str, check: str, place: _Place, text: str, start: int) -> None:
         self.skipped[f"{check}: {reason}"] += 1
@@ -890,6 +902,8 @@ class _PassageReader:
         self.plain = _plain(text)
         self.tally = tally
         self.heading_environments = frozenset(compare.environments(place.heading_path))
+        #: Cells and verbs that ``relations`` has read.
+        self.taken: set[int] = set()
 
     def read(self) -> list[_Statement]:
         found = list(self._addresses())
@@ -901,7 +915,9 @@ class _PassageReader:
             for start, end in self._sentences():
                 found += self._assigned(start, end, self.place.title_service, "title") \
                     or self._labelled_line(start, end) or self._sentence(start, end)
-        return found
+        from kblayer import shapes
+        found += relations.passage(self)
+        return found + shapes.Extra(self).read(found)
 
     def column_head(self, position: int) -> str:
         """The head of the table column around a position, or '' outside a table."""
@@ -915,6 +931,7 @@ class _PassageReader:
 
     def _skip(self, reason: str, check: str, start: int) -> None:
         self.tally.skip(reason, check, self.place, self.text, start)
+        self.tally.noted(self.place)["skips"].append((start, reason))
 
     def _statement(self, check: str, service: int, how: str, label: str, start: int, end: int,
                    environments: Iterable[str] = (), **extra) -> _Statement:
@@ -981,6 +998,8 @@ class _PassageReader:
         units = [match["unit"] if (match := _HEAD_UNIT.search(self.plain[a:b])) else "" for a, b in heads]
         yield from self._split_endpoints(header, rows)
         sides = self._call_sides(header)
+        if not sides:
+            yield from relations.table(self, header, rows)
         if sides:
             for cells in rows:
                 yield from self._call_row(header, units, cells, *sides)
@@ -1150,7 +1169,7 @@ class _PassageReader:
                 if index != column:
                     yield from self._unknown_keys(*cell, services[0], "table row")
         for index, cell in enumerate(cells):
-            if index == column or index in owners:
+            if index == column or index in owners or cell[0] in self.taken:
                 continue
             if on_other_page and _kind_of(_split_label(labels[index])[0], units[index]):
                 # On the page of a caller, "timeout" may be the caller's for this neighbour.
@@ -1162,7 +1181,7 @@ class _PassageReader:
     def _skip_row(self, labels: list[str], cells: list[tuple[int, int]], column: int) -> None:
         for index, label in enumerate(labels[:len(cells)]):
             check = _check_of(_split_label(label)[0])
-            if index != column and check and check != "owner":
+            if index != column and check and check != "owner" and cells[index][0] not in self.taken:
                 self._skip("the row does not name exactly one service", check, cells[index][0])
 
     def _owner_of_row(self, labels: list[str], cells: list[tuple[int, int]], column: int,
@@ -1170,8 +1189,11 @@ class _PassageReader:
         """A row may give one team for several services; that is still a clear statement."""
         for index, cell in enumerate(cells):
             if index != column and index in owners:
+                from kblayer import shapes
+                to_check = shapes.CALL if labels[index] == "contact" else ""
                 for service in services:
-                    yield self._statement("owner", service, "table row", labels[index] or "owner", *cell)
+                    yield self._statement("owner", service, "table row", labels[index] or "owner", *cell,
+                                          to_check=to_check)
 
     def _row_values(self, labels: list[str], cells: list[tuple[int, int]], column: int,
                     service: int) -> Iterator[_Statement]:
@@ -1201,6 +1223,8 @@ class _PassageReader:
     def _cell(self, label: str, start: int, end: int, service: int | None, how: str,
               environments: Iterable[str], unit: str = "") -> Iterator[_Statement]:
         """A value with a label: a table cell, or the rest of a ``Label: value`` line."""
+        if start in self.taken or start + len(self.plain[start:end]) - len(self.plain[start:end].lstrip()) in self.taken:
+            return
         name, stated = _split_label(label)
         if not unit and (match := _HEAD_UNIT.search(label)):
             unit = match["unit"]
@@ -1213,6 +1237,9 @@ class _PassageReader:
         key = next(iter(named)) if len(named) == 1 else ""
         if key and (key == label.strip() or _check_of(name) == "value"):
             yield from self._key_value(key, start, end, service, how, environments)
+            return
+        if relations.is_relation_label(name):
+            yield from relations.cell(self, name, start, end, service, how, environments)
             return
         if _OTHER_RELATION.search(name):
             if self.known.names.find(self.plain, start, end):
@@ -1239,7 +1266,9 @@ class _PassageReader:
                 return
             line = self.plain[self.plain.rfind("\n", 0, start) + 1:].partition("\n")[0]
             context = line if kind == "version" else ""
-            for a, b, stated in self._by_environment(start, end, environments, check):
+            from kblayer import shapes
+            for a, b, stated in shapes.split_by_head(self.plain, start, end, label) \
+                    or self._by_environment(start, end, environments, check):
                 yield self._statement(check, service, how, name, a, b, stated, kind=kind, unit=unit,
                                       context=context)
 
@@ -1383,7 +1412,7 @@ class _PassageReader:
             heading = self.place.heading_path.rsplit(" > ", 1)[-1]
             return list(self._cell(heading, match.end(), end, listed, "list item",
                                    compare.environments(label)))
-        if not (_check_of(name) or _OTHER_RELATION.search(name) or label in self.known.key_holders
+        if not (_check_of(name) or _OTHER_RELATION.search(name) or relations.is_relation_label(name) or label in self.known.key_holders
                 or self.known.teams.is_owner_label(name)):
             return []
         return list(self._cell(label, match.end(), end, self.place.title_service, "title", ()))
@@ -1417,6 +1446,8 @@ class _PassageReader:
 
     def _sentence(self, start: int, end: int) -> Iterator[_Statement]:
         sentence = self.plain[start:end]
+        yield from relations.sentence(self, start, end)
+        yield from relations.checks(self, start, end)
         if _NOT_PRESENT.search(sentence):
             for check, _, at, _ in self._wordings(start, end):
                 self._skip("not about the present state", check, at)
@@ -1473,6 +1504,8 @@ class _PassageReader:
     def _called_services(self, start: int, end: int) -> Iterator[_Statement]:
         """"<service> calls a, b and c". Prose need not be complete, so only extras count."""
         for verb in _CALLS_VERB.finditer(self.plain, start, end):
+            if verb.start() in self.taken:
+                continue
             before = self.known.names.find(self.plain, start, verb.start())
             listed = self._run_of_names(verb.end(), end)
             if not listed:
@@ -1598,6 +1631,7 @@ class _Difference:
     norm_there: str = ""
     unit: str = ""
     hidden_because: str = ""
+    to_check: str = ""          # why the difference is probable and not certain
 
 
 class _Judge:
@@ -1625,14 +1659,23 @@ class _Judge:
         owners = self.known.owners[statement.service]
         if not owners:
             return "the map knows no owner"
-        stated = self.known.teams.find(statement.raw)
+        from kblayer import shapes
+        roster, doubt = self.known.roster, ""
+        stated = self.known.teams.find(statement.raw) or [
+            match.group() for match in roster.find(_plain(statement.raw), bare_in_any_case=True)]
         if statement.reading:
             # The reader said that this is an owner, so a name that no source holds any more counts too.
             stated = stated or [statement.raw]
             if any(self.known.teams.may_be_same(team, fact.text) for team in stated for fact in _judged_by(owners)):
                 return None
+        if statement.label == "contact" and statement.raw.startswith("#"):
+            stated = self.known.teams.find(statement.raw)          # a channel is not an owner
         if not stated:
-            return "no recognisable team name"
+            if statement.label == "contact" or not shapes.is_team_form(statement.raw):
+                return "no recognisable team name"
+            stated, doubt = [statement.raw], shapes.UNKNOWN_TEAM
+        if shapes.same_team(roster, stated, _judged_by(owners)):
+            return None
         if {self.known.teams.key(team) for team in stated} & {
                 fact.norm for fact in _judged_by(owners)}:
             return None
@@ -1657,7 +1700,7 @@ class _Judge:
                  and f.root_id not in self.known.single_service_roots for f in owners):
             hidden = "only the catch-all line of CODEOWNERS covers the service"
         return [_Difference(here, owners[0], there, "owner", self.known.teams.key(stated[0]),
-                            owners[0].norm, "", hidden)]
+                            owners[0].norm, "", hidden or doubt)]
 
     def _one_name_each(self, owners: list[_Fact]) -> list[_Fact]:
         """Owners with one norm for a name that different files write in different lengths."""
@@ -1683,7 +1726,13 @@ class _Judge:
                  if len(key.split("_")) == len(words) >= 3
                  and sum(a != b for a, b in zip(key.split("_"), words)) == 1]
         if not close:
-            return "no captured file holds the key, and none is close to it"
+            from kblayer import shapes
+            found, same = shapes.renamed_setting(self.known, statement)
+            if found is None:
+                return "no captured file holds the key, and none is close to it"
+            unsure = _NOT_PRESENT.search(statement.key) or _DENIED.search(statement.key)
+            return [_Difference(statement.raw, found, found.key, "identifier", statement.raw, found.key, "",
+                                shapes.UNSURE_TIME if unsure else "" if same else shapes.OTHER_NAME)]
         hidden = ""
         if len(close) > 1:
             hidden = "several configuration keys are close"
@@ -1695,6 +1744,12 @@ class _Judge:
                 self._states_value(statement.key, fact)
                 for fact in self.known.values[statement.service] if fact.key == close[0].key):
             hidden = "it may be another key: the text does not give it the same value"
+        if hidden.startswith("it may be another key") and not any(
+                atom.type in ("duration", "size", "number") for atom in atoms.extract(statement.key)):
+            from kblayer import shapes
+            found, same = shapes.renamed_setting(self.known, statement)
+            if same and found.key == close[0].key:
+                hidden = ""             # the line gives no value that could belong to another setting
         return [_Difference(statement.raw, close[0], close[0].key, "identifier", statement.raw,
                             close[0].key, "", hidden)]
 
@@ -1800,9 +1855,13 @@ class _Judge:
                             applicable[0].text, "", hidden)]
 
     def _dependencies(self, statement: _Statement) -> list[_Difference] | str | None:
+        if statement.kind in relations.KINDS:
+            return relations.judge(self.known, statement)
         facts = self.known.dependencies[statement.service]
         if not facts:
             # Without a single address the manifests may simply not say whom it calls.
+            if statement.services and self.known.deployments.get(statement.service):
+                return relations.judge(self.known, replace(statement, kind="callees", is_complete=False))
             return "the map knows no calls of the service" if statement.services else None
         facts = [fact for fact in facts if fact.origin == "declared"] or facts
         called = {fact.node_id: fact for fact in reversed(facts) if fact.node_id}
@@ -1826,17 +1885,24 @@ class _Judge:
             if all(fact.origin == "proposed" for fact in facts if not fact.doubt) \
                     and any(self.known.own_files_name(statement.service, other, facts) for other in extra):
                 hidden = hidden or "a file about the service names the other one; the reader may have missed the call"
-            found.append(_Difference(names, source, f"no {names}", "dependency", names, "", "", hidden))
+            found.append(_Difference(names, source, f"no {names}", "dependency", names, "", to_check=hidden))
         if absent and not missing and statement.is_complete:
             names = self._names(absent)
+            # An address that several services load does not say that this one calls it: stays hidden.
+            why = "the files do not agree on whom the service calls"
+            shared = all(called[service].witness == "shared" for service in absent)
             found.append(_Difference(f"no {names}", called[absent[0]], names, "dependency", "", names,
-                                     "", "the files do not agree on whom the service calls"))
+                                     hidden_because=why if shared else "", to_check="" if shared else why))
         if missing and statement.is_complete:
             names = self._names(missing)
             found.append(_Difference(f"no {names}", called[missing[0]], names, "dependency", "",
                                      names))
         elif missing and not found and statement.kind != "prose":
-            return "the list may be incomplete or uses other names"
+            if statement.reading or relations._OPEN.search(statement.raw):
+                return "the list may be incomplete or uses other names"
+            names = self._names(missing)
+            found.append(_Difference(f"no {names}", called[missing[0]], names, "dependency", "", names,
+                                     to_check="the list may be incomplete or uses other names"))
         return found or None
 
     @staticmethod
@@ -1867,11 +1933,20 @@ class _Judge:
 
     def _value(self, statement: _Statement) -> list[_Difference] | str | None:
         facts = self._value_facts(statement)
-        if isinstance(facts, str):
-            return facts
+        several_keys = facts == "several configuration keys could be meant"
+        if several_keys:
+            pattern = _VALUE_KEYS[statement.kind]
+            facts = [fact for fact in self.known.values[statement.service]
+                     if pattern.search(sysmap.key_words(fact.key))]
+        if isinstance(facts, str) or not facts:
+            return facts or "the map holds no such setting"
+        doubt = "several configuration keys could be meant, and none has the value" if several_keys else ""
         stated = _stated_atoms(statement, facts[0])
         if not stated:
-            return "no single value of the expected kind"
+            expected = {"timeout": "duration", "memory_limit": "size", "max_body": "size"}.get(statement.kind)
+            stated = [atom for atom in atoms.extract(statement.raw) if atom.type == expected]
+            if len({atom.norm for atom in stated}) < 2:
+                return "no single value of the expected kind"
         pairs = [(fact, _fact_atom(statement.kind, fact)) for fact in facts]
         pairs = [(fact, atom) for fact, atom in pairs
                  if atom and any(atoms.comparable(one, atom) for one in stated)]
@@ -1887,12 +1962,12 @@ class _Judge:
         if any(_same_value(one, atom) for one in stated for fact, atom in pairs if fact in judged):
             return None
         if len({one.norm for one in stated}) > 1:
-            return "the statement gives several values"
+            doubt = "the text gives several values, and none is the one in the sources"
         # The number in an API description may be the version of the interface only.
         own = [(fact, atom) for fact, atom in pairs if fact.key != "api_version"]
         kept, hidden = self._weigh_values(own or pairs, statement.kind)
         own, pairs = kept if own else [], kept
-        hidden = hidden or (atoms.LOOSE_NOTATION if loosely else "")
+        hidden = atoms.LOOSE_NOTATION if loosely else hidden or doubt
         fact, atom = pairs[0]
         if hidden:
             pass
@@ -2075,6 +2150,10 @@ def _stated_atoms(statement: _Statement, fact: _Fact) -> list[Atom]:
     """The value of the document's side; more than one when it is given in several units."""
     raw = " ".join(statement.raw.split())
     unit = statement.unit
+    if statement.kind == "retries":
+        from kblayer import shapes
+        if shapes.says_no_retry(raw):
+            return [_number_atom(raw, "0")]
     if statement.kind == "rate":
         return _rate_atoms(raw, _period(unit) or _period(statement.label))
     if statement.kind in ("timeout", "max_body", "memory_limit") \
@@ -2245,12 +2324,16 @@ class _Writer:
                        "page_reading": statement.reading}
             if statement.check == "dependencies" and statement.is_complete and statement.services:
                 detail["complete_by_reader"] = True     # that the page lists all calls is the reader's judgement
-        hidden = difference.hidden_because
-        if not hidden and any(start < statement.end and statement.start < end
+        # About calls each difference says for itself how certain it is (``relations``).
+        probable = "" if statement.check == "dependencies" else statement.to_check.replace("{owner}", difference.there)
+        hidden = difference.hidden_because or probable
+        if (not hidden or probable) and any(start < statement.end and statement.start < end
                               for start, end in self.already_shown.get(place.body_hash, ())):
             hidden = SHOWN_ELSEWHERE
         if hidden:
             detail["hidden_because"] = hidden
+        elif difference.to_check:
+            detail["to_check"] = difference.to_check
         kind = "contested" if is_original else "value_differs"
         right_hash = self._passage_at(source_sha, fact.line)
         detector = PREFIX + statement.check
@@ -2335,6 +2418,7 @@ def _is_historical(place: _Place, known: _Map) -> bool:
 def _collect(conn: sqlite3.Connection, scan_id: int, tally: _Tally) -> list[dict]:
     """All findings, with ``display`` decided."""
     known = _Map(conn)
+    tally.known = known
     if not known.group:
         return []                       # no service is known, so nothing can be checked
     writer = _Writer(conn, scan_id, known)
@@ -2347,7 +2431,11 @@ def _collect(conn: sqlite3.Connection, scan_id: int, tally: _Tally) -> list[dict
     for document in _documents(conn, scan_id):
         preferred = _Preferred(known, writer, document["sha256"], document["root_id"], document["path"])
         superseded = versions.all_superseded([(document["root_id"], document["path"])])
-        for place, text in _passages(conn, known, declarations, document):
+        passages = list(_passages(conn, known, declarations, document))
+        current = [] if superseded else [(p, t) for p, t in passages if not _is_historical(p, known)]
+        preferred.page = relations.Page(preferred, current)
+        preferred.page.read_claims(preferred, current)
+        for place, text in passages:
             at = (place.root_id, place.path, place.start_line)
             places_of_body[place.body_hash].add(at)
             if superseded or _is_historical(place, known):
@@ -2446,7 +2534,8 @@ class _AddedStatements:
     @staticmethod
     def _same_place(added: _Statement, own: _Statement, text: str) -> bool:
         """Whether the rules have a statement of this kind for the same value, or for the service on the line."""
-        if added.check == own.check == "dependencies" and added.is_complete and added.services and not own.is_complete:
+        if added.check == own.check == "dependencies" and added.is_complete and added.services \
+                and (not own.is_complete or own.to_check):
             return False                # the reader's says more: that the page lists all calls
         if (added.check, added.kind if added.check == "value" else "") != (own.check, own.kind if own.check == "value" else ""):
             # "30 s" may be read as the value of a key and as the time limit: one value, one statement.
@@ -2553,7 +2642,7 @@ def _check_passage(known: "_Preferred", writer: _Writer, place: _Place, text: st
                    tally: _Tally, added: _AddedStatements, by_rules: bool = True) -> Iterator[dict]:
     """The findings of a passage. ``by_rules`` is False where only a reader's statements count."""
     reader = _PassageReader(known, place, text, tally)
-    statements = reader.read()
+    statements = sorted(reader.read(), key=lambda one: bool(one.to_check))   # the certain ones first
     if not by_rules:
         statements = []
     judge = _Judge(known)
@@ -2565,16 +2654,117 @@ def _check_passage(known: "_Preferred", writer: _Writer, place: _Place, text: st
         more = added.of(reader, standing)
         whole = {one.service for one in more if one.check == "dependencies" and one.is_complete and one.services}
         results = [(statement, result) for statement, result in results
-                   if not (statement.check == "dependencies" and statement.service in whole and not statement.is_complete)]
+                   if not (statement.check == "dependencies" and statement.service in whole and (not statement.is_complete or statement.to_check))]
         yield from _check_added(judge, writer, place, text, tally, [one for one, _ in results], more)
     for statement, result in results:
         if result is None:
             tally.agree[statement.check] += 1
+            _note_statement(tally, judge, place, statement, None)
         elif isinstance(result, str):
             tally.skip(result, statement.check, place, text, statement.start)
+            _note_statement(tally, judge, place, statement, result)
         else:
-            for difference in result:
-                yield writer.finding(place, text, statement, _for_page(known, statement, difference))
+            made = [writer.finding(place, text, statement, _for_page(known, statement, difference))
+                    for difference in result]
+            _note_statement(tally, judge, place, statement, made)
+            yield from made
+
+
+def _account_kind(statement: _Statement) -> str:
+    """The kind of a statement in the words of ``facts``."""
+    if statement.check != "value":
+        return {"endpoint": "endpoints", "dependencies": "calls", "config_key": "setting"}.get(
+            statement.check, statement.check)
+    if statement.kind.startswith("requests_per_"):
+        return "rate"
+    if statement.kind == "key":
+        words = sysmap.key_words(statement.key)
+        found = next((kind for kind, pattern in _VALUE_KEYS.items() if pattern.search(words)), "setting")
+    else:
+        found = statement.kind
+    return {"max_body": "body", "memory_limit": "memory"}.get(found, found)
+
+
+def _source_of(judge: _Judge, statement: _Statement) -> tuple[_Fact | None, Atom | None]:
+    """The fact that a statement without a difference was compared with, or nothing."""
+    known, service = judge.known, statement.service
+    if statement.check == "owner":
+        named = known.teams.find(statement.raw) or [statement.raw]
+        keys = {known.teams.key(team) for team in named}
+        facts = _judged_by(known.owners[service]) if known.owners[service] else []
+        return next((fact for fact in facts if fact.norm in keys or any(
+            known.teams.may_be_same(team, fact.text) or known.teams.abbreviates(team, fact.text) for team in named)),
+            None), None
+    if statement.check == "port":
+        return next((fact for fact in known.ports[service] if fact.text == statement.raw), None), None
+    if statement.check == "endpoint":
+        method, path = statement.raw.split(None, 1)
+        wanted = sysmap.endpoint_norm(method, path.strip())
+        return next((fact for fact in known.endpoints[service] if fact.norm == wanted), None), None
+    if statement.check == "dependencies":
+        facts = known.dependencies[service]
+        return next((fact for fact in facts if fact.node_id in statement.services),
+                    facts[0] if facts and not statement.services else None), None
+    if statement.check == "value":
+        facts = judge._value_facts(statement)
+        if isinstance(facts, str) or not facts:
+            return None, None
+        stated = _stated_atoms(statement, facts[0])
+        for fact in facts:
+            atom = _fact_atom(statement.kind, fact)
+            if atom and any(_same_value(one, atom) for one in stated):
+                return fact, atom
+    return None, None
+
+
+def _note_statement(tally: _Tally, judge: _Judge, place: _Place, statement: _Statement,
+                    result: list[dict] | str | None) -> None:
+    """Keep what happened to a statement for ``account``. A difference is taken from the finding
+    table afterwards; here it is only said why a hidden one is not decided."""
+    state, reason, source, finding_id, compared = account.NOT_CHECKED, "", "", "", None
+    if isinstance(result, str):
+        reason = result
+    elif result is None:
+        fact, compared = _source_of(judge, statement)
+        if fact is None:
+            reason = account.NO_SOURCE
+        elif statement.check == "dependencies" and (rest := relations.lacks(judge.known, statement)):
+            # Each name is right, but whoever takes this for the list of calls goes without one.
+            reason = f"the sources also show {rest}, which is not named here"
+        else:
+            state = account.AGREES
+            source = f"{fact.path}:{fact.line}" if fact.line else fact.path
+    else:
+        detail = result[0]["detail"] if result else {}
+        finding_id = result[0]["finding_id"] if result else ""
+        at = detail.get("right_at") or {}
+        reason = f"differs from {at.get('path', 'a source')}, not decided"
+        if detail.get("hidden_because"):
+            reason += f": {detail['hidden_because']}"
+    tally.noted(place)["statements"].append({
+        "start": statement.start, "end": statement.end, "state": state, "reason": reason, "source": source,
+        "finding_id": finding_id, "compared": compared, "is_value": statement.check == "value",
+        "service": judge.known.nodes[statement.service]["name"], "kind": _account_kind(statement)})
+
+
+def _account_passages(conn: sqlite3.Connection, scan_id: int, known: _Map) -> Iterator[tuple]:
+    """Every passage of every page, with why it was not read ('' for one that was)."""
+    declarations = verdicts.Declarations(conn)
+    versions = revisions.Membership(conn)
+    for document in _documents(conn, scan_id):
+        superseded = versions.all_superseded([(document["root_id"], document["path"])])
+        title = ""
+        origin = declarations.origin_of(document["root_id"], document["path"], document["sha256"])
+        for row in verdicts.passages_of_blob(conn, document["sha256"]):
+            text = store.get_body(conn, row["body_hash"]) or ""
+            if row["kind"] == "frontmatter":
+                match = re.search(r"^title:[ \t]*(.*?)[ \t]*$", text, re.MULTILINE)
+                title = match[1].strip("'\"") if match else ""
+            place = _Place(document["root_id"], document["label"], document["path"], document["sha256"],
+                           row["start_line"], row["kind"], row["heading_path"], row["body_hash"],
+                           _title_service(known, row["heading_path"], title, document["path"]), origin)
+            history = account.SUPERSEDED if superseded else account.PAST if _is_historical(place, known) else ""
+            yield place, text, _plain(text), history
 
 
 def _for_page(known: "_Preferred", statement: _Statement, difference: _Difference) -> _Difference:
@@ -2589,8 +2779,9 @@ def _settle(reader: _PassageReader, results: list[tuple], added: _AddedStatement
     kept = []
     for statement, result in results:
         if added.contradicts(statement, own, reader):
-            tally.skip("an assisted reader says that the value is about something else", statement.check,
-                       reader.place, reader.text, statement.start)
+            why = "an assisted reader says that the value is about something else"
+            tally.skip(why, statement.check, reader.place, reader.text, statement.start)
+            tally.noted(reader.place)["skips"].append((statement.start, why))
         else:
             kept.append((statement, result))
     return kept
@@ -2605,9 +2796,12 @@ def _check_added(judge: _Judge, writer: _Writer, place: _Place, text: str, tally
         result = judge.judge(statement, own + added)
         if result is None:
             tally.agree[statement.check] += 1
+            _note_statement(tally, judge, place, statement, None)
         elif isinstance(result, str):
             tally.skip(result, statement.check, place, text, statement.start)
+            _note_statement(tally, judge, place, statement, result)
         else:
+            made = []
             twice = any(one.service == statement.service and one.start < statement.end and statement.start < one.end
                         and one.check == statement.check for one in shown)
             for difference in result:
@@ -2618,7 +2812,9 @@ def _check_added(judge: _Judge, writer: _Writer, place: _Place, text: str, tally
                     difference = replace(difference, hidden_because="the same value is shown as another statement")
                 elif not difference.hidden_because:
                     shown.append(statement)
-                yield writer.finding(place, text, statement, difference)
+                made.append(writer.finding(place, text, statement, difference))
+            _note_statement(tally, judge, place, statement, made)
+            yield from made
 
 
 class _Preferred:
@@ -2665,13 +2861,17 @@ class _Preferred:
 
 def _store_findings(conn: sqlite3.Connection, scan_id: int, findings: list[dict]) -> None:
     """Replace this module's findings; those of other detectors are left alone."""
+    from kblayer import shapes
     conn.execute("DELETE FROM finding WHERE detector LIKE 'conformance.%'")
+    for finding in findings:
+        if shapes.level(finding["detail"]) == 2:
+            finding["detail"].setdefault("to_check", finding["detail"].get("hidden_because", ""))
     conn.executemany(
         "INSERT INTO finding(finding_id, type, left_hash, right_hash, detail_json, detector,"
         " display, scan_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         [(f["finding_id"], f["type"], f["left_hash"], f["right_hash"],
           store.canonical_json(f["detail"]), f["detector"],
-          int("hidden_because" not in f["detail"]), scan_id)
+          shapes.level(f["detail"]), scan_id)
          for f in sorted(findings, key=lambda f: f["finding_id"])])
 
 
@@ -2683,17 +2883,26 @@ def run(conn: sqlite3.Connection) -> dict:
     ``skipped`` counts what was not decided, by check and reason, and ``undecided`` lists
     the places (at most ``MAX_UNDECIDED``).
     """
+    from kblayer import shapes
+
     sysmap.ensure_schema(conn)
     scan_id = store.latest_scan_id(conn)
     tally = _Tally()
     findings = [] if scan_id is None else _collect(conn, scan_id, tally)
     _store_findings(conn, scan_id, findings)
+    known = tally.known
+    account.write(conn, scan_id, known, tally.notes,
+                  [] if scan_id is None else _account_passages(conn, scan_id, known))
     checks = {}
     for check in CHECKS:
         own = [f["detail"] for f in findings if f["detail"]["check"] == check]
         hidden = sum("hidden_because" in detail for detail in own)
-        checks[check] = {"shown": len(own) - hidden, "hidden": hidden, "agree": tally.agree[check]}
+        to_check = sum(shapes.level(detail) == 2 for detail in own)
+        checks[check] = {"shown": sum(shapes.level(detail) == 1 for detail in own), "hidden": hidden, "agree": tally.agree[check]}
+        if to_check:
+            checks[check]["to_check"] = to_check
     return {"scan_id": scan_id, "checks": checks,
             "shown": sum(c["shown"] for c in checks.values()),
             "hidden": sum(c["hidden"] for c in checks.values()),
+            "to_check": sum(c.get("to_check", 0) for c in checks.values()),
             "skipped": dict(sorted(tally.skipped.items())), "undecided": tally.undecided}

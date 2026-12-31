@@ -148,11 +148,13 @@ class WikiTest(ConformanceCase):
 
     def test_what_was_left_alone_is_counted(self):
         self.assertEqual(self.result["skipped"], {
-            "dependencies: another relation (not allowed, or called by)": 4,
+            "dependencies: another relation (not allowed, or called by)": 2,
             "owner: not about the present state": 1})
+        # "Called by shop-mail" on the page of shop-orders: no file says that shop-mail calls anybody.
+        self.assertEqual(len(self.findings(display=2)), 1)
         self.assertEqual(self.result["checks"]["port"], {"shown": 1, "hidden": 0, "agree": 2})
         self.assertEqual(self.result["checks"]["owner"]["agree"], 1)
-        self.assertEqual(len(self.result["undecided"]), 5)
+        self.assertEqual(len(self.result["undecided"]), 3)
 
     def test_both_sides_exist(self):
         for row in self.conn.execute(
@@ -209,7 +211,7 @@ class AttributionTest(ConformanceCase):
         table = "| Item | Value |\n|---|---|\n| Owner | team-blue |\n"
         self.scan({"a.md": f"# shop-orders\n\n{table}", "b.md": f"# shop-ledger\n\n{table}"})
         self.assertEqual(self.findings(), [])
-        self.assertEqual(len(self.findings(display=0)), 1)
+        self.assertEqual(len(self.findings(display=2)), 1)
 
     def test_plain_word_service_needs_a_clear_name(self):
         compose = "services:\n  payments:\n    image: x\n    ports: ['8000:8000']\n"
@@ -308,7 +310,7 @@ class WordingTest(ConformanceCase):
     def test_catch_all_owner_is_hidden(self):
         self.scan({"a.md": "# shop-orders\n\n- **Owner:** team-blue\n"},
                   files={"CODEOWNERS": "* @acme/platform\n"})
-        self.assertEqual((self.findings(), len(self.findings(display=0))), ([], 1))
+        self.assertEqual((self.findings(), len(self.findings(display=2))), ([], 1))
 
 
 class EnvironmentTest(ConformanceCase):
@@ -322,7 +324,7 @@ class EnvironmentTest(ConformanceCase):
 
     def check(self, body: str) -> tuple[list[str], int]:
         self.scan({"a.md": f"# Timeouts\n\n{body}\n"}, files=self.FILES)
-        return ["; ".join(t.split("; ")[:2]) for t in self.shown_texts()], len(self.findings(display=0))
+        return ["; ".join(t.split("; ")[:2]) for t in self.shown_texts()], len(self.findings(display=2))
 
     def test_columns_name_the_environment(self):
         table = ("| Service | Production | Staging | Setting |\n|---|---|---|---|\n"
@@ -400,10 +402,13 @@ class MoreStatementsTest(ConformanceCase):
 
     def test_other_relations_behind_a_list_of_calls(self):
         rest = " No service calls it. It must not call [shop-orders](o.md)."
+        def calls(body):     # "No service calls it" is wrong too, and is found on its own
+            return [text for text in self.shown(body, "shop-ledger") if "caller" not in text]
+
         for start in ("shop-ledger calls ", "- **Calls:** "):
             with self.subTest(start):
-                self.assertEqual(self.shown(f"{start}[shop-mail](m.md).{rest}", "shop-ledger"), [])
-                found = self.shown(f"{start}[shop-mail](m.md) and [shop-orders](o.md).{rest}", "shop-ledger")
+                self.assertEqual(calls(f"{start}[shop-mail](m.md).{rest}"), [])
+                found = calls(f"{start}[shop-mail](m.md) and [shop-orders](o.md).{rest}")
                 self.assertEqual(len(found), 1)
 
     def test_caller_and_callee_in_one_row(self):

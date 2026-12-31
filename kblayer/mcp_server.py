@@ -179,7 +179,8 @@ TOOLS: list[dict] = [
         "probable source, conflict with it, are out of date or were never checked, and whether "
         "a quote really occurs in the file. For a probable source the reason quotes the source's "
         "line, so that you can judge whether both are about the same thing. Call it before relying on a document for a value, "
-        "a limit or a decision, and before citing one.",
+        "a limit or a decision, and before citing one. Values of the asked lines that were not checked are listed "
+        "under 'not_checked': look them up in the source.",
         {
             "items": {
                 "type": "array", "minItems": 1, "maxItems": 20,
@@ -210,7 +211,7 @@ TOOLS: list[dict] = [
         "What the source files say about a service",
         "Returns, for one service, what its source files say: owner, version, port, time limits, retries, rate limit, "
         "request body, memory, replicas, calls, prohibitions, error codes and endpoints, each value with environment, file, line and the file's own "
-        "line, and the pages that say something else. Use it for 'what is the timeout of X'. Call it first for any question about a value, limit, owner, address or "
+        "line, and the pages that say something else, are to check or were not checked. Use it for 'what is the timeout of X'. Call it first for any question about a value, limit, owner, address or "
         "call of a service, instead of searching pages: pages may be outdated. Also takes a team (what it owns) or an "
         "endpoint (who offers it).",
         {

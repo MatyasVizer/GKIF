@@ -18,7 +18,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
-from kblayer import revisions, store
+from kblayer import account, revisions, store
 
 #: Test hook: replaces ``kblayer.split.split`` when set.
 _split: Callable | None = None
@@ -731,6 +731,18 @@ class _Reader:
         self.scanned_at = row["finished_at"] if row else None
         done = conn.execute("SELECT value FROM meta WHERE key = ?", (COMPARED_SCAN_KEY,)).fetchone()
         self.comparison_ran = done is not None and done["value"] == str(self.scan_id)
+        self.has_account = account.built(conn, self.scan_id)
+        self._pages: dict[tuple[int, str], bool] = {}
+
+    def has_account_of(self, root_id: int, path: str) -> bool:
+        """Whether a file has an account: it is a page, and the account was built."""
+        if not self.has_account:
+            return False
+        if (root_id, path) not in self._pages:
+            row = self.conn.execute("SELECT kind FROM item WHERE scan_id = ? AND root_id = ? AND path = ?",
+                                    (self.scan_id, root_id, path)).fetchone()
+            self._pages[root_id, path] = row is not None and row["kind"] == "doc"
+        return self._pages[root_id, path]
 
     def coverage(self, compared: int = 0, matched: int = 0, note: str = NEVER_COMPARED) -> dict:
         return {
@@ -765,11 +777,15 @@ class _Reader:
         return wanted
 
     def passage(self, body_hash: str, declared: str | None, start_line: int | None = None,
-                place: tuple[int, str] | None = None, stale: set[str] | None = None) -> dict:
+                place: tuple[int, str] | None = None, stale: set[str] | None = None,
+                lines: tuple[int, int] | None = None, entries: list[dict] | None = None) -> dict:
         """Verdict of one captured passage, given the declared origin of its file.
 
         A passage is stale in one file, not wherever its text occurs. ``place``
         (root id, path) names the file; without it ``stale`` lists the findings that apply.
+        ``lines`` limits the verdict to what stands on them; a difference elsewhere in the
+        passage goes to ``elsewhere``. ``entries`` is the account of the passage, read here
+        for a page when ``place`` is given.
         """
         if place is not None:
             stale = revisions.stale_findings_at(self.conn, *place, body_hash, start_line)
@@ -777,7 +793,10 @@ class _Reader:
         origin = declared or from_link or "unknown"
         rows = _findings_for(self.conn, self.scan_id, body_hash)
         body = store.get_body(self.conn, body_hash) or ""
-        reasons, details = [], []
+        reasons, details, match = [], [], None
+        if place is not None and self.has_account_of(*place):
+            entries = account.of_passage(self.conn, *place, body_hash, body, start_line, lines)
+        outside: list[dict] = []        # differences in the passage that are not on the lines asked about
         for row in rows:
             if row["detector"] == revisions.DETECTOR and row["finding_id"] not in (stale or ()):
                 continue
@@ -790,8 +809,16 @@ class _Reader:
             swapped = row["left_hash"] != body_hash
             if row["type"] != "contested":
                 details.append(detail)
-            if not row["display"]:
+            if row["display"] != 1:             # 2 is only "to check"
                 continue
+            side = detail.get("right" if swapped else "left") or {}
+            if lines is not None and start_line is not None and "revision" not in detail \
+                    and side.get("start") is not None and row["type"] != "values_match":
+                first = start_line + body.count("\n", 0, side["start"])
+                last = start_line + body.count("\n", 0, max(side.get("end", side["start"]) - 1, side["start"]))
+                if first > lines[1] or last < lines[0]:
+                    outside.append({"line": first})     # named by its line only, so nothing more is read
+                    continue
             quotation = _quotation(self.conn, row["type"], detail)
             quoted = quotation.sentence() if quotation else ""
             bare = _reason_text(self.conn, row["type"], detail, swapped)
@@ -811,6 +838,24 @@ class _Reader:
                 change = _revision_reason(self.conn, detail)[1]
                 reasons[-1].update(change=change + quoted, bare=change)
         compared, matched = _best_counts(details)
+        # A match of some values says nothing about the others.
+        matches = [r for r in reasons if r["verdict"] == "VALUES_MATCH_SOURCE"]
+        reasons = [r for r in reasons if r["verdict"] != "VALUES_MATCH_SOURCE"]
+        match = matches[0] if matches else None
+        partial = any(d.get("counts", {}).get("values", 0) > d.get("counts", {}).get("matched", 0)
+                      for d in details if d.get("counts") and not d.get("weak_link"))
+        if lines is not None and entries is not None:
+            entries = [e for e in entries if e["line"] <= lines[1] and e["end_line"] >= lines[0]]
+        if entries is not None:
+            compared = sum(1 for e in entries if e["state"] != account.NOT_CHECKED)
+            matched = sum(1 for e in entries if e["state"] == account.AGREES)
+            reasons += _account_reasons(entries, reasons, match)
+        elif match and not partial and not reasons:
+            reasons = [match]
+        elif match and partial and not reasons:
+            reasons = [{**match, "verdict": "UNVERIFIED"}]
+        elif match:
+            reasons.append(match)
         if not reasons:
             text = _why_unverified(
                 from_link is not None, compared, matched, self.comparison_ran
@@ -819,8 +864,63 @@ class _Reader:
                 text = "No check applied: the evidence for a source is too weak to rely on"
             if declared == "declared_original" and self.comparison_ran and not compared:
                 text = "Declared original; no conflict recorded, no source to compare with"
+            if lines is not None and entries == []:
+                text = "No value was found on these lines, so nothing was compared"
             reasons = [{"verdict": "UNVERIFIED", "text": text, "finding_id": None}]
-        return _assemble(origin, reasons, self.coverage(compared, matched))
+        result = _assemble(origin, reasons, self.coverage(compared, matched))
+        if any(r["verdict"] == "VALUES_MATCH_SOURCE" for r in reasons):
+            result["basis"] = "checks"
+        if entries is not None:
+            result["account"] = entries
+        if outside:
+            result["elsewhere"] = outside
+        return result
+
+
+#: Most entries that a sentence about the account names for each state.
+MAX_NAMED = 4
+
+
+def _named(entries: list[dict]) -> str:
+    text = ", ".join(f"line {e['line']} {show_value(e['value'])}" for e in entries[:MAX_NAMED])
+    more = len(entries) - MAX_NAMED
+    return f"{text} and {more} more" if more > 0 else text
+
+
+def account_sentence(entries: list[dict]) -> str:
+    """How many values agree, and which do not."""
+    by_state = {state: [e for e in entries if e["state"] == state]
+                for state in (account.AGREES, account.DIFFERS, account.TO_CHECK, account.NOT_CHECKED)}
+    text = f"{len(by_state[account.AGREES])} of {len(entries)} values agree with their source"
+    for state, label in ((account.DIFFERS, "differ"), (account.TO_CHECK, "to check"),
+                         (account.NOT_CHECKED, "not checked")):
+        if by_state[state]:
+            text += f"; {label}: {_named(by_state[state])}"
+    return text
+
+
+def _account_reasons(entries: list[dict], reasons: list[dict], match: dict | None) -> list[dict]:
+    """What the account adds to the reasons of the findings: the verdict about the rest.
+
+    ``VALUES_MATCH_SOURCE`` only when every value agrees.
+    """
+    if reasons or not entries:
+        return []
+    differing = [e for e in entries if e["state"] == account.DIFFERS]
+    if differing:
+        first = differing[0]
+        where = f", {show_plain_path(first['source'])}" if first["source"] else ""
+        return [{"verdict": "DIFFERS_FROM_SOURCE", "finding_id": first["finding_id"] or None, "line": first["line"],
+                 "text": f"{show_value(first['value'])} here differs from its source{where}"}]
+    if all(e["state"] == account.AGREES for e in entries):
+        if match and match.get("source") and "more had nothing" not in match["text"]:
+            return [match]
+        places = list(dict.fromkeys(show_plain_path(e["source"]) for e in entries if e["source"]))
+        where = f" ({', '.join(places[:3])}{' and more' if len(places) > 3 else ''})" if places else ""
+        return [{"verdict": "VALUES_MATCH_SOURCE", "finding_id": None, "source": "probable",
+                 "text": f"{len(entries)} of {len(entries)} values agree with their source{where}; meaning not checked"}]
+    return [{"verdict": "UNVERIFIED", "text": account_sentence(entries), "finding_id": None,
+             "line": next((e["line"] for e in entries if e["state"] != account.AGREES), None)}]
 
 
 def _order(reason: dict) -> tuple:
@@ -860,8 +960,13 @@ def for_body(conn: sqlite3.Connection, body_hash: str) -> dict:
     origin = declared.pop() if len(declared) == 1 else None
     # Stale only when it is stale in every file that contains it.
     stale = [revisions.stale_findings_at(conn, p.root_id, p.path, body_hash, p.start_line) for p in places]
+    entries = None
+    body = store.get_body(conn, body_hash) or ""
+    for p in places:
+        if reader.has_account_of(p.root_id, p.path):
+            entries = (entries or []) + account.of_passage(conn, p.root_id, p.path, body_hash, body, p.start_line)
     result = reader.passage(body_hash, origin, places[0].start_line if len(places) == 1 else None,
-                            stale=set.union(*stale) if all(stale) else set())
+                            stale=set.union(*stale) if all(stale) else set(), entries=entries)
     if len({(p.root_id, p.path) for p in places}) == 1:
         result = _with_revision(conn, result, places[0].root_id, places[0].path, body_hash)
 
@@ -942,6 +1047,21 @@ def _summary_reasons(conn: sqlite3.Connection, passages: list[dict]) -> list[dic
     quiet = [p for p in passages if p["verdict"] in ("VALUES_MATCH_SOURCE", "UNVERIFIED")]
     if not quiet:
         return []
+    if any("account" in p for p in passages):
+        entries = [e for p in passages for e in p.get("account", ())]
+        problem = any(p["verdict"] in PROBLEM_VERDICTS for p in passages)
+        if problem:
+            return []               # the account beside the reasons says which other lines do not agree
+        if entries and all(e["state"] == account.AGREES for e in entries):
+            matches = [r for p in passages for r in p["reasons"] if r["verdict"] == "VALUES_MATCH_SOURCE"]
+            if not matches:
+                return []
+            if len(passages) == 1 or len(matches) == 1 and len(entries) == len(passages[0].get("account", ())):
+                return matches[:1]
+            return _account_reasons(entries, [], None)
+        if entries:
+            return [{"verdict": "UNVERIFIED", "text": account_sentence(entries), "finding_id": None,
+                     "line": next((e["line"] for e in entries if e["state"] != account.AGREES), None)}]
     # Front matter describes the document; even its key names ("derived_from") count as atoms.
     with_values = [p for p in passages
                    if p["kind"] != "frontmatter" and _states_values(conn, p["body_hash"])]
@@ -1000,7 +1120,7 @@ def for_file(conn: sqlite3.Connection, root_id: int | None, rel_path: str,
     spans = _current_spans(conn, item, current_text)
     if lines is not None:
         spans = [s for s in spans if s["start_line"] <= lines[1] and s["end_line"] >= lines[0]]
-    passages = [_judge_span(reader, span, declared, current_text is not None, (root_id, rel_path))
+    passages = [_judge_span(reader, span, declared, current_text is not None, (root_id, rel_path), lines)
                 for span in spans]
 
     reasons = _problem_reasons(passages) + _summary_reasons(conn, passages)
@@ -1013,11 +1133,18 @@ def for_file(conn: sqlite3.Connection, root_id: int | None, rel_path: str,
         sum(p["coverage"]["values_matched"] for p in passages),
     )
     result = _assemble(_file_origin(conn, declared, item["sha256"], passages), reasons, coverage)
+    if result["verdict"] == "VALUES_MATCH_SOURCE":
+        result["basis"] = "checks"
     result["counts"] = _count_verdicts(passages)
     result["passages"] = [
         {key: p[key] for key in ("start_line", "end_line", "body_hash", "verdict")}
         for p in passages
     ]
+    if any("account" in p for p in passages):
+        result["account"] = [e for p in passages for e in p.get("account", ())]
+    elsewhere = [r for p in passages for r in p.get("elsewhere", ())]
+    if elsewhere:
+        result["elsewhere"] = elsewhere
     only = passages[0]["body_hash"] if lines is not None and len(passages) == 1 else None
     return _with_revision(conn, result, root_id, rel_path, only)
 
@@ -1038,7 +1165,7 @@ def _not_scanned_reason(scan_id: int | None, root_id: int | None,
 
 
 def _judge_span(reader: _Reader, span: dict, declared: str | None, is_current: bool,
-                place: tuple[int, str]) -> dict:
+                place: tuple[int, str], lines: tuple[int, int] | None = None) -> dict:
     """Verdict of one passage of a file, with its line range and body hash."""
     if is_current and not in_latest_scan(reader.conn, reader.scan_id, span["body_hash"]):
         verdict = reader.simple(
@@ -1046,7 +1173,7 @@ def _judge_span(reader: _Reader, span: dict, declared: str | None, is_current: b
         )
         verdict["reasons"][0]["line"] = span["start_line"]
     else:
-        verdict = reader.passage(span["body_hash"], declared, span["start_line"], place)
+        verdict = reader.passage(span["body_hash"], declared, span["start_line"], place, lines=lines)
     return {**verdict, **span}
 
 

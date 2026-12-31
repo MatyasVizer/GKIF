@@ -448,3 +448,47 @@ Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on ma
 - **Commands for a person (`store.command`, `store.quoted`).** `py` on Windows, else the running interpreter, quoted for the shell. The hook and server entries are argument lists, which no shell reads.
 - **State folder.** Outside Windows the databases are 0600, and folders the layer makes (or an empty one it is given) are 0700. A folder that holds other things keeps its mode. Output written elsewhere (`--out`) follows the user's umask.
 - **Closed pipe.** Outside Windows the server ends with code 0 when the client has gone. On Windows it still ends with code 120 and a note on stderr.
+
+## Two levels, and further shapes of pages (2026-12-31, `shapes.py`)
+
+Tests: `tests_kblayer/test_shapes.py`, invented names only. Not measured on any test estate.
+
+- **`finding.display`.** 1: certain. 2: to check, with `detail.to_check` (one sentence) beside `hidden_because`, so that counts of shown and hidden findings are as before. 0: nothing to look at (the comparison stage shows it, the same value stands as another statement, the page belongs to another deployment, `512 MB` beside `512 MiB`, CODEOWNERS names people). Code that means "shown" asks for `display = 1`, not for a true value.
+- **To check** are the other hidden differences, and: whom a page says to call when the owner is another team; a team that no source knows; several values in one text, none of them the source's; a column whose values only have the type of a kind of fact; a sentence that "since" or "once" left undecided; an endpoint that a page only implies.
+- **Teams.** Every team that a source or a page names. `south-eng`, "South Engineering", "South", `@x/south`, `#south-help` and an address are one team; a bare word in prose counts only with a capital.
+- **Owners.** A team beside a list of services (table, list item, heading "## South"), "looks after", "belongs to", "South's quillfin", "the South services".
+- **Columns without a telling head.** Judged by their values against the map: at least half of the rows with a known value agree (more than half, and two, on a sheet with a code or alert column) makes it certain. Heads such as latency, retention or interval are left alone, as are tables that name the setting in a column.
+- **Values.** Brackets behind a name, budgets and "gives up after", "Prod / Staging" with "10 s / 25 s", retries in words, values inside a remedy.
+- **Settings.** A key that no source holds, where the service has one key of that kind: certain when a word of the name or the value shows that it is the same, else to check.
+- **Not covered.** Teams of which a page only writes a plain word; a list under a team heading that is a table or a paragraph; "not retried" about some calls only; rate columns without a time unit; endpoints implied in other words.
+
+## Relations between services (2026-12-31, `relations.py`)
+
+What pages say about who calls whom, beside "Calls: a, b". `conformance.py` calls it; the findings keep the detector `conformance.dependencies`.
+
+- **Two levels.** `display = 1` is certain. `display = 2` is **to check**: the detail holds `to_check`, one sentence that says why. It is not counted under `shown`; `run` counts it under `to_check`. A finding with `hidden_because` stays `display = 0`.
+- **Shapes.** Called-by columns, labels, sentences and bulleted lists; "no service calls it"; a number of callers. A service's own list in prose or under "Dependencies", "Calls", "Neighbours"; "it calls nobody". "Then check" columns and "check a and b". Columns of address keys (`OSMUND_ADDR`). Tables with several services in a cell, rows that continue the row above, "Caller | Callee". Mermaid, DOT, PlantUML, sequence diagrams, arrows in text.
+- **Certain.** A caller or call that the sources show and a list lacks. A listed caller or call that the sources do not show, only when the sources hold the caller's calls (at least one plain address or a declared list of its own).
+- **To check.** Among others: a sentence in running text, a list of services to check, "upstream" without "downstream", "consumers" and "clients", a dashed arrow, a drawing that does not hold the called service, a row for several services, a call that only one environment shows while the page names none.
+- **Open lists** ("such as", "mainly", "among others", "for example" and the like) miss nothing. Names that they do hold are still checked, except in sentences that `_NOT_PRESENT` leaves out ("for example").
+- **Changed behaviour.** Differences that were hidden because the files do not agree on whom a service calls, or because of a doubt about its calls, are now to check. An address that several services load stays hidden.
+- **Not read.** "A is a caller of B", "B receives requests from A", `graph` (undirected) in DOT, `C4`/Structurizr blocks on pages, images, ASCII boxes, arrows that span lines, arrows between nodes that name no known service.
+- **Not measured.** Only tests on invented services; no run on an estate.
+
+## 2026-12-31: the account of every line
+
+Why: a match of some values was reported as a match of the passage, one wrong row marked a whole table, and what was not decided was not mentioned. Module `account.py`.
+
+**Table `account`** (written at the end of the conformance stage; `meta.account_scan_id` says for which scan):
+`root_id, root, path, line, end_line, offset_line, start, end, body_hash, value, service, kind, state, reason, source, finding_id`.
+`state` is `agrees` (compared, with the place in `source`), `differs` (a finding with `display = 1`), `to check` (a finding with `display = 2`, with `to_check` in its detail) or `not checked` (with a reason). One row per value a page states; `start`/`end` are offsets in the passage. A read adds the findings stored now, so a finding's `display` is current. `compare.run` also writes `compare_matched(left_hash, start, end, root_id, path, line)`: the values equal to one of a linked source, none over a weak link, and over an inferred link only with equal labels.
+
+**Left out**: front matter, code blocks that show example data, dates, list and heading numbers, times of day, "section 4.2" and similar, HTTP status codes in prose or a code column, ordinal columns. In doubt a text stays in as `not checked`.
+
+**Rules for every output**
+- `VALUES_MATCH_SOURCE` only when every value on the lines, passage or file asked about is `agrees`. Otherwise, without a shown problem, `UNVERIFIED` with how many agree and which do not. A file without an account keeps a match only when the comparison matched every value of the passage.
+- `kb_check` with `lines` judges those lines; a difference elsewhere in the passage is named in `elsewhere`. Entries carry `to_check`, `not_checked` and `agree` (with lines: places; without: a count). Lists cut by size say how many places are missing and name `kblayer unchecked PATH`.
+- Notes: differences, then to-check entries, then one `not checked:` line, which is left out first when the room is short.
+- `kb_facts`: `pages_to_check` and `pages_not_checked` beside `pages_that_differ`. `status`, `mount`, alerts and the overlay give the totals. `kblayer unchecked [PAGE]` lists every open value.
+
+**Limits.** `agrees` means that the value equals one that a source states at the named place; meaning is not checked. What is a value is decided by fixed patterns, so a statement in words without a number, a name the map does not know outside ownership or call wording, and omissions are not listed. The all-services table (`kb_facts` with service `*`) does not carry the three lists.

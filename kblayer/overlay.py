@@ -19,7 +19,7 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-from kblayer import facts, readings, store, sysmap, verdicts
+from kblayer import account, facts, readings, store, sysmap, verdicts
 
 FORMAT = "kblayer-overlay-1"
 MANIFEST = "overlay.json"
@@ -122,7 +122,8 @@ class _Overlay:
 
     def service_page(self, service: int) -> str:
         sheet, name = self.sheet, self.sheet.name(service)
-        pages = sheet.pages(service)
+        pages = {kind: [entry for entry in entries if "_to_check" not in entry]
+                 for kind, entries in sheet.pages(service).items()}
         lines = ["---", "type: service", f"service: {json.dumps(verdicts.one_line(name, 200))}",
                  f"pages_that_differ: {sum(map(len, pages.values()))}", "---", "", f"# {words(name)}", "", f"> {NOTICE}", "",
                  words_of_layer(sheet.reading_state(service)), ""]
@@ -162,6 +163,8 @@ class _Overlay:
         rows = []
         for kind, entries in pages.items():
             for entry in entries:
+                if "_to_check" in entry:        # a probable difference is not listed as one
+                    continue
                 shown = {key: value for key, value in entry.items() if key[0] != "_"}
                 self.statuses.append({"page": entry["at"], "service": self._id(service), "kind": kind,
                                       "status": "DIFFERS_FROM_SOURCE", **{k: v for k, v in shown.items() if k != "at"}})
@@ -227,6 +230,8 @@ class _Overlay:
         lines = ["---", "type: index", "---", "", "# What the source files say", "", f"> {NOTICE}", "",
                  f"Scan {scan['scan_id']} of {scan['finished_at']}. {coverage['captured']} files captured, "
                  f"{coverage['not_captured']} entries left out.", ""]
+        if counted := account.totals(self.conn):
+            lines += [words_of_layer(f"On the pages: {counted['text']}. List the open ones: kblayer unchecked."), ""]
         said = readings.sentence(self.conn)
         lines += [words_of_layer(said) if said else "No assisted reader has read the files, so only what fixed rules recognise is here.", ""]
         lines += ["## Services", "", *(_table(["Service", "Owner", "Calls", "Statements on pages that differ"], rows) if rows else ["None is known.", ""])]

@@ -284,6 +284,27 @@ def _facts(args: argparse.Namespace) -> int:
                          lambda api, conn: api.facts(conn, args.subject, args.kind, args.environment, **wanted))
 
 
+def _unchecked(args: argparse.Namespace) -> int:
+    """Every value on the pages that does not agree and is no shown difference."""
+    def call(api: Any, conn: sqlite3.Connection) -> dict:
+        from kblayer import account, verdicts
+
+        totals = account.totals(conn)
+        if totals is None:
+            return {"message": "No account of the pages exists; run 'scan' first.", "entries": []}
+        entries = account.listing(conn, args.page or "")
+        return verdicts.neutral_payload({"totals": totals["text"], "entries": [
+            {"path": f"{e['root']}/{e['path']}", "line": e["line"], "value": e["value"], "state": e["state"],
+             "reason": account.short_reason(e["reason"])} for e in entries]})
+
+    def as_text(result: dict) -> str:
+        lines = [result.get("totals") or result["message"]]
+        lines += [f"{e['path']}:{e['line']}: {e['state']}: '{e['value']}' ({e['reason']})" for e in result["entries"]]
+        return "\n".join(lines) + "\n"
+
+    return _serve_status(args, args.page or "", call, None if args.json else as_text)
+
+
 def _evidence(args: argparse.Namespace) -> int:
     return _serve_status(args, args.ref, lambda api, conn: api.evidence(conn, args.ref))
 
@@ -624,6 +645,10 @@ def _build_parser() -> argparse.ArgumentParser:
     changes.add_argument("--to", dest="to_version", metavar="VERSION", help="default: the latest one")
     check = add_status("check", _check, "Show the status of files or line ranges.")
     check.add_argument("paths", nargs="+", metavar="PATH[:START-END]")
+    unchecked = add_status("unchecked", _unchecked, "List the values on pages that are not checked or are to check, "
+                           "with file and line.")
+    unchecked.add_argument("page", nargs="?", metavar="PAGE", help="a page as path or root/path (default: all pages)")
+    unchecked.add_argument("--json", action="store_true", help="print JSON instead of text")
     facts = add_status("facts", _facts, "Show what the source files say about a service: owner, port, limits, calls, endpoints, "
                        "each with file and line.")
     facts.add_argument("subject", metavar="SUBJECT", help='a service; also a team, an endpoint, or "*" for all services')
