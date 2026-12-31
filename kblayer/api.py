@@ -1369,7 +1369,7 @@ def _finding_evidence(conn: sqlite3.Connection, base: dict, finding_id: str) -> 
     result = {
         **base, "found": True, "finding_id": finding_id, "type": row["type"],
         "from_latest_scan": row["scan_id"] == scan_id,
-        "shown_by_default": bool(row["display"]),
+        "shown_by_default": row["display"] == 1,
     }
     if row["type"] == "contested":
         result["relation"] = "possible conflict; which side is right is not known"
@@ -1455,7 +1455,7 @@ def _passage_evidence(conn: sqlite3.Connection, base: dict, body_hash: str) -> d
         **base, "found": True, "passage": passage,
         **_short_verdict(verdicts.for_body(conn, body_hash), 5),
         "findings": [{"finding_id": r["finding_id"], "type": r["type"],
-                      "shown_by_default": bool(r["display"])} for r in rows[:10]],
+                      "shown_by_default": r["display"] == 1} for r in rows[:10]],
         "findings_total": len(rows),
     }
     _set_served(result, (p.path for p in places[:5]), [body_hash])

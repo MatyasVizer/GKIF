@@ -237,9 +237,9 @@ class RenamedKeyTest(ShapesCase):
         self.scan(table.format("BERTH_LOOKUP_TIMEOUT", "750ms"))
         self.assertEqual(self.found(), [(5, "BERTH_LOOKUP_TIMEOUT", "BERTH_SEARCH_TIMEOUT")])
         self.scan(table.format("BERTH_LOOKUP_TIMEOUT", "90s"))      # may be another setting
-        self.assertEqual((self.found(), len(self.found(0))), ([], 1))
-        self.scan(table.format("CRANE_LOOKUP_DEADLINE", "750ms"))   # nothing is close
-        self.assertEqual((self.found(), self.found(0)), ([], []))
+        self.assertEqual((self.found(), len(self.found(2))), ([], 1))
+        self.scan(table.format("CRANE_TIMEOUT", "90s"))             # only the kind of value is the same
+        self.assertEqual((self.found(), len(self.found(2))), ([], 1))
 
 
 CHART = "apiVersion: v2\nname: thornby\nversion: 0.9.0\nappVersion: \"5.1.0\"\n"

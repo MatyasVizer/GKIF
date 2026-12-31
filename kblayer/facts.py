@@ -899,7 +899,7 @@ class Sheet:
                 "SELECT * FROM finding WHERE type IN ('value_differs', 'contested', 'stale')"
                 " AND (detector LIKE 'conformance.%' OR display = 1 AND detector = 'compare.values')"):
             detail = json.loads(row["detail_json"])
-            if not row["display"] and detail.get("hidden_because") != conformance.SHOWN_ELSEWHERE:
+            if row["display"] != 1 and detail.get("hidden_because") != conformance.SHOWN_ELSEWHERE:
                 continue
             left, right = detail.get("left") or {}, detail.get("right") or {}
             page, source = detail.get("left_at") or {}, detail.get("right_at") or {}

@@ -448,3 +448,16 @@ Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on ma
 - **Commands for a person (`store.command`, `store.quoted`).** `py` on Windows, else the running interpreter, quoted for the shell. The hook and server entries are argument lists, which no shell reads.
 - **State folder.** Outside Windows the databases are 0600, and folders the layer makes (or an empty one it is given) are 0700. A folder that holds other things keeps its mode. Output written elsewhere (`--out`) follows the user's umask.
 - **Closed pipe.** Outside Windows the server ends with code 0 when the client has gone. On Windows it still ends with code 120 and a note on stderr.
+
+## Two levels, and further shapes of pages (2026-12-31, `shapes.py`)
+
+Tests: `tests_kblayer/test_shapes.py`, invented names only. Not measured on any test estate.
+
+- **`finding.display`.** 1: certain. 2: to check, with `detail.to_check` (one sentence) beside `hidden_because`, so that counts of shown and hidden findings are as before. 0: nothing to look at (the comparison stage shows it, the same value stands as another statement, the page belongs to another deployment, `512 MB` beside `512 MiB`, CODEOWNERS names people). Code that means "shown" asks for `display = 1`, not for a true value.
+- **To check** are the other hidden differences, and: whom a page says to call when the owner is another team; a team that no source knows; several values in one text, none of them the source's; a column whose values only have the type of a kind of fact; a sentence that "since" or "once" left undecided; an endpoint that a page only implies.
+- **Teams.** Every team that a source or a page names. `south-eng`, "South Engineering", "South", `@x/south`, `#south-help` and an address are one team; a bare word in prose counts only with a capital.
+- **Owners.** A team beside a list of services (table, list item, heading "## South"), "looks after", "belongs to", "South's quillfin", "the South services".
+- **Columns without a telling head.** Judged by their values against the map: at least half of the rows with a known value agree (more than half, and two, on a sheet with a code or alert column) makes it certain. Heads such as latency, retention or interval are left alone, as are tables that name the setting in a column.
+- **Values.** Brackets behind a name, budgets and "gives up after", "Prod / Staging" with "10 s / 25 s", retries in words, values inside a remedy.
+- **Settings.** A key that no source holds, where the service has one key of that kind: certain when a word of the name or the value shows that it is the same, else to check.
+- **Not covered.** Teams of which a page only writes a plain word; a list under a team heading that is a table or a paragraph; "not retried" about some calls only; rate columns without a time unit; endpoints implied in other words.

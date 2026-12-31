@@ -790,7 +790,7 @@ class _Reader:
             swapped = row["left_hash"] != body_hash
             if row["type"] != "contested":
                 details.append(detail)
-            if not row["display"]:
+            if row["display"] != 1:             # 2 is only "to check"
                 continue
             quotation = _quotation(self.conn, row["type"], detail)
             quoted = quotation.sentence() if quotation else ""
