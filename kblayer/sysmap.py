@@ -308,6 +308,10 @@ class _Facts:
     scopes: dict[tuple[int, str, int], frozenset[str]] = field(default_factory=dict)
     #: Readings of assisted readers (``readings.Reading``).
     readings: list = field(default_factory=list)
+    #: Infrastructure formats (``infra.py``): facts with a doubt, files read whole, and files read in part.
+    infra_found: list = field(default_factory=list)
+    claimed: set[tuple[int, str]] = field(default_factory=set)
+    seen: set[tuple[int, str]] = field(default_factory=set)
 
     def node(self, node_type: str, name: str, norm: str | None = None) -> NodeKey:
         key = (node_type, name if norm is None else norm)
@@ -498,12 +502,18 @@ def _load_files(conn: sqlite3.Connection, scan_id: int, facts: _Facts) -> list[_
         " (SELECT t.text FROM doc_text t WHERE t.sha256 = i.sha256"
         "  ORDER BY t.doc_text_id DESC LIMIT 1) AS text"
         " FROM item i JOIN root r ON r.root_id = i.root_id"
-        " WHERE i.scan_id = ? AND i.state = 'captured' AND i.kind IN ('source', 'code')"
+        " WHERE i.scan_id = ? AND i.state = 'captured'"
+        " AND (i.kind IN ('source', 'code') OR i.kind = 'other' AND i.path LIKE '%.xml')"
         " ORDER BY i.root_id, i.path", (scan_id,),
     )
     files = []
     for row in rows:
         file = _File(row["root_id"], row["label"], row["path"], row["kind"], row["text"] or "")
+        if row["kind"] == "other":
+            from kblayer import infra       # imported late: it uses this module
+
+            if not infra.is_other_read(row["path"], file.text):
+                continue
         if row["text"] is None:
             facts.refuse(file, "captured, but no decoded text is stored")
         else:
@@ -619,6 +629,12 @@ def _find_candidates(files: list[_File], facts: _Facts) -> _Candidates:
         facts.listed |= readings.new_services(
             facts.readings, facts.known | found.names | set(map(canonical, facts.listed)), folders)
     found.names |= set(map(canonical, facts.listed))
+    # Services that only infrastructure files or the layout name.
+    from kblayer import infra           # imported late: it uses this module
+
+    named = infra.service_names(files, facts.known | found.names)
+    facts.listed |= named
+    found.names |= set(map(canonical, named))
     return found
 
 
@@ -698,6 +714,8 @@ def _read_files(files: list[_File], facts: _Facts) -> None:
     _name_catalog_services(later, facts)
     facts.known |= {facts.service(name)[1] for name in sorted(facts.listed)}
     for file in later:
+        if file.kind == "other":
+            continue                    # read by ``infra``
         if file.kind == "code":
             _read_code(file, facts)
         elif file.name.upper() == "CODEOWNERS":
@@ -715,6 +733,11 @@ def _read_files(files: list[_File], facts: _Facts) -> None:
         else:
             facts.unrecognised.append({"root": file.label, "path": file.path})
     config_maps.apply(facts)
+    from kblayer import infra           # imported late: it uses this module
+
+    infra.read(files, facts)
+    facts.unrecognised = [entry for entry in facts.unrecognised if (entry["root"], entry["path"]) not in {
+        (file.label, file.path) for file in files if (file.root_id, file.path) in facts.claimed | facts.seen}]
     covered = {edge.src for edge in facts.edges if edge.relation == "owned_by"}
     for service, owner, file, line in facts.stated_owners:
         if service not in covered:
@@ -725,7 +748,7 @@ def _read_generic(files: list[_File], facts: _Facts) -> None:
     """Facts of files whose purpose no reader knows (``generic.py``)."""
     from kblayer import generic         # imported late: it uses this module
 
-    facts.found = generic.read(files, facts)
+    facts.found = facts.infra_found + generic.read(files, facts)
     by_place = {(file.root_id, file.path): file for file in files}
     if facts.readings:
         from kblayer import readings
