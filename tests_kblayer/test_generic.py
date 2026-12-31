@@ -295,7 +295,7 @@ class JudgingTest(GenericCase):
                  "deploy/quillfin.yaml": "environment: {OSMUND_URL: 'http://osmund:7040'}\n"}
         page = "# quillfin\n\n- Calls: {}\n"
         self.scan(files, page.format("osmund"))            # only the registry knows of thornby
-        self.assertEqual((self.found(), self.found(0)), ([], [(3, "no thornby", "thornby")]))
+        self.assertEqual((self.found(), self.found(2)), ([], [(3, "no thornby", "thornby")]))
         self.scan(files, page.format("thornby, marblewick"))
         self.assertEqual(self.found(), [(3, "marblewick", "no marblewick"), (3, "no osmund", "osmund")])
 
@@ -306,7 +306,7 @@ class JudgingTest(GenericCase):
         self.scan({"compose.yaml": compose, **extra}, "# quillfin\n\n- Calls: osmund\n")
         self.assertEqual((self.found(), self.found(0)), ([(3, "no thornby", "thornby")], []))
         self.scan({"compose.yaml": compose, **extra}, "# quillfin\n\n- Calls: osmund, thornby\n")
-        self.assertEqual((self.found(), self.found(0)), ([], [(3, "no marblewick", "marblewick")]))
+        self.assertEqual((self.found(), self.found(2)), ([], [(3, "no marblewick", "marblewick")]))
 
     def test_several_values_are_only_recorded(self):
         files = {"a/thornby.yaml": "port: 7030\nmemory_limit: 1G\n", "b/thornby.yaml": "port: 7031\nmemory_limit: 1G\n"}

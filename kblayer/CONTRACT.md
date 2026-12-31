@@ -448,3 +448,16 @@ Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on ma
 - **Commands for a person (`store.command`, `store.quoted`).** `py` on Windows, else the running interpreter, quoted for the shell. The hook and server entries are argument lists, which no shell reads.
 - **State folder.** Outside Windows the databases are 0600, and folders the layer makes (or an empty one it is given) are 0700. A folder that holds other things keeps its mode. Output written elsewhere (`--out`) follows the user's umask.
 - **Closed pipe.** Outside Windows the server ends with code 0 when the client has gone. On Windows it still ends with code 120 and a note on stderr.
+
+## Relations between services (2026-12-31, `relations.py`)
+
+What pages say about who calls whom, beside "Calls: a, b". `conformance.py` calls it; the findings keep the detector `conformance.dependencies`.
+
+- **Two levels.** `display = 1` is certain. `display = 2` is **to check**: the detail holds `to_check`, one sentence that says why. It is not counted under `shown`; `run` counts it under `to_check`. A finding with `hidden_because` stays `display = 0`.
+- **Shapes.** Called-by columns, labels, sentences and bulleted lists; "no service calls it"; a number of callers. A service's own list in prose or under "Dependencies", "Calls", "Neighbours"; "it calls nobody". "Then check" columns and "check a and b". Columns of address keys (`OSMUND_ADDR`). Tables with several services in a cell, rows that continue the row above, "Caller | Callee". Mermaid, DOT, PlantUML, sequence diagrams, arrows in text.
+- **Certain.** A caller or call that the sources show and a list lacks. A listed caller or call that the sources do not show, only when the sources hold the caller's calls (at least one plain address or a declared list of its own).
+- **To check.** Among others: a sentence in running text, a list of services to check, "upstream" without "downstream", "consumers" and "clients", a dashed arrow, a drawing that does not hold the called service, a row for several services, a call that only one environment shows while the page names none.
+- **Open lists** ("such as", "mainly", "among others", "for example" and the like) miss nothing. Names that they do hold are still checked, except in sentences that `_NOT_PRESENT` leaves out ("for example").
+- **Changed behaviour.** Differences that were hidden because the files do not agree on whom a service calls, or because of a doubt about its calls, are now to check. An address that several services load stays hidden.
+- **Not read.** "A is a caller of B", "B receives requests from A", `graph` (undirected) in DOT, `C4`/Structurizr blocks on pages, images, ASCII boxes, arrows that span lines, arrows between nodes that name no known service.
+- **Not measured.** Only tests on invented services; no run on an estate.
