@@ -383,6 +383,17 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
 
+
+## Prohibitions, error codes, the search about a service, `under` (2026-12-31)
+
+- **`prose.py`.** Fixed rules over the captured text, applied when a question asks. Nothing is stored or compared, so it creates no finding.
+- **`forbidden` and `forbidden_callers`.** To the map's facts come those that words state: sentences ("must not call", "off limits for", "no direct calls from", "must go through", "keep away from" and the like), lists and tables under such a heading, comments, and policies that deny. A condition ("during", "unless") is a doubt in `unsure`. `only_a_page_says_so` marks what no other file says. A sentence the rules do not know is not seen.
+- **`errors`.** Codes written near words about errors, in sources, API descriptions and pages; HTTP status numbers are none. `value`, `at`, `text`. Those that speak of what is asked come first. At most 30. On request only.
+- **Search about a service (`api.find`).** When the query names one service and is no literal, passages about that service that hold what is asked about come first (`found_by.about`). Words of one subject count together (`prose.SUBJECTS`).
+- **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
+- **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
+- **Limit.** At most 300 files that name a service are read for one question.
+
 ## Infrastructure formats (2026-12-31, `infra.py`)
 
 Fixed rules for public formats. Where the service, the unit or the meaning is not clear, nothing is recorded, or a fact with a doubt.
@@ -421,3 +432,10 @@ All in `conformance.py`.
 - **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
 - **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
 - **Limit.** At most 300 files that name a service are read for one question.
+
+
+## One kind of fact across all services (2026-12-31, `across.py`)
+
+- **`facts` with subject `*`** (or "all services") and one kind: a row `service | value | environment | file:line | marks` for each value. A file that recurs is given once under `files`, with `*` for the service's name. Marks: `only a page says so`, `sources differ`, `unsure`. `not_stated_or_not_read_for` names the services without a value; that is never "none". At most 6,000 characters; `rows_left`, `next` and `skip` give the rest. Kinds: owner, version, port, timeout, retries, rate, body, memory, replicas, calls, callers.
+- **`find`.** A question that names no service, asks "which services ...", "how many services ..." or for the longest or highest, and names one kind, leads with this table (3,500 characters). A plain comparison with a number (`at least`, `more than`, `or more`, `above`, `below`, `under`, `at most`, `exactly`, "port N") is evaluated by the normalised value: `matching`, `rule`; unsure values do not count. For "longest" and "highest" the rows go by value and the reader compares. "Which services does TEAM own" gives the team's services. A team or service that is not known is said.
+- **`under`** takes several roots or prefixes.

@@ -46,6 +46,8 @@ VERSIONS_CAP = 8_000
 CHANGES_CAP = 8_000
 
 MAX_HITS = 10
+#: Most roots or folders in one ``under``.
+MAX_FOLDERS = 20
 MAX_ITEMS = 20
 #: Most reasons of one item of ``check``: when several are asked for, and when it is the only one.
 MAX_REASONS = 5
@@ -454,8 +456,19 @@ class _Under:
                    for root, prefix in self.folders)
 
 
-def _under(conn: sqlite3.Connection, scan_id: int, under: str) -> tuple[_Under | None, list[str]]:
-    """What ``under`` names, and the labels of the roots. None: it names no folder that was scanned."""
+def _under(conn: sqlite3.Connection, scan_id: int, under: str | list[str]) -> tuple[_Under | None, list[str], str]:
+    """What ``under`` names, the labels of the roots, and the first part that names no scanned folder."""
+    folders: list[tuple[int, str]] = []
+    labels: list[str] = []
+    for one in [under] if isinstance(under, str) else list(under)[:MAX_FOLDERS]:
+        found, labels = _one_folder(conn, scan_id, one)
+        if not found:
+            return None, labels, one
+        folders += found
+    return _Under(tuple(dict.fromkeys(folders))), labels, ""
+
+
+def _one_folder(conn: sqlite3.Connection, scan_id: int, under: str) -> tuple[tuple[tuple[int, str], ...], list[str]]:
     roots = conn.execute("SELECT root_id, label, path FROM root ORDER BY root_id").fetchall()
     labels = [verdicts.one_line(row["label"], 200) for row in roots]
     asked = verdicts.strip_controls(under).strip().replace("\\", "/").rstrip("/")
@@ -463,12 +476,12 @@ def _under(conn: sqlite3.Connection, scan_id: int, under: str) -> tuple[_Under |
     for row in roots:           # the label, or the folder as it is on the disk
         for name in (row["path"].replace("\\", "/").rstrip("/"), row["label"]):
             if asked == name:
-                return _Under(((row["root_id"], ""),)), labels
+                return ((row["root_id"], ""),), labels
             if asked.startswith(name + "/") and _is_folder_or_file(conn, scan_id, row["root_id"], asked[len(name) + 1:]):
-                return _Under(((row["root_id"], asked[len(name) + 1:]),)), labels
+                return ((row["root_id"], asked[len(name) + 1:]),), labels
     found = tuple((row["root_id"], asked) for row in roots
                   if asked and _is_folder_or_file(conn, scan_id, row["root_id"], asked))
-    return (_Under(found) if found else None), labels
+    return found, labels
 
 
 def _is_folder_or_file(conn: sqlite3.Connection, scan_id: int, root_id: int, path: str) -> bool:
@@ -684,7 +697,7 @@ def _wanted_documents(conn: sqlite3.Connection, version: str | None, result: dic
 
 @_neutral_result
 def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str | None = None,
-         under: str | None = None) -> dict:
+         under: str | list[str] | None = None) -> dict:
     """Passages about a name, path, endpoint, key, error line or phrase, with their status.
 
     A short hit also carries ``following``: the text after it in the same file, its lines, and
@@ -715,9 +728,9 @@ def find(conn: sqlite3.Connection, query: str, limit: int = 10, *, version: str 
     wanted = _wanted_documents(conn, version, result)
     scope = None
     if under:
-        scope, labels = _under(conn, scan_id, under)
+        scope, labels, unknown = _under(conn, scan_id, under)
         if scope is None:
-            return _unknown_under(result, under, labels)
+            return _unknown_under(result, unknown, labels)
         wanted = replace(wanted, under=scope)
     if version is not None and not wanted.files:
         result["message"] = "No captured document has this version, so nothing was searched."
@@ -869,13 +882,14 @@ def _say_roots(result: dict, hits: list[_Hit]) -> None:
 
 @_neutral_result
 def facts(conn: sqlite3.Connection, subject: str, kind: str | None = None, environment: str | None = None,
-          *, under: str | None = None) -> dict:
+          *, under: str | list[str] | None = None, skip: int = 0) -> dict:
     """What the source files say about a service, by kind and environment, each value with its place.
 
     ``subject`` is a service as people write it, an owner (its services) or an endpoint (who offers
     it). ``kind`` is a kind of fact or the name of a configuration key. Values on which files
     disagree are all given. An unknown subject is never guessed: the nearest names are listed.
-    ``under``: a root label or a path prefix; only what files below it say is given.
+    ``under``: a root label or a path prefix, or several; only what files below them say is given.
+    ``subject`` "*" gives one ``kind`` for all services; ``skip`` leaves out rows given before.
     """
     from kblayer import facts as sheets
 
@@ -889,12 +903,12 @@ def facts(conn: sqlite3.Connection, subject: str, kind: str | None = None, envir
         return Served({**head, "message": "The system map has not been built, so nothing is known.", "truncated": False})
     scope = None
     if under:
-        scope, labels = _under(conn, coverage["scan_id"], under)
+        scope, labels, unknown = _under(conn, coverage["scan_id"], under)
         if scope is None:
-            return Served(_unknown_under({**head, "truncated": False}, under, labels))
-        head["under"] = verdicts.one_line(under, 300)
+            return Served(_unknown_under({**head, "truncated": False}, unknown, labels))
+        head["under"] = verdicts.one_line(under if isinstance(under, str) else ", ".join(under), 300)
     sheet = sheets.Sheet(conn, scope.allows if scope else None)
-    result = Served(sheets.answer(sheet, asked, kind, environment, FACTS_CAP, rendered_size, head))
+    result = Served(sheets.answer(sheet, asked, kind, environment, FACTS_CAP, rendered_size, head, skip))
     result.unlisted_paths = tuple(sheet.served(result))
     return result
 
