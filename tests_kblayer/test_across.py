@@ -57,6 +57,15 @@ class TableTest(AcrossCase):
         hits = api.find(self.conn, "request timeout", under=["services/quillfin", "services/ostrel"])["hits"]
         self.assertEqual({hit["path"].split("/")[1] for hit in hits}, {"quillfin", "ostrel"})
 
+    def test_a_team_of_one_word_inside_a_sentence(self):
+        self.build({"services/quillfin/settings.toml": settings(8, 8080, "45s"), "services/ostrel/settings.toml": settings(2, 7001, "9s"),
+                    "CODEOWNERS": "services/quillfin/ @acme/ash\nservices/ostrel/ @acme/elm\n"}, {"a.md": "# A\n"})
+        for query in ("Which services does the team ash own at present? Give the complete list.", "What does ash own?",
+                      "Which services are owned by ash?"):
+            with self.subTest(query):
+                self.assertEqual([one["service"] for one in self.table(query)["services"]], ["quillfin"])
+        self.assertIn("No known service or owner", self.table("Which services does the team oak own?")["message"])
+
     def test_parts(self):
         names = [f"part-{number:03}" for number in range(110)]
         self.build({f"services/{name}/settings.toml": "[default]\nport = 7300\n" for name in names}, {"a.md": "# A\n"})

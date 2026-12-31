@@ -30,6 +30,8 @@ _ASCENDING = ("shortest", "lowest", "smallest", "fewest", "least")
 _WHICH = re.compile(r"(?<![\w-])(?:which|what)(?![\w-])", re.I)
 _UNSTATED = re.compile(r"(?<![\w-])(?:no|without(?: an?)?|missing|lacks?) (?:stated |known )?owner|owner(?:less| is missing)", re.I)
 _OWNED = re.compile(r"(?<![\w-])(?:own|owns|owned|maintains?|maintained|responsible)(?![\w-])", re.I)
+#: Most roots named with a table; they only help to narrow the next question.
+MAX_ROOTS = 12
 #: A team or a service that a question names, to say that it is not known.
 _ASKED_NAME = re.compile(
     r"(?:(?:does|do) (?:the )?(?P<team>[\w-]{1,60}(?: [\w-]{1,40}){0,2}?)(?: team| squad| crew)? own"
@@ -210,7 +212,9 @@ def table(sheet: sheets.Sheet, kind: str, environment: str, cap: int, size: Call
     if environment:
         result["environment"] = sheets._ENVIRONMENT_NAMES.get(environment, environment)
     if len(roots) > 1:
-        result["roots"] = roots
+        result["roots"] = roots[:MAX_ROOTS]
+        if len(roots) > MAX_ROOTS:
+            result["more_roots"] = len(roots) - MAX_ROOTS
     matching: list[_Row] = []
     if condition:
         matching = [row for row in rows if not row.unsure and condition.holds(row.atom)]
@@ -273,6 +277,13 @@ def _is_known(sheet: sheets.Sheet, name: str) -> bool:
 def lead(sheet: sheets.Sheet, query: str, question: sheets.Question, cap: int, size: Callable[[dict], int]) -> dict | None:
     """The table or list for a question about many services, or None."""
     text = " ".join(verdicts.strip_controls(query).split())
+    asked = _ASKED_NAME.search(text)
+    team = asked and (asked["team"] or asked["by"])
+    if team and sheet.known.teams.key(team) in sheet.known.teams.keys:
+        # "the team kilo": in a sentence a name of one word is only found by its place.
+        made = sheets._other_subject(sheet, team, question, cap, size, {})
+        if made.get("services"):
+            return made
     superlative = _SUPERLATIVE.search(text)
     if not (_MANY.match(text) or superlative and _WHICH.search(text) and sheets.asks(text)):
         return None
@@ -280,7 +291,6 @@ def lead(sheet: sheets.Sheet, query: str, question: sheets.Question, cap: int, s
         made = sheets._other_subject(sheet, text, question, cap, size, {})
         if made.get("services"):
             return made
-    asked = _ASKED_NAME.search(text)
     name = asked and (asked["team"] or asked["by"] or asked["callee"])
     if name and name.lower() not in ("a", "any", "each", "no", "which", "one", "it") and not _is_known(sheet, name):
         return {"message": f"No known service or owner is called {verdicts.show_name(name)}. Nothing was guessed.",
