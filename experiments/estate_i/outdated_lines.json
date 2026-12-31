@@ -1,0 +1,530 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "prusik.endpoint.create",
+   "page": "api-reference.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "`POST /v3/gun-runs`"
+  },
+  {
+   "fact_id": "munter.endpoint.read",
+   "page": "api-reference.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "`GET /v4/gate-scans/{scan_id}`"
+  },
+  {
+   "fact_id": "zeppelin.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "`DELETE /v5/visit-plans/{plan_id}`"
+  },
+  {
+   "fact_id": "constrictor.port",
+   "page": "api-reference.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "6620"
+  },
+  {
+   "fact_id": "bowline.retries",
+   "page": "configuration.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "RESEND_LIMIT=0"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "configuration.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "`MUNTER_URL`"
+  },
+  {
+   "fact_id": "clovehitch.config_key",
+   "page": "configuration.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "groomPlanCutoff"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "configuration.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "`SHEEPSHANK_URL`"
+  },
+  {
+   "fact_id": "bachmann.retries",
+   "page": "configuration.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "RESEND_LIMIT=4"
+  },
+  {
+   "fact_id": "bowline.retries",
+   "page": "faq.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "Why does bowline never retry?"
+  },
+  {
+   "fact_id": "bowline.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "800 ms"
+  },
+  {
+   "fact_id": "prusik.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "110 s"
+  },
+  {
+   "fact_id": "clovehitch.config_key",
+   "page": "limits-and-timeouts.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "groomPlanCutoff"
+  },
+  {
+   "fact_id": "bachmann.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "12 s"
+  },
+  {
+   "fact_id": "zeppelin.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "9 s"
+  },
+  {
+   "fact_id": "bowline.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "| 90 | 0 |"
+  },
+  {
+   "fact_id": "klemheist.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "1408 MiB"
+  },
+  {
+   "fact_id": "munter.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "448 MiB"
+  },
+  {
+   "fact_id": "munter.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "5,400"
+  },
+  {
+   "fact_id": "bachmann.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 64,
+   "kind": "plain",
+   "quote": "| 840 | 4 |"
+  },
+  {
+   "fact_id": "zeppelin.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 66,
+   "kind": "plain",
+   "quote": "4,800"
+  },
+  {
+   "fact_id": "carrick.owner",
+   "page": "on-call.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "lyra"
+  },
+  {
+   "fact_id": "prusik.owner",
+   "page": "on-call.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "cygnus"
+  },
+  {
+   "fact_id": "sheepshank.owner",
+   "page": "on-call.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "draco"
+  },
+  {
+   "fact_id": "prusik.owner",
+   "page": "on-call.md",
+   "line": 65,
+   "kind": "contact",
+   "quote": "Snow services: write in the Cygnus channel"
+  },
+  {
+   "fact_id": "carrick.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "grp-lyra"
+  },
+  {
+   "fact_id": "prusik.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "grp-cygnus"
+  },
+  {
+   "fact_id": "sheepshank.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "grp-draco"
+  },
+  {
+   "fact_id": "sheepshank.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "is Draco's"
+  },
+  {
+   "fact_id": "carrick.owner",
+   "page": "platform-overview.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "grp-lyra"
+  },
+  {
+   "fact_id": "prusik.owner",
+   "page": "platform-overview.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "grp-cygnus"
+  },
+  {
+   "fact_id": "sheepshank.owner",
+   "page": "platform-overview.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "grp-draco"
+  },
+  {
+   "fact_id": "carrick.version",
+   "page": "releases.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "| carrick | 4.9.6 |"
+  },
+  {
+   "fact_id": "sheepshank.version",
+   "page": "releases.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "| sheepshank | 2.13.6 |"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "carrick --> munter"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "service-dependencies.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "bachmann --> sheepshank"
+  },
+  {
+   "fact_id": "constrictor.dependencies",
+   "page": "service-dependencies.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "constrictor --> bachmann"
+  },
+  {
+   "fact_id": "klemheist.dependencies",
+   "page": "service-dependencies.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "klemheist --> sheepshank"
+  },
+  {
+   "fact_id": "klemheist.dependencies",
+   "page": "service-dependencies.md",
+   "line": 52,
+   "kind": "other side",
+   "quote": "sheetbend, carrick"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "bowline, munter"
+  },
+  {
+   "fact_id": "klemheist.dependencies",
+   "page": "service-dependencies.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "| sheepshank |"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 58,
+   "kind": "other side",
+   "quote": "carrick"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "service-dependencies.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "| sheepshank |"
+  },
+  {
+   "fact_id": "constrictor.dependencies",
+   "page": "service-dependencies.md",
+   "line": 59,
+   "kind": "other side",
+   "quote": "constrictor"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "service-dependencies.md",
+   "line": 62,
+   "kind": "other side",
+   "quote": "| turkshead |"
+  },
+  {
+   "fact_id": "constrictor.dependencies",
+   "page": "service-dependencies.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "bachmann, sheepshank"
+  },
+  {
+   "fact_id": "bachmann.timeout.production",
+   "page": "services/bachmann.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "12 s"
+  },
+  {
+   "fact_id": "bachmann.retries",
+   "page": "services/bachmann.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "up to 4"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "services/bachmann.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "Calls: [sheepshank](sheepshank.md)"
+  },
+  {
+   "fact_id": "constrictor.dependencies",
+   "page": "services/bachmann.md",
+   "line": 60,
+   "kind": "other side",
+   "quote": "[constrictor](constrictor.md)"
+  },
+  {
+   "fact_id": "bowline.timeout.production",
+   "page": "services/bowline.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "800 ms"
+  },
+  {
+   "fact_id": "bowline.retries",
+   "page": "services/bowline.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "Retries of a failed call: **none**"
+  },
+  {
+   "fact_id": "klemheist.dependencies",
+   "page": "services/bowline.md",
+   "line": 63,
+   "kind": "other side",
+   "quote": "Called by: [sheetbend](sheetbend.md), [carrick](carrick.md)"
+  },
+  {
+   "fact_id": "carrick.owner",
+   "page": "services/carrick.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "grp-lyra"
+  },
+  {
+   "fact_id": "carrick.version",
+   "page": "services/carrick.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "4.9.6"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "services/carrick.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "[munter](munter.md)"
+  },
+  {
+   "fact_id": "clovehitch.config_key",
+   "page": "services/clovehitch.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "groomPlanCutoff"
+  },
+  {
+   "fact_id": "constrictor.port",
+   "page": "services/constrictor.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "6620"
+  },
+  {
+   "fact_id": "constrictor.port",
+   "page": "services/constrictor.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "constrictor.stavelund.internal:6620"
+  },
+  {
+   "fact_id": "constrictor.dependencies",
+   "page": "services/constrictor.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "[bachmann](bachmann.md)"
+  },
+  {
+   "fact_id": "bachmann.dependencies",
+   "page": "services/constrictor.md",
+   "line": 61,
+   "kind": "other side",
+   "quote": "Called by: [turkshead](turkshead.md)"
+  },
+  {
+   "fact_id": "klemheist.memory_limit",
+   "page": "services/klemheist.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "1408 MiB"
+  },
+  {
+   "fact_id": "klemheist.dependencies",
+   "page": "services/klemheist.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "Calls: [sheepshank](sheepshank.md)"
+  },
+  {
+   "fact_id": "munter.endpoint.read",
+   "page": "services/munter.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "`GET /v4/gate-scans/{scan_id}`"
+  },
+  {
+   "fact_id": "munter.memory_limit",
+   "page": "services/munter.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "448 MiB"
+  },
+  {
+   "fact_id": "munter.rate_limit",
+   "page": "services/munter.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "5,400 requests per minute"
+  },
+  {
+   "fact_id": "carrick.dependencies",
+   "page": "services/munter.md",
+   "line": 61,
+   "kind": "other side",
+   "quote": "Called by: [carrick](carrick.md)"
+  },
+  {
+   "fact_id": "prusik.owner",
+   "page": "services/prusik.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "grp-cygnus"
+  },
+  {
+   "fact_id": "prusik.endpoint.create",
+   "page": "services/prusik.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "`POST /v3/gun-runs`"
+  },
+  {
+   "fact_id": "prusik.timeout.staging",
+   "page": "services/prusik.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "110 s"
+  },
+  {
+   "fact_id": "sheepshank.owner",
+   "page": "services/sheepshank.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "grp-draco"
+  },
+  {
+   "fact_id": "sheepshank.version",
+   "page": "services/sheepshank.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "2.13.6"
+  },
+  {
+   "fact_id": "zeppelin.endpoint.cancel",
+   "page": "services/zeppelin.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "`DELETE /v5/visit-plans/{plan_id}`"
+  },
+  {
+   "fact_id": "zeppelin.timeout.production",
+   "page": "services/zeppelin.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "9 s"
+  },
+  {
+   "fact_id": "zeppelin.rate_limit",
+   "page": "services/zeppelin.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "4,800 requests per minute"
+  }
+ ]
+}
