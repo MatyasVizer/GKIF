@@ -11,7 +11,7 @@ from pathlib import Path
 
 from experiments import (
     detector_eval, facts_benchmark, estate_data, estate_data_b, estate_data_c, estate_data_d, estate_data_e, estate_data_f, estate_data_g, estate_data_h, estate_gen, label,
-    questions, run_brief, score, values, workspace,
+    questions, run_brief, score, stage_report, values, workspace,
 )
 from experiments.estate_data import CHANGE_SET
 
@@ -454,6 +454,30 @@ class FactsBenchmarkTest(unittest.TestCase):
         self.assertEqual([calls("till", "yard_board"), calls("till"), calls("till", "other")], ["right", "part", "wrong"])
         self.assertEqual(self.outcome("endpoint.read", "endpoint", "GET /v1/x/{id}", [{"value": "GET /v1/x/{key}"}]), "offered")
         self.assertEqual(self.outcome("error_code", "identifier", "E-1", None), "not a kind")
+
+
+class StageReportTest(unittest.TestCase):
+    def test_every_loss_has_one_stage(self) -> None:
+        """A scan without a reader loses much; each loss is charged once, and the overlay holds what the map holds."""
+        from kblayer import pipeline, store
+
+        estate = HERE / "estate_h"
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder) / "state"
+            self.assertTrue(pipeline.run(state, [*sorted((estate / "repos").iterdir()), estate / "wiki"])["ok"])
+            label.use_estate(estate)
+            conn = store.open_index(state)
+            try:
+                found = stage_report.detection(conn, state, estate, estate / "labels_r0.json")
+                served = stage_report.retrieval(conn, estate)
+            finally:
+                conn.close()
+                label.use_estate(HERE / "estate")
+        self.assertEqual(found["outdated"], 43)
+        self.assertEqual(found["caught"] + sum(found["lost_at"].values()), found["outdated"])
+        self.assertEqual(len(found["lost"]), sum(found["lost_at"].values()))
+        self.assertEqual(served["in_overlay"], served["held"])
+        self.assertEqual(sum(served["find_gives_it"].values()), served["held"])
 
 
 class ScoreTest(KitCase):
