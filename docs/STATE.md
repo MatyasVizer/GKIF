@@ -29,7 +29,14 @@ One page, overwritten as things change. Read this first.
 
 ## Next
 
-Open work is kept as [GitHub issues](https://github.com/MatyasVizer/GKIF/issues).
+Open work is kept as [GitHub issues](https://github.com/MatyasVizer/GKIF/issues); the number is the issue. Suggested order:
+
+1. **A clean way to measure:** a direct-call reader, which also gives blind workers ([3](https://github.com/MatyasVizer/GKIF/issues/3)).
+2. **The gate on fresh material** ([1](https://github.com/MatyasVizer/GKIF/issues/1)), and how often a reader misreads ([4](https://github.com/MatyasVizer/GKIF/issues/4)).
+3. **Material that no model wrote** ([2](https://github.com/MatyasVizer/GKIF/issues/2)), when a real folder is available.
+4. **What the layer cannot do yet:** withdraw a wrong reading ([5](https://github.com/MatyasVizer/GKIF/issues/5)), more kinds of fact ([6](https://github.com/MatyasVizer/GKIF/issues/6)), exported Confluence pages ([7](https://github.com/MatyasVizer/GKIF/issues/7)), a screen for people ([8](https://github.com/MatyasVizer/GKIF/issues/8)).
+5. **Not tried:** many runs per arm ([9](https://github.com/MatyasVizer/GKIF/issues/9)), the reading loop at full length and over MCP ([10](https://github.com/MatyasVizer/GKIF/issues/10)), a large estate ([11](https://github.com/MatyasVizer/GKIF/issues/11)), Copilot ([12](https://github.com/MatyasVizer/GKIF/issues/12)).
+6. **The repository itself:** licence ([13](https://github.com/MatyasVizer/GKIF/issues/13)), README and packaging ([14](https://github.com/MatyasVizer/GKIF/issues/14)), tests on every push ([15](https://github.com/MatyasVizer/GKIF/issues/15)).
 
 ## Blocked on the owner
 
