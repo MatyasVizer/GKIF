@@ -1,0 +1,21 @@
+- name: Fetch the program
+  ansible.builtin.get_url:
+    url: "https://files.tolvanes.example/{{ program }}/{{ settings.version }}/{{ program }}"
+    dest: "/opt/quay/{{ program }}"
+    mode: "0755"
+- name: Write the systemd unit
+  ansible.builtin.template:
+    src: program.service.j2
+    dest: "/etc/systemd/system/{{ program }}.service"
+- name: Put nginx in front
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../nginx/{{ program }}.conf"
+    dest: "/etc/nginx/conf.d/{{ program }}.conf"
+  when: program != 'weighbridge-reader'
+- name: Start one instance in each of the first cabins
+  ansible.builtin.systemd:
+    name: "{{ program }}"
+    state: restarted
+    enabled: true
+    daemon_reload: true
+  when: groups['cabins'].index(inventory_hostname) < settings.instances

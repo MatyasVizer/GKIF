@@ -1,0 +1,22 @@
+# analyser-bridge: settings that are the same everywhere.
+nameOverride: analyser-bridge
+
+image:
+  repository: containers.quillhaven.example/analyser-bridge
+  tag: "5.4.3"
+
+service:
+  type: ClusterIP
+  port: 6140
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 1344Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 25m
+    nginx.ingress.kubernetes.io/limit-rpm: "3600"

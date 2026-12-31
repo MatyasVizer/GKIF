@@ -1,0 +1,27 @@
+openapi: 3.0.1
+info:
+  title: Test billing service API
+  description: Writes a line on the practice's account for every test and sends the monthly statement.
+  version: "2026.12.0"
+servers:
+  - url: http://localhost:7710
+    description: On your own machine
+paths:
+  /v2/account-lines:
+    post:
+      operationId: createTestBillingEntry
+      summary: Add an entry
+      responses:
+        "201":
+          description: Done
+        "504":
+          description: Problem document with code ACCOUNT_POSTING_TIMED_OUT
+  /v2/account-lines/{lineId}:
+    get:
+      operationId: getTestBillingEntry
+      summary: Return one entry
+      responses:
+        "200":
+          description: Done
+        "504":
+          description: Problem document with code ACCOUNT_POSTING_TIMED_OUT

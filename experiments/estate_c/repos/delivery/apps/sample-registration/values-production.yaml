@@ -1,0 +1,11 @@
+replicaCount: 6
+
+env:
+  REGISTRATION_TIME_LIMIT: 8s
+  OUTBOUND_RETRIES: "2"
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  TEST_BILLING_URL: http://test-billing.ecs.quillhaven.internal:7710
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

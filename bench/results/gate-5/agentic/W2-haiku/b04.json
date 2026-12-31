@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "APP4207", "confidence": "high", "files": ["wiki/services/solano.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q38", "answer": "6", "confidence": "high", "files": ["wiki/services/khamsin.md", "wiki/limits-and-timeouts.md", "wiki/configuration.md"]},
+  {"id": "Q39", "answer": "2", "confidence": "high", "files": ["wiki/services/pampero.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q40", "answer": "3", "confidence": "high", "files": ["wiki/services/solano.md", "wiki/limits-and-timeouts.md", "wiki/configuration.md"]},
+  {"id": "Q41", "answer": "WIRE_FETCH_MAX_WAIT", "confidence": "high", "files": ["wiki/services/khamsin.md", "wiki/configuration.md"]},
+  {"id": "Q42", "answer": "3072 MiB", "confidence": "high", "files": ["wiki/services/bora.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q43", "answer": "250 MiB", "confidence": "high", "files": ["wiki/services/ostro.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q44", "answer": "7", "confidence": "high", "files": ["wiki/services/solano.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q45", "answer": "1280 MiB", "confidence": "high", "files": ["wiki/services/solano.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q46", "answer": "19 s (19000 ms)", "confidence": "high", "files": ["wiki/services/levanter.md", "wiki/configuration.md"]},
+  {"id": "Q47", "answer": "1500 s", "confidence": "high", "files": ["wiki/services/harmattan.md", "wiki/configuration.md"]},
+  {"id": "Q48", "answer": "37 s", "confidence": "high", "files": ["wiki/services/sirocco.md", "wiki/configuration.md"]}
+]

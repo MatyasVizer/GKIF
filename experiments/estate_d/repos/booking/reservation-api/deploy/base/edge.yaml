@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: reservation-api-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 1900
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: reservation-api-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 3145728
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: reservation-api
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`reservation-api.tolvanes.example`)
+      middlewares:
+        - name: reservation-api-rate
+        - name: reservation-api-body
+      services:
+        - name: reservation-api
+          port: http

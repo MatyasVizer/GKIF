@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "airchain",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "chinook",
+      "description": "Starts the next item on air at the right moment, be it a song, a jingle or a recorded programme.",
+      "item": [
+        {
+          "name": "New cue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://chinook.calderwick.lan:21110/v2/cue-requests"
+          }
+        },
+        {
+          "name": "Fetch cue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://chinook.calderwick.lan:21110/v2/cues/:cue_id"
+          }
+        },
+        {
+          "name": "Withdraw cue",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://chinook.calderwick.lan:21110/v2/cues/:cue_id"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bora",
+      "description": "Turns the studio signal into the streams that phones, browsers and kitchen radios play.",
+      "item": [
+        {
+          "name": "New mount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://bora.calderwick.lan:21120/v1/mounts"
+          }
+        },
+        {
+          "name": "Fetch mount",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://bora.calderwick.lan:21120/v1/mounts/:mount_id"
+          }
+        }
+      ]
+    }
+  ]
+}

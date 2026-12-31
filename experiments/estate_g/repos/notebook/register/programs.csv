@@ -1,0 +1,12 @@
+program,said_aloud,kind,squad,repository
+bannock,order office,api,sq-tamar,orders-and-accounts
+challah,label printer,api,sq-wye,bakehouse
+chapati,shopkeeper portal,api,sq-nene,shopfront
+ciabatta,demand forecaster,job,sq-tamar,night-jobs
+farinata,crate counter,api,sq-avon,dispatch
+focaccia,bake planner,api,sq-wye,bakehouse
+injera,round planner,api,sq-avon,dispatch
+lavash,recipe book,api,sq-teme,bakehouse
+panettone,shop billing,api,sq-tamar,orders-and-accounts
+pretzel,oven watcher,job,sq-wye,night-jobs
+stollen,ingredient store,api,sq-teme,bakehouse

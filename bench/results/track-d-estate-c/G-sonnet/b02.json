@@ -1,0 +1,109 @@
+[
+ {
+  "id": "Q13",
+  "answer": "7.4.0",
+  "confidence": "high",
+  "files": [
+   "wiki/services/sample-registration.md",
+   "wiki/releases.md"
+  ]
+ },
+ {
+  "id": "Q14",
+  "answer": "Practice Experience",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ },
+ {
+  "id": "Q15",
+  "answer": "420 requests per minute",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q16",
+  "answer": "Clinical Data",
+  "confidence": "high",
+  "files": [
+   "wiki/services/analyser-bridge.md"
+  ]
+ },
+ {
+  "id": "Q17",
+  "answer": "90 s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q18",
+  "answer": "75 s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/review-queue.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q19",
+  "answer": "DELETE /v1/practice-sessions/{sessionId}",
+  "confidence": "high",
+  "files": [
+   "wiki/services/practice-portal.md",
+   "wiki/api-reference.md"
+  ]
+ },
+ {
+  "id": "Q20",
+  "answer": "GET /v1/normal-ranges/{range_id}",
+  "confidence": "high",
+  "files": [
+   "wiki/services/reference-ranges.md",
+   "wiki/api-reference.md"
+  ]
+ },
+ {
+  "id": "Q21",
+  "answer": "200 s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/analyser-bridge.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q22",
+  "answer": "8 minutes",
+  "confidence": "high",
+  "files": [
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ },
+ {
+  "id": "Q23",
+  "answer": "RESULT_QUERY_TIMED_OUT",
+  "confidence": "high",
+  "files": [
+   "wiki/services/result-store.md",
+   "wiki/api-reference.md"
+  ]
+ },
+ {
+  "id": "Q24",
+  "answer": "0",
+  "confidence": "high",
+  "files": [
+   "wiki/services/test-billing.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ }
+]

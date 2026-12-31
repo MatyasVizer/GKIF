@@ -1,0 +1,48 @@
+FORMAT: 1A
+HOST: http://deposit-box.service.consul:4820
+
+# deposit-box
+
+Reserves the deposit on the customer's card and lets go of it when the machine is back in one piece.
+
+# Group Deposit holds
+
+## Create a deposit hold [POST /v4/card-holds]
+
++ Request (application/json)
+
+        {"remark": "by hand"}
+
++ Response 201 (application/json)
+
+        {"state": "ok"}
+
++ Response 504 (application/problem+json)
+
+        {"type": "card_hold_timed_out"}
+
+## Fetch a deposit hold [GET /v4/deposit-holds/{holdRef}]
+
++ Parameters
+    + holdRef (string, required)
+
++ Response 200 (application/json)
+
+        {"state": "ok"}
+
++ Response 504 (application/problem+json)
+
+        {"type": "card_hold_timed_out"}
+
+## End a deposit hold [DELETE /v4/deposit-holds/{holdRef}]
+
++ Parameters
+    + holdRef (string, required)
+
++ Response 202 (application/json)
+
+        {"state": "ok"}
+
++ Response 504 (application/problem+json)
+
+        {"type": "card_hold_timed_out"}

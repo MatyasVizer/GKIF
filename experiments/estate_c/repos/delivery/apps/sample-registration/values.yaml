@@ -1,0 +1,22 @@
+# sample-registration: settings that are the same everywhere.
+nameOverride: sample-registration
+
+image:
+  repository: containers.quillhaven.example/sample-registration
+  tag: "7.4.0"
+
+service:
+  type: ClusterIP
+  port: 6110
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 960Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 12m
+    nginx.ingress.kubernetes.io/limit-rpm: "1300"

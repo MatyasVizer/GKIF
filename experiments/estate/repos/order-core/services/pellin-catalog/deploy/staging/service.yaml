@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pellin-catalog
+  namespace: staging
+spec:
+  selector:
+    app: pellin-catalog
+  ports:
+    - name: http
+      port: 7429
+      targetPort: 7429

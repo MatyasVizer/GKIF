@@ -1,0 +1,44 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Letter service",
+        "version": "3.0.5",
+        "contact": {
+            "name": "crew-thimble"
+        }
+    },
+    "paths": {
+        "/api/v3/letters": {
+            "post": {
+                "summary": "Create",
+                "tags": [
+                    "fenwright"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (FEN-E33)."
+                    }
+                }
+            }
+        },
+        "/api/v3/letters/{letter_id}": {
+            "get": {
+                "summary": "Fetch one",
+                "tags": [
+                    "fenwright"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Found."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (FEN-E33)."
+                    }
+                }
+            }
+        }
+    }
+}

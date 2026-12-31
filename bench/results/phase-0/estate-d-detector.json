@@ -1,0 +1,299 @@
+{
+  "statements": {
+    "bad": 38,
+    "correct": 245,
+    "other": 55
+  },
+  "recall": {
+    "caught": 20,
+    "of": 38
+  },
+  "shown_findings": 19,
+  "true_alarms": 19,
+  "false_alarms": 0,
+  "unlabelled": 0,
+  "missed_examples": [
+    {
+      "fact_id": "timetable-api.port",
+      "page": "api-reference.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "10110"
+    },
+    {
+      "fact_id": "timetable-api.rate_limit",
+      "page": "services/timetable-api.md",
+      "line": 41,
+      "outcome": "outdated",
+      "found": "4800 requests per minute"
+    },
+    {
+      "fact_id": "berth-planner.owner",
+      "page": "platform-overview.md",
+      "line": 27,
+      "outcome": "outdated",
+      "found": "Wheelhouse"
+    },
+    {
+      "fact_id": "berth-planner.owner",
+      "page": "services/berth-planner.md",
+      "line": 23,
+      "outcome": "outdated",
+      "found": "Wheelhouse; wheelhouse"
+    },
+    {
+      "fact_id": "position-listener.timeout.production",
+      "page": "services/position-listener.md",
+      "line": 33,
+      "outcome": "outdated",
+      "found": "90 s"
+    },
+    {
+      "fact_id": "reservation-api.timeout.production",
+      "page": "services/reservation-api.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "12 s"
+    },
+    {
+      "fact_id": "fare-api.config_key",
+      "page": "configuration.md",
+      "line": 60,
+      "outcome": "outdated",
+      "found": "FARE_QUOTE_TIMEOUT_MS"
+    },
+    {
+      "fact_id": "fare-api.config_key",
+      "page": "services/fare-api.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "FARE_QUOTE_TIMEOUT_MS"
+    },
+    {
+      "fact_id": "booking-site.version",
+      "page": "services/booking-site.md",
+      "line": 26,
+      "outcome": "outdated",
+      "found": "14.3.0"
+    },
+    {
+      "fact_id": "booking-site.dependencies",
+      "page": "service-dependencies.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "fare-api, reservation-api, timetable-api"
+    },
+    {
+      "fact_id": "checkin-api.timeout.staging",
+      "page": "services/checkin-api.md",
+      "line": 43,
+      "outcome": "outdated",
+      "found": "16 s"
+    },
+    {
+      "fact_id": "lane-allocator.timeout.production",
+      "page": "services/lane-allocator.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "25 s"
+    },
+    {
+      "fact_id": "crew-roster.retries",
+      "page": "faq.md",
+      "line": 71,
+      "outcome": "outdated",
+      "found": "never retries"
+    },
+    {
+      "fact_id": "crew-roster.dependencies",
+      "page": "service-dependencies.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "timetable-api"
+    },
+    {
+      "fact_id": "notice-sender.owner",
+      "page": "platform-overview.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "Promenade"
+    },
+    {
+      "fact_id": "notice-sender.owner",
+      "page": "services/notice-sender.md",
+      "line": 22,
+      "outcome": "outdated",
+      "found": "Promenade; promenade"
+    },
+    {
+      "fact_id": "notice-sender.dependencies",
+      "page": "limits-and-timeouts.md",
+      "line": 76,
+      "outcome": "outdated",
+      "found": "reservation-api"
+    },
+    {
+      "fact_id": "notice-sender.dependencies",
+      "page": "service-dependencies.md",
+      "line": 47,
+      "outcome": "outdated",
+      "found": "reservation-api"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:36",
+      "here": "DELETE /v1/trip-baskets/{basketId} [endpoint]",
+      "there": "no DELETE /v1/trip-baskets/{basketId} [endpoint] at openapi/booking-site.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:40",
+      "here": "GET /v2/lane-assignments/{vehicleId} [endpoint]",
+      "there": "GET /v2/lane-assignments/{vehicleId}/current [endpoint] at lane-allocator/swagger.json:31",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:32",
+      "here": "POST /v2/fare-quotes [endpoint]",
+      "there": "POST /v2/price-quotes [endpoint] at openapi/fare-api.yaml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:30",
+      "here": "4800 [timetable api requests]",
+      "there": "6000 [timetable api requests] at architecture/limits-at-the-edge.md:7",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:38",
+      "here": "700 [notice sender requests]",
+      "there": "450 [notice sender requests] at architecture/limits-at-the-edge.md:15",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:54",
+      "here": "90 s [position listener production]",
+      "there": "150 s [position listener production] at operations/environments.md:11",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:55",
+      "here": "12 s [reservation api production]",
+      "there": "7 s [reservation api production] at operations/environments.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:58",
+      "here": "16 s [checkin api staging]",
+      "there": "11 s [checkin api staging] at operations/environments.md:15",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:59",
+      "here": "25 s [lane allocator production]",
+      "there": "45 s [lane allocator production] at operations/environments.md:16",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:77",
+      "here": "1536 MiB [reservation api memory limit]",
+      "there": "2304 MiB [reservation api memory] at operations/capacity.md:10",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:82",
+      "here": "192 MiB [weighbridge reader memory limit]",
+      "there": "256 MiB [weighbridge reader memory] at operations/capacity.md:15",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:54",
+      "here": "14.3.0 [booking site version]",
+      "there": "14.4.0 [booking site version] at architecture/how-the-services-fit.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:58",
+      "here": "6.4.2 [crew roster version]",
+      "there": "6.5.0 [crew roster version] at architecture/how-the-services-fit.md:16",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/booking-site.md:42",
+      "here": "DELETE /v1/trip-baskets/{basketId} [endpoint]",
+      "there": "no DELETE /v1/trip-baskets/{basketId} [endpoint] at openapi/booking-site.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/crew-roster.md:25",
+      "here": "6.4.2 [version]",
+      "there": "6.5.0 [version] at openapi/crew-roster.yaml:4",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/fare-api.md:35",
+      "here": "POST /v2/fare-quotes [endpoint]",
+      "there": "POST /v2/price-quotes [endpoint] at openapi/fare-api.yaml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lane-allocator.md:38",
+      "here": "GET /v2/lane-assignments/{vehicleId} [endpoint]",
+      "there": "GET /v2/lane-assignments/{vehicleId}/current [endpoint] at lane-allocator/swagger.json:31",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/notice-sender.md:41",
+      "here": "700 requests per minute []",
+      "there": "450 req/min [quota] at notice-sender/README.md:12",
+      "aligned_by": "only_value_of_type",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/timetable-api.md:26",
+      "here": "10110 [port]",
+      "there": "10117 [port] at timetable-api/deploy/base/app.yaml:42",
+      "aligned_by": "label",
+      "basis": "inferred"
+    }
+  ],
+  "false_alarm_examples": [],
+  "unlabelled_examples": []
+}

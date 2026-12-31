@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: notice-sender-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 450
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: notice-sender-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 1048576
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: notice-sender
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`notice-sender.tolvanes.example`)
+      middlewares:
+        - name: notice-sender-rate
+        - name: notice-sender-body
+      services:
+        - name: notice-sender
+          port: http

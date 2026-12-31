@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Pellin Catalog
+  version: 1.9.4
+  x-owner: team-sable
+servers:
+  - url: http://pellin-catalog:7429
+x-rate-limit-per-minute: 4000
+x-max-request-bytes: 12582912
+paths:
+  /v1/articles:
+    put:
+      operationId: createPellinRecord
+      summary: Create or replace a record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error PLN-1033.
+  /v1/articles/{articleId}:
+    get:
+      operationId: readPellinRecord
+      summary: Read one record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error PLN-1033.

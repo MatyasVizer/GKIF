@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "7 days", "confidence": "high", "files": ["repos/engineering-docs/docs/support-rota.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q26", "answer": "report-composer, result-store", "confidence": "high", "files": ["repos/back-office/infra/production/test-billing.tf", "repos/back-office/packages/test-billing/catalog-info.yaml", "repos/back-office/packages/test-billing/README.md", "repos/engineering-docs/docs/service-map.md"]},
+  {"id": "Q27", "answer": "sample-registration, analyser-bridge", "confidence": "high", "files": ["repos/delivery/apps/tube-tracker/values.yaml", "repos/delivery/apps/tube-tracker/values-production.yaml", "repos/specimen-services/tube-tracker/catalog-info.yaml", "repos/specimen-services/tube-tracker/README.md", "repos/engineering-docs/docs/service-map.md"]},
+  {"id": "Q28", "answer": "18 seconds (18000 ms)", "confidence": "high", "files": ["repos/back-office/infra/production/courier-booking.tf", "repos/back-office/packages/courier-booking/src/main.ts"]},
+  {"id": "Q29", "answer": "6 MiB", "confidence": "high", "files": ["repos/delivery/apps/report-composer/values.yaml", "repos/report-composer/README.md"]},
+  {"id": "Q30", "answer": "3600 requests per minute", "confidence": "high", "files": ["repos/delivery/apps/analyser-bridge/values.yaml", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q31", "answer": "8 replicas", "confidence": "high", "files": ["repos/delivery/apps/practice-portal/values-production.yaml"]},
+  {"id": "Q32", "answer": "REVIEW_CASE_TIMEOUT_MS", "confidence": "high", "files": ["repos/delivery/apps/review-queue/values-production.yaml", "repos/clinical/src/ReviewQueue/Program.cs"]},
+  {"id": "Q33", "answer": "RESULT_QUERY_TIMEOUT_MS", "confidence": "high", "files": ["repos/delivery/apps/result-store/values-production.yaml", "repos/clinical/src/ResultStore/Program.cs"]},
+  {"id": "Q34", "answer": "3 replicas", "confidence": "high", "files": ["repos/back-office/infra/production/reagent-stock.tf"]},
+  {"id": "Q35", "answer": "36 seconds (36000 ms)", "confidence": "high", "files": ["repos/practice-web/config/staging.env", "repos/delivery/apps/practice-portal/values-staging.yaml"]},
+  {"id": "Q36", "answer": "2026.12.0", "confidence": "high", "files": ["repos/back-office/infra/production/test-billing.tf", "repos/back-office/packages/test-billing/package.json", "repos/back-office/packages/test-billing/openapi.yaml", "wiki/releases.md"]}
+]

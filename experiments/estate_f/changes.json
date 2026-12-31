@@ -1,0 +1,366 @@
+[
+  {
+    "fact_id": "guideprice.timeout.production",
+    "kind": "timeout raised",
+    "service": "guideprice",
+    "key": "request timeout",
+    "old_value": 24,
+    "new_value": 38,
+    "unit": "s",
+    "files": [
+      "repos/catalogue/guideprice/README.md",
+      "repos/catalogue/guideprice/src/main/resources/application.yml",
+      "repos/docs-site/docs/numbers/time-budgets.md",
+      "repos/docs-site/docs/on-call/before-the-sale.md"
+    ]
+  },
+  {
+    "fact_id": "provena.timeout.production",
+    "kind": "timeout raised",
+    "service": "provena",
+    "key": "request timeout",
+    "old_value": 95,
+    "new_value": 160,
+    "unit": "s",
+    "files": [
+      "repos/catalogue/provena/README.md",
+      "repos/catalogue/provena/src/main/resources/application.yml",
+      "repos/docs-site/docs/numbers/time-budgets.md",
+      "repos/docs-site/docs/on-call/before-the-sale.md"
+    ]
+  },
+  {
+    "fact_id": "consigndesk.timeout.production",
+    "kind": "timeout lowered",
+    "service": "consigndesk",
+    "key": "request timeout",
+    "old_value": 16,
+    "new_value": 9,
+    "unit": "s",
+    "files": [
+      "repos/consignment/consigndesk/README.md",
+      "repos/consignment/consigndesk/src/main/resources/production.conf",
+      "repos/docs-site/docs/numbers/time-budgets.md",
+      "repos/docs-site/docs/on-call/before-the-sale.md"
+    ]
+  },
+  {
+    "fact_id": "hammerbill.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "hammerbill",
+    "key": "request timeout",
+    "old_value": 34,
+    "new_value": 21,
+    "unit": "s",
+    "files": [
+      "repos/docs-site/docs/numbers/time-budgets.md",
+      "repos/docs-site/docs/on-call/after-the-hammer.md",
+      "repos/settlement/README.md",
+      "repos/settlement/src/Hammerbill/appsettings.Staging.json"
+    ]
+  },
+  {
+    "fact_id": "paddleroll.port",
+    "kind": "port moved",
+    "service": "paddleroll",
+    "key": "port",
+    "old_value": 9041,
+    "new_value": 9047,
+    "unit": null,
+    "files": [
+      "repos/bidding/infra/paddleroll.production.bicepparam",
+      "repos/bidding/infra/paddleroll.staging.bicepparam",
+      "repos/bidding/openapi/paddleroll.json",
+      "repos/bidding/src/Gavel/appsettings.Production.json",
+      "repos/bidding/src/Gavel/appsettings.Staging.json",
+      "repos/bidding/src/Paddleroll/README.md",
+      "repos/bidding/src/Paddleroll/appsettings.Production.json",
+      "repos/bidding/src/Paddleroll/appsettings.Staging.json",
+      "repos/bidding/src/Wantlist/appsettings.Production.json",
+      "repos/cloud/apim/paddleroll/policy.xml",
+      "repos/docs-site/docs/numbers/ports-and-versions.md",
+      "repos/frontroom/src/config/production.ts",
+      "repos/frontroom/src/config/staging.ts",
+      "repos/settlement/src/Hammerbill/appsettings.Production.json",
+      "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+      "repos/settlement/src/Sellerpay/appsettings.Production.json",
+      "repos/settlement/src/Sellerpay/appsettings.Staging.json"
+    ]
+  },
+  {
+    "fact_id": "hammerbill.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "hammerbill",
+    "key": "write endpoint",
+    "old_value": "POST /v4/buyer-invoices",
+    "new_value": "POST /v4/hammer-invoices",
+    "unit": null,
+    "files": [
+      "repos/settlement/README.md",
+      "repos/settlement/openapi/hammerbill.json",
+      "repos/settlement/src/Hammerbill/Program.cs"
+    ]
+  },
+  {
+    "fact_id": "lotbook.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "lotbook",
+    "key": "read endpoint",
+    "old_value": "GET /v5/lots/{lotId}",
+    "new_value": "GET /v5/lots/{lotId}/full-entry",
+    "unit": null,
+    "files": [
+      "repos/catalogue/lotbook/README.md",
+      "repos/catalogue/lotbook/api.yml",
+      "repos/catalogue/lotbook/src/main/java/example/everscombe/lotbook/LotbookApplication.java"
+    ]
+  },
+  {
+    "fact_id": "gavel.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "gavel",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /v3/sales/{saleId}/bids/{bidId}",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/bidding/openapi/gavel.json",
+      "repos/bidding/src/Gavel/Program.cs",
+      "repos/bidding/src/Gavel/README.md"
+    ]
+  },
+  {
+    "fact_id": "frontroom.dependencies",
+    "kind": "dependency removed",
+    "service": "frontroom",
+    "key": "dependencies",
+    "old_value": [
+      "lotbook",
+      "gavel",
+      "paddleroll"
+    ],
+    "new_value": [
+      "lotbook",
+      "gavel"
+    ],
+    "unit": null,
+    "files": [
+      "repos/docs-site/docs/map/who-calls-whom.md",
+      "repos/docs-site/docs/map/workspace.dsl",
+      "repos/frontroom/README.md",
+      "repos/frontroom/src/config/production.ts",
+      "repos/frontroom/src/config/staging.ts"
+    ]
+  },
+  {
+    "fact_id": "cratework.dependencies",
+    "kind": "dependency added",
+    "service": "cratework",
+    "key": "dependencies",
+    "old_value": [
+      "consigndesk",
+      "hammerbill"
+    ],
+    "new_value": [
+      "consigndesk",
+      "hammerbill",
+      "lotbook"
+    ],
+    "unit": null,
+    "files": [
+      "repos/consignment/cratework/README.md",
+      "repos/consignment/cratework/src/main/resources/production.conf",
+      "repos/consignment/cratework/src/main/resources/staging.conf",
+      "repos/docs-site/docs/map/who-calls-whom.md",
+      "repos/docs-site/docs/map/workspace.dsl"
+    ]
+  },
+  {
+    "fact_id": "sellerpay.dependencies",
+    "kind": "dependency added",
+    "service": "sellerpay",
+    "key": "dependencies",
+    "old_value": [
+      "hammerbill",
+      "consigndesk"
+    ],
+    "new_value": [
+      "hammerbill",
+      "consigndesk",
+      "paddleroll"
+    ],
+    "unit": null,
+    "files": [
+      "repos/docs-site/docs/map/who-calls-whom.md",
+      "repos/docs-site/docs/map/workspace.dsl",
+      "repos/settlement/README.md",
+      "repos/settlement/src/Sellerpay/appsettings.Production.json",
+      "repos/settlement/src/Sellerpay/appsettings.Staging.json"
+    ]
+  },
+  {
+    "fact_id": "wantlist.owner",
+    "kind": "owner changed",
+    "service": "wantlist",
+    "key": "owning team",
+    "old_value": "ochre",
+    "new_value": "madder",
+    "unit": null,
+    "files": [
+      "repos/bidding/ownership.yml",
+      "repos/bidding/src/Wantlist/README.md",
+      "repos/docs-site/docs/on-call/during-the-sale.md",
+      "repos/docs-site/docs/teams.md"
+    ]
+  },
+  {
+    "fact_id": "cratework.owner",
+    "kind": "owner changed",
+    "service": "cratework",
+    "key": "owning team",
+    "old_value": "umber",
+    "new_value": "viridian",
+    "unit": null,
+    "files": [
+      "repos/consignment/cratework/README.md",
+      "repos/consignment/ownership.yml",
+      "repos/docs-site/docs/on-call/after-the-hammer.md",
+      "repos/docs-site/docs/teams.md"
+    ]
+  },
+  {
+    "fact_id": "cratework.retries",
+    "kind": "retries removed",
+    "service": "cratework",
+    "key": "retry count",
+    "old_value": 3,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/consignment/cratework/README.md",
+      "repos/consignment/cratework/src/main/resources/production.conf",
+      "repos/consignment/cratework/src/main/resources/staging.conf"
+    ]
+  },
+  {
+    "fact_id": "sellerpay.retries",
+    "kind": "retries introduced",
+    "service": "sellerpay",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/settlement/README.md",
+      "repos/settlement/src/Sellerpay/appsettings.Production.json",
+      "repos/settlement/src/Sellerpay/appsettings.Staging.json"
+    ]
+  },
+  {
+    "fact_id": "lotbook.memory_limit",
+    "kind": "limit raised",
+    "service": "lotbook",
+    "key": "memory limit",
+    "old_value": 2560,
+    "new_value": 4096,
+    "unit": "MiB",
+    "files": [
+      "repos/catalogue/lotbook/infra/production.bicepparam",
+      "repos/catalogue/lotbook/infra/staging.bicepparam",
+      "repos/docs-site/docs/numbers/capacity.md",
+      "repos/docs-site/docs/on-call/before-the-sale.md"
+    ]
+  },
+  {
+    "fact_id": "paddleroll.memory_limit",
+    "kind": "limit raised",
+    "service": "paddleroll",
+    "key": "memory limit",
+    "old_value": 512,
+    "new_value": 1024,
+    "unit": "MiB",
+    "files": [
+      "repos/bidding/infra/paddleroll.production.bicepparam",
+      "repos/bidding/infra/paddleroll.staging.bicepparam",
+      "repos/docs-site/docs/numbers/capacity.md",
+      "repos/docs-site/docs/on-call/during-the-sale.md"
+    ]
+  },
+  {
+    "fact_id": "guideprice.rate_limit",
+    "kind": "limit lowered",
+    "service": "guideprice",
+    "key": "rate limit",
+    "old_value": 420,
+    "new_value": 280,
+    "unit": "requests per minute",
+    "files": [
+      "repos/cloud/README.md",
+      "repos/cloud/apim/guideprice/policy.xml"
+    ]
+  },
+  {
+    "fact_id": "lotbook.rate_limit",
+    "kind": "limit raised",
+    "service": "lotbook",
+    "key": "rate limit",
+    "old_value": 4400,
+    "new_value": 6200,
+    "unit": "requests per minute",
+    "files": [
+      "repos/cloud/README.md",
+      "repos/cloud/apim/lotbook/policy.xml"
+    ]
+  },
+  {
+    "fact_id": "gavel.version",
+    "kind": "version released",
+    "service": "gavel",
+    "key": "service version",
+    "old_value": "11.2.4",
+    "new_value": "11.3.0",
+    "unit": null,
+    "files": [
+      "repos/bidding/infra/gavel.production.bicepparam",
+      "repos/bidding/infra/gavel.staging.bicepparam",
+      "repos/bidding/openapi/gavel.json",
+      "repos/bidding/src/Gavel/Gavel.csproj",
+      "repos/bidding/src/Gavel/README.md",
+      "repos/docs-site/docs/numbers/ports-and-versions.md"
+    ]
+  },
+  {
+    "fact_id": "sellerpay.version",
+    "kind": "version released",
+    "service": "sellerpay",
+    "key": "service version",
+    "old_value": "2.9.7",
+    "new_value": "2.10.0",
+    "unit": null,
+    "files": [
+      "repos/docs-site/docs/numbers/ports-and-versions.md",
+      "repos/settlement/README.md",
+      "repos/settlement/infra/sellerpay.production.bicepparam",
+      "repos/settlement/infra/sellerpay.staging.bicepparam",
+      "repos/settlement/openapi/sellerpay.json",
+      "repos/settlement/src/Sellerpay/Sellerpay.csproj"
+    ]
+  },
+  {
+    "fact_id": "consigndesk.config_key",
+    "kind": "configuration key renamed",
+    "service": "consigndesk",
+    "key": "timeout configuration key",
+    "old_value": "consignmentSaveTimeoutSeconds",
+    "new_value": "consignmentIntakeTimeoutSeconds",
+    "unit": null,
+    "files": [
+      "repos/consignment/consigndesk/README.md",
+      "repos/consignment/consigndesk/src/main/resources/production.conf",
+      "repos/consignment/consigndesk/src/main/resources/staging.conf",
+      "repos/consignment/consigndesk/src/main/scala/controllers/Consigndesk.scala",
+      "repos/docs-site/docs/numbers/time-budgets.md",
+      "repos/docs-site/docs/on-call/before-the-sale.md"
+    ]
+  }
+]

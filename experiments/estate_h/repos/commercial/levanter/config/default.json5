@@ -1,0 +1,8 @@
+{
+  port: 23310,
+  maxRetries: 0,
+  programs: {
+    sirocco: 'http://sirocco.calderwick.lan:22210',
+    chinook: 'http://chinook.calderwick.lan:21110',
+  },
+}

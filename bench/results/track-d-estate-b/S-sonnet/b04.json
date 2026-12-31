@@ -1,0 +1,14 @@
+[
+{"id":"Q37","answer":"1700 requests per minute","confidence":"high","files":["repos/dunmere/compose.yaml","repos/dunmere/README.md"]},
+{"id":"Q38","answer":"INVOICE_RUN_DEADLINE","confidence":"high","files":["repos/billing/corvane/src/errors.py","repos/billing/deploy/prod/corvane-settings.yaml"]},
+{"id":"Q39","answer":"GET /api/v2/field-visits/{visit_id}/plan","confidence":"high","files":["repos/field-work/services/yarrick/doc/api.yaml","repos/field-work/services/yarrick/cmd/yarrick/main.go"]},
+{"id":"Q40","answer":"2 MiB","confidence":"high","files":["repos/field-work/services/lathby/manifests/production.yaml","repos/field-work/services/lathby/README.md"]},
+{"id":"Q41","answer":"crew-bramble","confidence":"high","files":["repos/billing/.github/CODEOWNERS","repos/platform/handbook/who-does-what.md"]},
+{"id":"Q42","answer":"DELETE /api/v6/portal-logins/{login_id}","confidence":"high","files":["repos/dunmere/openapi.yml","repos/dunmere/src/server.js"]},
+{"id":"Q43","answer":"dunmere","confidence":"high","files":["repos/platform/decisions/03-valve-orders-are-sent-once.md","repos/platform/handbook/who-calls-whom.md"]},
+{"id":"Q44","answer":"40 seconds","confidence":"high","files":["repos/telemetry/apps/tambrel/k8s/production/configmap.yaml"]},
+{"id":"Q45","answer":"POST /api/v2/field-visits","confidence":"high","files":["repos/field-work/services/yarrick/doc/api.yaml","repos/field-work/services/yarrick/cmd/yarrick/main.go"]},
+{"id":"Q46","answer":"90 seconds","confidence":"high","files":["repos/billing/deploy/prod/wendle-settings.yaml"]},
+{"id":"Q47","answer":"tambrel","confidence":"high","files":["repos/platform/handbook/who-calls-whom.md","repos/field-work/services/mossop/README.md"]},
+{"id":"Q48","answer":"3 copies","confidence":"high","files":["repos/field-work/services/lathby/manifests/production.yaml"]}
+]

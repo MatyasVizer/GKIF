@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: hire-desk
+team: rental-eng
+application: hire-core
+description: Draws up the contract when a customer takes a machine and closes it when the machine comes home.
+type: web
+languages:
+  - ruby
+contacts:
+  - type: email
+    contact: rental-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/contract-save-timed-out

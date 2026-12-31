@@ -1,0 +1,212 @@
+{
+ "R01": {
+  "collection": "F small",
+  "finding_id": "5ff4d0bc34c18b6fe52840f166eaaaab026f1b0ea6646959569c13d899997d03",
+  "type": "contested",
+  "detector": "compare.contested"
+ },
+ "R02": {
+  "collection": "F small",
+  "finding_id": "8a169dc24f95d1b2c36c6468f76dc076e8e067bcc3e2d096b5dc9f493450f276",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R03": {
+  "collection": "F small",
+  "finding_id": "413458cddb88c74afdbca9fcaa68b162c2038ae57cf19d5e31f5199a0c906ace",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R04": {
+  "collection": "F small",
+  "finding_id": "63ebf35db150e07059adb0d54d9eb3fcdedd0d61f50a604c5c19baa5b9da345e",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R05": {
+  "collection": "F small",
+  "finding_id": "9d61985a8d98035c8598da492c8370a8f1865365330aa67fd08e353ebaa92956",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R06": {
+  "collection": "F small",
+  "finding_id": "9835f9c21ee8f45880ea2a21c52db760e4c9be79a98e3fb7fec989dd5042af34",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R07": {
+  "collection": "F small",
+  "finding_id": "bb0e6b4d4322df0698481f1975c92446d3ccb96ea0de5d192d8db6f67a103bc9",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R08": {
+  "collection": "F small",
+  "finding_id": "f2493c1ec7df88076ef0d348a7124f2112ab0ed44362ad0d749b1e79390a218d",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R09": {
+  "collection": "F small",
+  "finding_id": "11b49b5491c51cd1808d12e53dd628f81e0b395c259bea68d5338f9ab3d87977",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R10": {
+  "collection": "F small",
+  "finding_id": "8e9ea7676b9beffc910b6574f837e56005781c7e261490910e5348b624cececf",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R11": {
+  "collection": "F small",
+  "finding_id": "195e10b2b84c22e416144ed90a66ebbea97281fc131f743b91c99027544f9e87",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R12": {
+  "collection": "F small",
+  "finding_id": "82f40237510cbdde3deb865a2f598c5b9085093f063aaf69b9d727c38286e3a0",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R13": {
+  "collection": "F small",
+  "finding_id": "8791e35aef9f0e675f8f2110456c888b9e0a4d060bbeca813838821b8589451f",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R14": {
+  "collection": "F small",
+  "finding_id": "d839eff3b9357f9670b9ba5c5874d32c6f22a5caa66d0b9338c86cc272d831e1",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R15": {
+  "collection": "F small",
+  "finding_id": "7b3286e425d5cb7af4ed69822faafeefb2ed5d8dd09b47c0cd677dfa9d8b646f",
+  "type": "contested",
+  "detector": "compare.contested"
+ },
+ "R16": {
+  "collection": "F small",
+  "finding_id": "ad9cb0c1b62e2b2533f9f3a45efbedc5ddfc0df5505d02f6f38e982c98941ba3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R17": {
+  "collection": "F mid",
+  "finding_id": "5ff4d0bc34c18b6fe52840f166eaaaab026f1b0ea6646959569c13d899997d03",
+  "type": "contested",
+  "detector": "compare.contested"
+ },
+ "R18": {
+  "collection": "F mid",
+  "finding_id": "8a169dc24f95d1b2c36c6468f76dc076e8e067bcc3e2d096b5dc9f493450f276",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R19": {
+  "collection": "F mid",
+  "finding_id": "413458cddb88c74afdbca9fcaa68b162c2038ae57cf19d5e31f5199a0c906ace",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R20": {
+  "collection": "F mid",
+  "finding_id": "63ebf35db150e07059adb0d54d9eb3fcdedd0d61f50a604c5c19baa5b9da345e",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R21": {
+  "collection": "F mid",
+  "finding_id": "9d61985a8d98035c8598da492c8370a8f1865365330aa67fd08e353ebaa92956",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R22": {
+  "collection": "F mid",
+  "finding_id": "9835f9c21ee8f45880ea2a21c52db760e4c9be79a98e3fb7fec989dd5042af34",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R23": {
+  "collection": "F mid",
+  "finding_id": "bb0e6b4d4322df0698481f1975c92446d3ccb96ea0de5d192d8db6f67a103bc9",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R24": {
+  "collection": "F mid",
+  "finding_id": "f2493c1ec7df88076ef0d348a7124f2112ab0ed44362ad0d749b1e79390a218d",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R25": {
+  "collection": "F mid",
+  "finding_id": "11b49b5491c51cd1808d12e53dd628f81e0b395c259bea68d5338f9ab3d87977",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R26": {
+  "collection": "F mid",
+  "finding_id": "8e9ea7676b9beffc910b6574f837e56005781c7e261490910e5348b624cececf",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R27": {
+  "collection": "F mid",
+  "finding_id": "195e10b2b84c22e416144ed90a66ebbea97281fc131f743b91c99027544f9e87",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R28": {
+  "collection": "F mid",
+  "finding_id": "82f40237510cbdde3deb865a2f598c5b9085093f063aaf69b9d727c38286e3a0",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R29": {
+  "collection": "F mid",
+  "finding_id": "8791e35aef9f0e675f8f2110456c888b9e0a4d060bbeca813838821b8589451f",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R30": {
+  "collection": "F mid",
+  "finding_id": "d839eff3b9357f9670b9ba5c5874d32c6f22a5caa66d0b9338c86cc272d831e1",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R31": {
+  "collection": "F mid",
+  "finding_id": "7b3286e425d5cb7af4ed69822faafeefb2ed5d8dd09b47c0cd677dfa9d8b646f",
+  "type": "contested",
+  "detector": "compare.contested"
+ },
+ "R32": {
+  "collection": "F mid",
+  "finding_id": "238d67b2296acc8a52ba83919b0e9b86dc4e4aeeb4de5bf3983c134f007eb8bc",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R33": {
+  "collection": "F mid",
+  "finding_id": "d06b6ab27391eaa7f6613ad7cf9695295e2a234d63b76023125859e54058a703",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R34": {
+  "collection": "F mid",
+  "finding_id": "ad9cb0c1b62e2b2533f9f3a45efbedc5ddfc0df5505d02f6f38e982c98941ba3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R35": {
+  "collection": "aks-store-demo",
+  "finding_id": "51d67fbe74257f5db77b760504e38cfc342ed6f53d25229e834734044d8888a4",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ }
+}

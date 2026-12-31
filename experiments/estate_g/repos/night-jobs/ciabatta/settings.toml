@@ -1,0 +1,10 @@
+[default]
+port = 17320
+
+[default.services]
+bannock = "http://bannock.wrenbury.internal:17110"
+farinata = "http://farinata.wrenbury.internal:17460"
+
+[production]
+forecast-run-timeout = 420  # seconds
+log-level = "info"

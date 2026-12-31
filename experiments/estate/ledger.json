@@ -1,0 +1,6273 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "thrushgate.timeout.production",
+      "service": "thrushgate",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 15,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 26,
+          "text": "15000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 15,
+          "text": "15 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 30,
+          "text": "15 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.timeout.staging",
+      "service": "thrushgate",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 40,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 26,
+          "text": "40000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 15,
+          "text": "40 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 30,
+          "text": "40 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.retries",
+      "service": "thrushgate",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 28,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 28,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 28,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/adr/0014-what-the-gateway-may-call.md",
+          "line": 22,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 15,
+          "text": "0 (does not retry)",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.port",
+      "service": "thrushgate",
+      "key": "port",
+      "type": "port",
+      "value": 7401,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 17,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 23,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/service.yaml",
+          "line": 11,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/service.yaml",
+          "line": 12,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 23,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/service.yaml",
+          "line": 11,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/service.yaml",
+          "line": 12,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 7,
+          "text": "7401",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 19,
+          "text": "7401",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.replicas.production",
+      "service": "thrushgate",
+      "key": "replicas",
+      "type": "count",
+      "value": 8,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 6,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 10,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 11,
+          "text": "8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.memory_limit",
+      "service": "thrushgate",
+      "key": "memory limit",
+      "type": "size",
+      "value": 768,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 41,
+          "text": "768Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 41,
+          "text": "768Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 11,
+          "text": "768 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 15,
+          "text": "768 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.payload_limit",
+      "service": "thrushgate",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 6,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 22,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 9,
+          "text": "6291456",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 15,
+          "text": "6 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.rate_limit",
+      "service": "thrushgate",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3000,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2400,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 22,
+          "text": "3,000",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 8,
+          "text": "3000",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 15,
+          "text": "3000",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.version",
+      "service": "thrushgate",
+      "key": "service version",
+      "type": "version",
+      "value": "4.2.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 17,
+          "text": "4.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 21,
+          "text": "4.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 21,
+          "text": "4.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 4,
+          "text": "4.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 13,
+          "text": "4.2.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.endpoint.create",
+      "service": "thrushgate",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/passes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 19,
+          "text": "POST /v4/passes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 11,
+          "text": "/v4/passes",
+          "form": "path"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/src/handler.ts",
+          "line": 3,
+          "text": "/v4/passes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.endpoint.read",
+      "service": "thrushgate",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/passes/{passId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 20,
+          "text": "GET /v4/passes/{passId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 22,
+          "text": "/v4/passes/{passId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/src/handler.ts",
+          "line": 4,
+          "text": "/v4/passes/{passId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.owner",
+      "service": "thrushgate",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-marl",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/CODEOWNERS",
+          "line": 2,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 13,
+          "text": "Team Marl",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 8,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 8,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 5,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 19,
+          "text": "team-marl",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.error_code",
+      "service": "thrushgate",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "THG-5043",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 19,
+          "text": "THG-5043",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 21,
+          "text": "THG-5043",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/openapi.yaml",
+          "line": 32,
+          "text": "THG-5043",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/src/handler.ts",
+          "line": 15,
+          "text": "THG-5043",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 19,
+          "text": "THG-5043",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.config_key",
+      "service": "thrushgate",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "THG_UPSTREAM_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 25,
+          "text": "THG_UPSTREAM_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 25,
+          "text": "THG_UPSTREAM_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/docs/runbook.md",
+          "line": 17,
+          "text": "THG_UPSTREAM_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/src/handler.ts",
+          "line": 10,
+          "text": "THG_UPSTREAM_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.dependencies",
+      "service": "thrushgate",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "quenby-identity",
+        "brindle-orders",
+        "casselyn-refunds",
+        "wexel-returns"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/README.md",
+          "line": 26,
+          "text": "quenby-identity, brindle-orders, casselyn-refunds and wexel-returns",
+          "form": "list"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "quenby-identity",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 34,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 36,
+          "text": "casselyn-refunds",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 38,
+          "text": "wexel-returns",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "quenby-identity",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 34,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 36,
+          "text": "casselyn-refunds",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 38,
+          "text": "wexel-returns",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 13,
+          "text": "quenby-identity, brindle-orders, casselyn-refunds and wexel-returns",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.timeout.production",
+      "service": "quenby-identity",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 4,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "4000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 15,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/adr/0007-timeouts-per-environment.md",
+          "line": 17,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 31,
+          "text": "4 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.timeout.staging",
+      "service": "quenby-identity",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "9000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 15,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/adr/0007-timeouts-per-environment.md",
+          "line": 17,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 31,
+          "text": "9 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.retries",
+      "service": "quenby-identity",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 24,
+          "text": "2",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 17,
+          "text": "retries up to two times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 16,
+          "text": "2",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.port",
+      "service": "quenby-identity",
+      "key": "port",
+      "type": "port",
+      "value": 7408,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 19,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 5,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 5,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 10,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "7408",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 20,
+          "text": "7408",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.replicas.production",
+      "service": "quenby-identity",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 21,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.memory_limit",
+      "service": "quenby-identity",
+      "key": "memory limit",
+      "type": "size",
+      "value": 384,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 15,
+          "text": "384M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 15,
+          "text": "384M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 21,
+          "text": "384 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 16,
+          "text": "384 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.payload_limit",
+      "service": "quenby-identity",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 23,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 14,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 16,
+          "text": "1 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.rate_limit",
+      "service": "quenby-identity",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1800,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 22,
+          "text": "1800",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 13,
+          "text": "1800",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 16,
+          "text": "1800",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.version",
+      "service": "quenby-identity",
+      "key": "service version",
+      "type": "version",
+      "value": "3.2.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "3.1.0",
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 18,
+          "text": "3.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 3,
+          "text": "3.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 3,
+          "text": "3.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 5,
+          "text": "3.2.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 14,
+          "text": "3.2.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.endpoint.create",
+      "service": "quenby-identity",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/merchant-sessions",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 20,
+          "text": "POST /v3/merchant-sessions",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 16,
+          "text": "/v3/merchant-sessions",
+          "form": "path"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/src/handler.py",
+          "line": 5,
+          "text": "/v3/merchant-sessions",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.endpoint.read",
+      "service": "quenby-identity",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/merchant-sessions/{sessionId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 21,
+          "text": "GET /v3/merchant-sessions/{sessionId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 33,
+          "text": "/v3/merchant-sessions/{sessionId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/src/handler.py",
+          "line": 6,
+          "text": "/v3/merchant-sessions/{sessionId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.owner",
+      "service": "quenby-identity",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-marl",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/CODEOWNERS",
+          "line": 3,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 17,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 6,
+          "text": "team-marl",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 20,
+          "text": "team-marl",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.error_code",
+      "service": "quenby-identity",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "QBY-3012",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 15,
+          "text": "QBY-3012",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 25,
+          "text": "QBY-3012",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 28,
+          "text": "QBY-3012",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/openapi.json",
+          "line": 45,
+          "text": "QBY-3012",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/src/handler.py",
+          "line": 20,
+          "text": "QBY-3012",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 20,
+          "text": "QBY-3012",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.config_key",
+      "service": "quenby-identity",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "QBY_LOOKUP_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "QBY_LOOKUP_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "QBY_LOOKUP_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/docs/runbook.md",
+          "line": 15,
+          "text": "QBY_LOOKUP_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/src/handler.py",
+          "line": 15,
+          "text": "QBY_LOOKUP_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.dependencies",
+      "service": "quenby-identity",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "ospry-notify"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/README.md",
+          "line": 28,
+          "text": "ospry-notify",
+          "form": "list"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 14,
+          "text": "ospry-notify",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.timeout.production",
+      "service": "brindle-orders",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 11,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 8,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 26,
+          "text": "11000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 11,
+          "text": "11 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 32,
+          "text": "11 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.timeout.staging",
+      "service": "brindle-orders",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 26,
+          "text": "20000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 12,
+          "text": "20 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 32,
+          "text": "20 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.retries",
+      "service": "brindle-orders",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 19,
+          "text": "retries up to three times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 28,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 28,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 17,
+          "text": "3",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.port",
+      "service": "brindle-orders",
+      "key": "port",
+      "type": "port",
+      "value": 7415,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 34,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 34,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 11,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 11,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 13,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 23,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/service.yaml",
+          "line": 11,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/service.yaml",
+          "line": 12,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 23,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/service.yaml",
+          "line": 11,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/service.yaml",
+          "line": 12,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 15,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 7,
+          "text": "7415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 21,
+          "text": "7415",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.replicas.production",
+      "service": "brindle-orders",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 10,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 13,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.memory_limit",
+      "service": "brindle-orders",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 37,
+          "text": "1024Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 37,
+          "text": "1024Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 14,
+          "text": "1024 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 17,
+          "text": "1024 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.payload_limit",
+      "service": "brindle-orders",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 15,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 9,
+          "text": "2097152",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 17,
+          "text": "2 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.rate_limit",
+      "service": "brindle-orders",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1500,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 15,
+          "text": "1500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 8,
+          "text": "1500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 17,
+          "text": "1500",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.version",
+      "service": "brindle-orders",
+      "key": "service version",
+      "type": "version",
+      "value": "2.7.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 13,
+          "text": "2.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 21,
+          "text": "2.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 21,
+          "text": "2.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 4,
+          "text": "2.7.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 15,
+          "text": "2.7.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.endpoint.create",
+      "service": "brindle-orders",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/order-drafts",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 13,
+          "text": "POST /v2/order-drafts",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 11,
+          "text": "/v2/order-drafts",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/src/handler.py",
+          "line": 5,
+          "text": "/v2/order-drafts",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.endpoint.read",
+      "service": "brindle-orders",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/order-drafts/{draftId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 13,
+          "text": "GET /v2/order-drafts/{draftId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 22,
+          "text": "/v2/order-drafts/{draftId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/src/handler.py",
+          "line": 6,
+          "text": "/v2/order-drafts/{draftId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.owner",
+      "service": "brindle-orders",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-osier",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/CODEOWNERS",
+          "line": 2,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 27,
+          "text": "Team Osier",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 8,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 8,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 27,
+          "text": "Team Osier",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 5,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 21,
+          "text": "team-osier",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.error_code",
+      "service": "brindle-orders",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "BRD-2071",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 19,
+          "text": "BRD-2071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 21,
+          "text": "BRD-2071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/openapi.yaml",
+          "line": 32,
+          "text": "BRD-2071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/src/handler.py",
+          "line": 20,
+          "text": "BRD-2071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 21,
+          "text": "BRD-2071",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.config_key",
+      "service": "brindle-orders",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "BRD_REQUEST_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 25,
+          "text": "BRD_REQUEST_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 25,
+          "text": "BRD_REQUEST_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/docs/runbook.md",
+          "line": 19,
+          "text": "BRD_REQUEST_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/src/handler.py",
+          "line": 15,
+          "text": "BRD_REQUEST_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.dependencies",
+      "service": "brindle-orders",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "varnholt-pricing",
+        "marrow-ledger"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "varnholt-pricing",
+        "pellin-catalog",
+        "marrow-ledger"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/README.md",
+          "line": 19,
+          "text": "varnholt-pricing and marrow-ledger",
+          "form": "list"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "varnholt-pricing",
+          "form": "member"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 34,
+          "text": "marrow-ledger",
+          "form": "member"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "varnholt-pricing",
+          "form": "member"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 34,
+          "text": "marrow-ledger",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 15,
+          "text": "varnholt-pricing and marrow-ledger",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.timeout.production",
+      "service": "varnholt-pricing",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 3,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "3000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 15,
+          "text": "3 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 33,
+          "text": "3 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.timeout.staging",
+      "service": "varnholt-pricing",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 7,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "7000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 15,
+          "text": "7 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 33,
+          "text": "7 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.retries",
+      "service": "varnholt-pricing",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 28,
+          "text": "retries up to two times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 18,
+          "text": "2",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.port",
+      "service": "varnholt-pricing",
+      "key": "port",
+      "type": "port",
+      "value": 7422,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 17,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 5,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 5,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 10,
+          "text": "7422",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 22,
+          "text": "7422",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.replicas.production",
+      "service": "varnholt-pricing",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 12,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 11,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.memory_limit",
+      "service": "varnholt-pricing",
+      "key": "memory limit",
+      "type": "size",
+      "value": 640,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 15,
+          "text": "640M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 15,
+          "text": "640M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 11,
+          "text": "640 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 18,
+          "text": "640 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.payload_limit",
+      "service": "varnholt-pricing",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 22,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 14,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 18,
+          "text": "3 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.rate_limit",
+      "service": "varnholt-pricing",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3200,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 22,
+          "text": "3,200",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 13,
+          "text": "3200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 18,
+          "text": "3200",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.version",
+      "service": "varnholt-pricing",
+      "key": "service version",
+      "type": "version",
+      "value": "5.0.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 17,
+          "text": "5.0.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 3,
+          "text": "5.0.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 3,
+          "text": "5.0.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 5,
+          "text": "5.0.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 16,
+          "text": "5.0.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.endpoint.create",
+      "service": "varnholt-pricing",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/quotes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 19,
+          "text": "POST /v5/quotes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 16,
+          "text": "/v5/quotes",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/src/handler.ts",
+          "line": 3,
+          "text": "/v5/quotes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.endpoint.read",
+      "service": "varnholt-pricing",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/quotes/{quoteId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 20,
+          "text": "GET /v5/quotes/{quoteId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 33,
+          "text": "/v5/quotes/{quoteId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/src/handler.ts",
+          "line": 4,
+          "text": "/v5/quotes/{quoteId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.owner",
+      "service": "varnholt-pricing",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-osier",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/CODEOWNERS",
+          "line": 3,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 13,
+          "text": "Team Osier",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 6,
+          "text": "team-osier",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 22,
+          "text": "team-osier",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.error_code",
+      "service": "varnholt-pricing",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "VRN-6120",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 19,
+          "text": "VRN-6120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 28,
+          "text": "VRN-6120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/openapi.json",
+          "line": 45,
+          "text": "VRN-6120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/src/handler.ts",
+          "line": 15,
+          "text": "VRN-6120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 22,
+          "text": "VRN-6120",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.config_key",
+      "service": "varnholt-pricing",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "VRN_QUOTE_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "VRN_QUOTE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "VRN_QUOTE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/docs/runbook.md",
+          "line": 17,
+          "text": "VRN_QUOTE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/src/handler.ts",
+          "line": 10,
+          "text": "VRN_QUOTE_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.dependencies",
+      "service": "varnholt-pricing",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "pellin-catalog"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 26,
+          "text": "pellin-catalog",
+          "form": "list"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "pellin-catalog",
+          "form": "member"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "pellin-catalog",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 16,
+          "text": "pellin-catalog",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.forbidden_caller",
+      "service": "varnholt-pricing",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "thrushgate",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/varnholt-pricing/README.md",
+          "line": 26,
+          "text": "thrushgate",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/adr/0014-what-the-gateway-may-call.md",
+          "line": 19,
+          "text": "thrushgate",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 26,
+          "text": "thrushgate",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.timeout.production",
+      "service": "pellin-catalog",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 900,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 26,
+          "text": "900",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 15,
+          "text": "900 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 34,
+          "text": "900 ms",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.timeout.staging",
+      "service": "pellin-catalog",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2500,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 26,
+          "text": "2500",
+          "form": "millis"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 15,
+          "text": "2500 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 34,
+          "text": "2500 ms",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.retries",
+      "service": "pellin-catalog",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 24,
+          "text": "2",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 28,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 28,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 17,
+          "text": "retries up to two times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 19,
+          "text": "2",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.port",
+      "service": "pellin-catalog",
+      "key": "port",
+      "type": "port",
+      "value": 7429,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 19,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 23,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/service.yaml",
+          "line": 11,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/service.yaml",
+          "line": 12,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 23,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/service.yaml",
+          "line": 11,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/service.yaml",
+          "line": 12,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 7,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "7429",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 23,
+          "text": "7429",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.replicas.production",
+      "service": "pellin-catalog",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 10,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 21,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.memory_limit",
+      "service": "pellin-catalog",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1536,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 33,
+          "text": "1536Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 33,
+          "text": "1536Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 21,
+          "text": "1536 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 19,
+          "text": "1536 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.payload_limit",
+      "service": "pellin-catalog",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 12,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 23,
+          "text": "12 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 9,
+          "text": "12582912",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 19,
+          "text": "12 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.rate_limit",
+      "service": "pellin-catalog",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 4000,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 22,
+          "text": "4000",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 8,
+          "text": "4000",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 19,
+          "text": "4000",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.version",
+      "service": "pellin-catalog",
+      "key": "service version",
+      "type": "version",
+      "value": "1.9.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 18,
+          "text": "1.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 21,
+          "text": "1.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 21,
+          "text": "1.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 4,
+          "text": "1.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 17,
+          "text": "1.9.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.endpoint.create",
+      "service": "pellin-catalog",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "PUT /v1/articles",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 20,
+          "text": "PUT /v1/articles",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 11,
+          "text": "/v1/articles",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/src/handler.ts",
+          "line": 3,
+          "text": "/v1/articles",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.endpoint.read",
+      "service": "pellin-catalog",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/articles/{articleId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 21,
+          "text": "GET /v1/articles/{articleId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 22,
+          "text": "/v1/articles/{articleId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/src/handler.ts",
+          "line": 4,
+          "text": "/v1/articles/{articleId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.owner",
+      "service": "pellin-catalog",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-sable",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "team-osier",
+      "stated_in": [
+        {
+          "file": "repos/order-core/CODEOWNERS",
+          "line": 4,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 17,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 8,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 8,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 5,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 23,
+          "text": "team-sable",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.error_code",
+      "service": "pellin-catalog",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PLN-1033",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 15,
+          "text": "PLN-1033",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 25,
+          "text": "PLN-1033",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 21,
+          "text": "PLN-1033",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/openapi.yaml",
+          "line": 32,
+          "text": "PLN-1033",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/src/handler.ts",
+          "line": 15,
+          "text": "PLN-1033",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 23,
+          "text": "PLN-1033",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.config_key",
+      "service": "pellin-catalog",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "PLN_READ_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+          "line": 25,
+          "text": "PLN_READ_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+          "line": 25,
+          "text": "PLN_READ_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/docs/runbook.md",
+          "line": 15,
+          "text": "PLN_READ_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/pellin-catalog/src/handler.ts",
+          "line": 10,
+          "text": "PLN_READ_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.forbidden_caller",
+      "service": "pellin-catalog",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "ospry-notify",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/order-core/services/pellin-catalog/README.md",
+          "line": 28,
+          "text": "ospry-notify",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 27,
+          "text": "ospry-notify",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.timeout.production",
+      "service": "casselyn-refunds",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 12,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "20000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 11,
+          "text": "20 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 35,
+          "text": "20 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.timeout.staging",
+      "service": "casselyn-refunds",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 30,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "30000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 12,
+          "text": "30 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 35,
+          "text": "30 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.retries",
+      "service": "casselyn-refunds",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 19,
+          "text": "retries up to three times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 20,
+          "text": "3",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.port",
+      "service": "casselyn-refunds",
+      "key": "port",
+      "type": "port",
+      "value": 7436,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 36,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 36,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 13,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 5,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 5,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 15,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 10,
+          "text": "7436",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 24,
+          "text": "7436",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.replicas.production",
+      "service": "casselyn-refunds",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 14,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 13,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.memory_limit",
+      "service": "casselyn-refunds",
+      "key": "memory limit",
+      "type": "size",
+      "value": 512,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 17,
+          "text": "512M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 17,
+          "text": "512M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 14,
+          "text": "512 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 20,
+          "text": "512 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.payload_limit",
+      "service": "casselyn-refunds",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 15,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 14,
+          "text": "4194304",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 20,
+          "text": "4 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.rate_limit",
+      "service": "casselyn-refunds",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 600,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 15,
+          "text": "600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 13,
+          "text": "600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 20,
+          "text": "600",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.version",
+      "service": "casselyn-refunds",
+      "key": "service version",
+      "type": "version",
+      "value": "2.4.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 13,
+          "text": "2.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 3,
+          "text": "2.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 3,
+          "text": "2.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 5,
+          "text": "2.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 18,
+          "text": "2.4.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.endpoint.create",
+      "service": "casselyn-refunds",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/refund-requests",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "POST /v2/refund-claims",
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 13,
+          "text": "POST /v2/refund-requests",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 16,
+          "text": "/v2/refund-requests",
+          "form": "path"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/src/handler.py",
+          "line": 5,
+          "text": "/v2/refund-requests",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.endpoint.read",
+      "service": "casselyn-refunds",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/refund-claims/{claimId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 13,
+          "text": "GET /v2/refund-claims/{claimId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 33,
+          "text": "/v2/refund-claims/{claimId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/src/handler.py",
+          "line": 6,
+          "text": "/v2/refund-claims/{claimId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.owner",
+      "service": "casselyn-refunds",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-heron",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/CODEOWNERS",
+          "line": 2,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 27,
+          "text": "Team Heron",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 27,
+          "text": "Team Heron",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 6,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 24,
+          "text": "team-heron",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.error_code",
+      "service": "casselyn-refunds",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "CSR-4107",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 19,
+          "text": "CSR-4107",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 28,
+          "text": "CSR-4107",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/openapi.json",
+          "line": 45,
+          "text": "CSR-4107",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/src/handler.py",
+          "line": 20,
+          "text": "CSR-4107",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 24,
+          "text": "CSR-4107",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.config_key",
+      "service": "casselyn-refunds",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "CSR_SETTLEMENT_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "CSR_SETTLEMENT_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "CSR_SETTLEMENT_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+          "line": 19,
+          "text": "CSR_SETTLEMENT_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/src/handler.py",
+          "line": 15,
+          "text": "CSR_SETTLEMENT_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.dependencies",
+      "service": "casselyn-refunds",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "marrow-ledger",
+        "brindle-orders",
+        "ospry-notify"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 19,
+          "text": "marrow-ledger, brindle-orders and ospry-notify",
+          "form": "list"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "marrow-ledger",
+          "form": "member"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 11,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 12,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "marrow-ledger",
+          "form": "member"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 11,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 12,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 18,
+          "text": "marrow-ledger, brindle-orders and ospry-notify",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.forbidden_caller",
+      "service": "casselyn-refunds",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "lindrop-dispatch",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/README.md",
+          "line": 21,
+          "text": "lindrop-dispatch",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 28,
+          "text": "lindrop-dispatch",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.timeout.production",
+      "service": "marrow-ledger",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 26,
+          "text": "6000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 15,
+          "text": "6 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 36,
+          "text": "6 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.timeout.staging",
+      "service": "marrow-ledger",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 18,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 26,
+          "text": "18000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 15,
+          "text": "18 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 36,
+          "text": "18 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.retries",
+      "service": "marrow-ledger",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 28,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 28,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 28,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/adr/0011-who-may-write-to-the-ledger.md",
+          "line": 19,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 21,
+          "text": "0 (does not retry)",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.port",
+      "service": "marrow-ledger",
+      "key": "port",
+      "type": "port",
+      "value": 7491,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 7443,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 17,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 23,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/service.yaml",
+          "line": 11,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/service.yaml",
+          "line": 12,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 23,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/service.yaml",
+          "line": 11,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/service.yaml",
+          "line": 12,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 7,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+          "line": 34,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+          "line": 34,
+          "text": "7491",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 25,
+          "text": "7491",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.replicas.production",
+      "service": "marrow-ledger",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 10,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 11,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.memory_limit",
+      "service": "marrow-ledger",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2048,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 33,
+          "text": "2048Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 33,
+          "text": "2048Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 11,
+          "text": "2048 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 21,
+          "text": "2048 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.payload_limit",
+      "service": "marrow-ledger",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 1,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 22,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 9,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 21,
+          "text": "3 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.rate_limit",
+      "service": "marrow-ledger",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 900,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 22,
+          "text": "900",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 8,
+          "text": "900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 21,
+          "text": "900",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.version",
+      "service": "marrow-ledger",
+      "key": "service version",
+      "type": "version",
+      "value": "6.3.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 17,
+          "text": "6.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 21,
+          "text": "6.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 21,
+          "text": "6.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 4,
+          "text": "6.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 19,
+          "text": "6.3.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.endpoint.create",
+      "service": "marrow-ledger",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v6/bookings",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 19,
+          "text": "POST /v6/bookings",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 11,
+          "text": "/v6/bookings",
+          "form": "path"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/src/handler.py",
+          "line": 5,
+          "text": "/v6/bookings",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.endpoint.read",
+      "service": "marrow-ledger",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v6/bookings/{bookingNo}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 20,
+          "text": "GET /v6/bookings/{bookingNo}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 22,
+          "text": "/v6/bookings/{bookingNo}",
+          "form": "path"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/src/handler.py",
+          "line": 6,
+          "text": "/v6/bookings/{bookingNo}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.owner",
+      "service": "marrow-ledger",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-heron",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/CODEOWNERS",
+          "line": 3,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 13,
+          "text": "Team Heron",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 8,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 8,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 5,
+          "text": "team-heron",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 25,
+          "text": "team-heron",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.error_code",
+      "service": "marrow-ledger",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "MRW-8015",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 19,
+          "text": "MRW-8015",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 21,
+          "text": "MRW-8015",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/openapi.yaml",
+          "line": 32,
+          "text": "MRW-8015",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/src/handler.py",
+          "line": 20,
+          "text": "MRW-8015",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 25,
+          "text": "MRW-8015",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.config_key",
+      "service": "marrow-ledger",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "MRW_BOOKING_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+          "line": 25,
+          "text": "MRW_BOOKING_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+          "line": 25,
+          "text": "MRW_BOOKING_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+          "line": 17,
+          "text": "MRW_BOOKING_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/marrow-ledger/src/handler.py",
+          "line": 15,
+          "text": "MRW_BOOKING_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.forbidden_caller",
+      "service": "marrow-ledger",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "wexel-returns",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/money-flows/services/marrow-ledger/README.md",
+          "line": 26,
+          "text": "wexel-returns",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/adr/0011-who-may-write-to-the-ledger.md",
+          "line": 17,
+          "text": "wexel-returns",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 29,
+          "text": "wexel-returns",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.timeout.production",
+      "service": "lindrop-dispatch",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 25,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "25000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 15,
+          "text": "25 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/adr/0007-timeouts-per-environment.md",
+          "line": 17,
+          "text": "25 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/incidents/2026-05-06-pickup-backlog.md",
+          "line": 17,
+          "text": "25 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 37,
+          "text": "25 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.timeout.staging",
+      "service": "lindrop-dispatch",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 50,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "50000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 15,
+          "text": "50 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/adr/0007-timeouts-per-environment.md",
+          "line": 17,
+          "text": "50 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 37,
+          "text": "50 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.retries",
+      "service": "lindrop-dispatch",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 24,
+          "text": "5",
+          "form": "retry_cell"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 17,
+          "text": "retries up to five times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/incidents/2026-05-06-pickup-backlog.md",
+          "line": 17,
+          "text": "retries up to five times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 22,
+          "text": "5",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.port",
+      "service": "lindrop-dispatch",
+      "key": "port",
+      "type": "port",
+      "value": 7450,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 19,
+          "text": "7450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 5,
+          "text": "7450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 5,
+          "text": "7450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 10,
+          "text": "7450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 26,
+          "text": "7450",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.replicas.production",
+      "service": "lindrop-dispatch",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 21,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/incidents/2026-05-06-pickup-backlog.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.memory_limit",
+      "service": "lindrop-dispatch",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1280,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 896,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 16,
+          "text": "1280M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 16,
+          "text": "1280M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 21,
+          "text": "1280 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 22,
+          "text": "1280 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.payload_limit",
+      "service": "lindrop-dispatch",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 8,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 23,
+          "text": "8 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 14,
+          "text": "8388608",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 22,
+          "text": "8 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.rate_limit",
+      "service": "lindrop-dispatch",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 450,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 22,
+          "text": "450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 13,
+          "text": "450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 22,
+          "text": "450",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.version",
+      "service": "lindrop-dispatch",
+      "key": "service version",
+      "type": "version",
+      "value": "3.8.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 18,
+          "text": "3.8.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 3,
+          "text": "3.8.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 3,
+          "text": "3.8.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 5,
+          "text": "3.8.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 20,
+          "text": "3.8.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.endpoint.create",
+      "service": "lindrop-dispatch",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/pickup-slots",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 20,
+          "text": "POST /v3/pickup-slots",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 16,
+          "text": "/v3/pickup-slots",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/src/handler.ts",
+          "line": 3,
+          "text": "/v3/pickup-slots",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.endpoint.read",
+      "service": "lindrop-dispatch",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/pickup-slots/{slotId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 21,
+          "text": "GET /v3/pickup-slots/{slotId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 33,
+          "text": "/v3/pickup-slots/{slotId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/src/handler.ts",
+          "line": 4,
+          "text": "/v3/pickup-slots/{slotId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.owner",
+      "service": "lindrop-dispatch",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-rook",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "team-sable",
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/CODEOWNERS",
+          "line": 2,
+          "text": "team-rook",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 17,
+          "text": "team-rook",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 6,
+          "text": "team-rook",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 26,
+          "text": "team-rook",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.error_code",
+      "service": "lindrop-dispatch",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "LDP-7204",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 15,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 25,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 28,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+          "line": 45,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/src/handler.ts",
+          "line": 15,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/incidents/2026-05-06-pickup-backlog.md",
+          "line": 19,
+          "text": "LDP-7204",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 26,
+          "text": "LDP-7204",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.config_key",
+      "service": "lindrop-dispatch",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "LDP_CARRIER_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "LDP_CARRIER_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "LDP_CARRIER_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+          "line": 15,
+          "text": "LDP_CARRIER_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/src/handler.ts",
+          "line": 10,
+          "text": "LDP_CARRIER_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.dependencies",
+      "service": "lindrop-dispatch",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "brindle-orders",
+        "ospry-notify"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/README.md",
+          "line": 28,
+          "text": "brindle-orders and ospry-notify",
+          "form": "list"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 11,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "brindle-orders",
+          "form": "member"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 11,
+          "text": "ospry-notify",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 20,
+          "text": "brindle-orders and ospry-notify",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.timeout.production",
+      "service": "wexel-returns",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 10,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 26,
+          "text": "10000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 11,
+          "text": "10 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 38,
+          "text": "10 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.timeout.staging",
+      "service": "wexel-returns",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 35,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 22,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 26,
+          "text": "35000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 12,
+          "text": "35 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 38,
+          "text": "35 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.retries",
+      "service": "wexel-returns",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 19,
+          "text": "retries up to four times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 28,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 28,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 23,
+          "text": "4",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.port",
+      "service": "wexel-returns",
+      "key": "port",
+      "type": "port",
+      "value": 7457,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+          "line": 38,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/thrushgate/deploy/staging/deployment.yaml",
+          "line": 38,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 13,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 23,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/service.yaml",
+          "line": 11,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/service.yaml",
+          "line": 12,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 23,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/service.yaml",
+          "line": 11,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/service.yaml",
+          "line": 12,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 15,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 7,
+          "text": "7457",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 27,
+          "text": "7457",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.replicas.production",
+      "service": "wexel-returns",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 10,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.memory_limit",
+      "service": "wexel-returns",
+      "key": "memory limit",
+      "type": "size",
+      "value": 448,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 35,
+          "text": "448Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 35,
+          "text": "448Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 14,
+          "text": "448 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 23,
+          "text": "448 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.payload_limit",
+      "service": "wexel-returns",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 15,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 9,
+          "text": "5242880",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 23,
+          "text": "5 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.rate_limit",
+      "service": "wexel-returns",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 350,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 15,
+          "text": "350",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 8,
+          "text": "350",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 23,
+          "text": "350",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.version",
+      "service": "wexel-returns",
+      "key": "service version",
+      "type": "version",
+      "value": "1.6.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 13,
+          "text": "1.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 21,
+          "text": "1.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 21,
+          "text": "1.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 4,
+          "text": "1.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 21,
+          "text": "1.6.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.endpoint.create",
+      "service": "wexel-returns",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/return-slips",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 13,
+          "text": "POST /v1/return-slips",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 11,
+          "text": "/v1/return-slips",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/src/handler.py",
+          "line": 5,
+          "text": "/v1/return-slips",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.endpoint.read",
+      "service": "wexel-returns",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/return-slips/{slipId}/status",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": "GET /v1/return-slips/{slipId}",
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 13,
+          "text": "GET /v1/return-slips/{slipId}/status",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 22,
+          "text": "/v1/return-slips/{slipId}/status",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/src/handler.py",
+          "line": 6,
+          "text": "/v1/return-slips/{slipId}/status",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.owner",
+      "service": "wexel-returns",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-sable",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/CODEOWNERS",
+          "line": 3,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 27,
+          "text": "Team Sable",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 8,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 8,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 27,
+          "text": "Team Sable",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 5,
+          "text": "team-sable",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 27,
+          "text": "team-sable",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.error_code",
+      "service": "wexel-returns",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "WXL-9018",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 19,
+          "text": "WXL-9018",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 21,
+          "text": "WXL-9018",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/openapi.yaml",
+          "line": 32,
+          "text": "WXL-9018",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/src/handler.py",
+          "line": 20,
+          "text": "WXL-9018",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 27,
+          "text": "WXL-9018",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.config_key",
+      "service": "wexel-returns",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "WXL_INTAKE_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 25,
+          "text": "WXL_INTAKE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 25,
+          "text": "WXL_INTAKE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+          "line": 19,
+          "text": "WXL_INTAKE_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/src/handler.py",
+          "line": 15,
+          "text": "WXL_INTAKE_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.dependencies",
+      "service": "wexel-returns",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "casselyn-refunds"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "casselyn-refunds",
+        "lindrop-dispatch"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/wexel-returns/README.md",
+          "line": 19,
+          "text": "casselyn-refunds",
+          "form": "list"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+          "line": 32,
+          "text": "casselyn-refunds",
+          "form": "member"
+        },
+        {
+          "file": "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+          "line": 32,
+          "text": "casselyn-refunds",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 21,
+          "text": "casselyn-refunds",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.timeout.production",
+      "service": "ospry-notify",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 5,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "5000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 15,
+          "text": "5 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 39,
+          "text": "5 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.timeout.staging",
+      "service": "ospry-notify",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 14,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "14000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 15,
+          "text": "14 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 39,
+          "text": "14 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.retries",
+      "service": "ospry-notify",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 28,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 24,
+          "text": "0 (does not retry)",
+          "form": "retry_cell"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.port",
+      "service": "ospry-notify",
+      "key": "port",
+      "type": "port",
+      "value": 7478,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 7464,
+      "stated_in": [
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+          "line": 10,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+          "line": 10,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+          "line": 11,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+          "line": 11,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 17,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 5,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 5,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 10,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+          "line": 12,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+          "line": 12,
+          "text": "7478",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 28,
+          "text": "7478",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.replicas.production",
+      "service": "ospry-notify",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 11,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 11,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.memory_limit",
+      "service": "ospry-notify",
+      "key": "memory limit",
+      "type": "size",
+      "value": 320,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 14,
+          "text": "320M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 14,
+          "text": "320M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 11,
+          "text": "320 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 24,
+          "text": "320 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.payload_limit",
+      "service": "ospry-notify",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 7,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 22,
+          "text": "7 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 14,
+          "text": "7340032",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 24,
+          "text": "7 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.rate_limit",
+      "service": "ospry-notify",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 5200,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 22,
+          "text": "5,200",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 13,
+          "text": "5200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/limits-and-timeouts.md",
+          "line": 24,
+          "text": "5200",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.version",
+      "service": "ospry-notify",
+      "key": "service version",
+      "type": "version",
+      "value": "2.2.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 17,
+          "text": "2.2.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 3,
+          "text": "2.2.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 3,
+          "text": "2.2.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 5,
+          "text": "2.2.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 22,
+          "text": "2.2.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.endpoint.create",
+      "service": "ospry-notify",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/notices",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 19,
+          "text": "POST /v2/notices",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 16,
+          "text": "/v2/notices",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/src/handler.ts",
+          "line": 3,
+          "text": "/v2/notices",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.endpoint.read",
+      "service": "ospry-notify",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/notices/{noticeId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 20,
+          "text": "GET /v2/notices/{noticeId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 33,
+          "text": "/v2/notices/{noticeId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/src/handler.ts",
+          "line": 4,
+          "text": "/v2/notices/{noticeId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.owner",
+      "service": "ospry-notify",
+      "key": "owning team",
+      "type": "owner",
+      "value": "team-rook",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/CODEOWNERS",
+          "line": 4,
+          "text": "team-rook",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 13,
+          "text": "Team Rook",
+          "form": "team_words"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 6,
+          "text": "team-rook",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 28,
+          "text": "team-rook",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.error_code",
+      "service": "ospry-notify",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "OSP-1502",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 19,
+          "text": "OSP-1502",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 28,
+          "text": "OSP-1502",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/openapi.json",
+          "line": 45,
+          "text": "OSP-1502",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/src/handler.ts",
+          "line": 15,
+          "text": "OSP-1502",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 28,
+          "text": "OSP-1502",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.config_key",
+      "service": "ospry-notify",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "OSP_DELIVERY_DEADLINE_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+          "line": 7,
+          "text": "OSP_DELIVERY_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+          "line": 7,
+          "text": "OSP_DELIVERY_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+          "line": 17,
+          "text": "OSP_DELIVERY_DEADLINE_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fulfilment/services/ospry-notify/src/handler.ts",
+          "line": 10,
+          "text": "OSP_DELIVERY_DEADLINE_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.forbidden_caller",
+      "service": "ospry-notify",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "thrushgate",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fulfilment/services/ospry-notify/README.md",
+          "line": 26,
+          "text": "thrushgate",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/adr/0014-what-the-gateway-may-call.md",
+          "line": 20,
+          "text": "thrushgate",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform-docs/service-directory.md",
+          "line": 30,
+          "text": "thrushgate",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "platform.acknowledge_time",
+      "service": "platform",
+      "key": "on-call acknowledgement time",
+      "type": "duration",
+      "value": 10,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform-docs/incidents/2026-05-06-pickup-backlog.md",
+          "line": 30,
+          "text": "10 minutes",
+          "form": "long"
+        },
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 11,
+          "text": "10 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.escalation_time",
+      "service": "platform",
+      "key": "escalation time",
+      "type": "duration",
+      "value": 25,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 11,
+          "text": "25 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.log_retention",
+      "service": "platform",
+      "key": "log retention",
+      "type": "duration",
+      "value": 21,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 32,
+          "text": "21 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.soak_time",
+      "service": "platform",
+      "key": "deployment soak time",
+      "type": "duration",
+      "value": 45,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform-docs/on-call-guide.md",
+          "line": 36,
+          "text": "45 minutes",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

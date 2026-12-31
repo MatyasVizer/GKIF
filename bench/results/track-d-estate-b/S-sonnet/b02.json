@@ -1,0 +1,102 @@
+[
+ {
+  "id": "Q13",
+  "answer": "crew-thimble",
+  "confidence": "high",
+  "files": [
+   "repos/fenwright/.github/CODEOWNERS",
+   "repos/fenwright/chart/production/workload.yaml"
+  ]
+ },
+ {
+  "id": "Q14",
+  "answer": "1.15.0",
+  "confidence": "high",
+  "files": [
+   "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml"
+  ]
+ },
+ {
+  "id": "Q15",
+  "answer": "MOS-E26",
+  "confidence": "high",
+  "files": [
+   "repos/field-work/services/mossop/cmd/mossop/main.go"
+  ]
+ },
+ {
+  "id": "Q16",
+  "answer": "5 days",
+  "confidence": "high",
+  "files": [
+   "repos/platform/handbook/releases.md"
+  ]
+ },
+ {
+  "id": "Q17",
+  "answer": "12s",
+  "confidence": "high",
+  "files": [
+   "repos/field-work/services/mossop/manifests/staging.yaml"
+  ]
+ },
+ {
+  "id": "Q18",
+  "answer": "35 days",
+  "confidence": "high",
+  "files": [
+   "repos/platform/handbook/on-duty.md"
+  ]
+ },
+ {
+  "id": "Q19",
+  "answer": "3",
+  "confidence": "high",
+  "files": [
+   "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml"
+  ]
+ },
+ {
+  "id": "Q20",
+  "answer": "ARCHIVE_QUERY_DEADLINE",
+  "confidence": "high",
+  "files": [
+   "repos/telemetry/apps/ostwick/main.go",
+   "repos/telemetry/apps/ostwick/k8s/production/configmap.yaml"
+  ]
+ },
+ {
+  "id": "Q21",
+  "answer": "20 MiB",
+  "confidence": "high",
+  "files": [
+   "repos/fenwright/chart/production/settings.yaml",
+   "repos/fenwright/README.md"
+  ]
+ },
+ {
+  "id": "Q22",
+  "answer": "3",
+  "confidence": "high",
+  "files": [
+   "repos/billing/deploy/prod/wendle-settings.yaml",
+   "repos/billing/wendle/README.md"
+  ]
+ },
+ {
+  "id": "Q23",
+  "answer": "WEN-E73",
+  "confidence": "high",
+  "files": [
+   "repos/billing/wendle/src/errors.py"
+  ]
+ },
+ {
+  "id": "Q24",
+  "answer": "50s",
+  "confidence": "high",
+  "files": [
+   "repos/billing/deploy/staging/corvane-settings.yaml"
+  ]
+ }
+]

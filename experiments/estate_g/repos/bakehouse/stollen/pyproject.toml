@@ -1,0 +1,10 @@
+[project]
+name = "stollen"
+version = "4.7.2"
+description = "Counts flour, butter, seeds and everything else on the shelves, and says when to buy more."
+requires-python = ">=3.12"
+dependencies = ["dynaconf>=3.2", "fastapi>=0.115", "httpx>=0.28"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation-api
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reservation-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: reservation-api
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/reservation-api
+          ports:
+            - name: http
+              containerPort: 10240
+          envFrom:
+            - configMapRef:
+                name: reservation-api-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 2304Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation-api
+spec:
+  selector:
+    app.kubernetes.io/name: reservation-api
+  ports:
+    - name: http
+      port: 10240
+      targetPort: http

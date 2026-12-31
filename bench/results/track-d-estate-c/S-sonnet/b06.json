@@ -1,0 +1,58 @@
+[
+ {
+  "id": "T01",
+  "confidence": "high",
+  "answer": "Staging limit: 15 s, set by REGISTRATION_TIME_LIMIT in delivery/apps/sample-registration/values-staging.yaml (production: 8 s). The silent service is result-store, port 5210. The sample was not saved.\n\nCheck in this order:\n1. result-store's staging dashboard and logs, looking for RESULT_QUERY_TIMED_OUT. Its own staging limit is 4000 ms (RESULT_QUERY_TIMEOUT_MS); it runs 1 replica.\n2. result-store's database; nothing else stands behind it. Also check whether the university export is running (stop the export, not the store).\n3. If result-store is healthy, check the path from sample-registration (RESULT_STORE_URL=http://result-store.clinical.svc:5210), then its other dependency, test-billing (port 7710).\n4. If that does not help, call Specimen Desk.\n\nDo not raise the limit during the incident; write down what you saw. Note that 39 s is well over the 15 s limit. Outgoing calls have 2 retries, which may explain it, but the files do not say how the limit and retries combine.",
+  "files": [
+   "repos/delivery/apps/sample-registration/values-staging.yaml",
+   "repos/engineering-docs/runbooks/sample-registration.md",
+   "repos/engineering-docs/runbooks/result-store.md",
+   "repos/delivery/apps/result-store/values-staging.yaml",
+   "repos/delivery/apps/result-store/values.yaml",
+   "repos/engineering-docs/docs/service-map.md"
+  ]
+ },
+ {
+  "id": "T02",
+  "confidence": "high",
+  "answer": "Change analyser-bridge (specimen-services/analyser-bridge, team Clinical Data). When handling POST /v5/instrument-runs, it must take the run's reagent batch ID, call GET /v1/reagent-batches/{batchId} on reagent-stock (port 7741, REAGENT_STOCK_URL=http://reagent-stock.ecs.quillhaven.internal:7741), and hold the run back if the batch has expired.\n\nBatch data belongs to Finance Systems (reagent-stock, in back-office). The contracts define no response fields, so confirm with them that the call returns the expiry date, and add it if not.\n\nAlso:\n- Define the held-back response in specimen-services/contracts/analyser-bridge.openapi.yaml and make sure run input carries the batch ID.\n- Instruments resend a run until it is accepted, so decide how a held run is stored or set aside for a person.\n- Do not add retries (RFC 9; OUTBOUND_RETRIES is 0).\n- The dependency already exists and is allowed; the URL is already configured.\n- reagent-stock allows 540 req/min, against 3600 req/min into the bridge.\n\nProduction time limit: the run must be accepted within 200 s (INSTRUMENT_RUN_TIME_LIMIT, delivery/apps/analyser-bridge/values-production.yaml). reagent-stock's own production limit is 11 s.",
+  "files": [
+   "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+   "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+   "repos/delivery/apps/analyser-bridge/values-production.yaml",
+   "repos/back-office/packages/reagent-stock/openapi.yaml",
+   "repos/back-office/infra/production/reagent-stock.tf",
+   "repos/engineering-docs/docs/teams.md",
+   "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md"
+  ]
+ },
+ {
+  "id": "T03",
+  "confidence": "high",
+  "answer": "Production limit: 18 s (PICKUP_CONFIRM_TIMEOUT_MS=18000 in back-office/infra/production/courier-booking.tf). Retries: none (OUTBOUND_RETRIES=0). Team: Site Logistics. The wiki's 28 s and 6 retries are wrong.\n\nCheck in this order:\n1. Dashboard of the dependency, sample-registration (port 6110).\n2. The carrier coldline: is it responding? If it rejects everything, our contract number has changed (the new one is on the depot wall).\n3. Whether coldline took the order for pk-5590 (GET /v3/pickups/pk-5590, port 7726, and ask the carrier) before booking again. A second request is a new order and sends a second van.\n4. Carriers close in the early afternoon; a later booking is collected next morning and the box needs fresh ice.\n5. If this does not help, call Site Logistics.\n\nDo not raise the limit during the incident. The logged 47 s exceeds the configured 18 s, so note that and check the deployed setting.",
+  "files": [
+   "repos/back-office/infra/production/courier-booking.tf",
+   "repos/engineering-docs/runbooks/courier-booking.md",
+   "repos/back-office/packages/courier-booking/README.md",
+   "repos/back-office/packages/courier-booking/openapi.yaml",
+   "repos/engineering-docs/docs/teams.md"
+  ]
+ },
+ {
+  "id": "T04",
+  "confidence": "medium",
+  "answer": "Services: practice-portal (website, practice-web; body limit 15 MiB) and sample-registration (specimen-services; 12 MiB). Existing call: POST /v2/samples on port 6110.\n\nChanges:\n- practice-web: add the photo upload and pass it to sample-registration.\n- sample-registration: accept and store the photo; update contracts/sample-registration.openapi.yaml and the code.\n\nBoth limits already allow 10 MiB if it is sent as binary (e.g. multipart). Base64 in JSON would be about 13.4 MiB: under the portal's limit but over sample-registration's. Then raise nginx.ingress.kubernetes.io/proxy-body-size in delivery/apps/sample-registration/values.yaml (currently 12m), update its README and explain why in the pull request (RFC 13).\n\nDo not forward the photo to result-store (9 MiB) or test-billing (3 MiB).\n\nAlso test upload time against the production limits: portal 14 s (PORTAL_PAGE_TIMEOUT_MS), registration 8 s (REGISTRATION_TIME_LIMIT).",
+  "files": [
+   "repos/practice-web/README.md",
+   "repos/practice-web/config/production.env",
+   "repos/delivery/apps/practice-portal/values.yaml",
+   "repos/delivery/apps/sample-registration/values.yaml",
+   "repos/delivery/apps/sample-registration/values-production.yaml",
+   "repos/specimen-services/sample-registration/README.md",
+   "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+   "repos/clinical/src/ResultStore/README.md",
+   "repos/back-office/packages/test-billing/README.md",
+   "repos/engineering-docs/rfcs/0013-each-service-sets-its-own-body-limit.md"
+  ]
+ }
+]

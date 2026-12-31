@@ -1,0 +1,16 @@
+[default]
+port = 17240
+max-body-bytes = 1048576
+max-retries = 0
+
+[default.services]
+lavash = "http://lavash.wrenbury.internal:17220"
+stollen = "http://stollen.wrenbury.internal:17230"
+
+[production]
+label-print-timeout = 6  # seconds
+log-level = "info"
+
+[staging]
+label-print-timeout = 15  # seconds
+log-level = "debug"

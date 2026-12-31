@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "lavash, stollen", "confidence": "medium", "files": ["wiki/services/challah.md", "bakehouse/challah/settings.toml"]},
+  {"id": "Q38", "answer": "Wye squad (sq-wye)", "confidence": "high", "files": ["wiki/services/focaccia.md", "bakehouse/focaccia/cloudformation.yaml"]},
+  {"id": "Q39", "answer": "6 MiB", "confidence": "high", "files": ["wiki/services/farinata.md", "dispatch/farinata/config/production.toml"]},
+  {"id": "Q40", "answer": "18 s", "confidence": "high", "files": ["wiki/services/stollen.md", "bakehouse/stollen/settings.toml"]},
+  {"id": "Q41", "answer": "2", "confidence": "high", "files": ["wiki/services/ciabatta.md", "night-jobs/ciabatta/cloudformation.yaml"]},
+  {"id": "Q42", "answer": "OVEN-504", "confidence": "medium", "files": ["wiki/services/pretzel.md", "wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q43", "answer": "bannock, panettone", "confidence": "medium", "files": ["wiki/services/chapati.md", "notebook/src/fits/calls.dot"]},
+  {"id": "Q44", "answer": "bannock", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/bannock.md", "wiki/services/farinata.md"]},
+  {"id": "Q45", "answer": "GET /v2/statements/{statement_no}", "confidence": "high", "files": ["wiki/services/panettone.md", "orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml"]},
+  {"id": "Q46", "answer": "3072 MiB", "confidence": "high", "files": ["wiki/services/bannock.md", "orders-and-accounts/bannock/cloudformation.yaml"]},
+  {"id": "Q47", "answer": "17460", "confidence": "high", "files": ["wiki/api-reference.md", "wiki/services/farinata.md", "dispatch/farinata/Dockerfile"]},
+  {"id": "Q48", "answer": "0", "confidence": "high", "files": ["wiki/services/challah.md", "bakehouse/challah/settings.toml"]}
+]

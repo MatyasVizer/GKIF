@@ -1,0 +1,44 @@
+[
+ {
+  "id": "T05",
+  "answer": "Production limit: 200 s, set by INSTRUMENT_RUN_TIME_LIMIT in delivery/apps/analyser-bridge/values-production.yaml. The wiki's 120 s is out of date. The log's 266s exceeds the configured 200 s, so also confirm which value is actually deployed.\nCheck in this order:\n1. The log line: run run-88213, instrument chem-04.\n2. result-store (port 5210, the service that keeps the results): its dashboard and log, especially RESULT_QUERY_TIMED_OUT. If present, look at its database and whether the university export is running (stop the export, not the store).\n3. reagent-stock (port 7741), the other service the bridge calls: its dashboard and SHELF_COUNT_TIMED_OUT; it in turn calls test-billing.\n4. If that does not help, call the owning team.\nDo not raise the limit during the incident. The bridge does not retry; the instrument keeps the run and resends it.\nOwnership differs: the wiki says Specimen Desk, but the service's catalog-info.yaml says clinical-data.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/analyser-bridge.md",
+   "wiki/services/result-store.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/service-dependencies.md"
+  ]
+ },
+ {
+  "id": "T06",
+  "answer": "review-queue must not call courier-booking (only an RFC can lift that). So in clinical/src/ReviewQueue, record or publish the vet's fresh-sample request, and have a permitted service book the van. practice-portal (practice-web) is the natural choice; it needs new code, COURIER_BOOKING_URL and a way to receive the request, since review-queue has no API. Otherwise, write an RFC.\nBooking call: POST /v3/pickup-requests on courier-booking, port 7726 (http://courier-booking.ecs.quillhaven.internal:7726). The wiki's POST /v3/pickups is wrong.\nCarrier failure: production has OUTBOUND_RETRIES = \"0\" (back-office/infra/production/courier-booking.tf), so there is no retry, despite the wiki's 6. The booking fails and needs handling by the caller or a person. A timeout is PICKUP_CONFIRM_TIMED_OUT (504), limit 18 s in production, not 28 s.\nReview step limit: REVIEW_CASE_TIMEOUT_MS (75000 in production; delivery/apps/review-queue/values-production.yaml), not REVIEW_STEP_TIMEOUT_MS as the wiki says.",
+  "confidence": "medium",
+  "files": [
+   "wiki/services/review-queue.md",
+   "wiki/services/courier-booking.md",
+   "wiki/service-dependencies.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "T07",
+  "answer": "Production limit: 90 s (90000), set by REPORT_BUILD_TIMEOUT_MS in delivery/apps/report-composer/values-production.yaml. The wiki's 65 s is out of date. The log's 131s exceeds 90 s, so confirm the deployed value.\nCheck in this order:\n1. The log line: report rep-30718 stopped in section normal-spans. From the name, this is probably the normal ranges (inference).\n2. reference-ranges, port 5261 (the wiki's 5224 is wrong): dashboard and log for RANGE_LOOKUP_TIMED_OUT (600 ms limit), then its database. Confirm that REFERENCE_RANGES_URL points to 5261.\n3. result-store (port 5210): RESULT_QUERY_TIMED_OUT, its database and the university export.\n4. If that does not help, call Practice Experience.\nDo not raise the limit during the incident.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md",
+   "wiki/services/reference-ranges.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "T08",
+  "answer": "Services: practice-portal (practice-web) and courier-booking (back-office).\nCall: GET /v3/pickups/{pickupId}, port 7726. courier-booking works on a request for 18 s in production (PICKUP_CONFIRM_TIMEOUT_MS; the wiki's 28 s is wrong).\nThe website depends today on sample-registration and report-composer only. The wiki also lists courier-booking, but catalog-info, the README and the env files do not.\nChanges in practice-web:\n- Add the pickup lookup and page showing the collection time.\n- Add COURIER_BOOKING_URL=http://courier-booking.ecs.quillhaven.internal:7726 to config/production.env and staging.env.\n- Add courier-booking to dependsOn in catalog-info.yaml, and update the README.\n- The portal needs the pickupId: store it when booking (POST /v3/pickup-requests). No call listing a practice's pickups is documented.\n- Confirm that the pickup response includes the expected time; the contract shows no fields. If it does not, extend courier-booking.\nThe portal's limit is 14 s, shorter than courier's 18 s, so handle a slow or failed lookup without failing the page. courier-booking allows 150 requests per minute per client, so consider caching.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/practice-portal.md",
+   "wiki/services/courier-booking.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+# machine-register, staging
+port: 4620
+register_lookup_timeout_sec: 14
+log_level: debug

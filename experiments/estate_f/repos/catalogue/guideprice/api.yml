@@ -1,0 +1,34 @@
+openapi: 3.0.1
+info:
+  title: guideprice
+  description: Suggests a low and a high estimate from what similar things have fetched before.
+  version: 3.15.1
+servers:
+  - url: http://guideprice.apps.everscombe.example:9051
+paths:
+  /v1/estimates:
+    post:
+      tags:
+        - estimate
+      summary: Add an estimate
+      responses:
+        "201":
+          description: Done
+        "503":
+          description: ComparisonTimedOut, the time budget was used up
+  /v1/estimates/{estimateId}:
+    get:
+      tags:
+        - estimate
+      summary: Return an estimate
+      parameters:
+        - name: estimateId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+        "503":
+          description: ComparisonTimedOut, the time budget was used up

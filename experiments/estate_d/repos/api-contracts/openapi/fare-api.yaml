@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: fare-api
+  version: "5.1.3"
+  summary: Works out what a crossing costs, with island discounts, season cards and the surcharge for tall vehicles.
+servers:
+  - url: http://fare-api.booking:10255
+paths:
+  /v2/price-quotes:
+    post:
+      operationId: addFareQuote
+      tags:
+        - fare-api
+      summary: Add a fare quote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FareQuote"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FareQuote"
+        "503":
+          description: Out of time, with ERR_FARE_QUOTE_TIMEOUT in the field code
+  /v2/fare-quotes/{quoteRef}:
+    get:
+      operationId: showFareQuote
+      tags:
+        - fare-api
+      summary: Show one fare quote
+      parameters:
+        - name: quoteRef
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FareQuote"
+        "503":
+          description: Out of time, with ERR_FARE_QUOTE_TIMEOUT in the field code
+components:
+  schemas:
+    FareQuote:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

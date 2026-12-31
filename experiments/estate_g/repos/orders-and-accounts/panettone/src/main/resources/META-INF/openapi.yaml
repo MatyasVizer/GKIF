@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info:
+  title: panettone
+  summary: Writes each shop a weekly statement of what was delivered, what came back and what is owed.
+  version: 6.8.2
+servers:
+  - url: http://panettone.wrenbury.internal:17120
+    description: inside our network
+paths:
+  /v2/statements:
+    post:
+      operationId: create_statement
+      summary: Create a statement
+      responses:
+        "201":
+          description: As asked
+        "504":
+          description: STATEMENT-504, the time limit was reached
+  /v2/statements/{statement_no}:
+    parameters:
+      - in: path
+        name: statement_no
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: read_statement
+      summary: Read a statement
+      responses:
+        "200":
+          description: As asked
+        "504":
+          description: STATEMENT-504, the time limit was reached

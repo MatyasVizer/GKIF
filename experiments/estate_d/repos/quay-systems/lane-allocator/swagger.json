@@ -1,0 +1,56 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "lane-allocator",
+        "version": "1.15.6"
+    },
+    "host": "lane-allocator.quay.tolvanes.example:15425",
+    "schemes": [
+        "http"
+    ],
+    "paths": {
+        "/v2/lane-assignments": {
+            "post": {
+                "operationId": "add_lane_assignment",
+                "summary": "Add a lane assignment",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "ok"
+                    },
+                    "503": {
+                        "description": "ERR_LANE_PLAN_TIMEOUT"
+                    }
+                }
+            }
+        },
+        "/v2/lane-assignments/{vehicleId}/current": {
+            "get": {
+                "operationId": "show_lane_assignment",
+                "summary": "Show one lane assignment",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "vehicleId",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "503": {
+                        "description": "ERR_LANE_PLAN_TIMEOUT"
+                    }
+                }
+            }
+        }
+    }
+}

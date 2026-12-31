@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: pretzel, oven watcher
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues:
+      - production
+      - staging
+Mappings:
+  Size:
+    production:
+      Tasks: 2
+    staging:
+      Tasks: 1
+Resources:
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: pretzel
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: 512
+      Memory: 1024
+      ContainerDefinitions:
+        - Name: pretzel
+          Image: registry.wrenbury.example/pretzel:0.33.5
+          PortMappings:
+            - ContainerPort: 17310
+          Environment:
+            - Name: STAGE
+              Value:
+                Ref: Stage
+      Tags:
+        - Key: squad
+          Value: sq-wye
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster:
+        Fn::Sub: wrenbury-${Stage}
+      TaskDefinition:
+        Ref: TaskDefinition
+      LaunchType: FARGATE
+      DesiredCount:
+        Fn::FindInMap:
+          - Size
+          - Ref: Stage
+          - Tasks
+      ServiceRegistries:
+        - RegistryArn:
+            Fn::ImportValue: wrenbury-names-pretzel

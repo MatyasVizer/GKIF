@@ -1,0 +1,1 @@
+{"name": "laws", "mounts": {"std": "/root/rattle/antt/lib", "native": "/root/rattle/antt/lib/native"}, "native-extensions": ["nat"]}

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marrow-ledger
+  namespace: production
+  labels:
+    app: marrow-ledger
+    team: team-heron
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: marrow-ledger
+  template:
+    metadata:
+      labels:
+        app: marrow-ledger
+    spec:
+      containers:
+        - name: marrow-ledger
+          image: registry.tarnwick.example/marrow-ledger:6.3.0
+          ports:
+            - containerPort: 7491
+          env:
+            - name: MRW_BOOKING_DEADLINE_MS
+              value: "6000"
+            - name: MRW_MAX_RETRIES
+              value: "0"
+            - name: MRW_LOG_LEVEL
+              value: "info"
+          resources:
+            limits:
+              memory: 2048Mi

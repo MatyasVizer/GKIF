@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tube-tracker
+  title: Tube tracker
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/tube-tracker.md
+spec:
+  type: worker
+  lifecycle: production
+  owner: group:specimen-desk
+  system: specimen-services
+  dependsOn:
+    - component:sample-registration
+    - component:analyser-bridge

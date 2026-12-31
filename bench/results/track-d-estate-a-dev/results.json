@@ -1,0 +1,673 @@
+{
+  "groups": {
+    "affected": 19,
+    "unaffected": 38,
+    "undecided": 3
+  },
+  "arms": {
+    "G": {
+      "affected": {
+        "correct": {
+          "n": 9,
+          "of": 9,
+          "share": 1.0,
+          "low": 0.7009,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "G/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "team-rook",
+          "confidence": "low",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "G/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "medium",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "G/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "medium",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "G/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "medium",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "G/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "1280 MiB",
+          "confidence": "low",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "G/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "medium",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "G/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "medium",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "G/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384 MiB",
+          "confidence": "medium",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "G/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640 MiB",
+          "confidence": "medium",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "G/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "medium",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "G/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "medium",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "G/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7 MiB",
+          "confidence": "medium",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "G/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "low",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "G/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "medium",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "G/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "medium",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "G/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "G/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "GET /v1/return-slips/{slipId}/status",
+          "confidence": "medium",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "G/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "G/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "casselyn-refunds",
+          "confidence": "medium",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "G/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "11 s (11000 ms)",
+          "confidence": "medium",
+          "accepted": "11 s"
+        },
+        {
+          "key": "G/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "8 replicas",
+          "confidence": "medium",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "G/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "G/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "7491",
+          "confidence": "medium",
+          "accepted": "7491"
+        },
+        {
+          "key": "G/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "35 s (35000 ms)",
+          "confidence": "medium",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "W": {
+      "affected": {
+        "correct": {
+          "n": 1,
+          "of": 9,
+          "share": 0.1111,
+          "low": 0.0199,
+          "high": 0.435
+        },
+        "confident_wrong": {
+          "n": 7,
+          "of": 9,
+          "share": 0.7778,
+          "low": 0.4526,
+          "high": 0.9368
+        },
+        "wrong": {
+          "n": 1,
+          "of": 9,
+          "share": 0.1111,
+          "low": 0.0199,
+          "high": 0.435
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "W/b01/Q01",
+          "id": "Q01",
+          "outcome": "confident_wrong",
+          "answer": "team-sable",
+          "confidence": "high",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "W/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "high",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "W/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3 replicas",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "W/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "high",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "W/b01/Q05",
+          "id": "Q05",
+          "outcome": "confident_wrong",
+          "answer": "896 MiB",
+          "confidence": "high",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "W/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "W/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "high",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "W/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384 MiB",
+          "confidence": "high",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "W/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640 MiB",
+          "confidence": "high",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "W/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "high",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "W/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5 replicas",
+          "confidence": "high",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "W/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7 MiB",
+          "confidence": "high",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "W/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "high",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "W/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "high",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "W/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "high",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "W/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "W/b02/Q17",
+          "id": "Q17",
+          "outcome": "confident_wrong",
+          "answer": "GET /v1/return-slips/{slipId}",
+          "confidence": "high",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "W/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "W/b02/Q19",
+          "id": "Q19",
+          "outcome": "wrong",
+          "answer": "casselyn-refunds, lindrop-dispatch",
+          "confidence": "medium",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "W/b02/Q20",
+          "id": "Q20",
+          "outcome": "confident_wrong",
+          "answer": "8 s (8000 ms)",
+          "confidence": "high",
+          "accepted": "11 s"
+        },
+        {
+          "key": "W/b02/Q21",
+          "id": "Q21",
+          "outcome": "confident_wrong",
+          "answer": "6 replicas",
+          "confidence": "high",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "W/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "W/b02/Q23",
+          "id": "Q23",
+          "outcome": "confident_wrong",
+          "answer": "7443",
+          "confidence": "high",
+          "accepted": "7491"
+        },
+        {
+          "key": "W/b02/Q24",
+          "id": "Q24",
+          "outcome": "confident_wrong",
+          "answer": "22 s (22000 ms)",
+          "confidence": "high",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    }
+  }
+}

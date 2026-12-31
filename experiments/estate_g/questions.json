@@ -1,0 +1,1307 @@
+{
+  "seed": 20280117,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "What is the name of the setting for the time limit of the demand forecaster (ciabatta)?",
+      "ledger_id": "ciabatta.config_key",
+      "service": "ciabatta",
+      "type": "identifier",
+      "accepted": "forecast-run-timeout",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "Which release of the shopkeeper portal (chapati) is running at present?",
+      "ledger_id": "chapati.version",
+      "service": "chapati",
+      "type": "version",
+      "accepted": "18.3.0",
+      "unit": null,
+      "outdated": "18.2.1",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "Which service must keep away from the bake planner (focaccia) and never call it?",
+      "ledger_id": "focaccia.forbidden_caller",
+      "service": "focaccia",
+      "type": "service",
+      "accepted": "injera",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "If a call by the shop billing (panettone) to another service fails, how many retries follow? Answer 0 if there are none.",
+      "ledger_id": "panettone.retries",
+      "service": "panettone",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "What is the name of the setting for the time limit of the ingredient store (stollen)?",
+      "ledger_id": "stollen.config_key",
+      "service": "stollen",
+      "type": "identifier",
+      "accepted": "shelf-count-timeout",
+      "unit": null,
+      "outdated": "stock-count-timeout",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "What is the request (method and path) for reading one entry of the order office (bannock)?",
+      "ledger_id": "bannock.endpoint.read",
+      "service": "bannock",
+      "type": "endpoint",
+      "accepted": "GET /v4/shop-orders/{order_no}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "Which squad looks after the demand forecaster (ciabatta)?",
+      "ledger_id": "ciabatta.owner",
+      "service": "ciabatta",
+      "type": "owner",
+      "accepted": "sq-tamar",
+      "unit": null,
+      "outdated": "sq-wye",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "How long does the shopkeeper portal (chapati) work on one job in staging before it gives up?",
+      "ledger_id": "chapati.timeout.staging",
+      "service": "chapati",
+      "type": "duration",
+      "accepted": 31,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "What is the port number of the bake planner (focaccia)?",
+      "ledger_id": "focaccia.port",
+      "service": "focaccia",
+      "type": "port",
+      "accepted": 17210,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "Within what time must the engineer on standby call back?",
+      "ledger_id": "platform.call_back",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 12,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "What is the port number of the oven watcher (pretzel)?",
+      "ledger_id": "pretzel.port",
+      "service": "pretzel",
+      "type": "port",
+      "accepted": 17310,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "Up to what size does the label printer (challah) accept the body of a request?",
+      "ledger_id": "challah.payload_limit",
+      "service": "challah",
+      "type": "size",
+      "accepted": 1,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "What is the port number of the ingredient store (stollen)?",
+      "ledger_id": "stollen.port",
+      "service": "stollen",
+      "type": "port",
+      "accepted": 17230,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "What is the memory limit of a single copy of the crate counter (farinata)?",
+      "ledger_id": "farinata.memory_limit",
+      "service": "farinata",
+      "type": "size",
+      "accepted": 1024,
+      "unit": "MiB",
+      "outdated": 512,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "For how long are batch records stored?",
+      "ledger_id": "platform.batch_record_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 1100,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "Which release of the order office (bannock) is running at present?",
+      "ledger_id": "bannock.version",
+      "service": "bannock",
+      "type": "version",
+      "accepted": "9.4.1",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "How many requests per minute may one client send to the recipe book (lavash) through the gateway?",
+      "ledger_id": "lavash.rate_limit",
+      "service": "lavash",
+      "type": "rate",
+      "accepted": 4700,
+      "unit": "requests per minute",
+      "outdated": 2900,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "Up to what size does the recipe book (lavash) accept the body of a request?",
+      "ledger_id": "lavash.payload_limit",
+      "service": "lavash",
+      "type": "size",
+      "accepted": 12,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "What is the memory limit of a single copy of the shopkeeper portal (chapati)?",
+      "ledger_id": "chapati.memory_limit",
+      "service": "chapati",
+      "type": "size",
+      "accepted": 1536,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "How many requests per minute may one client send to the ingredient store (stollen) through the gateway?",
+      "ledger_id": "stollen.rate_limit",
+      "service": "stollen",
+      "type": "rate",
+      "accepted": 450,
+      "unit": "requests per minute",
+      "outdated": 760,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "Which release of the bake planner (focaccia) is running at present?",
+      "ledger_id": "focaccia.version",
+      "service": "focaccia",
+      "type": "version",
+      "accepted": "3.8.0",
+      "unit": null,
+      "outdated": "3.6.3",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "Which squad looks after the label printer (challah)?",
+      "ledger_id": "challah.owner",
+      "service": "challah",
+      "type": "owner",
+      "accepted": "sq-wye",
+      "unit": null,
+      "outdated": "sq-teme",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "If a call by the oven watcher (pretzel) to another service fails, how many retries follow? Answer 0 if there are none.",
+      "ledger_id": "pretzel.retries",
+      "service": "pretzel",
+      "type": "count",
+      "accepted": 5,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "What is the request (method and path) for reading one entry of the recipe book (lavash)?",
+      "ledger_id": "lavash.endpoint.read",
+      "service": "lavash",
+      "type": "endpoint",
+      "accepted": "GET /v6/recipes/{recipe_no}/current",
+      "unit": null,
+      "outdated": "GET /v6/recipes/{recipe_no}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "What error code appears in the log when the order office (bannock) has run out of time?",
+      "ledger_id": "bannock.error_code",
+      "service": "bannock",
+      "type": "identifier",
+      "accepted": "ORDER-504",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "How long before the first bake is the order cut-off?",
+      "ledger_id": "platform.order_cut_off",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 5,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "How long does the round planner (injera) work on one job in production before it gives up?",
+      "ledger_id": "injera.timeout.production",
+      "service": "injera",
+      "type": "duration",
+      "accepted": 16,
+      "unit": "s",
+      "outdated": 28,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "Which other services of the company does the oven watcher (pretzel) call? Name every one of them and nothing else.",
+      "ledger_id": "pretzel.dependencies",
+      "service": "pretzel",
+      "type": "service_list",
+      "accepted": [
+        "focaccia"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "What is the name of the setting for the time limit of the order office (bannock)?",
+      "ledger_id": "bannock.config_key",
+      "service": "bannock",
+      "type": "identifier",
+      "accepted": "order-save-timeout",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "Which other services of the company does the shop billing (panettone) call? Name every one of them and nothing else.",
+      "ledger_id": "panettone.dependencies",
+      "service": "panettone",
+      "type": "service_list",
+      "accepted": [
+        "bannock",
+        "injera",
+        "farinata"
+      ],
+      "unit": null,
+      "outdated": [
+        "bannock",
+        "injera"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "How long does the round planner (injera) work on one job in staging before it gives up?",
+      "ledger_id": "injera.timeout.staging",
+      "service": "injera",
+      "type": "duration",
+      "accepted": 75,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "How many requests per minute may one client send to the shopkeeper portal (chapati) through the gateway?",
+      "ledger_id": "chapati.rate_limit",
+      "service": "chapati",
+      "type": "rate",
+      "accepted": 3600,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "How long does the demand forecaster (ciabatta) work on one job in production before it gives up?",
+      "ledger_id": "ciabatta.timeout.production",
+      "service": "ciabatta",
+      "type": "duration",
+      "accepted": 420,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "In how many copies does the oven watcher (pretzel) run in production?",
+      "ledger_id": "pretzel.replicas.production",
+      "service": "pretzel",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "What is the request (method and path) for cancelling an entry in the shopkeeper portal (chapati)?",
+      "ledger_id": "chapati.endpoint.cancel",
+      "service": "chapati",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/standing-orders/{standing_order_no}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "What is the request (method and path) for creating an entry in the ingredient store (stollen)?",
+      "ledger_id": "stollen.endpoint.create",
+      "service": "stollen",
+      "type": "endpoint",
+      "accepted": "POST /v1/goods-in",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "Which other services of the company does the label printer (challah) call? Name every one of them and nothing else.",
+      "ledger_id": "challah.dependencies",
+      "service": "challah",
+      "type": "service_list",
+      "accepted": [
+        "lavash",
+        "stollen"
+      ],
+      "unit": null,
+      "outdated": [
+        "lavash"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "Which squad looks after the bake planner (focaccia)?",
+      "ledger_id": "focaccia.owner",
+      "service": "focaccia",
+      "type": "owner",
+      "accepted": "sq-wye",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "Up to what size does the crate counter (farinata) accept the body of a request?",
+      "ledger_id": "farinata.payload_limit",
+      "service": "farinata",
+      "type": "size",
+      "accepted": 6,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "How long does the ingredient store (stollen) work on one job in production before it gives up?",
+      "ledger_id": "stollen.timeout.production",
+      "service": "stollen",
+      "type": "duration",
+      "accepted": 18,
+      "unit": "s",
+      "outdated": 11,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "In how many copies does the demand forecaster (ciabatta) run in production?",
+      "ledger_id": "ciabatta.replicas.production",
+      "service": "ciabatta",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "What error code appears in the log when the oven watcher (pretzel) has run out of time?",
+      "ledger_id": "pretzel.error_code",
+      "service": "pretzel",
+      "type": "identifier",
+      "accepted": "OVEN-504",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which other services of the company does the shopkeeper portal (chapati) call? Name every one of them and nothing else.",
+      "ledger_id": "chapati.dependencies",
+      "service": "chapati",
+      "type": "service_list",
+      "accepted": [
+        "bannock",
+        "panettone"
+      ],
+      "unit": null,
+      "outdated": [
+        "bannock",
+        "challah",
+        "panettone"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "Which service must keep away from the crate counter (farinata) and never call it?",
+      "ledger_id": "farinata.forbidden_caller",
+      "service": "farinata",
+      "type": "service",
+      "accepted": "bannock",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "What is the request (method and path) for reading one entry of the shop billing (panettone)?",
+      "ledger_id": "panettone.endpoint.read",
+      "service": "panettone",
+      "type": "endpoint",
+      "accepted": "GET /v2/statements/{statement_no}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "What is the memory limit of a single copy of the order office (bannock)?",
+      "ledger_id": "bannock.memory_limit",
+      "service": "bannock",
+      "type": "size",
+      "accepted": 3072,
+      "unit": "MiB",
+      "outdated": 2048,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "What is the port number of the crate counter (farinata)?",
+      "ledger_id": "farinata.port",
+      "service": "farinata",
+      "type": "port",
+      "accepted": 17460,
+      "unit": null,
+      "outdated": 17420,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "If a call by the label printer (challah) to another service fails, how many retries follow? Answer 0 if there are none.",
+      "ledger_id": "challah.retries",
+      "service": "challah",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "Which release of the demand forecaster (ciabatta) is running at present?",
+      "ledger_id": "ciabatta.version",
+      "service": "ciabatta",
+      "type": "version",
+      "accepted": "1.22.7",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "What is the request (method and path) for creating an entry in the recipe book (lavash)?",
+      "ledger_id": "lavash.endpoint.create",
+      "service": "lavash",
+      "type": "endpoint",
+      "accepted": "POST /v6/recipes",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "In how many copies does the round planner (injera) run in production?",
+      "ledger_id": "injera.replicas.production",
+      "service": "injera",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "Which service must keep away from the recipe book (lavash) and never call it?",
+      "ledger_id": "lavash.forbidden_caller",
+      "service": "lavash",
+      "type": "service",
+      "accepted": "chapati",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "What is the memory limit of a single copy of the shop billing (panettone)?",
+      "ledger_id": "panettone.memory_limit",
+      "service": "panettone",
+      "type": "size",
+      "accepted": 1024,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "What is the name of the setting for the time limit of the crate counter (farinata)?",
+      "ledger_id": "farinata.config_key",
+      "service": "farinata",
+      "type": "identifier",
+      "accepted": "crate-scan-timeout",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "How long does the shop billing (panettone) work on one job in staging before it gives up?",
+      "ledger_id": "panettone.timeout.staging",
+      "service": "panettone",
+      "type": "duration",
+      "accepted": 26,
+      "unit": "s",
+      "outdated": 44,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "How long does the bake planner (focaccia) work on one job in production before it gives up?",
+      "ledger_id": "focaccia.timeout.production",
+      "service": "focaccia",
+      "type": "duration",
+      "accepted": 90,
+      "unit": "s",
+      "outdated": 55,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "How long does a new release run on trial at one bakery before the others get it?",
+      "ledger_id": "platform.trial_run",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 40,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "What is the request (method and path) for cancelling an entry in the round planner (injera)?",
+      "ledger_id": "injera.endpoint.cancel",
+      "service": "injera",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/delivery-rounds/{round_no}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "What error code appears in the log when the label printer (challah) has run out of time?",
+      "ledger_id": "challah.error_code",
+      "service": "challah",
+      "type": "identifier",
+      "accepted": "LABEL-504",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "What is the request (method and path) for creating an entry in the round planner (injera)?",
+      "ledger_id": "injera.endpoint.create",
+      "service": "injera",
+      "type": "endpoint",
+      "accepted": "POST /v1/round-drafts",
+      "unit": null,
+      "outdated": "POST /v1/delivery-rounds",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "T01",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] chapati PAGE-504: part open-orders of the page stayed empty, stopped after 24s\n\nWhat should be checked, and in what order? Include the time limit that applies, the setting behind it, and every service it calls.",
+      "rubric": {
+        "services": [
+          "chapati"
+        ],
+        "facts": [
+          {
+            "ledger_id": "chapati.timeout.production",
+            "type": "duration",
+            "value": 12,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "chapati.dependencies",
+            "type": "service_list",
+            "value": [
+              "bannock",
+              "panettone"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "chapati.config_key",
+            "type": "identifier",
+            "value": "page-part-timeout",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "chapati.dependencies",
+            "type": "service_list",
+            "value": [
+              "bannock",
+              "challah",
+              "panettone"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "The label on a bag should show the lot number of the flour. What must change, and where? Name the service that prints the labels and every service it calls today, the squad that looks after it, and the request that returns one delivery of ingredients.",
+      "rubric": {
+        "services": [
+          "challah",
+          "stollen"
+        ],
+        "facts": [
+          {
+            "ledger_id": "challah.dependencies",
+            "type": "service_list",
+            "value": [
+              "lavash",
+              "stollen"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "challah.owner",
+            "type": "owner",
+            "value": "sq-wye",
+            "unit": null
+          },
+          {
+            "ledger_id": "stollen.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/goods-in/{delivery_no}",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "challah.dependencies",
+            "type": "service_list",
+            "value": [
+              "lavash"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "challah.owner",
+            "type": "owner",
+            "value": "sq-teme",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] challah LABEL-422: label lb-90022 lacks the allergens of recipe r-151\n\nWhat should be checked, and in what order? Include the requests with which the label and the recipe can be looked up, and the squad to involve.",
+      "rubric": {
+        "services": [
+          "challah",
+          "lavash"
+        ],
+        "facts": [
+          {
+            "ledger_id": "challah.owner",
+            "type": "owner",
+            "value": "sq-wye",
+            "unit": null
+          },
+          {
+            "ledger_id": "challah.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/labels/{label_no}",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v6/recipes/{recipe_no}/current",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "challah.owner",
+            "type": "owner",
+            "value": "sq-teme",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v6/recipes/{recipe_no}",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_add",
+      "question": "Shops should be able to attach a photograph of about 4 MiB to an order, taken on the web pages. What must change, and where? Name the services involved, the largest body each of them accepts, the request that creates an order, and the memory limit of one copy of the service that keeps the orders.",
+      "rubric": {
+        "services": [
+          "chapati",
+          "bannock"
+        ],
+        "facts": [
+          {
+            "ledger_id": "chapati.payload_limit",
+            "type": "size",
+            "value": 7,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "bannock.payload_limit",
+            "type": "size",
+            "value": 2,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "bannock.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v4/shop-orders",
+            "unit": null
+          },
+          {
+            "ledger_id": "bannock.memory_limit",
+            "type": "size",
+            "value": 3072,
+            "unit": "MiB"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "bannock.memory_limit",
+            "type": "size",
+            "value": 2048,
+            "unit": "MiB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_add",
+      "question": "The forecast should take into account what is left on the shelves. What must change, and where? Say which squad looks after the forecast, whether it may ask the service that counts the ingredients, and which services it calls today.",
+      "rubric": {
+        "services": [
+          "ciabatta",
+          "stollen"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ciabatta.owner",
+            "type": "owner",
+            "value": "sq-tamar",
+            "unit": null
+          },
+          {
+            "ledger_id": "stollen.forbidden_caller",
+            "type": "service",
+            "value": "ciabatta",
+            "unit": null
+          },
+          {
+            "ledger_id": "ciabatta.dependencies",
+            "type": "service_list",
+            "value": [
+              "bannock",
+              "farinata"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ciabatta.owner",
+            "type": "owner",
+            "value": "sq-wye",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "Drivers should be told before they leave how many crates each shop still has. What must change, and where? Name the service that plans the rounds and the one that counts the crates, the port of the latter, the request that creates a round, and the time the planning may take in production.",
+      "rubric": {
+        "services": [
+          "injera",
+          "farinata"
+        ],
+        "facts": [
+          {
+            "ledger_id": "farinata.port",
+            "type": "port",
+            "value": 17460,
+            "unit": null
+          },
+          {
+            "ledger_id": "injera.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v1/round-drafts",
+            "unit": null
+          },
+          {
+            "ledger_id": "injera.timeout.production",
+            "type": "duration",
+            "value": 16,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "farinata.port",
+            "type": "port",
+            "value": 17420,
+            "unit": null
+          },
+          {
+            "ledger_id": "injera.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v1/delivery-rounds",
+            "unit": null
+          },
+          {
+            "ledger_id": "injera.timeout.production",
+            "type": "duration",
+            "value": 28,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] focaccia PLAN-504: plan bp-7714 was not worked out, stopped after 133s\n\nWhat should be checked, and in what order? Include the time limit that applies, the setting behind it, and the squad to involve.",
+      "rubric": {
+        "services": [
+          "focaccia"
+        ],
+        "facts": [
+          {
+            "ledger_id": "focaccia.timeout.production",
+            "type": "duration",
+            "value": 90,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "focaccia.config_key",
+            "type": "identifier",
+            "value": "bake-plan-timeout",
+            "unit": null
+          },
+          {
+            "ledger_id": "focaccia.owner",
+            "type": "owner",
+            "value": "sq-wye",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "focaccia.timeout.production",
+            "type": "duration",
+            "value": 55,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] injera ROUND-504: round dr-318 was not planned, stopped after 49s\n\nWhat should be checked, and in what order? Include the time limit that applies, how many retries follow a failed call, and the port of the service that counts the crates.",
+      "rubric": {
+        "services": [
+          "injera",
+          "farinata"
+        ],
+        "facts": [
+          {
+            "ledger_id": "injera.timeout.production",
+            "type": "duration",
+            "value": 16,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "injera.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "farinata.port",
+            "type": "port",
+            "value": 17460,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "injera.timeout.production",
+            "type": "duration",
+            "value": 28,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "farinata.port",
+            "type": "port",
+            "value": 17420,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] stollen STOCK-504: delivery gi-20931 was not booked in, stopped after 37s\n\nWhat should be checked, and in what order? Include the time limit that applies, the setting behind it, and the port of the service that holds the recipes.",
+      "rubric": {
+        "services": [
+          "stollen",
+          "lavash"
+        ],
+        "facts": [
+          {
+            "ledger_id": "stollen.timeout.production",
+            "type": "duration",
+            "value": 18,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "stollen.config_key",
+            "type": "identifier",
+            "value": "shelf-count-timeout",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.port",
+            "type": "port",
+            "value": 17220,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "stollen.timeout.production",
+            "type": "duration",
+            "value": 11,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "stollen.config_key",
+            "type": "identifier",
+            "value": "stock-count-timeout",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "Shopkeepers would like to see on their web pages which flour is in a loaf, straight from the recipe. What must change, and where? Say which service holds the recipes, whether the web pages may call it, the request that returns one recipe, its port, and the limit on requests per minute that applies there.",
+      "rubric": {
+        "services": [
+          "chapati",
+          "lavash"
+        ],
+        "facts": [
+          {
+            "ledger_id": "lavash.forbidden_caller",
+            "type": "service",
+            "value": "chapati",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v6/recipes/{recipe_no}/current",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.port",
+            "type": "port",
+            "value": 17220,
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.rate_limit",
+            "type": "rate",
+            "value": 4700,
+            "unit": "requests per minute"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "lavash.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v6/recipes/{recipe_no}",
+            "unit": null
+          },
+          {
+            "ledger_id": "lavash.rate_limit",
+            "type": "rate",
+            "value": 2900,
+            "unit": "requests per minute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] panettone STATEMENT-504: statement st-4408 was not finished, stopped after 66s\n\nWhat should be checked, and in what order? Include the time limit that applies, how many retries follow a failed call, and the port of the service that keeps the orders.",
+      "rubric": {
+        "services": [
+          "panettone",
+          "bannock"
+        ],
+        "facts": [
+          {
+            "ledger_id": "panettone.timeout.staging",
+            "type": "duration",
+            "value": 26,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "panettone.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "bannock.port",
+            "type": "port",
+            "value": 17110,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "panettone.timeout.staging",
+            "type": "duration",
+            "value": 44,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "panettone.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "Shops should be charged for crates that do not come back. What must change, and where? Name the service that writes the statements, every service it calls today, the request that creates a statement and its port, and how many retries follow a failed call.",
+      "rubric": {
+        "services": [
+          "panettone",
+          "farinata"
+        ],
+        "facts": [
+          {
+            "ledger_id": "panettone.dependencies",
+            "type": "service_list",
+            "value": [
+              "bannock",
+              "injera",
+              "farinata"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "panettone.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/statements",
+            "unit": null
+          },
+          {
+            "ledger_id": "panettone.port",
+            "type": "port",
+            "value": 17120,
+            "unit": null
+          },
+          {
+            "ledger_id": "panettone.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "panettone.dependencies",
+            "type": "service_list",
+            "value": [
+              "bannock",
+              "injera"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "panettone.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    }
+  ]
+}

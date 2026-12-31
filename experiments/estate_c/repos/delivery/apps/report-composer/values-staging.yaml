@@ -1,0 +1,8 @@
+replicaCount: 1
+
+env:
+  REPORT_BUILD_TIMEOUT_MS: "150000"
+  OUTBOUND_RETRIES: "4"
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REFERENCE_RANGES_URL: http://reference-ranges.clinical.svc:5261
+  LOG_LEVEL: debug

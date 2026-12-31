@@ -1,0 +1,44 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Tariff service",
+        "version": "2.0.8",
+        "contact": {
+            "name": "crew-bramble"
+        }
+    },
+    "paths": {
+        "/api/v2/tariff-tables": {
+            "post": {
+                "summary": "Create",
+                "tags": [
+                    "brackle"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (BRK-E44)."
+                    }
+                }
+            }
+        },
+        "/api/v2/tariff-tables/{table_id}": {
+            "get": {
+                "summary": "Fetch one",
+                "tags": [
+                    "brackle"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Found."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (BRK-E44)."
+                    }
+                }
+            }
+        }
+    }
+}

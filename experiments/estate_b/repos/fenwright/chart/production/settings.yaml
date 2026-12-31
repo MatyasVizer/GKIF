@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fenwright-settings
+  namespace: fenwright-prod
+data:
+  LETTER_RENDER_DEADLINE: 35s
+  RETRY_LIMIT: "0"
+  MAX_BODY_SIZE: 20Mi
+  RATE_LIMIT_PER_MINUTE: "240"
+  LOG_LEVEL: warn

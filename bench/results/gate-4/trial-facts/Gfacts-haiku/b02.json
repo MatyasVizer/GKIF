@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "17230", "confidence": "high", "files": ["wiki/services/stollen.md", "bakehouse/stollen/cloudformation.yaml"]},
+  {"id": "Q14", "answer": "1024 MiB", "confidence": "medium", "files": ["wiki/services/farinata.md", "dispatch/farinata/cloudformation.yaml"]},
+  {"id": "Q15", "answer": "1100 days", "confidence": "medium", "files": ["wiki/platform-overview.md", "wiki/faq.md"]},
+  {"id": "Q16", "answer": "9.4.1", "confidence": "high", "files": ["wiki/services/bannock.md", "orders-and-accounts/bannock/build.gradle.kts"]},
+  {"id": "Q17", "answer": "4700 requests per minute", "confidence": "medium", "files": ["wiki/services/lavash.md", "groundworks/gateway/krakend.json"]},
+  {"id": "Q18", "answer": "12 MiB", "confidence": "high", "files": ["wiki/services/lavash.md", "bakehouse/lavash/settings.toml"]},
+  {"id": "Q19", "answer": "1536 MiB", "confidence": "high", "files": ["wiki/services/chapati.md", "shopfront/manifest.production.yml"]},
+  {"id": "Q20", "answer": "450 requests per minute", "confidence": "medium", "files": ["wiki/services/stollen.md", "groundworks/gateway/krakend.json"]},
+  {"id": "Q21", "answer": "3.8.0", "confidence": "medium", "files": ["wiki/services/focaccia.md", "bakehouse/focaccia/pyproject.toml"]},
+  {"id": "Q22", "answer": "Wye squad (sq-wye)", "confidence": "medium", "files": ["wiki/services/challah.md", "bakehouse/challah/cloudformation.yaml", "notebook/register/programs.csv"]},
+  {"id": "Q23", "answer": "5", "confidence": "high", "files": ["wiki/services/pretzel.md", "night-jobs/pretzel/settings.toml"]},
+  {"id": "Q24", "answer": "GET /v6/recipes/{recipe_no}/current", "confidence": "medium", "files": ["wiki/services/lavash.md", "bakehouse/lavash/openapi.json"]}
+]

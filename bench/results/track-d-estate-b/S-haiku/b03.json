@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "12 hours", "confidence": "high", "files": ["repos/platform/handbook/on-duty.md"]},
+  {"id": "Q26", "answer": "DELETE /api/v2/field-visits/{visit_id}", "confidence": "high", "files": ["repos/field-work/services/yarrick/doc/api.yaml", "repos/field-work/services/yarrick/README.md", "repos/field-work/services/yarrick/cmd/yarrick/main.go"]},
+  {"id": "Q27", "answer": "0.10.1", "confidence": "high", "files": ["repos/field-work/services/mossop/manifests/production.yaml", "repos/field-work/services/mossop/README.md"]},
+  {"id": "Q28", "answer": "8110", "confidence": "high", "files": ["repos/telemetry/apps/tambrel/README.md", "repos/telemetry/apps/tambrel/k8s/production/service.yaml", "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml", "repos/telemetry/apps/tambrel/main.go"]},
+  {"id": "Q29", "answer": "15 minutes", "confidence": "high", "files": ["repos/platform/handbook/on-duty.md"]},
+  {"id": "Q30", "answer": "360 requests per minute", "confidence": "high", "files": ["repos/field-work/services/yarrick/manifests/production.yaml", "repos/field-work/services/yarrick/README.md"]},
+  {"id": "Q31", "answer": "TARIFF_PRICE_TIMEOUT", "confidence": "high", "files": ["repos/billing/deploy/prod/brackle-settings.yaml", "repos/billing/brackle/src/errors.py"]},
+  {"id": "Q32", "answer": "5.2.6", "confidence": "high", "files": ["repos/field-work/services/lathby/manifests/production.yaml", "repos/field-work/services/lathby/README.md"]},
+  {"id": "Q33", "answer": "3 times (up to three retries)", "confidence": "high", "files": ["repos/field-work/services/yarrick/manifests/production.yaml", "repos/field-work/services/yarrick/doc/when-it-breaks.md"]},
+  {"id": "Q34", "answer": "fenwright", "confidence": "high", "files": ["repos/field-work/services/mossop/manifests/production.yaml", "repos/field-work/services/mossop/README.md", "repos/platform/handbook/who-calls-whom.md"]},
+  {"id": "Q35", "answer": "320Mi", "confidence": "high", "files": ["repos/field-work/services/lathby/manifests/production.yaml"]},
+  {"id": "Q36", "answer": "POST /api/v2/tariff-tables", "confidence": "high", "files": ["repos/billing/brackle/openapi.json", "repos/billing/brackle/README.md"]}
+]

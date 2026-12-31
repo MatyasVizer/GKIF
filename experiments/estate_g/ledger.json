@@ -1,0 +1,6381 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "bannock.timeout.production",
+      "service": "bannock",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1600,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 7,
+          "text": "1600 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 9,
+          "text": "1600 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 17,
+          "text": "1600 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 5,
+          "text": "1600ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "bannock.timeout.staging",
+      "service": "bannock",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 4200,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 7,
+          "text": "4200 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 9,
+          "text": "4200 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 17,
+          "text": "4200 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 6,
+          "text": "4200ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "bannock.retries",
+      "service": "bannock",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 23,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.port",
+      "service": "bannock",
+      "key": "port",
+      "type": "port",
+      "value": 17110,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 6,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 7,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 7,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 12,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 32,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 5,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 7,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/Dockerfile",
+          "line": 3,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 13,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/cloudformation.yaml",
+          "line": 29,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 7,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 2,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 9,
+          "text": "17110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 4,
+          "text": "17110",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.replicas.production",
+      "service": "bannock",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 11,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/cloudformation.yaml",
+          "line": 12,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.memory_limit",
+      "service": "bannock",
+      "key": "memory limit",
+      "type": "size",
+      "value": 3072,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2048,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 11,
+          "text": "3072",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/cloudformation.yaml",
+          "line": 24,
+          "text": "3072",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.payload_limit",
+      "service": "bannock",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 27,
+          "text": "2MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 13,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 3,
+          "text": "2M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "bannock.rate_limit",
+      "service": "bannock",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 5200,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 11,
+          "text": "5200 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 19,
+          "text": "5200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 39,
+          "text": "5200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 13,
+          "text": "5,200",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "bannock.version",
+      "service": "bannock",
+      "key": "service version",
+      "type": "version",
+      "value": "9.4.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 7,
+          "text": "9.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 6,
+          "text": "9.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/build.gradle.kts",
+          "line": 7,
+          "text": "9.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/cloudformation.yaml",
+          "line": 27,
+          "text": "9.4.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 5,
+          "text": "9.4.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.create",
+      "service": "bannock",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/shop-orders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 7,
+          "text": "/v4/shop-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 14,
+          "text": "/v4/shop-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 10,
+          "text": "POST /v4/shop-orders",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/BannockResource.java",
+          "line": 19,
+          "text": "/v4/shop-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 10,
+          "text": "/v4/shop-orders",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.read",
+      "service": "bannock",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/shop-orders/{order_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 27,
+          "text": "/v4/shop-orders/{order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 34,
+          "text": "/v4/shop-orders/{order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 11,
+          "text": "GET /v4/shop-orders/{order_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/BannockResource.java",
+          "line": 25,
+          "text": "/v4/shop-orders/{order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 19,
+          "text": "/v4/shop-orders/{order_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.cancel",
+      "service": "bannock",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": "POST /v4/shop-orders/{order_no}/cancellation",
+      "stated_in": []
+    },
+    {
+      "id": "bannock.owner",
+      "service": "bannock",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-tamar",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 2,
+          "text": "sq-tamar",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 9,
+          "text": "Tamar",
+          "form": "crew"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 5,
+          "text": "Tamar",
+          "form": "crew"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-tamar",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.error_code",
+      "service": "bannock",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ORDER-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 7,
+          "text": "ORDER-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/Problems.java",
+          "line": 7,
+          "text": "ORDER-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 18,
+          "text": "ORDER-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml",
+          "line": 33,
+          "text": "ORDER-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.config_key",
+      "service": "bannock",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "order-save-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 7,
+          "text": "order-save-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 17,
+          "text": "order-save-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/BannockResource.java",
+          "line": 12,
+          "text": "order-save-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 5,
+          "text": "order-save-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 6,
+          "text": "order-save-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bannock.dependencies",
+      "service": "bannock",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lavash"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 5,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 5,
+          "text": "lavash",
+          "form": "list"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/README.md",
+          "line": 21,
+          "text": "lavash",
+          "form": "list"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 9,
+          "text": "lavash",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "panettone.timeout.production",
+      "service": "panettone",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 17,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 8,
+          "text": "17 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 15,
+          "text": "17 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 17,
+          "text": "17 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 5,
+          "text": "17s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "panettone.timeout.staging",
+      "service": "panettone",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 26,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 44,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 8,
+          "text": "26 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 15,
+          "text": "26 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 17,
+          "text": "26 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 6,
+          "text": "26s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "panettone.retries",
+      "service": "panettone",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 23,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.port",
+      "service": "panettone",
+      "key": "port",
+      "type": "port",
+      "value": 17120,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 15,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/Dockerfile",
+          "line": 3,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 13,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/cloudformation.yaml",
+          "line": 29,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 7,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 2,
+          "text": "17120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 5,
+          "text": "17120",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.replicas.production",
+      "service": "panettone",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/cloudformation.yaml",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.memory_limit",
+      "service": "panettone",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 12,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/cloudformation.yaml",
+          "line": 24,
+          "text": "1024",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.payload_limit",
+      "service": "panettone",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 28,
+          "text": "3MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 13,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 3,
+          "text": "3M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "panettone.version",
+      "service": "panettone",
+      "key": "service version",
+      "type": "version",
+      "value": "6.8.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 8,
+          "text": "6.8.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 6,
+          "text": "6.8.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/build.gradle.kts",
+          "line": 7,
+          "text": "6.8.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/cloudformation.yaml",
+          "line": 27,
+          "text": "6.8.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 5,
+          "text": "6.8.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.endpoint.create",
+      "service": "panettone",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/statements",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 10,
+          "text": "POST /v2/statements",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/java/example/wrenbury/panettone/PanettoneResource.java",
+          "line": 19,
+          "text": "/v2/statements",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 10,
+          "text": "/v2/statements",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "panettone.endpoint.read",
+      "service": "panettone",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/statements/{statement_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 11,
+          "text": "GET /v2/statements/{statement_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/java/example/wrenbury/panettone/PanettoneResource.java",
+          "line": 25,
+          "text": "/v2/statements/{statement_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 19,
+          "text": "/v2/statements/{statement_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "panettone.owner",
+      "service": "panettone",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-tamar",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 10,
+          "text": "sq-tamar",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 10,
+          "text": "Tamar",
+          "form": "crew"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 5,
+          "text": "Tamar",
+          "form": "crew"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-tamar",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.error_code",
+      "service": "panettone",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "STATEMENT-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 13,
+          "text": "STATEMENT-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/java/example/wrenbury/panettone/Problems.java",
+          "line": 7,
+          "text": "STATEMENT-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 18,
+          "text": "STATEMENT-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml",
+          "line": 33,
+          "text": "STATEMENT-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.config_key",
+      "service": "panettone",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "statement-run-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 8,
+          "text": "statement-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 17,
+          "text": "statement-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/java/example/wrenbury/panettone/PanettoneResource.java",
+          "line": 12,
+          "text": "statement-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 5,
+          "text": "statement-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 6,
+          "text": "statement-run-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "panettone.dependencies",
+      "service": "panettone",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bannock",
+        "injera",
+        "farinata"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "bannock",
+        "injera"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 6,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 7,
+          "text": "injera",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 8,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 11,
+          "text": "bannock, injera and farinata",
+          "form": "list"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/README.md",
+          "line": 21,
+          "text": "bannock, injera and farinata",
+          "form": "list"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 9,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 10,
+          "text": "injera",
+          "form": "member"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 11,
+          "text": "farinata",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.timeout.production",
+      "service": "focaccia",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 90,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 55,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 14,
+          "text": "90 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 11,
+          "text": "90",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 9,
+          "text": "90 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 21,
+          "text": "90 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.timeout.staging",
+      "service": "focaccia",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 140,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 15,
+          "text": "140 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 15,
+          "text": "140",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 9,
+          "text": "140 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 21,
+          "text": "140 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.port",
+      "service": "focaccia",
+      "key": "port",
+      "type": "port",
+      "value": 17210,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 11,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/cloudformation.yaml",
+          "line": 29,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 10,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 2,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 52,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 72,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 6,
+          "text": "17210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 12,
+          "text": "17210",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.replicas.production",
+      "service": "focaccia",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/focaccia/cloudformation.yaml",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.memory_limit",
+      "service": "focaccia",
+      "key": "memory limit",
+      "type": "size",
+      "value": 4096,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/focaccia/cloudformation.yaml",
+          "line": 24,
+          "text": "4096",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 13,
+          "text": "4096",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.payload_limit",
+      "service": "focaccia",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 10,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 13,
+          "text": "10 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 3,
+          "text": "10485760",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 29,
+          "text": "10MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.rate_limit",
+      "service": "focaccia",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 310,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 12,
+          "text": "310 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 59,
+          "text": "310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 79,
+          "text": "310",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.version",
+      "service": "focaccia",
+      "key": "service version",
+      "type": "version",
+      "value": "3.8.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "3.6.3",
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 10,
+          "text": "3.8.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/cloudformation.yaml",
+          "line": 27,
+          "text": "3.8.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 6,
+          "text": "3.8.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/pyproject.toml",
+          "line": 3,
+          "text": "3.8.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 9,
+          "text": "3.8.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.endpoint.create",
+      "service": "focaccia",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/bake-plans",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 12,
+          "text": "POST /v3/bake-plans",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 15,
+          "text": "/v3/bake-plans",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/src/focaccia/app.py",
+          "line": 13,
+          "text": "/v3/bake-plans",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 47,
+          "text": "/v3/bake-plans",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 54,
+          "text": "/v3/bake-plans",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.endpoint.read",
+      "service": "focaccia",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/bake-plans/{plan_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 12,
+          "text": "GET /v3/bake-plans/{plan_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 29,
+          "text": "/v3/bake-plans/{plan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/src/focaccia/app.py",
+          "line": 18,
+          "text": "/v3/bake-plans/{plan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 67,
+          "text": "/v3/bake-plans/{plan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 74,
+          "text": "/v3/bake-plans/{plan_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.owner",
+      "service": "focaccia",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-wye",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 9,
+          "text": "Wye",
+          "form": "crew"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 7,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 17,
+          "text": "Wye",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.error_code",
+      "service": "focaccia",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PLAN-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 24,
+          "text": "PLAN-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/openapi.json",
+          "line": 48,
+          "text": "PLAN-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/src/focaccia/problems.py",
+          "line": 9,
+          "text": "PLAN-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 19,
+          "text": "PLAN-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.config_key",
+      "service": "focaccia",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "bake-plan-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 16,
+          "text": "bake-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 11,
+          "text": "bake-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 15,
+          "text": "bake-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/src/focaccia/app.py",
+          "line": 7,
+          "text": "bake-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 9,
+          "text": "bake-plan-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.dependencies",
+      "service": "focaccia",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bannock",
+        "lavash",
+        "stollen"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 18,
+          "text": "bannock, lavash and stollen",
+          "form": "list"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 6,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 7,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 8,
+          "text": "stollen",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 9,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 10,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 11,
+          "text": "stollen",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 7,
+          "text": "bannock, lavash and stollen",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.forbidden_caller",
+      "service": "focaccia",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "injera",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 20,
+          "text": "injera",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/fits/keep-apart.md",
+          "line": 13,
+          "text": "injera",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/settled/vans-do-not-steer-the-ovens.md",
+          "line": 11,
+          "text": "injera",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.timeout.production",
+      "service": "lavash",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 3,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 33,
+          "text": "3 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 6,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/bad-nights/2026-09-17-the-recipe-book.md",
+          "line": 11,
+          "text": "3 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 10,
+          "text": "3 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 27,
+          "text": "3 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lavash.timeout.staging",
+      "service": "lavash",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 8,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 34,
+          "text": "8 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 10,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 10,
+          "text": "8 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 27,
+          "text": "8 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lavash.port",
+      "service": "lavash",
+      "key": "port",
+      "type": "port",
+      "value": 17220,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 30,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 7,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 7,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/cloudformation.yaml",
+          "line": 29,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 10,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 2,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 7,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 92,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 112,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 14,
+          "text": "17220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/bannock/src/main/resources/application.properties",
+          "line": 9,
+          "text": "17220",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.replicas.production",
+      "service": "lavash",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/lavash/cloudformation.yaml",
+          "line": 12,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/bad-nights/2026-09-17-the-recipe-book.md",
+          "line": 11,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 14,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.memory_limit",
+      "service": "lavash",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/lavash/cloudformation.yaml",
+          "line": 24,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 14,
+          "text": "1024",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.payload_limit",
+      "service": "lavash",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 12,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 32,
+          "text": "12 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 3,
+          "text": "12582912",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 30,
+          "text": "12MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "lavash.rate_limit",
+      "service": "lavash",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 4700,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2900,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 13,
+          "text": "4700 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 99,
+          "text": "4700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 119,
+          "text": "4700",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.version",
+      "service": "lavash",
+      "key": "service version",
+      "type": "version",
+      "value": "12.1.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 29,
+          "text": "12.1.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/cloudformation.yaml",
+          "line": 27,
+          "text": "12.1.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 6,
+          "text": "12.1.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/pyproject.toml",
+          "line": 3,
+          "text": "12.1.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 10,
+          "text": "12.1.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.endpoint.create",
+      "service": "lavash",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v6/recipes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 31,
+          "text": "POST /v6/recipes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 15,
+          "text": "/v6/recipes",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/lavash/src/lavash/app.py",
+          "line": 13,
+          "text": "/v6/recipes",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 87,
+          "text": "/v6/recipes",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 94,
+          "text": "/v6/recipes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lavash.endpoint.read",
+      "service": "lavash",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v6/recipes/{recipe_no}/current",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": "GET /v6/recipes/{recipe_no}",
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 31,
+          "text": "GET /v6/recipes/{recipe_no}/current",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 29,
+          "text": "/v6/recipes/{recipe_no}/current",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/lavash/src/lavash/app.py",
+          "line": 18,
+          "text": "/v6/recipes/{recipe_no}/current",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 107,
+          "text": "/v6/recipes/{recipe_no}/current",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 114,
+          "text": "/v6/recipes/{recipe_no}/current",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lavash.owner",
+      "service": "lavash",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-teme",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 28,
+          "text": "Teme",
+          "form": "crew"
+        },
+        {
+          "file": "repos/bakehouse/lavash/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-teme",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 9,
+          "text": "sq-teme",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 25,
+          "text": "Teme",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "lavash.error_code",
+      "service": "lavash",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "RECIPE-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 24,
+          "text": "RECIPE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/openapi.json",
+          "line": 48,
+          "text": "RECIPE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/src/lavash/problems.py",
+          "line": 9,
+          "text": "RECIPE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/bad-nights/2026-09-17-the-recipe-book.md",
+          "line": 7,
+          "text": "RECIPE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 25,
+          "text": "RECIPE-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.config_key",
+      "service": "lavash",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "recipe-read-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 35,
+          "text": "recipe-read-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 6,
+          "text": "recipe-read-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/settings.toml",
+          "line": 10,
+          "text": "recipe-read-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/lavash/src/lavash/app.py",
+          "line": 7,
+          "text": "recipe-read-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 10,
+          "text": "recipe-read-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lavash.forbidden_caller",
+      "service": "lavash",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "chapati",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 39,
+          "text": "chapati",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/fits/keep-apart.md",
+          "line": 7,
+          "text": "chapati",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/settled/recipes-stay-in-the-house.md",
+          "line": 11,
+          "text": "chapati",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.timeout.production",
+      "service": "stollen",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 18,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 11,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 52,
+          "text": "18 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 10,
+          "text": "18",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 11,
+          "text": "18 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 33,
+          "text": "18 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "stollen.timeout.staging",
+      "service": "stollen",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 29,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 53,
+          "text": "29 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 14,
+          "text": "29",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 11,
+          "text": "29 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 33,
+          "text": "29 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "stollen.retries",
+      "service": "stollen",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 56,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 4,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.port",
+      "service": "stollen",
+      "key": "port",
+      "type": "port",
+      "value": 17230,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 49,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 8,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/focaccia/settings.toml",
+          "line": 8,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/cloudformation.yaml",
+          "line": 29,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 10,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 2,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 132,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 152,
+          "text": "17230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 17,
+          "text": "17230",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.replicas.production",
+      "service": "stollen",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/stollen/cloudformation.yaml",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 15,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.memory_limit",
+      "service": "stollen",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2048,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/stollen/cloudformation.yaml",
+          "line": 24,
+          "text": "2048",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 15,
+          "text": "2048",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.payload_limit",
+      "service": "stollen",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 51,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 3,
+          "text": "5242880",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 31,
+          "text": "5MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "stollen.rate_limit",
+      "service": "stollen",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 450,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 760,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 14,
+          "text": "450 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 139,
+          "text": "450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 159,
+          "text": "450",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.version",
+      "service": "stollen",
+      "key": "service version",
+      "type": "version",
+      "value": "4.7.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 48,
+          "text": "4.7.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/cloudformation.yaml",
+          "line": 27,
+          "text": "4.7.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 6,
+          "text": "4.7.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/pyproject.toml",
+          "line": 3,
+          "text": "4.7.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 11,
+          "text": "4.7.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.endpoint.create",
+      "service": "stollen",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/goods-in",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 50,
+          "text": "POST /v1/goods-in",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 15,
+          "text": "/v1/goods-in",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/stollen/src/stollen/app.py",
+          "line": 14,
+          "text": "/v1/goods-in",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 127,
+          "text": "/v1/goods-in",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 134,
+          "text": "/v1/goods-in",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "stollen.endpoint.read",
+      "service": "stollen",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/goods-in/{delivery_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 50,
+          "text": "GET /v1/goods-in/{delivery_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 29,
+          "text": "/v1/goods-in/{delivery_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/stollen/src/stollen/app.py",
+          "line": 19,
+          "text": "/v1/goods-in/{delivery_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 147,
+          "text": "/v1/goods-in/{delivery_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 154,
+          "text": "/v1/goods-in/{delivery_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "stollen.owner",
+      "service": "stollen",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-teme",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 47,
+          "text": "Teme",
+          "form": "crew"
+        },
+        {
+          "file": "repos/bakehouse/stollen/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-teme",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 12,
+          "text": "sq-teme",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 26,
+          "text": "Teme",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "stollen.error_code",
+      "service": "stollen",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "STOCK-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 24,
+          "text": "STOCK-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/openapi.json",
+          "line": 48,
+          "text": "STOCK-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/src/stollen/problems.py",
+          "line": 9,
+          "text": "STOCK-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 31,
+          "text": "STOCK-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.config_key",
+      "service": "stollen",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "shelf-count-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "stock-count-timeout",
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 54,
+          "text": "shelf-count-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 10,
+          "text": "shelf-count-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 14,
+          "text": "shelf-count-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/stollen/src/stollen/app.py",
+          "line": 7,
+          "text": "shelf-count-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 11,
+          "text": "shelf-count-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "stollen.dependencies",
+      "service": "stollen",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lavash"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 56,
+          "text": "lavash",
+          "form": "list"
+        },
+        {
+          "file": "repos/bakehouse/stollen/settings.toml",
+          "line": 7,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 12,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 6,
+          "text": "lavash",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "stollen.forbidden_caller",
+      "service": "stollen",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "ciabatta",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 58,
+          "text": "ciabatta",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/fits/keep-apart.md",
+          "line": 19,
+          "text": "ciabatta",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.timeout.production",
+      "service": "challah",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 71,
+          "text": "6 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 11,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 12,
+          "text": "6 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 39,
+          "text": "6 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "challah.timeout.staging",
+      "service": "challah",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 15,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 72,
+          "text": "15 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 15,
+          "text": "15",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 12,
+          "text": "15 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 39,
+          "text": "15 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "challah.retries",
+      "service": "challah",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 75,
+          "text": "no retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 4,
+          "text": "0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.port",
+      "service": "challah",
+      "key": "port",
+      "type": "port",
+      "value": 17240,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 68,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/cloudformation.yaml",
+          "line": 29,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 10,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 2,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 172,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 192,
+          "text": "17240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 8,
+          "text": "17240",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.replicas.production",
+      "service": "challah",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/challah/cloudformation.yaml",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 16,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.memory_limit",
+      "service": "challah",
+      "key": "memory limit",
+      "type": "size",
+      "value": 512,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/challah/cloudformation.yaml",
+          "line": 24,
+          "text": "512",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 16,
+          "text": "512",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.payload_limit",
+      "service": "challah",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 70,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 3,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 32,
+          "text": "1MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "challah.rate_limit",
+      "service": "challah",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1350,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 15,
+          "text": "1350 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 179,
+          "text": "1350",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 199,
+          "text": "1350",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.version",
+      "service": "challah",
+      "key": "service version",
+      "type": "version",
+      "value": "2.13.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 67,
+          "text": "2.13.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/cloudformation.yaml",
+          "line": 27,
+          "text": "2.13.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 6,
+          "text": "2.13.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/pyproject.toml",
+          "line": 3,
+          "text": "2.13.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 12,
+          "text": "2.13.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.endpoint.create",
+      "service": "challah",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/labels",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 69,
+          "text": "POST /v2/labels",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 15,
+          "text": "/v2/labels",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/challah/src/challah/app.py",
+          "line": 14,
+          "text": "/v2/labels",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 167,
+          "text": "/v2/labels",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 174,
+          "text": "/v2/labels",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "challah.endpoint.read",
+      "service": "challah",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/labels/{label_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 69,
+          "text": "GET /v2/labels/{label_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 29,
+          "text": "/v2/labels/{label_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bakehouse/challah/src/challah/app.py",
+          "line": 19,
+          "text": "/v2/labels/{label_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 187,
+          "text": "/v2/labels/{label_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 194,
+          "text": "/v2/labels/{label_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "challah.owner",
+      "service": "challah",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-wye",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "sq-teme",
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 66,
+          "text": "Wye",
+          "form": "crew"
+        },
+        {
+          "file": "repos/bakehouse/challah/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 3,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 18,
+          "text": "Wye",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "challah.error_code",
+      "service": "challah",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "LABEL-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 24,
+          "text": "LABEL-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/openapi.json",
+          "line": 48,
+          "text": "LABEL-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/src/challah/problems.py",
+          "line": 9,
+          "text": "LABEL-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 37,
+          "text": "LABEL-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.config_key",
+      "service": "challah",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "label-print-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 73,
+          "text": "label-print-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 11,
+          "text": "label-print-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 15,
+          "text": "label-print-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bakehouse/challah/src/challah/app.py",
+          "line": 7,
+          "text": "label-print-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 12,
+          "text": "label-print-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "challah.dependencies",
+      "service": "challah",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lavash",
+        "stollen"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "lavash"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/bakehouse/README.md",
+          "line": 75,
+          "text": "lavash and stollen",
+          "form": "list"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 7,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/bakehouse/challah/settings.toml",
+          "line": 8,
+          "text": "stollen",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 13,
+          "text": "lavash",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 14,
+          "text": "stollen",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 9,
+          "text": "lavash and stollen",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.timeout.production",
+      "service": "pretzel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 130,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 13,
+          "text": "130 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 9,
+          "text": "130",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 13,
+          "text": "130 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 45,
+          "text": "130 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.timeout.staging",
+      "service": "pretzel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 210,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 13,
+          "text": "210 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 13,
+          "text": "210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 13,
+          "text": "210 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 45,
+          "text": "210 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.retries",
+      "service": "pretzel",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 11,
+          "text": "5 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 3,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.port",
+      "service": "pretzel",
+      "key": "port",
+      "type": "port",
+      "value": 17310,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 5,
+          "text": "17310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/cloudformation.yaml",
+          "line": 29,
+          "text": "17310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 2,
+          "text": "17310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 16,
+          "text": "17310",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.replicas.production",
+      "service": "pretzel",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/cloudformation.yaml",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.memory_limit",
+      "service": "pretzel",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/cloudformation.yaml",
+          "line": 24,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 17,
+          "text": "1024",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.version",
+      "service": "pretzel",
+      "key": "service version",
+      "type": "version",
+      "value": "0.33.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 9,
+          "text": "0.33.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/cloudformation.yaml",
+          "line": 27,
+          "text": "0.33.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/pyproject.toml",
+          "line": 3,
+          "text": "0.33.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 13,
+          "text": "0.33.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.owner",
+      "service": "pretzel",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-wye",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 7,
+          "text": "Wye",
+          "form": "crew"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 11,
+          "text": "sq-wye",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 19,
+          "text": "Wye",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.error_code",
+      "service": "pretzel",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "OVEN-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/src/pretzel/problems.py",
+          "line": 9,
+          "text": "OVEN-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 43,
+          "text": "OVEN-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.config_key",
+      "service": "pretzel",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "oven-round-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 13,
+          "text": "oven-round-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 9,
+          "text": "oven-round-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 13,
+          "text": "oven-round-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/src/pretzel/job.py",
+          "line": 8,
+          "text": "oven-round-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 13,
+          "text": "oven-round-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.dependencies",
+      "service": "pretzel",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "focaccia"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/pretzel/README.md",
+          "line": 11,
+          "text": "focaccia",
+          "form": "list"
+        },
+        {
+          "file": "repos/night-jobs/pretzel/settings.toml",
+          "line": 6,
+          "text": "focaccia",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 15,
+          "text": "focaccia",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 8,
+          "text": "focaccia",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.timeout.production",
+      "service": "ciabatta",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 420,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 13,
+          "text": "420 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 9,
+          "text": "420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 14,
+          "text": "420 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 51,
+          "text": "420 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.port",
+      "service": "ciabatta",
+      "key": "port",
+      "type": "port",
+      "value": 17320,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 5,
+          "text": "17320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/cloudformation.yaml",
+          "line": 26,
+          "text": "17320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 2,
+          "text": "17320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 10,
+          "text": "17320",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.replicas.production",
+      "service": "ciabatta",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/cloudformation.yaml",
+          "line": 11,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.memory_limit",
+      "service": "ciabatta",
+      "key": "memory limit",
+      "type": "size",
+      "value": 6144,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/cloudformation.yaml",
+          "line": 21,
+          "text": "6144",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 18,
+          "text": "6144",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.version",
+      "service": "ciabatta",
+      "key": "service version",
+      "type": "version",
+      "value": "1.22.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 9,
+          "text": "1.22.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/cloudformation.yaml",
+          "line": 24,
+          "text": "1.22.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/pyproject.toml",
+          "line": 3,
+          "text": "1.22.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 14,
+          "text": "1.22.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.owner",
+      "service": "ciabatta",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-tamar",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "sq-wye",
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 7,
+          "text": "Tamar",
+          "form": "crew"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/cloudformation.yaml",
+          "line": 33,
+          "text": "sq-tamar",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 5,
+          "text": "sq-tamar",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 11,
+          "text": "Tamar",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.error_code",
+      "service": "ciabatta",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "FORECAST-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/src/ciabatta/problems.py",
+          "line": 9,
+          "text": "FORECAST-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 49,
+          "text": "FORECAST-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.config_key",
+      "service": "ciabatta",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "forecast-run-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 13,
+          "text": "forecast-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 9,
+          "text": "forecast-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/src/ciabatta/job.py",
+          "line": 8,
+          "text": "forecast-run-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 14,
+          "text": "forecast-run-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.dependencies",
+      "service": "ciabatta",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bannock",
+        "farinata"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/night-jobs/ciabatta/README.md",
+          "line": 11,
+          "text": "bannock and farinata",
+          "form": "list"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 5,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 6,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 16,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 17,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 12,
+          "text": "bannock and farinata",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "injera.timeout.production",
+      "service": "injera",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 16,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 28,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 15,
+          "text": "16 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 2,
+          "text": "16s",
+          "form": "go"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 15,
+          "text": "16 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 57,
+          "text": "16 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "injera.timeout.staging",
+      "service": "injera",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 75,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 15,
+          "text": "75 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 2,
+          "text": "75s",
+          "form": "go"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 15,
+          "text": "75 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 57,
+          "text": "75 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "injera.retries",
+      "service": "injera",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 21,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 4,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 4,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.port",
+      "service": "injera",
+      "key": "port",
+      "type": "port",
+      "value": 17410,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/Dockerfile",
+          "line": 9,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 11,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 10,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/cloudformation.yaml",
+          "line": 29,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 1,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 1,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 212,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 232,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 252,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 13,
+          "text": "17410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 10,
+          "text": "17410",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.replicas.production",
+      "service": "injera",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/cloudformation.yaml",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 19,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.memory_limit",
+      "service": "injera",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2048,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/cloudformation.yaml",
+          "line": 24,
+          "text": "2048",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 19,
+          "text": "2048",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.payload_limit",
+      "service": "injera",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 17,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 3,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 3,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 33,
+          "text": "4MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "injera.rate_limit",
+      "service": "injera",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 240,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 17,
+          "text": "240",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 16,
+          "text": "240 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 219,
+          "text": "240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 239,
+          "text": "240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 259,
+          "text": "240",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.version",
+      "service": "injera",
+      "key": "service version",
+      "type": "version",
+      "value": "5.5.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/Cargo.toml",
+          "line": 3,
+          "text": "5.5.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 25,
+          "text": "5.5.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 9,
+          "text": "5.5.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/cloudformation.yaml",
+          "line": 27,
+          "text": "5.5.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 15,
+          "text": "5.5.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.create",
+      "service": "injera",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/round-drafts",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": "POST /v1/delivery-rounds",
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 7,
+          "text": "POST /v1/round-drafts",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 23,
+          "text": "/v1/round-drafts",
+          "form": "path"
+        },
+        {
+          "file": "repos/dispatch/injera/src/main.rs",
+          "line": 39,
+          "text": "/v1/round-drafts",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 207,
+          "text": "/v1/round-drafts",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 214,
+          "text": "/v1/round-drafts",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.read",
+      "service": "injera",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/delivery-rounds/{round_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 8,
+          "text": "GET /v1/delivery-rounds/{round_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 28,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/dispatch/injera/src/main.rs",
+          "line": 40,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 227,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 234,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.cancel",
+      "service": "injera",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/delivery-rounds/{round_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 9,
+          "text": "DELETE /v1/delivery-rounds/{round_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 33,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/dispatch/injera/src/main.rs",
+          "line": 40,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 247,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 254,
+          "text": "/v1/delivery-rounds/{round_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "injera.owner",
+      "service": "injera",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-avon",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 25,
+          "text": "Avon",
+          "form": "crew"
+        },
+        {
+          "file": "repos/dispatch/injera/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-avon",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 8,
+          "text": "sq-avon",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 32,
+          "text": "Avon",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "injera.error_code",
+      "service": "injera",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ROUND-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/api/main.tsp",
+          "line": 13,
+          "text": "ROUND-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/src/problem.rs",
+          "line": 4,
+          "text": "ROUND-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 55,
+          "text": "ROUND-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.config_key",
+      "service": "injera",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "round-plan-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 15,
+          "text": "round-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 2,
+          "text": "round-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 2,
+          "text": "round-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/src/main.rs",
+          "line": 12,
+          "text": "round-plan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 15,
+          "text": "round-plan-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "injera.dependencies",
+      "service": "injera",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bannock",
+        "farinata"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/injera/README.md",
+          "line": 21,
+          "text": "bannock and farinata",
+          "form": "list"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 7,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 8,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 7,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 8,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 18,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 19,
+          "text": "farinata",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 10,
+          "text": "bannock and farinata",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "farinata.timeout.production",
+      "service": "farinata",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 14,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/production.toml",
+          "line": 2,
+          "text": "9s",
+          "form": "go"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 16,
+          "text": "9 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 63,
+          "text": "9 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "farinata.timeout.staging",
+      "service": "farinata",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 23,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 14,
+          "text": "23 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/staging.toml",
+          "line": 2,
+          "text": "23s",
+          "form": "go"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 16,
+          "text": "23 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 63,
+          "text": "23 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "farinata.port",
+      "service": "farinata",
+      "key": "port",
+      "type": "port",
+      "value": 17460,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 17420,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/Dockerfile",
+          "line": 9,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 10,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/api/main.tsp",
+          "line": 10,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/cloudformation.yaml",
+          "line": 29,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/production.toml",
+          "line": 1,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/staging.toml",
+          "line": 1,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/production.toml",
+          "line": 8,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/injera/config/staging.toml",
+          "line": 8,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 272,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 292,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/night-jobs/ciabatta/settings.toml",
+          "line": 6,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 11,
+          "text": "17460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/orders-and-accounts/panettone/src/main/resources/application.properties",
+          "line": 11,
+          "text": "17460",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.replicas.production",
+      "service": "farinata",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/cloudformation.yaml",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 20,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.memory_limit",
+      "service": "farinata",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 512,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/cloudformation.yaml",
+          "line": 24,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 20,
+          "text": "1024",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.payload_limit",
+      "service": "farinata",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 6,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 16,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/production.toml",
+          "line": 3,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/staging.toml",
+          "line": 3,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 34,
+          "text": "6MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "farinata.rate_limit",
+      "service": "farinata",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1800,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 16,
+          "text": "1,800",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 17,
+          "text": "1800 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 279,
+          "text": "1800",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 299,
+          "text": "1800",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.version",
+      "service": "farinata",
+      "key": "service version",
+      "type": "version",
+      "value": "7.3.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/Cargo.toml",
+          "line": 3,
+          "text": "7.3.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 26,
+          "text": "7.3.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/api/main.tsp",
+          "line": 9,
+          "text": "7.3.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/cloudformation.yaml",
+          "line": 27,
+          "text": "7.3.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 16,
+          "text": "7.3.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.endpoint.create",
+      "service": "farinata",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/crate-scans",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 7,
+          "text": "POST /v3/crate-scans",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/api/main.tsp",
+          "line": 23,
+          "text": "/v3/crate-scans",
+          "form": "path"
+        },
+        {
+          "file": "repos/dispatch/farinata/src/main.rs",
+          "line": 32,
+          "text": "/v3/crate-scans",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 267,
+          "text": "/v3/crate-scans",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 274,
+          "text": "/v3/crate-scans",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "farinata.endpoint.read",
+      "service": "farinata",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/crate-scans/{scan_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 8,
+          "text": "GET /v3/crate-scans/{scan_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/api/main.tsp",
+          "line": 28,
+          "text": "/v3/crate-scans/{scan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/dispatch/farinata/src/main.rs",
+          "line": 33,
+          "text": "/v3/crate-scans/{scan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 287,
+          "text": "/v3/crate-scans/{scan_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 294,
+          "text": "/v3/crate-scans/{scan_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "farinata.owner",
+      "service": "farinata",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-avon",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 26,
+          "text": "Avon",
+          "form": "crew"
+        },
+        {
+          "file": "repos/dispatch/farinata/cloudformation.yaml",
+          "line": 36,
+          "text": "sq-avon",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 6,
+          "text": "sq-avon",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 33,
+          "text": "Avon",
+          "form": "crew"
+        }
+      ]
+    },
+    {
+      "id": "farinata.error_code",
+      "service": "farinata",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "CRATE-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/api/main.tsp",
+          "line": 13,
+          "text": "CRATE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/src/problem.rs",
+          "line": 4,
+          "text": "CRATE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 61,
+          "text": "CRATE-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.config_key",
+      "service": "farinata",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "crate-scan-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 14,
+          "text": "crate-scan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/production.toml",
+          "line": 2,
+          "text": "crate-scan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/config/staging.toml",
+          "line": 2,
+          "text": "crate-scan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dispatch/farinata/src/main.rs",
+          "line": 12,
+          "text": "crate-scan-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 16,
+          "text": "crate-scan-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "farinata.forbidden_caller",
+      "service": "farinata",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "bannock",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dispatch/farinata/README.md",
+          "line": 22,
+          "text": "bannock",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/fits/keep-apart.md",
+          "line": 25,
+          "text": "bannock",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.timeout.production",
+      "service": "chapati",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 12,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 17,
+          "text": "12 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 69,
+          "text": "12 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 19,
+          "text": "12 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 8,
+          "text": "12",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.timeout.staging",
+      "service": "chapati",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 31,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 17,
+          "text": "31 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 69,
+          "text": "31 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 19,
+          "text": "31 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 11,
+          "text": "31",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.retries",
+      "service": "chapati",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 17,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 2,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.port",
+      "service": "chapati",
+      "key": "port",
+      "type": "port",
+      "value": 17510,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 312,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 332,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 352,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/lookup/addresses.md",
+          "line": 9,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 7,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/docker/nginx.conf",
+          "line": 2,
+          "text": "17510",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 7,
+          "text": "17510",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.replicas.production",
+      "service": "chapati",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 21,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/settled/pages-with-an-outside-host.md",
+          "line": 11,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/manifest.production.yml",
+          "line": 3,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.memory_limit",
+      "service": "chapati",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1536,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/keeps-restarting.md",
+          "line": 21,
+          "text": "1536",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/manifest.production.yml",
+          "line": 4,
+          "text": "1536M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/shopfront/manifest.staging.yml",
+          "line": 4,
+          "text": "1536M",
+          "form": "compose_size"
+        }
+      ]
+    },
+    {
+      "id": "chapati.payload_limit",
+      "service": "chapati",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 7,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/turned-away.md",
+          "line": 35,
+          "text": "7MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 13,
+          "text": "7 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shopfront/docker/nginx.conf",
+          "line": 4,
+          "text": "7m",
+          "form": "small_mebi"
+        }
+      ]
+    },
+    {
+      "id": "chapati.rate_limit",
+      "service": "chapati",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3600,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/README.md",
+          "line": 18,
+          "text": "3600 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 319,
+          "text": "3600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 339,
+          "text": "3600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 359,
+          "text": "3600",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.version",
+      "service": "chapati",
+      "key": "service version",
+      "type": "version",
+      "value": "18.3.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "18.2.1",
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/running.md",
+          "line": 17,
+          "text": "18.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 7,
+          "text": "18.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/composer.json",
+          "line": 4,
+          "text": "18.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/manifest.production.yml",
+          "line": 6,
+          "text": "18.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/manifest.staging.yml",
+          "line": 6,
+          "text": "18.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 5,
+          "text": "18.3.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.create",
+      "service": "chapati",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/standing-orders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 307,
+          "text": "/v1/standing-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 314,
+          "text": "/v1/standing-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 11,
+          "text": "POST /v1/standing-orders",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 10,
+          "text": "/v1/standing-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/shopfront/src/Controller/StandingOrderController.php",
+          "line": 19,
+          "text": "/v1/standing-orders",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.read",
+      "service": "chapati",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/standing-orders/{standing_order_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 327,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 334,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 11,
+          "text": "GET /v1/standing-orders/{standing_order_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 19,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/shopfront/src/Controller/StandingOrderController.php",
+          "line": 25,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.cancel",
+      "service": "chapati",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/standing-orders/{standing_order_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 347,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/groundworks/gateway/krakend.json",
+          "line": 354,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 11,
+          "text": "DELETE /v1/standing-orders/{standing_order_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 19,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/shopfront/src/Controller/StandingOrderController.php",
+          "line": 31,
+          "text": "/v1/standing-orders/{standing_order_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "chapati.owner",
+      "service": "chapati",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sq-nene",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/register/programs.csv",
+          "line": 4,
+          "text": "sq-nene",
+          "form": "plain"
+        },
+        {
+          "file": "repos/notebook/src/night/whom-to-ring.md",
+          "line": 39,
+          "text": "Nene",
+          "form": "crew"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 7,
+          "text": "Nene",
+          "form": "crew"
+        },
+        {
+          "file": "repos/shopfront/manifest.production.yml",
+          "line": 13,
+          "text": "sq-nene",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/manifest.staging.yml",
+          "line": 13,
+          "text": "sq-nene",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.error_code",
+      "service": "chapati",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PAGE-504",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/too-slow.md",
+          "line": 67,
+          "text": "PAGE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 18,
+          "text": "PAGE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 33,
+          "text": "PAGE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/openapi.yaml",
+          "line": 41,
+          "text": "PAGE-504",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/src/Problem.php",
+          "line": 10,
+          "text": "PAGE-504",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.config_key",
+      "service": "chapati",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "page-part-timeout",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/lookup/time-limits.md",
+          "line": 17,
+          "text": "page-part-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 19,
+          "text": "page-part-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 8,
+          "text": "page-part-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 11,
+          "text": "page-part-timeout",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shopfront/src/Controller/StandingOrderController.php",
+          "line": 13,
+          "text": "page-part-timeout",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chapati.dependencies",
+      "service": "chapati",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bannock",
+        "panettone"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "bannock",
+        "challah",
+        "panettone"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 20,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/calls.dot",
+          "line": 21,
+          "text": "panettone",
+          "form": "member"
+        },
+        {
+          "file": "repos/notebook/src/fits/flour-to-van.md",
+          "line": 13,
+          "text": "bannock and panettone",
+          "form": "list"
+        },
+        {
+          "file": "repos/shopfront/README.md",
+          "line": 17,
+          "text": "bannock and panettone",
+          "form": "list"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 4,
+          "text": "bannock",
+          "form": "member"
+        },
+        {
+          "file": "repos/shopfront/config/services.yaml",
+          "line": 5,
+          "text": "panettone",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "platform.batch_record_retention",
+      "service": "platform",
+      "key": "batch record retention",
+      "type": "duration",
+      "value": 1100,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/doing/batch-records.md",
+          "line": 5,
+          "text": "1100 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.order_cut_off",
+      "service": "platform",
+      "key": "order cut-off before the first bake",
+      "type": "duration",
+      "value": 5,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/doing/day-of-an-order.md",
+          "line": 3,
+          "text": "5 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.trial_run",
+      "service": "platform",
+      "key": "trial run of a release at one bakery",
+      "type": "duration",
+      "value": 40,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/doing/release.md",
+          "line": 7,
+          "text": "40 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.call_back",
+      "service": "platform",
+      "key": "standby call-back time",
+      "type": "duration",
+      "value": 12,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/notebook/src/night/standby.md",
+          "line": 5,
+          "text": "12 minutes",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

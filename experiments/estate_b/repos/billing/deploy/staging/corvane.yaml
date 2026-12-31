@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corvane
+  namespace: billing-staging
+  annotations:
+    orlebeck.example/crew: crew-bramble
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: corvane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: corvane
+        app.kubernetes.io/version: 4.11.0
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/billing/corvane:4.11.0
+          envFrom:
+            - configMapRef:
+                name: corvane-settings
+          ports:
+            - name: http
+              containerPort: 8242
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1408Mi

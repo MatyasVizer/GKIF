@@ -1,0 +1,25 @@
+# Applied with gcloud run services replace
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: web-counter-staging
+  labels:
+    environment: staging
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "1"
+    spec:
+      containers:
+        - image: images.wraxholme.example/web-counter:17.2.0
+          ports:
+            - containerPort: 3905
+          env:
+            - name: NODE_ENV
+              value: staging
+          resources:
+            limits:
+              cpu: "1"
+              memory: 832Mi

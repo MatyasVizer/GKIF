@@ -1,0 +1,53 @@
+[
+ {
+  "id": "T09",
+  "answer": "This is a deliberate refusal, not a fault (expired batches are blocked); a restart will not help. Check in order: 1) Read the line: batch bt-2096, shelf C3, expired 2026-12-10. 2) Read the entry with GET /v1/reagent-batches/bt-2096 and check the bottles on shelf C3, including any handwritten opening dates. 3) Send the line to the people who entered the batch. 4) If that does not help, call Finance Systems (the wiki's 'Site Logistics' is wrong). Our service that asks reagent-stock about batches: analyser-bridge (REAGENT_STOCK_URL, 0 retries). reagent-stock is reached on port 7741.",
+  "confidence": "high",
+  "files": [
+   "repos/engineering-docs/runbooks/reagent-stock.md",
+   "repos/back-office/packages/reagent-stock/src/main.ts",
+   "repos/back-office/packages/reagent-stock/README.md",
+   "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+   "repos/delivery/apps/analyser-bridge/values-production.yaml",
+   "repos/engineering-docs/docs/teams.md"
+  ]
+ },
+ {
+  "id": "T10",
+  "answer": "RFC 4 (accepted) forbids this: practice-portal must not call result-store, which holds unsigned results. A rule is lifted only by a new RFC, so write one superseding RFC 4 first. report-composer is no shortcut: it refuses unsigned sheets (REPORT_SHEET_UNSIGNED). If the RFC passes, change: the rule in engineering-docs/docs/service-map.md and the result-store README; practice-web (code, RESULT_STORE_URL in config/production.env and staging.env, catalog-info.yaml dependsOn), with results clearly marked as unsigned (RFC 4 rejected flags as easily overlooked, so this must be addressed). result-store returns signed revisions unless asked for drafts; that request is not defined in its proto, so Clinical Data would need to specify it. Finished reports today: GET /v4/reports/{reportId}/document on report-composer, port 4415. Agreement: Clinical Data (owns result-store and vets' judgement); Practice Experience owns the website, and RFC 4 was discussed by all teams.",
+  "confidence": "high",
+  "files": [
+   "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+   "repos/engineering-docs/docs/service-map.md",
+   "repos/clinical/src/ResultStore/README.md",
+   "repos/clinical/proto/result_store.proto",
+   "repos/report-composer/src/main.ts",
+   "repos/practice-web/config/production.env",
+   "repos/engineering-docs/docs/teams.md"
+  ]
+ },
+ {
+  "id": "T11",
+  "answer": "Check in order: 1) Dashboards of the services tube-tracker depends on: sample-registration (port 6110) and analyser-bridge (6140); usually one is slow. 2) The camera over rack R-17: wipe the lens, especially if the whole rack has vanished from the map. 3) Do not raise the limit during the incident; note what you saw and raise it next day if at all. 4) If that does not help, call Specimen Desk. Timeout: RACK_SCAN_TIME_LIMIT = 50s in production (delivery/apps/tube-tracker/values-production.yaml). Retries: 5 (OUTBOUND_RETRIES). Note: the log says 84s, longer than the configured 50 s; the files do not explain this, so also verify the value actually deployed. tube-tracker is not deployed to staging.",
+  "confidence": "high",
+  "files": [
+   "repos/engineering-docs/runbooks/tube-tracker.md",
+   "repos/delivery/apps/tube-tracker/values-production.yaml",
+   "repos/specimen-services/tube-tracker/catalog-info.yaml",
+   "repos/engineering-docs/docs/teams.md"
+  ]
+ },
+ {
+  "id": "T12",
+  "answer": "Change test-billing (Finance Systems, port 7710) to fetch ranges from reference-ranges (Clinical Data) with GET /v1/normal-ranges/{range_id} on port 5261, and print them on the statement. Where: back-office/packages/test-billing (code, README, catalog-info.yaml dependsOn); REFERENCE_RANGES_URL in back-office/infra/production/test-billing.tf and staging (by analogy http://reference-ranges.k8s.quillhaven.internal:5261); engineering-docs/docs/service-map.md. Gap to close first, in clinical/proto/reference_ranges.proto and the service: NormalRange holds only range_id, species and test_code, with no low/high values, and lookup is only by range_id, not by species and test. Billing also needs species, breed and age, and should keep the species-fallback remark. Billing depends today on report-composer and result-store. It makes 3 retries when a call fails.",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/packages/test-billing/README.md",
+   "repos/back-office/packages/test-billing/catalog-info.yaml",
+   "repos/back-office/infra/production/test-billing.tf",
+   "repos/clinical/proto/reference_ranges.proto",
+   "repos/clinical/src/ReferenceRanges/Program.cs",
+   "repos/clinical/src/ReferenceRanges/README.md"
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+# price-list, production
+port: 4630
+price_answer_timeout_ms: 650
+log_level: info

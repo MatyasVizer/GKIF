@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: reference-ranges
+  title: Reference ranges service
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/reference-ranges.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:clinical-data
+  system: clinical
+  providesApis:
+    - reference-ranges-api

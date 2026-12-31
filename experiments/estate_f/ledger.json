@@ -1,0 +1,6720 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "gavel.timeout.production",
+      "service": "gavel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1200,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 24,
+          "text": "1200 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 18,
+          "text": "1200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 10,
+          "text": "1200 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 14,
+          "text": "1200 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/docs-site/docs/write-ups/2026-06-11-the-clock-that-would-not-sell.md",
+          "line": 14,
+          "text": "1200 milliseconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "gavel.timeout.staging",
+      "service": "gavel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 3500,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 24,
+          "text": "3500 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 18,
+          "text": "3500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 10,
+          "text": "3500 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 14,
+          "text": "3500 milliseconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "gavel.port",
+      "service": "gavel",
+      "key": "port",
+      "type": "port",
+      "value": 9040,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/gavel.production.bicepparam",
+          "line": 6,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/infra/gavel.staging.bicepparam",
+          "line": 6,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 10,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 7,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 10,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 10,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/cloud/apim/gavel/policy.xml",
+          "line": 4,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 8,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 7,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 7,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 22,
+          "text": "9040",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 22,
+          "text": "9040",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.replicas.production",
+      "service": "gavel",
+      "key": "replicas",
+      "type": "count",
+      "value": 8,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/gavel.production.bicepparam",
+          "line": 7,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 10,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 12,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/write-ups/2026-06-11-the-clock-that-would-not-sell.md",
+          "line": 14,
+          "text": "8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.memory_limit",
+      "service": "gavel",
+      "key": "memory limit",
+      "type": "size",
+      "value": 3072,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/gavel.production.bicepparam",
+          "line": 9,
+          "text": "3Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/bidding/infra/gavel.staging.bicepparam",
+          "line": 9,
+          "text": "3Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 10,
+          "text": "3 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 12,
+          "text": "3 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "gavel.payload_limit",
+      "service": "gavel",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 16,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 14,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 14,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 10,
+          "text": "1 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "gavel.rate_limit",
+      "service": "gavel",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 7800,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 16,
+          "text": "7,800",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/README.md",
+          "line": 14,
+          "text": "7,800",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/gavel/policy.xml",
+          "line": 5,
+          "text": "7800",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.version",
+      "service": "gavel",
+      "key": "service version",
+      "type": "version",
+      "value": "11.3.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "11.2.4",
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/gavel.production.bicepparam",
+          "line": 5,
+          "text": "11.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/infra/gavel.staging.bicepparam",
+          "line": 5,
+          "text": "11.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 6,
+          "text": "11.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/Gavel.csproj",
+          "line": 7,
+          "text": "11.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 3,
+          "text": "11.3.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 8,
+          "text": "11.3.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.create",
+      "service": "gavel",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/sales/{saleId}/bids",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 14,
+          "text": "/v3/sales/{saleId}/bids",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/Program.cs",
+          "line": 8,
+          "text": "/v3/sales/{saleId}/bids",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 10,
+          "text": "POST /v3/sales/{saleId}/bids",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.read",
+      "service": "gavel",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/sales/{saleId}/bids/{bidId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 40,
+          "text": "/v3/sales/{saleId}/bids/{bidId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/Program.cs",
+          "line": 9,
+          "text": "/v3/sales/{saleId}/bids/{bidId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 11,
+          "text": "GET /v3/sales/{saleId}/bids/{bidId}",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.cancel",
+      "service": "gavel",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": "DELETE /v3/sales/{saleId}/bids/{bidId}",
+      "stated_in": []
+    },
+    {
+      "id": "gavel.owner",
+      "service": "gavel",
+      "key": "owning team",
+      "type": "owner",
+      "value": "ochre",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 5,
+          "text": "ochre",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 7,
+          "text": "ochre",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 3,
+          "text": "Ochre",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 18,
+          "text": "Ochre",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 9,
+          "text": "Ochre",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "gavel.error_code",
+      "service": "gavel",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "BidAcceptTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 35,
+          "text": "BidAcceptTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/gavel.json",
+          "line": 69,
+          "text": "BidAcceptTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/Program.cs",
+          "line": 15,
+          "text": "BidAcceptTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 7,
+          "text": "BidAcceptTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/write-ups/2026-06-11-the-clock-that-would-not-sell.md",
+          "line": 8,
+          "text": "BidAcceptTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.config_key",
+      "service": "gavel",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "BidAcceptTimeoutMs",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/Program.cs",
+          "line": 5,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 24,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 18,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 18,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 10,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 14,
+          "text": "BidAcceptTimeoutMs",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "gavel.dependencies",
+      "service": "gavel",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lotbook",
+        "paddleroll"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 20,
+          "text": "lotbook and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 21,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 22,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 21,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 22,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 7,
+          "text": "lotbook and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 18,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 19,
+          "text": "paddleroll",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "gavel.forbidden_caller",
+      "service": "gavel",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "wantlist",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/README.md",
+          "line": 20,
+          "text": "wantlist",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/map/calls-we-do-not-want.md",
+          "line": 7,
+          "text": "wantlist",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.timeout.production",
+      "service": "paddleroll",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 7,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 24,
+          "text": "7 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Production.json",
+          "line": 18,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 14,
+          "text": "7 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 29,
+          "text": "7 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.timeout.staging",
+      "service": "paddleroll",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 19,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 24,
+          "text": "19 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Staging.json",
+          "line": 18,
+          "text": "19",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 14,
+          "text": "19 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 29,
+          "text": "19 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.port",
+      "service": "paddleroll",
+      "key": "port",
+      "type": "port",
+      "value": 9047,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 9041,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/paddleroll.production.bicepparam",
+          "line": 6,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/infra/paddleroll.staging.bicepparam",
+          "line": 6,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 10,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 22,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 22,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 7,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Production.json",
+          "line": 10,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Staging.json",
+          "line": 10,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 20,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/cloud/apim/paddleroll/policy.xml",
+          "line": 4,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 12,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 23,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 23,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 24,
+          "text": "9047",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 24,
+          "text": "9047",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.replicas.production",
+      "service": "paddleroll",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/paddleroll.production.bicepparam",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 14,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 27,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.memory_limit",
+      "service": "paddleroll",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 512,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/paddleroll.production.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/bidding/infra/paddleroll.staging.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 14,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 27,
+          "text": "1 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.payload_limit",
+      "service": "paddleroll",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 8,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 16,
+          "text": "8 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Production.json",
+          "line": 14,
+          "text": "8388608",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Staging.json",
+          "line": 14,
+          "text": "8388608",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 14,
+          "text": "8 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.rate_limit",
+      "service": "paddleroll",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 950,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 16,
+          "text": "950",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/README.md",
+          "line": 15,
+          "text": "950",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/paddleroll/policy.xml",
+          "line": 5,
+          "text": "950",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.version",
+      "service": "paddleroll",
+      "key": "service version",
+      "type": "version",
+      "value": "5.3.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/paddleroll.production.bicepparam",
+          "line": 5,
+          "text": "5.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/infra/paddleroll.staging.bicepparam",
+          "line": 5,
+          "text": "5.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 6,
+          "text": "5.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/Paddleroll.csproj",
+          "line": 7,
+          "text": "5.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 3,
+          "text": "5.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 12,
+          "text": "5.3.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.endpoint.create",
+      "service": "paddleroll",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/bidders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 14,
+          "text": "/v1/bidders",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/Program.cs",
+          "line": 8,
+          "text": "/v1/bidders",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 10,
+          "text": "POST /v1/bidders",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.endpoint.read",
+      "service": "paddleroll",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/bidders/{bidderId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 30,
+          "text": "/v1/bidders/{bidderId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/Program.cs",
+          "line": 9,
+          "text": "/v1/bidders/{bidderId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 11,
+          "text": "GET /v1/bidders/{bidderId}",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.owner",
+      "service": "paddleroll",
+      "key": "owning team",
+      "type": "owner",
+      "value": "ochre",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 10,
+          "text": "ochre",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 12,
+          "text": "ochre",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 3,
+          "text": "Ochre",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 33,
+          "text": "Ochre",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 10,
+          "text": "Ochre",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.error_code",
+      "service": "paddleroll",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "BidderCheckTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 25,
+          "text": "BidderCheckTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/openapi/paddleroll.json",
+          "line": 51,
+          "text": "BidderCheckTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/Program.cs",
+          "line": 15,
+          "text": "BidderCheckTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 22,
+          "text": "BidderCheckTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.config_key",
+      "service": "paddleroll",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "BidderCheckTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/Program.cs",
+          "line": 5,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 24,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Production.json",
+          "line": 18,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Paddleroll/appsettings.Staging.json",
+          "line": 18,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 14,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 29,
+          "text": "BidderCheckTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.forbidden_caller",
+      "service": "paddleroll",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "cratework",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Paddleroll/README.md",
+          "line": 20,
+          "text": "cratework",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/map/calls-we-do-not-want.md",
+          "line": 11,
+          "text": "cratework",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.timeout.production",
+      "service": "wantlist",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 150,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 17,
+          "text": "150 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 15,
+          "text": "150",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 17,
+          "text": "150 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 59,
+          "text": "150 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.retries",
+      "service": "wantlist",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 13,
+          "text": "retries up to five times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 16,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.port",
+      "service": "wantlist",
+      "key": "port",
+      "type": "port",
+      "value": 9042,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/wantlist.production.bicepparam",
+          "line": 6,
+          "text": "9042",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 7,
+          "text": "9042",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 10,
+          "text": "9042",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 15,
+          "text": "9042",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.replicas.production",
+      "service": "wantlist",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/wantlist.production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 57,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.memory_limit",
+      "service": "wantlist",
+      "key": "memory limit",
+      "type": "size",
+      "value": 512,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/wantlist.production.bicepparam",
+          "line": 9,
+          "text": "0.5Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 17,
+          "text": "0.5 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 57,
+          "text": "0.5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.version",
+      "service": "wantlist",
+      "key": "service version",
+      "type": "version",
+      "value": "0.8.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/infra/wantlist.production.bicepparam",
+          "line": 5,
+          "text": "0.8.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 3,
+          "text": "0.8.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/Wantlist.csproj",
+          "line": 7,
+          "text": "0.8.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 15,
+          "text": "0.8.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.owner",
+      "service": "wantlist",
+      "key": "owning team",
+      "type": "owner",
+      "value": "madder",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "ochre",
+      "stated_in": [
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 15,
+          "text": "madder",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/ownership.yml",
+          "line": 17,
+          "text": "madder",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 3,
+          "text": "Madder",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 63,
+          "text": "Madder",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 38,
+          "text": "Madder",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.error_code",
+      "service": "wantlist",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "AlertRunTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Wantlist/Program.cs",
+          "line": 15,
+          "text": "AlertRunTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 52,
+          "text": "AlertRunTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.config_key",
+      "service": "wantlist",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "AlertRunTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Wantlist/Program.cs",
+          "line": 5,
+          "text": "AlertRunTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 17,
+          "text": "AlertRunTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 15,
+          "text": "AlertRunTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 17,
+          "text": "AlertRunTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 59,
+          "text": "AlertRunTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.dependencies",
+      "service": "wantlist",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lotbook",
+        "paddleroll"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Wantlist/README.md",
+          "line": 11,
+          "text": "lotbook and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 19,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 20,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 8,
+          "text": "lotbook and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 20,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 21,
+          "text": "paddleroll",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.timeout.production",
+      "service": "lotbook",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 4,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 19,
+          "text": "4 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 18,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 13,
+          "text": "4 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 59,
+          "text": "4 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.timeout.staging",
+      "service": "lotbook",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 11,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 19,
+          "text": "11 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 28,
+          "text": "11",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 13,
+          "text": "11 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 59,
+          "text": "11 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.port",
+      "service": "lotbook",
+      "key": "port",
+      "type": "port",
+      "value": 9050,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Production.json",
+          "line": 21,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Gavel/appsettings.Staging.json",
+          "line": 21,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/bidding/src/Wantlist/appsettings.Production.json",
+          "line": 19,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 9,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 7,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/infra/production.bicepparam",
+          "line": 6,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/infra/staging.bicepparam",
+          "line": 6,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 9,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 10,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/cloud/apim/lotbook/policy.xml",
+          "line": 4,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 12,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 12,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 14,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 14,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 11,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 6,
+          "text": "9050",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 6,
+          "text": "9050",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.replicas.production",
+      "service": "lotbook",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/infra/production.bicepparam",
+          "line": 7,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 13,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 57,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.memory_limit",
+      "service": "lotbook",
+      "key": "memory limit",
+      "type": "size",
+      "value": 4096,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2560,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/infra/production.bicepparam",
+          "line": 9,
+          "text": "4Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/catalogue/lotbook/infra/staging.bicepparam",
+          "line": 9,
+          "text": "4Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 13,
+          "text": "4 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 57,
+          "text": "4 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.payload_limit",
+      "service": "lotbook",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 24,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 11,
+          "text": "24 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 6,
+          "text": "24MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 7,
+          "text": "24MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 13,
+          "text": "24 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.rate_limit",
+      "service": "lotbook",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 6200,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4400,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 16,
+          "text": "6,200",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/lotbook/policy.xml",
+          "line": 5,
+          "text": "6200",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.version",
+      "service": "lotbook",
+      "key": "service version",
+      "type": "version",
+      "value": "7.0.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 23,
+          "text": "7.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 5,
+          "text": "7.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/infra/production.bicepparam",
+          "line": 5,
+          "text": "7.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/infra/staging.bicepparam",
+          "line": 5,
+          "text": "7.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/pom.xml",
+          "line": 11,
+          "text": "7.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 11,
+          "text": "7.0.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.endpoint.create",
+      "service": "lotbook",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/lots",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 9,
+          "text": "POST /v5/lots",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 9,
+          "text": "/v5/lots",
+          "form": "path"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/java/example/everscombe/lotbook/LotbookApplication.java",
+          "line": 20,
+          "text": "/v5/lots",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.endpoint.read",
+      "service": "lotbook",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/lots/{lotId}/full-entry",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": "GET /v5/lots/{lotId}",
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 9,
+          "text": "GET /v5/lots/{lotId}/full-entry",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 19,
+          "text": "/v5/lots/{lotId}/full-entry",
+          "form": "path"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/java/example/everscombe/lotbook/LotbookApplication.java",
+          "line": 24,
+          "text": "/v5/lots/{lotId}/full-entry",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.owner",
+      "service": "lotbook",
+      "key": "owning team",
+      "type": "owner",
+      "value": "indigo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 23,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 5,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 7,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 63,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 16,
+          "text": "Indigo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.error_code",
+      "service": "lotbook",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "LotQueryTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 18,
+          "text": "LotQueryTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/api.yml",
+          "line": 34,
+          "text": "LotQueryTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/java/example/everscombe/lotbook/LotbookApplication.java",
+          "line": 29,
+          "text": "LotQueryTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 52,
+          "text": "LotQueryTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.config_key",
+      "service": "lotbook",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "lotQueryTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 19,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/java/example/everscombe/lotbook/LotbookApplication.java",
+          "line": 13,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 18,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 28,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 13,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 59,
+          "text": "lotQueryTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.dependencies",
+      "service": "lotbook",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "guideprice"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/lotbook/README.md",
+          "line": 15,
+          "text": "guideprice",
+          "form": "list"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 11,
+          "text": "guideprice",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 9,
+          "text": "guideprice",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 22,
+          "text": "guideprice",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.timeout.production",
+      "service": "guideprice",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 38,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 24,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 23,
+          "text": "38 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 16,
+          "text": "38",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 11,
+          "text": "38 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 44,
+          "text": "38 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.timeout.staging",
+      "service": "guideprice",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 70,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 23,
+          "text": "70 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 26,
+          "text": "70",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 11,
+          "text": "70 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 44,
+          "text": "70 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.port",
+      "service": "guideprice",
+      "key": "port",
+      "type": "port",
+      "value": 9051,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 9,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 7,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/infra/production.bicepparam",
+          "line": 6,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/infra/staging.bicepparam",
+          "line": 6,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 9,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/lotbook/src/main/resources/application.yml",
+          "line": 11,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/cloud/apim/guideprice/policy.xml",
+          "line": 4,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 11,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 11,
+          "text": "9051",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 9,
+          "text": "9051",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.replicas.production",
+      "service": "guideprice",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/infra/production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 11,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 42,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.memory_limit",
+      "service": "guideprice",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1536,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/infra/production.bicepparam",
+          "line": 9,
+          "text": "1.5Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/catalogue/guideprice/infra/staging.bicepparam",
+          "line": 9,
+          "text": "1.5Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 11,
+          "text": "1.5 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 42,
+          "text": "1.5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.payload_limit",
+      "service": "guideprice",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 16,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 11,
+          "text": "16 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 6,
+          "text": "16MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 7,
+          "text": "16MB",
+          "form": "megabytes"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 11,
+          "text": "16 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.rate_limit",
+      "service": "guideprice",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 280,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 420,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 17,
+          "text": "280",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/guideprice/policy.xml",
+          "line": 5,
+          "text": "280",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.version",
+      "service": "guideprice",
+      "key": "service version",
+      "type": "version",
+      "value": "3.15.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 27,
+          "text": "3.15.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 5,
+          "text": "3.15.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/infra/production.bicepparam",
+          "line": 5,
+          "text": "3.15.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/infra/staging.bicepparam",
+          "line": 5,
+          "text": "3.15.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/pom.xml",
+          "line": 11,
+          "text": "3.15.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 9,
+          "text": "3.15.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.endpoint.create",
+      "service": "guideprice",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/estimates",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 9,
+          "text": "POST /v1/estimates",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 9,
+          "text": "/v1/estimates",
+          "form": "path"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/java/example/everscombe/guideprice/GuidepriceApplication.java",
+          "line": 20,
+          "text": "/v1/estimates",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.endpoint.read",
+      "service": "guideprice",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/estimates/{estimateId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 9,
+          "text": "GET /v1/estimates/{estimateId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 19,
+          "text": "/v1/estimates/{estimateId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/java/example/everscombe/guideprice/GuidepriceApplication.java",
+          "line": 24,
+          "text": "/v1/estimates/{estimateId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.owner",
+      "service": "guideprice",
+      "key": "owning team",
+      "type": "owner",
+      "value": "indigo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 27,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 10,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 12,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 48,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 17,
+          "text": "Indigo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.error_code",
+      "service": "guideprice",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ComparisonTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 18,
+          "text": "ComparisonTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/api.yml",
+          "line": 34,
+          "text": "ComparisonTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/java/example/everscombe/guideprice/GuidepriceApplication.java",
+          "line": 29,
+          "text": "ComparisonTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 37,
+          "text": "ComparisonTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.config_key",
+      "service": "guideprice",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "comparisonTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 23,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/java/example/everscombe/guideprice/GuidepriceApplication.java",
+          "line": 13,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 16,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/guideprice/src/main/resources/application.yml",
+          "line": 26,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 11,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 44,
+          "text": "comparisonTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.forbidden_caller",
+      "service": "guideprice",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "frontroom",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/guideprice/README.md",
+          "line": 19,
+          "text": "frontroom",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/map/calls-we-do-not-want.md",
+          "line": 15,
+          "text": "frontroom",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/why/estimates-stay-indoors.md",
+          "line": 7,
+          "text": "frontroom",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.timeout.production",
+      "service": "provena",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 160,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 95,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 17,
+          "text": "160 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 17,
+          "text": "160",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 15,
+          "text": "160 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 29,
+          "text": "160 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "provena.retries",
+      "service": "provena",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 13,
+          "text": "retries up to three times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.port",
+      "service": "provena",
+      "key": "port",
+      "type": "port",
+      "value": 9052,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 9,
+          "text": "9052",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/infra/production.bicepparam",
+          "line": 6,
+          "text": "9052",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 5,
+          "text": "9052",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 13,
+          "text": "9052",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.replicas.production",
+      "service": "provena",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/infra/production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 15,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 27,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.memory_limit",
+      "service": "provena",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2048,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/infra/production.bicepparam",
+          "line": 9,
+          "text": "2Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 15,
+          "text": "2 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 27,
+          "text": "2 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "provena.version",
+      "service": "provena",
+      "key": "service version",
+      "type": "version",
+      "value": "0.27.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 21,
+          "text": "0.27.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/infra/production.bicepparam",
+          "line": 5,
+          "text": "0.27.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/pom.xml",
+          "line": 11,
+          "text": "0.27.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 13,
+          "text": "0.27.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.owner",
+      "service": "provena",
+      "key": "owning team",
+      "type": "owner",
+      "value": "indigo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 15,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/ownership.yml",
+          "line": 17,
+          "text": "indigo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 21,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 33,
+          "text": "Indigo",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 18,
+          "text": "Indigo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "provena.error_code",
+      "service": "provena",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "RegisterSearchTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/src/main/java/example/everscombe/provena/ProvenaApplication.java",
+          "line": 24,
+          "text": "RegisterSearchTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 22,
+          "text": "RegisterSearchTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.config_key",
+      "service": "provena",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "registerSearchTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 17,
+          "text": "registerSearchTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/java/example/everscombe/provena/ProvenaApplication.java",
+          "line": 13,
+          "text": "registerSearchTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 17,
+          "text": "registerSearchTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 15,
+          "text": "registerSearchTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 29,
+          "text": "registerSearchTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "provena.dependencies",
+      "service": "provena",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "consigndesk",
+        "lotbook"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/README.md",
+          "line": 13,
+          "text": "consigndesk and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 9,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 10,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 10,
+          "text": "consigndesk and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 23,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 24,
+          "text": "lotbook",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.timeout.production",
+      "service": "consigndesk",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 16,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 16,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 7,
+          "text": "9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 7,
+          "text": "9 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 14,
+          "text": "9 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.timeout.staging",
+      "service": "consigndesk",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 42,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 16,
+          "text": "42 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 7,
+          "text": "42",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 7,
+          "text": "42 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 14,
+          "text": "42 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.port",
+      "service": "consigndesk",
+      "key": "port",
+      "type": "port",
+      "value": 9060,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/catalogue/provena/src/main/resources/application.yml",
+          "line": 9,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/cloud/apim/consigndesk/policy.xml",
+          "line": 4,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 7,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 5,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/infra/production.bicepparam",
+          "line": 6,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/infra/staging.bicepparam",
+          "line": 6,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 3,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 3,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 12,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 12,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 5,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 23,
+          "text": "9060",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 23,
+          "text": "9060",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.replicas.production",
+      "service": "consigndesk",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/infra/production.bicepparam",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.memory_limit",
+      "service": "consigndesk",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/infra/production.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/consignment/consigndesk/infra/staging.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 7,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 12,
+          "text": "1 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.payload_limit",
+      "service": "consigndesk",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 30,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 8,
+          "text": "30 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 4,
+          "text": "30M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 4,
+          "text": "30M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 7,
+          "text": "30 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.rate_limit",
+      "service": "consigndesk",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 360,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 18,
+          "text": "360",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/consigndesk/policy.xml",
+          "line": 5,
+          "text": "360",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.version",
+      "service": "consigndesk",
+      "key": "service version",
+      "type": "version",
+      "value": "4.9.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 6,
+          "text": "4.9.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 4,
+          "text": "4.9.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/build.sbt",
+          "line": 2,
+          "text": "4.9.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/infra/production.bicepparam",
+          "line": 5,
+          "text": "4.9.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/infra/staging.bicepparam",
+          "line": 5,
+          "text": "4.9.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 5,
+          "text": "4.9.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.create",
+      "service": "consigndesk",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/consignments",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 10,
+          "text": "POST /v2/consignments",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 8,
+          "text": "/v2/consignments",
+          "form": "path"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/routes",
+          "line": 2,
+          "text": "/v2/consignments",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.read",
+      "service": "consigndesk",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/consignments/{consignmentId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 11,
+          "text": "GET /v2/consignments/{consignmentId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 17,
+          "text": "/v2/consignments/{consignmentId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/routes",
+          "line": 3,
+          "text": "/v2/consignments/:consignmentId",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.cancel",
+      "service": "consigndesk",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/consignments/{consignmentId}/withdrawal",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 12,
+          "text": "POST /v2/consignments/{consignmentId}/withdrawal",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 28,
+          "text": "/v2/consignments/{consignmentId}/withdrawal",
+          "form": "path"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/routes",
+          "line": 4,
+          "text": "/v2/consignments/:consignmentId/withdrawal",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.owner",
+      "service": "consigndesk",
+      "key": "owning team",
+      "type": "owner",
+      "value": "umber",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 5,
+          "text": "Umber",
+          "form": "title"
+        },
+        {
+          "file": "repos/consignment/ownership.yml",
+          "line": 5,
+          "text": "umber",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/ownership.yml",
+          "line": 7,
+          "text": "umber",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 18,
+          "text": "Umber",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 24,
+          "text": "Umber",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.error_code",
+      "service": "consigndesk",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ConsignmentSaveTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 15,
+          "text": "ConsignmentSaveTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 26,
+          "text": "ConsignmentSaveTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/api.raml",
+          "line": 37,
+          "text": "ConsignmentSaveTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/scala/controllers/Consigndesk.scala",
+          "line": 22,
+          "text": "ConsignmentSaveTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 7,
+          "text": "ConsignmentSaveTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.config_key",
+      "service": "consigndesk",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "consignmentIntakeTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "consignmentSaveTimeoutSeconds",
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 16,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 7,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 7,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/scala/controllers/Consigndesk.scala",
+          "line": 11,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 7,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/before-the-sale.md",
+          "line": 14,
+          "text": "consignmentIntakeTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.dependencies",
+      "service": "consigndesk",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "guideprice",
+        "lotbook"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/consigndesk/README.md",
+          "line": 20,
+          "text": "guideprice and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 11,
+          "text": "guideprice",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/production.conf",
+          "line": 12,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 11,
+          "text": "guideprice",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/consigndesk/src/main/resources/staging.conf",
+          "line": 12,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 11,
+          "text": "guideprice and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 25,
+          "text": "guideprice",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 26,
+          "text": "lotbook",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "cratework.timeout.production",
+      "service": "cratework",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 32,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 15,
+          "text": "32 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 7,
+          "text": "32",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 8,
+          "text": "32 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 44,
+          "text": "32 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "cratework.timeout.staging",
+      "service": "cratework",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 85,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 15,
+          "text": "85 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 7,
+          "text": "85",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 8,
+          "text": "85 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 44,
+          "text": "85 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "cratework.retries",
+      "service": "cratework",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 3,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 21,
+          "text": "does not retry",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.port",
+      "service": "cratework",
+      "key": "port",
+      "type": "port",
+      "value": 9061,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/apim/cratework/policy.xml",
+          "line": 4,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 7,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 5,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/infra/production.bicepparam",
+          "line": 6,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/infra/staging.bicepparam",
+          "line": 6,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 3,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 3,
+          "text": "9061",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 6,
+          "text": "9061",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.replicas.production",
+      "service": "cratework",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/infra/production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 42,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.memory_limit",
+      "service": "cratework",
+      "key": "memory limit",
+      "type": "size",
+      "value": 512,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/infra/production.bicepparam",
+          "line": 9,
+          "text": "0.5Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/consignment/cratework/infra/staging.bicepparam",
+          "line": 9,
+          "text": "0.5Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 8,
+          "text": "0.5 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 42,
+          "text": "0.5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "cratework.payload_limit",
+      "service": "cratework",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 8,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 4,
+          "text": "5M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 4,
+          "text": "5M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 8,
+          "text": "5 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "cratework.rate_limit",
+      "service": "cratework",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 270,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 19,
+          "text": "270",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/cratework/policy.xml",
+          "line": 5,
+          "text": "270",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.version",
+      "service": "cratework",
+      "key": "service version",
+      "type": "version",
+      "value": "2.6.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 6,
+          "text": "2.6.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 4,
+          "text": "2.6.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/build.sbt",
+          "line": 2,
+          "text": "2.6.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/infra/production.bicepparam",
+          "line": 5,
+          "text": "2.6.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/infra/staging.bicepparam",
+          "line": 5,
+          "text": "2.6.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 6,
+          "text": "2.6.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.endpoint.create",
+      "service": "cratework",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/shipments",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 10,
+          "text": "POST /v1/shipments",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 8,
+          "text": "/v1/shipments",
+          "form": "path"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/routes",
+          "line": 2,
+          "text": "/v1/shipments",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "cratework.endpoint.read",
+      "service": "cratework",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/shipments/{shipmentId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 11,
+          "text": "GET /v1/shipments/{shipmentId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 17,
+          "text": "/v1/shipments/{shipmentId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/routes",
+          "line": 3,
+          "text": "/v1/shipments/:shipmentId",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "cratework.owner",
+      "service": "cratework",
+      "key": "owning team",
+      "type": "owner",
+      "value": "viridian",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "umber",
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 5,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/consignment/ownership.yml",
+          "line": 10,
+          "text": "viridian",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/ownership.yml",
+          "line": 12,
+          "text": "viridian",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 48,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 30,
+          "text": "Viridian",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "cratework.error_code",
+      "service": "cratework",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "CarrierOfferTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 15,
+          "text": "CarrierOfferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/api.raml",
+          "line": 26,
+          "text": "CarrierOfferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/scala/controllers/Cratework.scala",
+          "line": 21,
+          "text": "CarrierOfferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 37,
+          "text": "CarrierOfferTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.config_key",
+      "service": "cratework",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "carrierOfferTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 15,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 7,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 7,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/scala/controllers/Cratework.scala",
+          "line": 11,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 8,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 44,
+          "text": "carrierOfferTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "cratework.dependencies",
+      "service": "cratework",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "consigndesk",
+        "hammerbill",
+        "lotbook"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "consigndesk",
+        "hammerbill"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/consignment/cratework/README.md",
+          "line": 19,
+          "text": "consigndesk, hammerbill and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 12,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 13,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 14,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 12,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 13,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 14,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 12,
+          "text": "consigndesk, hammerbill and lotbook",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 27,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 28,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 29,
+          "text": "lotbook",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.timeout.production",
+      "service": "hammerbill",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 13,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 12,
+          "text": "13 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 14,
+          "text": "13 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 14,
+          "text": "13 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 18,
+          "text": "13",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.timeout.staging",
+      "service": "hammerbill",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 21,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 34,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 12,
+          "text": "21 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 14,
+          "text": "21 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 15,
+          "text": "21 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 18,
+          "text": "21",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.retries",
+      "service": "hammerbill",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 24,
+          "text": "retries up to four times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.port",
+      "service": "hammerbill",
+      "key": "port",
+      "type": "port",
+      "value": 9070,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/apim/hammerbill/policy.xml",
+          "line": 4,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/production.conf",
+          "line": 13,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/consignment/cratework/src/main/resources/staging.conf",
+          "line": 13,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 10,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 9,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.production.bicepparam",
+          "line": 6,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.staging.bicepparam",
+          "line": 6,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 10,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 10,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 10,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 22,
+          "text": "9070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 22,
+          "text": "9070",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.replicas.production",
+      "service": "hammerbill",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.memory_limit",
+      "service": "hammerbill",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 12,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 12,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.production.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.staging.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.payload_limit",
+      "service": "hammerbill",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 12,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 13,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 14,
+          "text": "2097152",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 14,
+          "text": "2097152",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.rate_limit",
+      "service": "hammerbill",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 680,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 20,
+          "text": "680",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/hammerbill/policy.xml",
+          "line": 5,
+          "text": "680",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.version",
+      "service": "hammerbill",
+      "key": "service version",
+      "type": "version",
+      "value": "8.1.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 10,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 8,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.production.bicepparam",
+          "line": 5,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/hammerbill.staging.bicepparam",
+          "line": 5,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 6,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/Hammerbill.csproj",
+          "line": 7,
+          "text": "8.1.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.endpoint.create",
+      "service": "hammerbill",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/hammer-invoices",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": "POST /v4/buyer-invoices",
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 10,
+          "text": "POST /v4/hammer-invoices",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 14,
+          "text": "/v4/hammer-invoices",
+          "form": "path"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/Program.cs",
+          "line": 9,
+          "text": "/v4/hammer-invoices",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.endpoint.read",
+      "service": "hammerbill",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/buyer-invoices/{invoiceId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 11,
+          "text": "GET /v4/buyer-invoices/{invoiceId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 30,
+          "text": "/v4/buyer-invoices/{invoiceId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/Program.cs",
+          "line": 10,
+          "text": "/v4/buyer-invoices/{invoiceId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.owner",
+      "service": "hammerbill",
+      "key": "owning team",
+      "type": "owner",
+      "value": "viridian",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 18,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 31,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 7,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/settlement/ownership.yml",
+          "line": 5,
+          "text": "viridian",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/ownership.yml",
+          "line": 7,
+          "text": "viridian",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.error_code",
+      "service": "hammerbill",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "InvoiceIssueTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 7,
+          "text": "InvoiceIssueTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 25,
+          "text": "InvoiceIssueTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/hammerbill.json",
+          "line": 51,
+          "text": "InvoiceIssueTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/Program.cs",
+          "line": 16,
+          "text": "InvoiceIssueTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.config_key",
+      "service": "hammerbill",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "InvoiceIssueTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 12,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 14,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 16,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/Program.cs",
+          "line": 5,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 18,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 18,
+          "text": "InvoiceIssueTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.dependencies",
+      "service": "hammerbill",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "gavel",
+        "paddleroll"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 13,
+          "text": "gavel and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 30,
+          "text": "gavel",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 31,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 22,
+          "text": "gavel and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 22,
+          "text": "gavel",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Production.json",
+          "line": 23,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 22,
+          "text": "gavel",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Hammerbill/appsettings.Staging.json",
+          "line": 23,
+          "text": "paddleroll",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.forbidden_caller",
+      "service": "hammerbill",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "frontroom",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/map/calls-we-do-not-want.md",
+          "line": 19,
+          "text": "frontroom",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 22,
+          "text": "frontroom",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.timeout.production",
+      "service": "sellerpay",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 48,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 16,
+          "text": "48 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 29,
+          "text": "48 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/docs-site/docs/why/bidding-never-touches-money.md",
+          "line": 9,
+          "text": "48 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 14,
+          "text": "48 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 18,
+          "text": "48",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.timeout.staging",
+      "service": "sellerpay",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 110,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 16,
+          "text": "110 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 29,
+          "text": "110 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/docs-site/docs/why/bidding-never-touches-money.md",
+          "line": 9,
+          "text": "110 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 15,
+          "text": "110 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 18,
+          "text": "110",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.retries",
+      "service": "sellerpay",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 34,
+          "text": "retries up to two times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 19,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 19,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.port",
+      "service": "sellerpay",
+      "key": "port",
+      "type": "port",
+      "value": 9071,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 14,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 9,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.production.bicepparam",
+          "line": 6,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.staging.bicepparam",
+          "line": 6,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 10,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 10,
+          "text": "9071",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 10,
+          "text": "9071",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.replicas.production",
+      "service": "sellerpay",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 27,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.production.bicepparam",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.memory_limit",
+      "service": "sellerpay",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 16,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 27,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.production.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.staging.bicepparam",
+          "line": 9,
+          "text": "1Gi",
+          "form": "gi"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.payload_limit",
+      "service": "sellerpay",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 16,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 13,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 14,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 14,
+          "text": "3145728",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.version",
+      "service": "sellerpay",
+      "key": "service version",
+      "type": "version",
+      "value": "2.10.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "2.9.7",
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 14,
+          "text": "2.10.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 8,
+          "text": "2.10.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.production.bicepparam",
+          "line": 5,
+          "text": "2.10.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/infra/sellerpay.staging.bicepparam",
+          "line": 5,
+          "text": "2.10.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 6,
+          "text": "2.10.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Sellerpay.csproj",
+          "line": 7,
+          "text": "2.10.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.create",
+      "service": "sellerpay",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/payouts",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 10,
+          "text": "POST /v2/payouts",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 14,
+          "text": "/v2/payouts",
+          "form": "path"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Program.cs",
+          "line": 9,
+          "text": "/v2/payouts",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.read",
+      "service": "sellerpay",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/payouts/{payoutId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 11,
+          "text": "GET /v2/payouts/{payoutId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 30,
+          "text": "/v2/payouts/{payoutId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Program.cs",
+          "line": 10,
+          "text": "/v2/payouts/{payoutId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.cancel",
+      "service": "sellerpay",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v2/payouts/{payoutId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/settlement/README.md",
+          "line": 12,
+          "text": "DELETE /v2/payouts/{payoutId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 30,
+          "text": "/v2/payouts/{payoutId}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Program.cs",
+          "line": 11,
+          "text": "/v2/payouts/{payoutId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.owner",
+      "service": "sellerpay",
+      "key": "owning team",
+      "type": "owner",
+      "value": "viridian",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 33,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 32,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 7,
+          "text": "Viridian",
+          "form": "title"
+        },
+        {
+          "file": "repos/settlement/ownership.yml",
+          "line": 10,
+          "text": "viridian",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/ownership.yml",
+          "line": 12,
+          "text": "viridian",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.error_code",
+      "service": "sellerpay",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "BankTransferTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 22,
+          "text": "BankTransferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 25,
+          "text": "BankTransferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 51,
+          "text": "BankTransferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/openapi/sellerpay.json",
+          "line": 75,
+          "text": "BankTransferTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Program.cs",
+          "line": 17,
+          "text": "BankTransferTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.config_key",
+      "service": "sellerpay",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "BankTransferTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 16,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/after-the-hammer.md",
+          "line": 29,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 16,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/Program.cs",
+          "line": 5,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 18,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 18,
+          "text": "BankTransferTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.dependencies",
+      "service": "sellerpay",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "hammerbill",
+        "consigndesk",
+        "paddleroll"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "hammerbill",
+        "consigndesk"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 14,
+          "text": "hammerbill, consigndesk and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 32,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 33,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 34,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 32,
+          "text": "hammerbill, consigndesk and paddleroll",
+          "form": "list"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 22,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 23,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Production.json",
+          "line": 24,
+          "text": "paddleroll",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 22,
+          "text": "hammerbill",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 23,
+          "text": "consigndesk",
+          "form": "member"
+        },
+        {
+          "file": "repos/settlement/src/Sellerpay/appsettings.Staging.json",
+          "line": 24,
+          "text": "paddleroll",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.forbidden_caller",
+      "service": "sellerpay",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "gavel",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/map/calls-we-do-not-want.md",
+          "line": 23,
+          "text": "gavel",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/why/bidding-never-touches-money.md",
+          "line": 7,
+          "text": "gavel",
+          "form": "plain"
+        },
+        {
+          "file": "repos/settlement/README.md",
+          "line": 32,
+          "text": "gavel",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.timeout.production",
+      "service": "frontroom",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 10,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 9,
+          "text": "10 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 44,
+          "text": "10 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 20,
+          "text": "10 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 3,
+          "text": "10",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.timeout.staging",
+      "service": "frontroom",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 27,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 9,
+          "text": "27 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 44,
+          "text": "27 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 20,
+          "text": "27 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 3,
+          "text": "27",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.retries",
+      "service": "frontroom",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 18,
+          "text": "retries up to two times",
+          "form": "retry_clause"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 4,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 4,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.port",
+      "service": "frontroom",
+      "key": "port",
+      "type": "port",
+      "value": 3300,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/apim/frontroom/policy.xml",
+          "line": 4,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 7,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 14,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 7,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/fly.production.toml",
+          "line": 11,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/fly.staging.toml",
+          "line": 11,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 2,
+          "text": "3300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 2,
+          "text": "3300",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.replicas.production",
+      "service": "frontroom",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 9,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 42,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/why/the-site-lives-elsewhere.md",
+          "line": 7,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/fly.production.toml",
+          "line": 14,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.memory_limit",
+      "service": "frontroom",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 9,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 42,
+          "text": "1 GiB",
+          "form": "gibi"
+        },
+        {
+          "file": "repos/frontroom/fly.production.toml",
+          "line": 19,
+          "text": "1024mb",
+          "form": "small_megabytes"
+        },
+        {
+          "file": "repos/frontroom/fly.staging.toml",
+          "line": 19,
+          "text": "1024mb",
+          "form": "small_megabytes"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.payload_limit",
+      "service": "frontroom",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/capacity.md",
+          "line": 9,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 30,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.rate_limit",
+      "service": "frontroom",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3400,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/cloud/README.md",
+          "line": 21,
+          "text": "3,400",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/cloud/apim/frontroom/policy.xml",
+          "line": 5,
+          "text": "3400",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.version",
+      "service": "frontroom",
+      "key": "service version",
+      "type": "version",
+      "value": "21.4.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/ports-and-versions.md",
+          "line": 7,
+          "text": "21.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 5,
+          "text": "21.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 5,
+          "text": "21.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/fly.production.toml",
+          "line": 5,
+          "text": "21.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/fly.staging.toml",
+          "line": 5,
+          "text": "21.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/package.json",
+          "line": 3,
+          "text": "21.4.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.create",
+      "service": "frontroom",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/watchlists",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 26,
+          "text": "POST /v1/watchlists",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 9,
+          "text": "/v1/watchlists",
+          "form": "path"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 21,
+          "text": "/v1/watchlists",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.read",
+      "service": "frontroom",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/watchlists/{watchlistId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 27,
+          "text": "GET /v1/watchlists/{watchlistId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 19,
+          "text": "/v1/watchlists/{watchlistId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 22,
+          "text": "/v1/watchlists/:watchlistId",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.cancel",
+      "service": "frontroom",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/watchlists/{watchlistId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 28,
+          "text": "DELETE /v1/watchlists/{watchlistId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 19,
+          "text": "/v1/watchlists/{watchlistId}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 23,
+          "text": "/v1/watchlists/:watchlistId",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.owner",
+      "service": "frontroom",
+      "key": "owning team",
+      "type": "owner",
+      "value": "madder",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 48,
+          "text": "Madder",
+          "form": "title"
+        },
+        {
+          "file": "repos/docs-site/docs/teams.md",
+          "line": 39,
+          "text": "Madder",
+          "form": "title"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 5,
+          "text": "Madder",
+          "form": "title"
+        },
+        {
+          "file": "repos/frontroom/ownership.yml",
+          "line": 5,
+          "text": "madder",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/ownership.yml",
+          "line": 7,
+          "text": "madder",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.error_code",
+      "service": "frontroom",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "UpstreamAnswerTimedOut",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 37,
+          "text": "UpstreamAnswerTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 18,
+          "text": "UpstreamAnswerTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 34,
+          "text": "UpstreamAnswerTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/api.yml",
+          "line": 49,
+          "text": "UpstreamAnswerTimedOut",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 12,
+          "text": "UpstreamAnswerTimedOut",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.config_key",
+      "service": "frontroom",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "upstreamAnswerTimeoutSeconds",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/numbers/time-budgets.md",
+          "line": 9,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/docs-site/docs/on-call/during-the-sale.md",
+          "line": 44,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 20,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 3,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 3,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        },
+        {
+          "file": "repos/frontroom/src/server.ts",
+          "line": 8,
+          "text": "upstreamAnswerTimeoutSeconds",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.dependencies",
+      "service": "frontroom",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lotbook",
+        "gavel"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "lotbook",
+        "gavel",
+        "paddleroll"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/map/who-calls-whom.md",
+          "line": 15,
+          "text": "lotbook and gavel",
+          "form": "list"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 35,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/docs-site/docs/map/workspace.dsl",
+          "line": 36,
+          "text": "gavel",
+          "form": "member"
+        },
+        {
+          "file": "repos/frontroom/README.md",
+          "line": 18,
+          "text": "lotbook and gavel",
+          "form": "list"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 6,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/frontroom/src/config/production.ts",
+          "line": 7,
+          "text": "gavel",
+          "form": "member"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 6,
+          "text": "lotbook",
+          "form": "member"
+        },
+        {
+          "file": "repos/frontroom/src/config/staging.ts",
+          "line": 7,
+          "text": "gavel",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "platform.bid_record_retention",
+      "service": "platform",
+      "key": "bid record retention",
+      "type": "duration",
+      "value": 800,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/routines/records-and-secrets.md",
+          "line": 5,
+          "text": "800 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.secret_lifetime",
+      "service": "platform",
+      "key": "secret lifetime",
+      "type": "duration",
+      "value": 120,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/routines/records-and-secrets.md",
+          "line": 11,
+          "text": "120 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.quiet_period",
+      "service": "platform",
+      "key": "quiet period before a sale",
+      "type": "duration",
+      "value": 18,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/routines/releasing.md",
+          "line": 8,
+          "text": "18 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.warm_up",
+      "service": "platform",
+      "key": "warm-up before a sale",
+      "type": "duration",
+      "value": 40,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/docs-site/docs/routines/before-a-sale.md",
+          "line": 5,
+          "text": "40 minutes",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

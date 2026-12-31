@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: workshop-queue
+team: depot-eng
+application: depot-ops
+description: Sorts the repairs by urgency and tells the fitters which machine is next.
+type: web
+languages:
+  - elixir
+contacts:
+  - type: email
+    contact: depot-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/job-booking-timed-out

@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "12 hours", "confidence": "high", "files": ["wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q26", "answer": "DELETE /api/v2/field-visits/{visit_id}", "confidence": "high", "files": ["wiki/services/yarrick.md", "wiki/api-reference.md"]},
+  {"id": "Q27", "answer": "0.9.12", "confidence": "low", "files": ["wiki/services/mossop.md", "wiki/releases.md"]},
+  {"id": "Q28", "answer": "8110", "confidence": "high", "files": ["wiki/services/tambrel.md", "wiki/api-reference.md"]},
+  {"id": "Q29", "answer": "15 minutes", "confidence": "high", "files": ["wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q30", "answer": "480 requests per minute", "confidence": "high", "files": ["wiki/services/yarrick.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q31", "answer": "TARIFF_LOOKUP_TIMEOUT", "confidence": "high", "files": ["wiki/services/brackle.md", "wiki/configuration.md"]},
+  {"id": "Q32", "answer": "5.2.6", "confidence": "high", "files": ["wiki/services/lathby.md", "wiki/releases.md"]},
+  {"id": "Q33", "answer": "3", "confidence": "high", "files": ["wiki/services/yarrick.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q34", "answer": "fenwright", "confidence": "high", "files": ["wiki/services/mossop.md", "wiki/service-dependencies.md"]},
+  {"id": "Q35", "answer": "320 MiB", "confidence": "low", "files": ["wiki/services/lathby.md", "wiki/limits-and-timeouts.md", "wiki/configuration.md"]},
+  {"id": "Q36", "answer": "POST /api/v2/tariff-tables", "confidence": "high", "files": ["wiki/services/brackle.md", "wiki/api-reference.md"]}
+]

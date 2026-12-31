@@ -1,0 +1,49 @@
+openapi: 3.0.1
+info:
+  title: frontroom
+  description: The website, where people leaf through the catalogue, watch a sale and bid from home.
+  version: 21.4.3
+servers:
+  - url: http://frontroom.apps.everscombe.example:3300
+paths:
+  /v1/watchlists:
+    post:
+      tags:
+        - watchlist
+      summary: Add a watchlist
+      responses:
+        "201":
+          description: Done
+        "503":
+          description: UpstreamAnswerTimedOut, the time budget was used up
+  /v1/watchlists/{watchlistId}:
+    get:
+      tags:
+        - watchlist
+      summary: Return a watchlist
+      parameters:
+        - name: watchlistId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+        "503":
+          description: UpstreamAnswerTimedOut, the time budget was used up
+    delete:
+      tags:
+        - watchlist
+      summary: Withdraw a watchlist
+      parameters:
+        - name: watchlistId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Done
+        "503":
+          description: UpstreamAnswerTimedOut, the time budget was used up

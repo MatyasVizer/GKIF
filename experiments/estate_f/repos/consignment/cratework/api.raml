@@ -1,0 +1,26 @@
+#%RAML 1.0
+title: cratework
+description: Finds a carrier for sold and unsold objects, orders the crate and prepares the export papers.
+version: 2.6.4
+baseUri: http://cratework.apps.everscombe.example:9061
+mediaType: application/json
+
+/v1/shipments:
+  post:
+    description: Add a shipment
+    responses:
+      201:
+        description: Done
+      503:
+        description: CarrierOfferTimedOut, the time budget was used up
+
+/v1/shipments/{shipmentId}:
+  uriParameters:
+    shipmentId: string
+  get:
+    description: Return a shipment
+    responses:
+      200:
+        description: Done
+      503:
+        description: CarrierOfferTimedOut, the time budget was used up

@@ -1,0 +1,14 @@
+[
+{"id":"Q01","answer":"team-rook","confidence":"high","files":["repos/fulfilment/CODEOWNERS","repos/fulfilment/services/lindrop-dispatch/README.md"]},
+{"id":"Q02","answer":"4.2.0","confidence":"high","files":["repos/edge-access/services/thrushgate/deploy/production/deployment.yaml","repos/edge-access/services/thrushgate/openapi.yaml"]},
+{"id":"Q03","answer":"3 replicas","confidence":"high","files":["repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml"]},
+{"id":"Q04","answer":"CSR-4107","confidence":"high","files":["repos/money-flows/services/casselyn-refunds/src/handler.py"]},
+{"id":"Q05","answer":"1280 MiB","confidence":"high","files":["repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml","repos/platform-docs/limits-and-timeouts.md"]},
+{"id":"Q06","answer":"PLN_READ_DEADLINE_MS","confidence":"high","files":["repos/order-core/services/pellin-catalog/src/handler.ts","repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml"]},
+{"id":"Q07","answer":"1.9.4","confidence":"high","files":["repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml","repos/order-core/services/pellin-catalog/openapi.yaml"]},
+{"id":"Q08","answer":"384 MiB","confidence":"high","files":["repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml","repos/platform-docs/limits-and-timeouts.md"]},
+{"id":"Q09","answer":"640 MiB","confidence":"high","files":["repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml","repos/platform-docs/limits-and-timeouts.md"]},
+{"id":"Q10","answer":"ospry-notify","confidence":"high","files":["repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml","repos/edge-access/services/quenby-identity/README.md"]},
+{"id":"Q11","answer":"5 replicas","confidence":"high","files":["repos/order-core/services/brindle-orders/deploy/production/deployment.yaml"]},
+{"id":"Q12","answer":"7 MiB","confidence":"high","files":["repos/fulfilment/services/ospry-notify/openapi.json","repos/fulfilment/services/ospry-notify/README.md"]}
+]

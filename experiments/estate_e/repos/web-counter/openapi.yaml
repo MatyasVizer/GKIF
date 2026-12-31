@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Web counter API
+  version: 17.2.0
+  contact:
+    name: Web Engineering
+servers:
+  - url: http://web-counter.service.consul:3905
+paths:
+  /v1/hire-enquiries:
+    post:
+      summary: Create a hire enquiry
+      operationId: createHireEnquiry
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is backend_reply_timed_out
+  /v1/hire-enquiries/{enquiryId}:
+    parameters:
+      - in: path
+        name: enquiryId
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a hire enquiry
+      operationId: fetchHireEnquiry
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is backend_reply_timed_out

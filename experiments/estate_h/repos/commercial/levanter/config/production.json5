@@ -1,0 +1,5 @@
+{
+  // milliseconds
+  bookingConfirmMaxWait: 27000,
+  logLevel: 'info',
+}

@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "challah",
+    "summary": "Prints the label on each bag, with ingredients, allergens and the best-before day.",
+    "version": "2.13.4"
+  },
+  "servers": [
+    {
+      "url": "http://challah.wrenbury.internal:17240",
+      "description": "inside our network"
+    }
+  ],
+  "paths": {
+    "/v2/labels": {
+      "post": {
+        "operationId": "create_label",
+        "summary": "Create a label",
+        "responses": {
+          "201": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "LABEL-504, the time limit was reached"
+          }
+        }
+      }
+    },
+    "/v2/labels/{label_no}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "label_no",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "read_label",
+        "summary": "Read a label",
+        "responses": {
+          "200": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "LABEL-504, the time limit was reached"
+          }
+        }
+      }
+    }
+  }
+}

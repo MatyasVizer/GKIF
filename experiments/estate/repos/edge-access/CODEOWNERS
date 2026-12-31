@@ -1,0 +1,3 @@
+# Owners of edge-access. The last matching line wins.
+/services/thrushgate/ @tarnwick/team-marl
+/services/quenby-identity/ @tarnwick/team-marl

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "Q49",
+  "answer": "15 seconds",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/sample-registration/values-staging.yaml"
+  ]
+ },
+ {
+  "id": "Q50",
+  "answer": "25 MiB",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/analyser-bridge/values.yaml",
+   "repos/specimen-services/analyser-bridge/README.md",
+   "repos/engineering-docs/rfcs/0013-each-service-sets-its-own-body-limit.md"
+  ]
+ },
+ {
+  "id": "Q51",
+  "answer": "analyser-bridge",
+  "confidence": "high",
+  "files": [
+   "repos/specimen-services/sample-registration/README.md",
+   "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md"
+  ]
+ },
+ {
+  "id": "Q52",
+  "answer": "2",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/infra/production/reagent-stock.tf",
+   "repos/back-office/infra/staging/reagent-stock.tf",
+   "repos/back-office/packages/reagent-stock/README.md"
+  ]
+ },
+ {
+  "id": "Q53",
+  "answer": "2 replicas",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/infra/production/test-billing.tf"
+  ]
+ },
+ {
+  "id": "Q54",
+  "answer": "sample-registration, report-composer",
+  "confidence": "high",
+  "files": [
+   "repos/practice-web/catalog-info.yaml",
+   "repos/practice-web/config/production.env",
+   "repos/practice-web/README.md"
+  ]
+ },
+ {
+  "id": "Q55",
+  "answer": "PICKUP_CONFIRM_TIMED_OUT",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/packages/courier-booking/src/main.ts"
+  ]
+ },
+ {
+  "id": "Q56",
+  "answer": "Finance Systems",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+   "repos/engineering-docs/docs/teams.md"
+  ]
+ },
+ {
+  "id": "Q57",
+  "answer": "1 MiB",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/reference-ranges/values.yaml",
+   "repos/clinical/src/ReferenceRanges/README.md"
+  ]
+ },
+ {
+  "id": "Q58",
+  "answer": "6125",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/tube-tracker/values.yaml",
+   "repos/specimen-services/tube-tracker/README.md"
+  ]
+ },
+ {
+  "id": "Q59",
+  "answer": "5261",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/reference-ranges/values.yaml",
+   "repos/clinical/src/ReferenceRanges/Program.cs"
+  ]
+ },
+ {
+  "id": "Q60",
+  "answer": "GET /v3/result-sheets/{sheet_id}",
+  "confidence": "high",
+  "files": [
+   "repos/clinical/proto/result_store.proto",
+   "repos/clinical/src/ResultStore/Program.cs"
+  ]
+ }
+]

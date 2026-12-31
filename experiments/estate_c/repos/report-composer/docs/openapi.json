@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Report composer API",
+    "description": "Builds the PDF that a practice receives, with the values, the normal span beside them and the vet's comment.",
+    "version": "4.0.9"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4415",
+      "description": "On your own machine"
+    }
+  ],
+  "paths": {
+    "/v4/reports": {
+      "post": {
+        "operationId": "createReportComposerEntry",
+        "summary": "Add an entry",
+        "responses": {
+          "201": {
+            "description": "Done"
+          },
+          "504": {
+            "description": "Problem document with code REPORT_BUILD_TIMED_OUT"
+          }
+        }
+      }
+    },
+    "/v4/reports/{reportId}/document": {
+      "get": {
+        "operationId": "getReportComposerEntry",
+        "summary": "Return one entry",
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "504": {
+            "description": "Problem document with code REPORT_BUILD_TIMED_OUT"
+          }
+        }
+      }
+    }
+  }
+}

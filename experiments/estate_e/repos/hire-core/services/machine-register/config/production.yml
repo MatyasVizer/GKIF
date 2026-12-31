@@ -1,0 +1,4 @@
+# machine-register, production
+port: 4620
+register_lookup_timeout_sec: 5
+log_level: info

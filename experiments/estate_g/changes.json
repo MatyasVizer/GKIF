@@ -1,0 +1,350 @@
+[
+  {
+    "fact_id": "focaccia.timeout.production",
+    "kind": "timeout raised",
+    "service": "focaccia",
+    "key": "request timeout",
+    "old_value": 55,
+    "new_value": 90,
+    "unit": "s",
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/focaccia/settings.toml",
+      "repos/notebook/src/lookup/time-limits.md",
+      "repos/notebook/src/night/too-slow.md"
+    ]
+  },
+  {
+    "fact_id": "stollen.timeout.production",
+    "kind": "timeout raised",
+    "service": "stollen",
+    "key": "request timeout",
+    "old_value": 11,
+    "new_value": 18,
+    "unit": "s",
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/stollen/settings.toml",
+      "repos/notebook/src/lookup/time-limits.md",
+      "repos/notebook/src/night/too-slow.md"
+    ]
+  },
+  {
+    "fact_id": "injera.timeout.production",
+    "kind": "timeout lowered",
+    "service": "injera",
+    "key": "request timeout",
+    "old_value": 28,
+    "new_value": 16,
+    "unit": "s",
+    "files": [
+      "repos/dispatch/injera/README.md",
+      "repos/dispatch/injera/config/production.toml",
+      "repos/notebook/src/lookup/time-limits.md",
+      "repos/notebook/src/night/too-slow.md"
+    ]
+  },
+  {
+    "fact_id": "panettone.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "panettone",
+    "key": "request timeout",
+    "old_value": 44,
+    "new_value": 26,
+    "unit": "s",
+    "files": [
+      "repos/notebook/src/lookup/time-limits.md",
+      "repos/notebook/src/night/too-slow.md",
+      "repos/orders-and-accounts/panettone/README.md",
+      "repos/orders-and-accounts/panettone/src/main/resources/application.properties"
+    ]
+  },
+  {
+    "fact_id": "farinata.port",
+    "kind": "port moved",
+    "service": "farinata",
+    "key": "port",
+    "old_value": 17420,
+    "new_value": 17460,
+    "unit": null,
+    "files": [
+      "repos/dispatch/farinata/Dockerfile",
+      "repos/dispatch/farinata/README.md",
+      "repos/dispatch/farinata/api/main.tsp",
+      "repos/dispatch/farinata/cloudformation.yaml",
+      "repos/dispatch/farinata/config/production.toml",
+      "repos/dispatch/farinata/config/staging.toml",
+      "repos/dispatch/injera/config/production.toml",
+      "repos/dispatch/injera/config/staging.toml",
+      "repos/groundworks/gateway/krakend.json",
+      "repos/night-jobs/ciabatta/settings.toml",
+      "repos/notebook/src/lookup/addresses.md",
+      "repos/orders-and-accounts/panettone/src/main/resources/application.properties"
+    ]
+  },
+  {
+    "fact_id": "injera.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "injera",
+    "key": "write endpoint",
+    "old_value": "POST /v1/delivery-rounds",
+    "new_value": "POST /v1/round-drafts",
+    "unit": null,
+    "files": [
+      "repos/dispatch/injera/README.md",
+      "repos/dispatch/injera/api/main.tsp",
+      "repos/dispatch/injera/src/main.rs",
+      "repos/groundworks/gateway/krakend.json"
+    ]
+  },
+  {
+    "fact_id": "lavash.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "lavash",
+    "key": "read endpoint",
+    "old_value": "GET /v6/recipes/{recipe_no}",
+    "new_value": "GET /v6/recipes/{recipe_no}/current",
+    "unit": null,
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/lavash/openapi.json",
+      "repos/bakehouse/lavash/src/lavash/app.py",
+      "repos/groundworks/gateway/krakend.json"
+    ]
+  },
+  {
+    "fact_id": "bannock.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "bannock",
+    "key": "cancel endpoint",
+    "old_value": "POST /v4/shop-orders/{order_no}/cancellation",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/groundworks/gateway/krakend.json",
+      "repos/orders-and-accounts/bannock/README.md",
+      "repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/BannockResource.java",
+      "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml"
+    ]
+  },
+  {
+    "fact_id": "chapati.dependencies",
+    "kind": "dependency removed",
+    "service": "chapati",
+    "key": "dependencies",
+    "old_value": [
+      "bannock",
+      "challah",
+      "panettone"
+    ],
+    "new_value": [
+      "bannock",
+      "panettone"
+    ],
+    "unit": null,
+    "files": [
+      "repos/notebook/src/fits/calls.dot",
+      "repos/notebook/src/fits/flour-to-van.md",
+      "repos/shopfront/README.md",
+      "repos/shopfront/config/services.yaml"
+    ]
+  },
+  {
+    "fact_id": "challah.dependencies",
+    "kind": "dependency added",
+    "service": "challah",
+    "key": "dependencies",
+    "old_value": [
+      "lavash"
+    ],
+    "new_value": [
+      "lavash",
+      "stollen"
+    ],
+    "unit": null,
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/challah/settings.toml",
+      "repos/notebook/src/fits/calls.dot",
+      "repos/notebook/src/fits/flour-to-van.md"
+    ]
+  },
+  {
+    "fact_id": "panettone.dependencies",
+    "kind": "dependency added",
+    "service": "panettone",
+    "key": "dependencies",
+    "old_value": [
+      "bannock",
+      "injera"
+    ],
+    "new_value": [
+      "bannock",
+      "injera",
+      "farinata"
+    ],
+    "unit": null,
+    "files": [
+      "repos/notebook/src/fits/calls.dot",
+      "repos/notebook/src/fits/flour-to-van.md",
+      "repos/orders-and-accounts/panettone/README.md",
+      "repos/orders-and-accounts/panettone/src/main/resources/application.properties"
+    ]
+  },
+  {
+    "fact_id": "challah.owner",
+    "kind": "owner changed",
+    "service": "challah",
+    "key": "owning team",
+    "old_value": "sq-teme",
+    "new_value": "sq-wye",
+    "unit": null,
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/challah/cloudformation.yaml",
+      "repos/notebook/register/programs.csv",
+      "repos/notebook/src/night/whom-to-ring.md"
+    ]
+  },
+  {
+    "fact_id": "ciabatta.owner",
+    "kind": "owner changed",
+    "service": "ciabatta",
+    "key": "owning team",
+    "old_value": "sq-wye",
+    "new_value": "sq-tamar",
+    "unit": null,
+    "files": [
+      "repos/night-jobs/ciabatta/README.md",
+      "repos/night-jobs/ciabatta/cloudformation.yaml",
+      "repos/notebook/register/programs.csv",
+      "repos/notebook/src/night/whom-to-ring.md"
+    ]
+  },
+  {
+    "fact_id": "challah.retries",
+    "kind": "retries removed",
+    "service": "challah",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/challah/settings.toml"
+    ]
+  },
+  {
+    "fact_id": "panettone.retries",
+    "kind": "retries introduced",
+    "service": "panettone",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/orders-and-accounts/panettone/README.md",
+      "repos/orders-and-accounts/panettone/src/main/resources/application.properties"
+    ]
+  },
+  {
+    "fact_id": "bannock.memory_limit",
+    "kind": "limit raised",
+    "service": "bannock",
+    "key": "memory limit",
+    "old_value": 2048,
+    "new_value": 3072,
+    "unit": "MiB",
+    "files": [
+      "repos/notebook/src/night/keeps-restarting.md",
+      "repos/orders-and-accounts/bannock/cloudformation.yaml"
+    ]
+  },
+  {
+    "fact_id": "farinata.memory_limit",
+    "kind": "limit raised",
+    "service": "farinata",
+    "key": "memory limit",
+    "old_value": 512,
+    "new_value": 1024,
+    "unit": "MiB",
+    "files": [
+      "repos/dispatch/farinata/cloudformation.yaml",
+      "repos/notebook/src/night/keeps-restarting.md"
+    ]
+  },
+  {
+    "fact_id": "stollen.rate_limit",
+    "kind": "limit lowered",
+    "service": "stollen",
+    "key": "rate limit",
+    "old_value": 760,
+    "new_value": 450,
+    "unit": "requests per minute",
+    "files": [
+      "repos/groundworks/README.md",
+      "repos/groundworks/gateway/krakend.json"
+    ]
+  },
+  {
+    "fact_id": "lavash.rate_limit",
+    "kind": "limit raised",
+    "service": "lavash",
+    "key": "rate limit",
+    "old_value": 2900,
+    "new_value": 4700,
+    "unit": "requests per minute",
+    "files": [
+      "repos/groundworks/README.md",
+      "repos/groundworks/gateway/krakend.json"
+    ]
+  },
+  {
+    "fact_id": "focaccia.version",
+    "kind": "version released",
+    "service": "focaccia",
+    "key": "service version",
+    "old_value": "3.6.3",
+    "new_value": "3.8.0",
+    "unit": null,
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/focaccia/cloudformation.yaml",
+      "repos/bakehouse/focaccia/openapi.json",
+      "repos/bakehouse/focaccia/pyproject.toml",
+      "repos/notebook/src/lookup/running.md"
+    ]
+  },
+  {
+    "fact_id": "chapati.version",
+    "kind": "version released",
+    "service": "chapati",
+    "key": "service version",
+    "old_value": "18.2.1",
+    "new_value": "18.3.0",
+    "unit": null,
+    "files": [
+      "repos/notebook/src/lookup/running.md",
+      "repos/shopfront/README.md",
+      "repos/shopfront/composer.json",
+      "repos/shopfront/manifest.production.yml",
+      "repos/shopfront/manifest.staging.yml",
+      "repos/shopfront/openapi.yaml"
+    ]
+  },
+  {
+    "fact_id": "stollen.config_key",
+    "kind": "configuration key renamed",
+    "service": "stollen",
+    "key": "timeout configuration key",
+    "old_value": "stock-count-timeout",
+    "new_value": "shelf-count-timeout",
+    "unit": null,
+    "files": [
+      "repos/bakehouse/README.md",
+      "repos/bakehouse/stollen/settings.toml",
+      "repos/bakehouse/stollen/src/stollen/app.py",
+      "repos/notebook/src/lookup/time-limits.md"
+    ]
+  }
+]

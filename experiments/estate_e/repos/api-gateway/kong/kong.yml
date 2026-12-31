@@ -1,0 +1,142 @@
+# Loaded by Kong at its start. There is no database.
+_format_version: "3.0"
+services:
+  - name: hire-desk
+    url: http://hire-desk.service.consul:4610
+    routes:
+      - name: hire-desk-all
+        paths:
+          - /hire-desk
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 1600
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 7
+          size_unit: megabytes
+  - name: machine-register
+    url: http://machine-register.service.consul:4620
+    routes:
+      - name: machine-register-all
+        paths:
+          - /machine-register
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 3800
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 12
+          size_unit: megabytes
+  - name: price-list
+    url: http://price-list.service.consul:4630
+    routes:
+      - name: price-list-all
+        paths:
+          - /price-list
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 5600
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 2
+          size_unit: megabytes
+  - name: yard-board
+    url: http://yard-board.service.consul:4716
+    routes:
+      - name: yard-board-all
+        paths:
+          - /yard-board
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 3300
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 1
+          size_unit: megabytes
+  - name: workshop-queue
+    url: http://workshop-queue.service.consul:4720
+    routes:
+      - name: workshop-queue-all
+        paths:
+          - /workshop-queue
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 220
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 18
+          size_unit: megabytes
+  - name: haulage-planner
+    url: http://haulage-planner.service.consul:4730
+    routes:
+      - name: haulage-planner-all
+        paths:
+          - /haulage-planner
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 210
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 3
+          size_unit: megabytes
+  - name: invoice-press
+    url: http://invoice-press.service.consul:4810
+    routes:
+      - name: invoice-press-all
+        paths:
+          - /invoice-press
+    plugins:
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 9
+          size_unit: megabytes
+  - name: deposit-box
+    url: http://deposit-box.service.consul:4820
+    routes:
+      - name: deposit-box-all
+        paths:
+          - /deposit-box
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 750
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 4
+          size_unit: megabytes
+  - name: web-counter
+    url: http://web-counter.service.consul:3905
+    routes:
+      - name: web-counter-all
+        paths:
+          - /web-counter
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 2900
+          limit_by: consumer
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 6
+          size_unit: megabytes

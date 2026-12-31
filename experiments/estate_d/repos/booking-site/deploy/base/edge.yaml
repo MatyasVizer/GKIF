@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: booking-site-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 3100
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: booking-site-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 5242880
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: booking-site
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`www.tolvanes.example`)
+      middlewares:
+        - name: booking-site-rate
+        - name: booking-site-body
+      services:
+        - name: booking-site
+          port: http

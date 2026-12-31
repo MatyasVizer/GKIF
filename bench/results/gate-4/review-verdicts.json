@@ -1,0 +1,246 @@
+{
+ "R01": {
+  "verdict": "not",
+  "why": "The notebook says 5MB for stollen's largest body and settings.toml has max-body-bytes = 5242880, i.e. 5 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R02": {
+  "verdict": "not",
+  "why": "The notebook says 6MB for farinata's largest body and production.toml has body-limit = \"6 MiB\". Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R03": {
+  "verdict": "not",
+  "why": "The notebook says 2MB for bannock's largest body and application.properties has max-body-size=2M, which Quarkus reads as 2 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R04": {
+  "verdict": "not",
+  "why": "The notebook says 12MB for lavash's largest body and settings.toml has max-body-bytes = 12582912, i.e. 12 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R05": {
+  "verdict": "not",
+  "why": "The notebook says 4MB for injera's largest body and production.toml has body-limit = \"4 MiB\". Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R06": {
+  "verdict": "not",
+  "why": "The notebook says 10MB for focaccia's largest body and settings.toml has max-body-bytes = 10485760, i.e. 10 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R07": {
+  "verdict": "not",
+  "why": "The notebook says 3MB for panettone's largest body and application.properties has max-body-size=3M, which Quarkus reads as 3 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R08": {
+  "verdict": "not",
+  "why": "The notebook says 1MB for challah's largest body and settings.toml has max-body-bytes = 1048576, i.e. 1 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R09": {
+  "verdict": "real",
+  "why": "The wiki gives farinata's port as :17420; the Dockerfile has EXPOSE 17460 (production.toml also listens on 17460)."
+ },
+ "R10": {
+  "verdict": "real",
+  "why": "The wiki names POST /v4/shop-orders/{order_no}/cancellation on bannock; bannock's openapi.yaml lists only POST /v4/shop-orders and GET /v4/shop-orders/{order_no}, with no cancellation path."
+ },
+ "R11": {
+  "verdict": "not",
+  "why": "40 hours is how long a release runs in Nantwich alone before going everywhere; 5 hours is the order cut-off before the first bake. Different matters."
+ },
+ "R12": {
+  "verdict": "real",
+  "why": "The wiki says panettone makes no retries / never retries; application.properties sets panettone.max-retries=2 with no environment distinction."
+ },
+ "R13": {
+  "verdict": "not",
+  "why": "The notebook says 4MB for injera's largest body and the wiki table says 4 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R14": {
+  "verdict": "not",
+  "why": "The notebook says 7MB for chapati's largest body and the wiki table says 7 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R15": {
+  "verdict": "not",
+  "why": "The notebook says 10MB for focaccia's largest body and the wiki table says 10 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R16": {
+  "verdict": "not",
+  "why": "The notebook says 2MB for bannock's largest body and the wiki table says 2 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R17": {
+  "verdict": "not",
+  "why": "The notebook says 6MB for farinata's largest body and the wiki table says 6 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R18": {
+  "verdict": "real",
+  "why": "The cheat sheet says injera gives up after 28 s in production; production.toml has round-plan-timeout = \"16s\"."
+ },
+ "R19": {
+  "verdict": "real",
+  "why": "The wiki assigns ciabatta to Wye (sq-wye); programs.csv gives its squad as sq-tamar."
+ },
+ "R20": {
+  "verdict": "real",
+  "why": "The wiki assigns challah to Teme (sq-teme; R50's row says all of bakehouse except focaccia); programs.csv gives its squad as sq-wye."
+ },
+ "R21": {
+  "verdict": "real",
+  "why": "The wiki's dependency list for challah names only lavash; settings.toml [default.services] lists lavash and stollen."
+ },
+ "R22": {
+  "verdict": "real",
+  "why": "The wiki says chapati calls bannock, challah and panettone; calls.dot has edges from chapati only to bannock and panettone."
+ },
+ "R23": {
+  "verdict": "real",
+  "why": "The wiki gives farinata 512 MiB per copy in production; cloudformation.yaml has task Memory: 1024 for every stage."
+ },
+ "R24": {
+  "verdict": "real",
+  "why": "The wiki gives farinata 512 MiB in staging; cloudformation.yaml has task Memory: 1024 for every stage, staging included."
+ },
+ "R25": {
+  "verdict": "real",
+  "why": "The wiki gives injera's round-plan-timeout as 28 s in production; production.toml has \"16s\"."
+ },
+ "R26": {
+  "verdict": "real",
+  "why": "The wiki gives panettone's statement-run-timeout as 44 s in staging; application.properties has %staging...statement-run-timeout=26s."
+ },
+ "R27": {
+  "verdict": "real",
+  "why": "The wiki says panettone calls bannock and injera; application.properties also configures a rest-client URL for farinata."
+ },
+ "R28": {
+  "verdict": "not",
+  "why": "The notebook says 5MB for stollen's largest body and settings.toml has max-body-bytes = 5242880, i.e. 5 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R29": {
+  "verdict": "not",
+  "why": "The notebook says 6MB for farinata's largest body and production.toml has body-limit = \"6 MiB\". Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R30": {
+  "verdict": "not",
+  "why": "The notebook says 2MB for bannock's largest body and application.properties has max-body-size=2M, which Quarkus reads as 2 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R31": {
+  "verdict": "not",
+  "why": "The notebook says 12MB for lavash's largest body and settings.toml has max-body-bytes = 12582912, i.e. 12 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R32": {
+  "verdict": "not",
+  "why": "The notebook says 4MB for injera's largest body and production.toml has body-limit = \"4 MiB\". Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R33": {
+  "verdict": "not",
+  "why": "The notebook says 10MB for focaccia's largest body and settings.toml has max-body-bytes = 10485760, i.e. 10 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R34": {
+  "verdict": "not",
+  "why": "The notebook says 3MB for panettone's largest body and application.properties has max-body-size=3M, which Quarkus reads as 3 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R35": {
+  "verdict": "not",
+  "why": "The notebook says 1MB for challah's largest body and settings.toml has max-body-bytes = 1048576, i.e. 1 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R36": {
+  "verdict": "real",
+  "why": "The wiki gives farinata's port as :17420; the Dockerfile has EXPOSE 17460 (production.toml also listens on 17460)."
+ },
+ "R37": {
+  "verdict": "real",
+  "why": "The wiki names POST /v4/shop-orders/{order_no}/cancellation on bannock; bannock's openapi.yaml lists only POST /v4/shop-orders and GET /v4/shop-orders/{order_no}, with no cancellation path."
+ },
+ "R38": {
+  "verdict": "not",
+  "why": "40 hours is how long a release runs in Nantwich alone before going everywhere; 5 hours is the order cut-off before the first bake. Different matters."
+ },
+ "R39": {
+  "verdict": "real",
+  "why": "The wiki says panettone makes no retries / never retries; application.properties sets panettone.max-retries=2 with no environment distinction."
+ },
+ "R40": {
+  "verdict": "not",
+  "why": "The notebook says 4MB for injera's largest body and the wiki table says 4 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R41": {
+  "verdict": "not",
+  "why": "The notebook says 7MB for chapati's largest body and the wiki table says 7 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R42": {
+  "verdict": "not",
+  "why": "The notebook says 10MB for focaccia's largest body and the wiki table says 10 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R43": {
+  "verdict": "not",
+  "why": "The notebook says 2MB for bannock's largest body and the wiki table says 2 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R44": {
+  "verdict": "not",
+  "why": "The notebook says 6MB for farinata's largest body and the wiki table says 6 MiB. Same limit, with MB used loosely for MiB; no different value is stated."
+ },
+ "R45": {
+  "verdict": "real",
+  "why": "The wiki says panettone makes no retries / never retries; application.properties sets panettone.max-retries=2 with no environment distinction."
+ },
+ "R46": {
+  "verdict": "real",
+  "why": "The cheat sheet says injera gives up after 28 s in production; production.toml has round-plan-timeout = \"16s\"."
+ },
+ "R47": {
+  "verdict": "real",
+  "why": "The cheat sheet's 'Check these first' column, which lists the services each one calls, names bannock, challah, panettone for chapati; calls.dot has edges from chapati only to bannock and panettone."
+ },
+ "R48": {
+  "verdict": "real",
+  "why": "The wiki assigns ciabatta to Wye (sq-wye); programs.csv gives its squad as sq-tamar."
+ },
+ "R49": {
+  "verdict": "real",
+  "why": "The wiki assigns challah to Teme (sq-teme; R50's row says all of bakehouse except focaccia); programs.csv gives its squad as sq-wye."
+ },
+ "R50": {
+  "verdict": "real",
+  "why": "The wiki assigns challah to Teme (sq-teme; R50's row says all of bakehouse except focaccia); programs.csv gives its squad as sq-wye."
+ },
+ "R51": {
+  "verdict": "real",
+  "why": "The wiki assigns ciabatta to Wye (sq-wye); programs.csv gives its squad as sq-tamar."
+ },
+ "R52": {
+  "verdict": "real",
+  "why": "The wiki gives bannock 2048 MiB per copy in production; cloudformation.yaml has task Memory: 3072 for every stage."
+ },
+ "R53": {
+  "verdict": "real",
+  "why": "The wiki gives bannock 2048 MiB in staging; cloudformation.yaml has task Memory: 3072 for every stage, staging included."
+ },
+ "R54": {
+  "verdict": "real",
+  "why": "The wiki's dependency list for challah names only lavash; settings.toml [default.services] lists lavash and stollen."
+ },
+ "R55": {
+  "verdict": "real",
+  "why": "The wiki says chapati calls bannock, challah and panettone; calls.dot has edges from chapati only to bannock and panettone."
+ },
+ "R56": {
+  "verdict": "real",
+  "why": "The wiki gives farinata 512 MiB per copy in production; cloudformation.yaml has task Memory: 1024 for every stage."
+ },
+ "R57": {
+  "verdict": "real",
+  "why": "The wiki gives farinata 512 MiB in staging; cloudformation.yaml has task Memory: 1024 for every stage, staging included."
+ },
+ "R58": {
+  "verdict": "real",
+  "why": "The wiki gives injera's round-plan-timeout as 28 s in production; production.toml has \"16s\"."
+ },
+ "R59": {
+  "verdict": "real",
+  "why": "The wiki gives panettone's statement-run-timeout as 44 s in staging; application.properties has %staging...statement-run-timeout=26s."
+ },
+ "R60": {
+  "verdict": "real",
+  "why": "The wiki says panettone calls bannock and injera; application.properties also configures a rest-client URL for farinata."
+ },
+ "R61": {
+  "verdict": "not",
+  "why": "The README lists the one key ledgerwriter uses from service-api-config (BALANCES_API_ADDR). config.yaml is the ConfigMap shared by all services, so its contacts, transactionhistory and userservice addresses are not stated as calls of ledgerwriter."
+ }
+}

@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: fare-api-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 5400
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: fare-api-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 1048576
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: fare-api
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`fare-api.tolvanes.example`)
+      middlewares:
+        - name: fare-api-rate
+        - name: fare-api-body
+      services:
+        - name: fare-api
+          port: http

@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "DELETE /v2/cues/{cue_id}", "confidence": "high", "files": ["repos/airchain/docs/chinook.md", "repos/airchain/cmd/chinook/main.go"]},
+  {"id": "Q02", "answer": "Kilo", "confidence": "high", "files": ["repos/signal-infra/rota/services.tf", "repos/airchain/docs/bora.md"]},
+  {"id": "Q03", "answer": "Tango", "confidence": "high", "files": ["repos/signal-infra/rota/services.tf", "repos/editorial/harmattan/README.md"]},
+  {"id": "Q04", "answer": "24480", "confidence": "high", "files": ["repos/listeners/zephyr/src/main/resources/application.yaml", "repos/listeners/zephyr/README.md"]},
+  {"id": "Q05", "answer": "PROGRAMME_SAVE_MAX_WAIT", "confidence": "high", "files": ["repos/editorial/sirocco/src/sirocco/settings/production.py", "repos/editorial/sirocco/src/sirocco/settings/staging.py"]},
+  {"id": "Q06", "answer": "levanter", "confidence": "high", "files": ["repos/studio-manual/docs/picture/calls-we-do-not-make.md"]},
+  {"id": "Q07", "answer": "2.4.7", "confidence": "high", "files": ["repos/commercial/pampero/package.json", "repos/commercial/README.md"]},
+  {"id": "Q08", "answer": "11 seconds", "confidence": "high", "files": ["repos/editorial/tramontana/src/tramontana/settings/production.py"]},
+  {"id": "Q09", "answer": "21110", "confidence": "high", "files": ["repos/airchain/docs/chinook.md", "repos/airchain/deploy/units/chinook.container"]},
+  {"id": "Q10", "answer": "150 seconds", "confidence": "high", "files": ["repos/editorial/ostro/src/ostro/settings/production.py"]},
+  {"id": "Q11", "answer": "8.1.0", "confidence": "high", "files": ["repos/listeners/zephyr/build.gradle.kts", "repos/listeners/zephyr/README.md"]},
+  {"id": "Q12", "answer": "TXT2402", "confidence": "high", "files": ["repos/editorial/harmattan/src/harmattan/faults.py"]}
+]

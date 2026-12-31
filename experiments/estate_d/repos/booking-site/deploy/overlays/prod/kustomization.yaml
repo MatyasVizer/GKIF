@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: booking-site
+resources:
+  - ../../base
+images:
+  - name: cr.tolvanes.example/booking-site
+    newTag: "14.4.0"
+replicas:
+  - name: booking-site
+    count: 7
+configMapGenerator:
+  - name: booking-site-settings
+    literals:
+      - SITE_BACKEND_TIMEOUT_SECONDS=9
+      - HTTP_RETRIES=1
+      - RESERVATION_API_BASE=http://reservation-api.booking:10240
+      - TIMETABLE_API_BASE=http://timetable-api.sailing-platform:10117
+      - LOG_LEVEL=warn

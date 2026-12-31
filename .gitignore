@@ -11,3 +11,13 @@ __pycache__/
 .vscode/mcp.json
 .gkif-demo-output.json
 index.lock
+
+# Obsidian vault settings (docs/ is opened as a vault)
+docs/.obsidian/
+docs/.trash/
+
+# Benchmark environment and downloaded data
+.venv-bench/
+bench/data/
+bench/kb/
+bench/runs/

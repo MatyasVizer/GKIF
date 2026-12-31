@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Varnholt Pricing",
+    "version": "5.0.2",
+    "x-owner": "team-osier"
+  },
+  "servers": [
+    {
+      "url": "http://varnholt-pricing:7422"
+    }
+  ],
+  "x-rate-limit-per-minute": 3200,
+  "x-max-request-bytes": 3145728,
+  "paths": {
+    "/v5/quotes": {
+      "post": {
+        "operationId": "createVarnholtRecord",
+        "summary": "Create or replace a record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error VRN-6120."
+          }
+        }
+      }
+    },
+    "/v5/quotes/{quoteId}": {
+      "get": {
+        "operationId": "readVarnholtRecord",
+        "summary": "Read one record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error VRN-6120."
+          }
+        }
+      }
+    }
+  }
+}

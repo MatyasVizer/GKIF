@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: Intake service
+  version: 1.15.0
+  contact:
+    name: crew-lantern
+paths:
+  /api/v1/meter-readings:
+    post:
+      summary: Create
+      tags:
+        - tambrel
+      responses:
+        "201":
+          description: Created.
+        "503":
+          description: Time limit exceeded (TAM-E17).
+  /api/v1/meter-readings/{reading_id}:
+    get:
+      summary: Fetch one
+      tags:
+        - tambrel
+      responses:
+        "200":
+          description: Found.
+        "503":
+          description: Time limit exceeded (TAM-E17).

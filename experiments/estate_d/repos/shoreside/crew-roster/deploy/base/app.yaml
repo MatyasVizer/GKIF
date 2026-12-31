@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crew-roster
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: crew-roster
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: crew-roster
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/crew-roster
+          ports:
+            - name: http
+              containerPort: 10370
+          envFrom:
+            - configMapRef:
+                name: crew-roster-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 448Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crew-roster
+spec:
+  selector:
+    app.kubernetes.io/name: crew-roster
+  ports:
+    - name: http
+      port: 10370
+      targetPort: http

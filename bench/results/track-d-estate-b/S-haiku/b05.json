@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "7200 requests per minute", "confidence": "high", "files": ["repos/telemetry/apps/tambrel/k8s/production/configmap.yaml", "repos/telemetry/apps/tambrel/README.md"]},
+  {"id": "Q50", "answer": "up to 6 times", "confidence": "high", "files": ["repos/telemetry/apps/skerrow/k8s/production/configmap.yaml", "repos/telemetry/apps/skerrow/OPERATIONS.md"]},
+  {"id": "Q51", "answer": "1408Mi", "confidence": "high", "files": ["repos/billing/deploy/prod/corvane.yaml", "repos/billing/README.md"]},
+  {"id": "Q52", "answer": "0", "confidence": "high", "files": ["repos/fenwright/chart/production/settings.yaml", "repos/fenwright/docs/operations.md"]},
+  {"id": "Q53", "answer": "corvane, fenwright", "confidence": "high", "files": ["repos/billing/deploy/prod/wendle-settings.yaml", "repos/billing/wendle/README.md", "repos/platform/handbook/who-calls-whom.md"]},
+  {"id": "Q54", "answer": "240 requests per minute", "confidence": "high", "files": ["repos/fenwright/chart/production/settings.yaml", "repos/fenwright/README.md"]},
+  {"id": "Q55", "answer": "fenwright, mossop", "confidence": "high", "files": ["repos/field-work/services/yarrick/manifests/production.yaml", "repos/field-work/services/yarrick/README.md", "repos/platform/handbook/who-calls-whom.md"]},
+  {"id": "Q56", "answer": "8236", "confidence": "high", "files": ["repos/billing/deploy/prod/brackle.yaml", "repos/billing/deploy/prod/brackle-service.yaml", "repos/billing/brackle/README.md"]},
+  {"id": "Q57", "answer": "GET /api/v3/archive-entries/{entry_id}", "confidence": "high", "files": ["repos/telemetry/apps/ostwick/api/openapi.yaml", "repos/telemetry/apps/ostwick/main.go"]},
+  {"id": "Q58", "answer": "6.8.4", "confidence": "high", "files": ["repos/dunmere/package.json", "repos/dunmere/compose.yaml", "repos/dunmere/openapi.yml"]},
+  {"id": "Q59", "answer": "4 MiB", "confidence": "high", "files": ["repos/billing/deploy/prod/corvane-settings.yaml", "repos/billing/README.md"]},
+  {"id": "Q60", "answer": "crew-lantern", "confidence": "high", "files": ["repos/telemetry/.github/CODEOWNERS", "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml"]}
+]

@@ -1,0 +1,16 @@
+services:
+  lindrop-dispatch:
+    image: registry.tarnwick.example/lindrop-dispatch:3.8.1
+    ports:
+      - "7450:7450"
+    environment:
+      LDP_CARRIER_DEADLINE_MS: "50000"
+      LDP_MAX_RETRIES: "5"
+      LDP_LOG_LEVEL: "debug"
+      BRINDLE_ORDERS_URL: http://brindle-orders:7415
+      OSPRY_NOTIFY_URL: http://ospry-notify:7478
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 1280M

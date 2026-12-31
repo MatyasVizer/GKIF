@@ -1,0 +1,13 @@
+{
+    "name": "tolvanes/booking-site",
+    "type": "project",
+    "version": "14.4.0",
+    "require": {
+        "php": "^8.3",
+        "slim/slim": "^4.14",
+        "twig/twig": "^3.14"
+    },
+    "scripts": {
+        "serve": "php -S localhost:3420 src/app.php"
+    }
+}

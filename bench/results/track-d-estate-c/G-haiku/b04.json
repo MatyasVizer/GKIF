@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "2.16.0", "confidence": "medium", "files": ["wiki/services/tube-tracker.md"]},
+  {"id": "Q38", "answer": "REVIEW_STEP_TIMED_OUT", "confidence": "high", "files": ["wiki/services/review-queue.md"]},
+  {"id": "Q39", "answer": "SHELF_COUNT_TIMED_OUT", "confidence": "high", "files": ["wiki/services/reagent-stock.md"]},
+  {"id": "Q40", "answer": "RACK_SCAN_TIME_LIMIT", "confidence": "medium", "files": ["wiki/services/tube-tracker.md"]},
+  {"id": "Q41", "answer": "GET /v4/reports/{reportId}/document", "confidence": "medium", "files": ["wiki/services/report-composer.md", "report-composer/docs/openapi.json"]},
+  {"id": "Q42", "answer": "6110", "confidence": "medium", "files": ["wiki/services/sample-registration.md"]},
+  {"id": "Q43", "answer": "832 MiB", "confidence": "high", "files": ["wiki/services/review-queue.md"]},
+  {"id": "Q44", "answer": "640 MiB", "confidence": "medium", "files": ["wiki/services/tube-tracker.md", "delivery/apps/tube-tracker/values.yaml"]},
+  {"id": "Q45", "answer": "practice-portal", "confidence": "high", "files": ["wiki/services/result-store.md"]},
+  {"id": "Q46", "answer": "5.4.3", "confidence": "medium", "files": ["wiki/services/analyser-bridge.md"]},
+  {"id": "Q47", "answer": "tube-tracker", "confidence": "high", "files": ["wiki/services/test-billing.md"]},
+  {"id": "Q48", "answer": "POST /v1/normal-ranges", "confidence": "high", "files": ["wiki/services/reference-ranges.md"]}
+]

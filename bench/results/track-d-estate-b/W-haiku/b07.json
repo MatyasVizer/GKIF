@@ -1,0 +1,26 @@
+[
+  {
+    "id": "T05",
+    "answer": "The readings sit in ostwick (crew-lantern, port 8131). The portal, dunmere, may not call ostwick directly: dunmere to ostwick is a forbidden call (decision 9, after the archive was halted). The portal's permitted sources are corvane, tambrel and yarrick. The only call that returns an archive entry is GET /api/v3/archive-entries/{entry_id} on ostwick. The API reference documents no query by meter or period, so a ten-year history has no endpoint today. The change belongs on the portal path: add a history call to corvane (crew-bramble, port 8242), which already calls ostwick and is already called by dunmere, and have corvane fetch the bounded period from ostwick. Ask ostwick for the latest entry only, because corrections come back as extra entries. Mind the timings: dunmere allows 10s with up to 2 retries, ostwick allows 2s per query, and corvane allows 25s, so dunmere gives up first unless the history returns quickly. Crews that must agree: crew-cobalt (dunmere), crew-bramble (corvane) and crew-lantern (ostwick). The wiki does not describe such a call, so the design is an inference from the rules.",
+    "confidence": "medium",
+    "files": ["wiki/service-dependencies.md", "wiki/services/dunmere.md", "wiki/services/ostwick.md", "wiki/services/corvane.md", "wiki/api-reference.md", "wiki/limits-and-timeouts.md", "wiki/ownership-and-contacts.md"]
+  },
+  {
+    "id": "T06",
+    "answer": "Check in this order. 1) The line comes from corvane on staging, run q3-02, household h-77120 (crew-bramble). The limit in force is corvane INVOICE_RUN_DEADLINE, 75s on staging (25s in production), set in the staging corvane settings file (billing/deploy/staging/corvane-settings.yaml). 2) The silent upstream is brackle, port 8230. Check brackle first: TARIFF_LOOKUP_TIMEOUT is 2000ms on staging, it retries up to 2 times, and it runs one staging copy with 384Mi. Look for BRK-E44 in its log. 3) Check household h-77120 for a missing household class (CRV-E67 is a data problem for the office). 4) Check corvane's retries (up to 5) and its memory (1408Mi per copy). Invoice numbers have no gaps, so note the last invoice number in the log. 5) Do not raise the 75s limit before finding what brackle was doing. Note that 104s of silence is longer than 75s, so either the figure covers time across retries or the staging value differs; confirm the value in the settings file.",
+    "confidence": "medium",
+    "files": ["wiki/services/corvane.md", "wiki/services/brackle.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md", "wiki/on-call-cheat-sheet.md", "wiki/faq.md"]
+  },
+  {
+    "id": "T07",
+    "answer": "The limit in force is dunmere PORTAL_UPSTREAM_DEADLINE, 10s in production, set in dunmere's compose.yaml, with up to 2 retries. The line reports 17s, which matches none of the wiki's values, so confirm the setting in the file; the figure may be total time across retries. The upstream named is yarrick, port 9310 (VISIT_PLAN_DEADLINE 18s in production, up to 3 retries, 2 copies, 1152Mi each; crew-thimble). Check in order: 1) yarrick's log for YAR-E81 and the number of visits still open, since it was still planning when dunmere gave up; 2) fenwright, port 8460 (LETTER_RENDER_DEADLINE 35s), which yarrick calls, for FEN-E33 and any large mailing; 3) yarrick's copies and memory; 4) dunmere's own copies (7) and memory (576Mi), since its memory limit was reached twice, both times from a leak. This is structural: dunmere allows 10s while yarrick allows 18s, so the portal gives up before the plan finishes. Do not raise dunmere's limit before knowing why yarrick was slow.",
+    "confidence": "medium",
+    "files": ["wiki/services/dunmere.md", "wiki/services/yarrick.md", "wiki/services/fenwright.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md", "wiki/lessons-from-incidents.md"]
+  },
+  {
+    "id": "T08",
+    "answer": "Services: lathby (crew-thimble, port 9322) records the valve, and yarrick (crew-thimble, port 9310) makes the fitter's plan. Yarrick calls only fenwright today, so yarrick needs a new call to lathby, which the wiki does not forbid but which should get a decision before it is added. The call that returns a valve order is GET /api/v5/valve-orders/{order_id} on port 9322, success 200. Creating an order is POST /api/v5/valve-orders, success 201. Yarrick must not send orders; a person sends every valve order. Sending twice: never resend. lathby has no retries, and a 503 (LAT-E92) means the valve was silent, not that it stayed in place; a repeated order can move a valve that has already moved (decision 3). Call the control room instead. Planner calls today: fenwright only (port 8460). yarrick to corvane is forbidden. The wiki gives no list call for valve orders, so yarrick would need the order ids from elsewhere; ask crew-thimble.",
+    "confidence": "medium",
+    "files": ["wiki/services/lathby.md", "wiki/services/yarrick.md", "wiki/service-dependencies.md", "wiki/api-reference.md", "wiki/lessons-from-incidents.md", "wiki/configuration.md"]
+  }
+]

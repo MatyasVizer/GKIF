@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tambrel-settings
+  namespace: telemetry-prod
+data:
+  INTAKE_REQUEST_DEADLINE: 40s
+  RETRY_LIMIT: "0"
+  MAX_BODY_SIZE: 10Mi
+  RATE_LIMIT_PER_MINUTE: "7200"
+  LOG_LEVEL: warn
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131

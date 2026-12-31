@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "lavash",
+    "summary": "Keeps every recipe with its weights, steps and allergens, and all earlier versions of it.",
+    "version": "12.1.6"
+  },
+  "servers": [
+    {
+      "url": "http://lavash.wrenbury.internal:17220",
+      "description": "inside our network"
+    }
+  ],
+  "paths": {
+    "/v6/recipes": {
+      "post": {
+        "operationId": "create_recipe",
+        "summary": "Create a recipe",
+        "responses": {
+          "201": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "RECIPE-504, the time limit was reached"
+          }
+        }
+      }
+    },
+    "/v6/recipes/{recipe_no}/current": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "recipe_no",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "read_recipe",
+        "summary": "Read a recipe",
+        "responses": {
+          "200": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "RECIPE-504, the time limit was reached"
+          }
+        }
+      }
+    }
+  }
+}

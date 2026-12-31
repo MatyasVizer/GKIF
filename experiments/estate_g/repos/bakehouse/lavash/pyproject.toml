@@ -1,0 +1,10 @@
+[project]
+name = "lavash"
+version = "12.1.6"
+description = "Keeps every recipe with its weights, steps and allergens, and all earlier versions of it."
+requires-python = ">=3.12"
+dependencies = ["dynaconf>=3.2", "fastapi>=0.115", "httpx>=0.28"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: tramontana API
+  version: 4.18.0
+  description: Stores every song we may play, with its composers, its publisher and its length to the tenth of a second.
+servers:
+  - url: http://tramontana.calderwick.lan:22220
+paths:
+  /v3/recordings:
+    post:
+      operationId: recording_create
+      tags:
+        - recording
+      responses:
+        "201":
+          description: Recording
+        "503":
+          description: The max wait is over (REC2203)
+  /v3/recordings/{recording_id}:
+    get:
+      operationId: recording_read
+      tags:
+        - recording
+      parameters:
+        - name: recording_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Recording
+        "503":
+          description: The max wait is over (REC2203)

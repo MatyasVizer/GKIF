@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: haulage-planner
+team: rental-eng
+application: depot-ops
+description: Plans which low-loader takes which machine to which building site, and in what order.
+type: web
+languages:
+  - elixir
+contacts:
+  - type: email
+    contact: rental-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/trip-plan-timed-out

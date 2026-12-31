@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wendle-settings
+  namespace: billing-prod
+data:
+  MATCH_BATCH_DEADLINE: 90s
+  RETRY_LIMIT: "3"
+  LOG_LEVEL: warn
+  CORVANE_ADDR: http://corvane.billing.svc.cluster.local:8242
+  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460

@@ -1,0 +1,437 @@
+{
+  "statements": {
+    "bad": 43,
+    "correct": 294,
+    "other": 19
+  },
+  "recall": {
+    "caught": 17,
+    "of": 43
+  },
+  "shown_findings": 29,
+  "true_alarms": 18,
+  "false_alarms": 9,
+  "unlabelled": 2,
+  "missed_examples": [
+    {
+      "fact_id": "chinook.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 34,
+      "outcome": "outdated",
+      "found": "0"
+    },
+    {
+      "fact_id": "chinook.endpoint.create",
+      "page": "api-reference.md",
+      "line": 38,
+      "outcome": "outdated",
+      "found": "POST /v2/cues"
+    },
+    {
+      "fact_id": "chinook.endpoint.create",
+      "page": "services/chinook.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "POST /v2/cues"
+    },
+    {
+      "fact_id": "bora.rate_limit",
+      "page": "services/bora.md",
+      "line": 49,
+      "outcome": "outdated",
+      "found": "9,000 requests per minute"
+    },
+    {
+      "fact_id": "bora.owner",
+      "page": "platform-overview.md",
+      "line": 26,
+      "outcome": "outdated",
+      "found": "Foxtrot"
+    },
+    {
+      "fact_id": "bora.owner",
+      "page": "services/bora.md",
+      "line": 24,
+      "outcome": "outdated",
+      "found": "Foxtrot"
+    },
+    {
+      "fact_id": "khamsin.config_key",
+      "page": "configuration.md",
+      "line": 63,
+      "outcome": "outdated",
+      "found": "WIRE_FETCH_MAX_WAIT"
+    },
+    {
+      "fact_id": "khamsin.config_key",
+      "page": "services/khamsin.md",
+      "line": 39,
+      "outcome": "outdated",
+      "found": "WIRE_FETCH_MAX_WAIT"
+    },
+    {
+      "fact_id": "sirocco.timeout.staging",
+      "page": "configuration.md",
+      "line": 64,
+      "outcome": "outdated",
+      "found": "37 s"
+    },
+    {
+      "fact_id": "sirocco.timeout.staging",
+      "page": "limits-and-timeouts.md",
+      "line": 37,
+      "outcome": "outdated",
+      "found": "37 s"
+    },
+    {
+      "fact_id": "sirocco.timeout.staging",
+      "page": "services/sirocco.md",
+      "line": 48,
+      "outcome": "outdated",
+      "found": "37 s"
+    },
+    {
+      "fact_id": "sirocco.rate_limit",
+      "page": "services/sirocco.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "2,200 requests per minute"
+    },
+    {
+      "fact_id": "tramontana.timeout.production",
+      "page": "configuration.md",
+      "line": 65,
+      "outcome": "outdated",
+      "found": "7 s"
+    },
+    {
+      "fact_id": "tramontana.timeout.production",
+      "page": "limits-and-timeouts.md",
+      "line": 38,
+      "outcome": "outdated",
+      "found": "7 s"
+    },
+    {
+      "fact_id": "tramontana.timeout.production",
+      "page": "services/tramontana.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "7 s"
+    },
+    {
+      "fact_id": "ostro.timeout.production",
+      "page": "configuration.md",
+      "line": 66,
+      "outcome": "outdated",
+      "found": "240 s"
+    },
+    {
+      "fact_id": "ostro.timeout.production",
+      "page": "limits-and-timeouts.md",
+      "line": 39,
+      "outcome": "outdated",
+      "found": "240 s"
+    },
+    {
+      "fact_id": "ostro.timeout.production",
+      "page": "services/ostro.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "240 s"
+    },
+    {
+      "fact_id": "harmattan.owner",
+      "page": "platform-overview.md",
+      "line": 31,
+      "outcome": "outdated",
+      "found": "Romeo"
+    },
+    {
+      "fact_id": "harmattan.owner",
+      "page": "services/harmattan.md",
+      "line": 23,
+      "outcome": "outdated",
+      "found": "Romeo"
+    },
+    {
+      "fact_id": "levanter.timeout.production",
+      "page": "limits-and-timeouts.md",
+      "line": 41,
+      "outcome": "outdated",
+      "found": "19 s"
+    },
+    {
+      "fact_id": "levanter.timeout.production",
+      "page": "services/levanter.md",
+      "line": 48,
+      "outcome": "outdated",
+      "found": "19 s"
+    },
+    {
+      "fact_id": "levanter.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 41,
+      "outcome": "outdated",
+      "found": "4"
+    },
+    {
+      "fact_id": "levanter.retries",
+      "page": "services/levanter.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "4"
+    },
+    {
+      "fact_id": "levanter.dependencies",
+      "page": "service-dependencies.md",
+      "line": 31,
+      "outcome": "outdated",
+      "found": "sirocco"
+    },
+    {
+      "fact_id": "pampero.dependencies",
+      "page": "service-dependencies.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "chinook, tramontana"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:54",
+      "here": "DELETE /v6/song-requests/{request_id} [endpoint]",
+      "there": "no DELETE /v6/song-requests/{request_id} [endpoint] at solano/src/main/resources/openapi/documentation.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:48",
+      "here": "GET /v2/episodes/{episode_id} [endpoint]",
+      "there": "GET /v2/published-episodes/{episode_id} [endpoint] at ostro/schema.yaml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:55",
+      "here": "24420 [port]",
+      "there": "24480 [port] at cluster/production.tfvars:49",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:59",
+      "here": "9,000 [bora requests]",
+      "there": "12,500 [bora requests] at docs/lists/edge.md:11",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:60",
+      "here": "2,200 [sirocco requests]",
+      "there": "1,400 [sirocco requests] at docs/lists/edge.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:84",
+      "here": "3072 MiB [bora memory copy]",
+      "there": "4 GiB [bora memory one copy] at docs/lists/sizes.md:11",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:93",
+      "here": "1280 MiB [solano memory copy]",
+      "there": "1.75 GiB [solano memory one copy] at docs/lists/sizes.md:20",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:35",
+      "here": "24420 [zephyr port]",
+      "there": "24480 [zephyr port] at docs/lists/programs.md:20",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:33",
+      "here": "ostro [calls]",
+      "there": "no ostro [to] at cluster/calls.tf:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:29",
+      "here": "3072 MiB [memory limit]",
+      "there": "768 MiB [memory limit] at services/chinook.md:34",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:29",
+      "here": "3072 MiB [memory limit]",
+      "there": "384 MiB [memory limit] at services/khamsin.md:27",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/chinook.md:52",
+      "here": "0 [max retries]",
+      "there": "2 [max retries] at deploy/units/chinook.container:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/ostro.md:38",
+      "here": "GET /v2/episodes/{episode_id} [endpoint]",
+      "there": "GET /v2/published-episodes/{episode_id} [endpoint] at ostro/schema.yaml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:30",
+      "here": "1280 MiB [memory limit]",
+      "there": "1792 MiB [memory_mib] at cluster/production.tfvars:57",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:40",
+      "here": "DELETE /v6/song-requests/{request_id} [endpoint]",
+      "there": "no DELETE /v6/song-requests/{request_id} [endpoint] at solano/src/main/resources/openapi/documentation.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tramontana.md:25",
+      "here": "4.16.0 [release]",
+      "there": "4.18.0 [release] at tramontana/README.md:8",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/zephyr.md:26",
+      "here": "8.0.3 [release]",
+      "there": "8.1.0 [release] at zephyr/README.md:15",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/zephyr.md:29",
+      "here": "24420 [port]",
+      "there": "24480 [port] at zephyr/src/main/resources/application.yaml:6",
+      "aligned_by": "label",
+      "basis": "inferred"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "releases.md:83",
+      "here": "8.0.3 [release]",
+      "there": "8.1.0 [release] at cluster/production.tfvars:48",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:82",
+      "here": "4.16.0 [release]",
+      "there": "4.18.0 [version] at tramontana/pyproject.toml:3",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:25",
+      "here": "2.8.5 [release]",
+      "there": "10.3.2 [release] at services/chinook.md:30",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:25",
+      "here": "2.8.5 [release]",
+      "there": "0.19.4 [release] at services/khamsin.md:23",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:28",
+      "here": "21120 [port]",
+      "there": "21110 [port] at services/chinook.md:33",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/bora.md:28",
+      "here": "21120 [port]",
+      "there": "21130 [port] at services/khamsin.md:26",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/chinook.md:30",
+      "here": "10.3.2 [release]",
+      "there": "0.19.4 [release] at services/khamsin.md:23",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/chinook.md:33",
+      "here": "21110 [port]",
+      "there": "21130 [port] at services/khamsin.md:26",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/chinook.md:34",
+      "here": "768 MiB [memory limit]",
+      "there": "384 MiB [memory limit] at services/khamsin.md:27",
+      "aligned_by": null,
+      "basis": null
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:57",
+      "here": "ostro [calls]",
+      "there": "no ostro [calls] at solano/src/main/resources/application.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/zephyr.md:34",
+      "here": "24420 [port]",
+      "there": "24480 [port] at cluster/production.tfvars:49",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

@@ -1,0 +1,1279 @@
+{
+  "seed": 20290406,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "With which method and path does one withdraw an item from the playout desk (chinook)?",
+      "ledger_id": "chinook.endpoint.cancel",
+      "service": "chinook",
+      "type": "endpoint",
+      "accepted": "DELETE /v2/cues/{cue_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "Which team is responsible for the stream origin (bora)?",
+      "ledger_id": "bora.owner",
+      "service": "bora",
+      "type": "owner",
+      "accepted": "kilo",
+      "unit": null,
+      "outdated": "foxtrot",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "Which team is responsible for the transcriber (harmattan)?",
+      "ledger_id": "harmattan.owner",
+      "service": "harmattan",
+      "type": "owner",
+      "accepted": "tango",
+      "unit": null,
+      "outdated": "romeo",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "On which port can the listener accounts (zephyr) be reached?",
+      "ledger_id": "zephyr.port",
+      "service": "zephyr",
+      "type": "port",
+      "accepted": 24480,
+      "unit": null,
+      "outdated": 24420,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "Under what name is the max wait of the programme schedule (sirocco) set?",
+      "ledger_id": "sirocco.config_key",
+      "service": "sirocco",
+      "type": "identifier",
+      "accepted": "PROGRAMME_SAVE_MAX_WAIT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "Which program is barred from calling the listener accounts (zephyr)?",
+      "ledger_id": "zephyr.forbidden_caller",
+      "service": "zephyr",
+      "type": "service",
+      "accepted": "levanter",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "What is the current release number of the royalty clerk (pampero)?",
+      "ledger_id": "pampero.version",
+      "service": "pampero",
+      "type": "version",
+      "accepted": "2.4.7",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "What is the max wait of the music library (tramontana) in production?",
+      "ledger_id": "tramontana.timeout.production",
+      "service": "tramontana",
+      "type": "duration",
+      "accepted": 11,
+      "unit": "s",
+      "outdated": 7,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "On which port can the playout desk (chinook) be reached?",
+      "ledger_id": "chinook.port",
+      "service": "chinook",
+      "type": "port",
+      "accepted": 21110,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "What is the max wait of the podcast press (ostro) in production?",
+      "ledger_id": "ostro.timeout.production",
+      "service": "ostro",
+      "type": "duration",
+      "accepted": 150,
+      "unit": "s",
+      "outdated": 240,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "What is the current release number of the listener accounts (zephyr)?",
+      "ledger_id": "zephyr.version",
+      "service": "zephyr",
+      "type": "version",
+      "accepted": "8.1.0",
+      "unit": null,
+      "outdated": "8.0.3",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "Which code does the transcriber (harmattan) write to the log when its max wait is over?",
+      "ledger_id": "harmattan.error_code",
+      "service": "harmattan",
+      "type": "identifier",
+      "accepted": "TXT2402",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "Which code does the wire reader (khamsin) write to the log when its max wait is over?",
+      "ledger_id": "khamsin.error_code",
+      "service": "khamsin",
+      "type": "identifier",
+      "accepted": "WIR1304",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge let one key send to the programme schedule (sirocco)?",
+      "ledger_id": "sirocco.rate_limit",
+      "service": "sirocco",
+      "type": "rate",
+      "accepted": 1400,
+      "unit": "requests per minute",
+      "outdated": 2200,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "With which method and path does one fetch a single item from the podcast press (ostro)?",
+      "ledger_id": "ostro.endpoint.read",
+      "service": "ostro",
+      "type": "endpoint",
+      "accepted": "GET /v2/published-episodes/{episode_id}",
+      "unit": null,
+      "outdated": "GET /v2/episodes/{episode_id}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "Which program is barred from calling the music library (tramontana)?",
+      "ledger_id": "tramontana.forbidden_caller",
+      "service": "tramontana",
+      "type": "service",
+      "accepted": "solano",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "What is the max wait of the transcriber (harmattan) in production?",
+      "ledger_id": "harmattan.timeout.production",
+      "service": "harmattan",
+      "type": "duration",
+      "accepted": 900,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "How large may the body of a request to the stream origin (bora) be?",
+      "ledger_id": "bora.payload_limit",
+      "service": "bora",
+      "type": "size",
+      "accepted": 2,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "Which team is responsible for the music library (tramontana)?",
+      "ledger_id": "tramontana.owner",
+      "service": "tramontana",
+      "type": "owner",
+      "accepted": "tango",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "How long before an outside broadcast does the change freeze begin?",
+      "ledger_id": "platform.change_freeze",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 30,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "After how much silence does the alarm go off?",
+      "ledger_id": "platform.silence_alarm",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 20,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "What is the current release number of the music library (tramontana)?",
+      "ledger_id": "tramontana.version",
+      "service": "tramontana",
+      "type": "version",
+      "accepted": "4.18.0",
+      "unit": null,
+      "outdated": "4.16.0",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "With which method and path does one fetch a single item from the listener accounts (zephyr)?",
+      "ledger_id": "zephyr.endpoint.read",
+      "service": "zephyr",
+      "type": "endpoint",
+      "accepted": "GET /v1/listeners/{listener_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "Which of our other programs does the royalty clerk (pampero) call? Give the complete list and nothing besides.",
+      "ledger_id": "pampero.dependencies",
+      "service": "pampero",
+      "type": "service_list",
+      "accepted": [
+        "chinook",
+        "tramontana",
+        "ostro"
+      ],
+      "unit": null,
+      "outdated": [
+        "chinook",
+        "tramontana"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "With which method and path does one add something new to the playout desk (chinook)?",
+      "ledger_id": "chinook.endpoint.create",
+      "service": "chinook",
+      "type": "endpoint",
+      "accepted": "POST /v2/cue-requests",
+      "unit": null,
+      "outdated": "POST /v2/cues",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "With which method and path does one fetch a single item from the airtime sales (levanter)?",
+      "ledger_id": "levanter.endpoint.read",
+      "service": "levanter",
+      "type": "endpoint",
+      "accepted": "GET /v4/airtime-bookings/{booking_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "With which method and path does one withdraw an item from the airtime sales (levanter)?",
+      "ledger_id": "levanter.endpoint.cancel",
+      "service": "levanter",
+      "type": "endpoint",
+      "accepted": "DELETE /v4/airtime-bookings/{booking_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "Which of our other programs does the airtime sales (levanter) call? Give the complete list and nothing besides.",
+      "ledger_id": "levanter.dependencies",
+      "service": "levanter",
+      "type": "service_list",
+      "accepted": [
+        "sirocco",
+        "chinook"
+      ],
+      "unit": null,
+      "outdated": [
+        "sirocco"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge let one key send to the stream origin (bora)?",
+      "ledger_id": "bora.rate_limit",
+      "service": "bora",
+      "type": "rate",
+      "accepted": 12500,
+      "unit": "requests per minute",
+      "outdated": 9000,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "Which of our other programs does the wire reader (khamsin) call? Give the complete list and nothing besides.",
+      "ledger_id": "khamsin.dependencies",
+      "service": "khamsin",
+      "type": "service_list",
+      "accepted": [
+        "sirocco"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "How large may the body of a request to the programme schedule (sirocco) be?",
+      "ledger_id": "sirocco.payload_limit",
+      "service": "sirocco",
+      "type": "size",
+      "accepted": 3,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "Under what name is the max wait of the listener accounts (zephyr) set?",
+      "ledger_id": "zephyr.config_key",
+      "service": "zephyr",
+      "type": "identifier",
+      "accepted": "signInMaxWait",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "How many retries is the playout desk (chinook) allowed after a call to another program has failed? Answer 0 if it is allowed none.",
+      "ledger_id": "chinook.retries",
+      "service": "chinook",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "What is the current release number of the transcriber (harmattan)?",
+      "ledger_id": "harmattan.version",
+      "service": "harmattan",
+      "type": "version",
+      "accepted": "0.11.6",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "How much memory may one copy of the wire reader (khamsin) use at most?",
+      "ledger_id": "khamsin.memory_limit",
+      "service": "khamsin",
+      "type": "size",
+      "accepted": 384,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "With which method and path does one add something new to the music library (tramontana)?",
+      "ledger_id": "tramontana.endpoint.create",
+      "service": "tramontana",
+      "type": "endpoint",
+      "accepted": "POST /v3/recordings",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "Which code does the app backend (solano) write to the log when its max wait is over?",
+      "ledger_id": "solano.error_code",
+      "service": "solano",
+      "type": "identifier",
+      "accepted": "APP4207",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "How many retries is the wire reader (khamsin) allowed after a call to another program has failed? Answer 0 if it is allowed none.",
+      "ledger_id": "khamsin.retries",
+      "service": "khamsin",
+      "type": "count",
+      "accepted": 6,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "How many copies of the royalty clerk (pampero) are there in production?",
+      "ledger_id": "pampero.replicas.production",
+      "service": "pampero",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "How many retries is the app backend (solano) allowed after a call to another program has failed? Answer 0 if it is allowed none.",
+      "ledger_id": "solano.retries",
+      "service": "solano",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Under what name is the max wait of the wire reader (khamsin) set?",
+      "ledger_id": "khamsin.config_key",
+      "service": "khamsin",
+      "type": "identifier",
+      "accepted": "AGENCY_FETCH_MAX_WAIT",
+      "unit": null,
+      "outdated": "WIRE_FETCH_MAX_WAIT",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "How much memory may one copy of the stream origin (bora) use at most?",
+      "ledger_id": "bora.memory_limit",
+      "service": "bora",
+      "type": "size",
+      "accepted": 4096,
+      "unit": "MiB",
+      "outdated": 3072,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "How large may the body of a request to the podcast press (ostro) be?",
+      "ledger_id": "ostro.payload_limit",
+      "service": "ostro",
+      "type": "size",
+      "accepted": 250,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "How many copies of the app backend (solano) are there in production?",
+      "ledger_id": "solano.replicas.production",
+      "service": "solano",
+      "type": "count",
+      "accepted": 7,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "How much memory may one copy of the app backend (solano) use at most?",
+      "ledger_id": "solano.memory_limit",
+      "service": "solano",
+      "type": "size",
+      "accepted": 1792,
+      "unit": "MiB",
+      "outdated": 1280,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "What is the max wait of the airtime sales (levanter) in production?",
+      "ledger_id": "levanter.timeout.production",
+      "service": "levanter",
+      "type": "duration",
+      "accepted": 27,
+      "unit": "s",
+      "outdated": 19,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "What is the max wait of the transcriber (harmattan) in staging?",
+      "ledger_id": "harmattan.timeout.staging",
+      "service": "harmattan",
+      "type": "duration",
+      "accepted": 1500,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "What is the max wait of the programme schedule (sirocco) in staging?",
+      "ledger_id": "sirocco.timeout.staging",
+      "service": "sirocco",
+      "type": "duration",
+      "accepted": 22,
+      "unit": "s",
+      "outdated": 37,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "Within what time must the person on call answer a studio?",
+      "ledger_id": "platform.studio_answer",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 6,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "With which method and path does one add something new to the podcast press (ostro)?",
+      "ledger_id": "ostro.endpoint.create",
+      "service": "ostro",
+      "type": "endpoint",
+      "accepted": "POST /v2/episodes",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "What is the max wait of the playout desk (chinook) in staging?",
+      "ledger_id": "chinook.timeout.staging",
+      "service": "chinook",
+      "type": "duration",
+      "accepted": 1300,
+      "unit": "ms",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "How many copies of the programme schedule (sirocco) are there in production?",
+      "ledger_id": "sirocco.replicas.production",
+      "service": "sirocco",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge let one key send to the airtime sales (levanter)?",
+      "ledger_id": "levanter.rate_limit",
+      "service": "levanter",
+      "type": "rate",
+      "accepted": 150,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "On which port can the royalty clerk (pampero) be reached?",
+      "ledger_id": "pampero.port",
+      "service": "pampero",
+      "type": "port",
+      "accepted": 23320,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "How long do we keep the recordings of our broadcasts?",
+      "ledger_id": "platform.recording_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 98,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "How many requests per minute does the edge let one key send to the podcast press (ostro)?",
+      "ledger_id": "ostro.rate_limit",
+      "service": "ostro",
+      "type": "rate",
+      "accepted": 480,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "How many retries is the airtime sales (levanter) allowed after a call to another program has failed? Answer 0 if it is allowed none.",
+      "ledger_id": "levanter.retries",
+      "service": "levanter",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "Which program is barred from calling the stream origin (bora)?",
+      "ledger_id": "bora.forbidden_caller",
+      "service": "bora",
+      "type": "service",
+      "accepted": "harmattan",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "Which of our other programs does the app backend (solano) call? Give the complete list and nothing besides.",
+      "ledger_id": "solano.dependencies",
+      "service": "solano",
+      "type": "service_list",
+      "accepted": [
+        "sirocco",
+        "zephyr"
+      ],
+      "unit": null,
+      "outdated": [
+        "sirocco",
+        "ostro",
+        "zephyr"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "Under what name is the max wait of the royalty clerk (pampero) set?",
+      "ledger_id": "pampero.config_key",
+      "service": "pampero",
+      "type": "identifier",
+      "accepted": "royaltyRunMaxWait",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_add",
+      "question": "We want to send listeners a birthday greeting in the app. What must change, and where? Say which program knows the listeners, its port and its current release, the method and path that return one listener, and which program is barred from calling it.",
+      "rubric": {
+        "services": [
+          "zephyr",
+          "solano"
+        ],
+        "facts": [
+          {
+            "ledger_id": "zephyr.port",
+            "type": "port",
+            "value": 24480,
+            "unit": null
+          },
+          {
+            "ledger_id": "zephyr.version",
+            "type": "version",
+            "value": "8.1.0",
+            "unit": null
+          },
+          {
+            "ledger_id": "zephyr.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/listeners/{listener_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "zephyr.forbidden_caller",
+            "type": "service",
+            "value": "levanter",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "zephyr.port",
+            "type": "port",
+            "value": 24420,
+            "unit": null
+          },
+          {
+            "ledger_id": "zephyr.version",
+            "type": "version",
+            "value": "8.0.3",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] tramontana REC2203: recording rc-50712 could not be loaded, waited 18s\n\nWhat should be checked, and in what order? Include the max wait that applies, the name under which it is set, and the team to call.",
+      "rubric": {
+        "services": [
+          "tramontana"
+        ],
+        "facts": [
+          {
+            "ledger_id": "tramontana.timeout.production",
+            "type": "duration",
+            "value": 11,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "tramontana.config_key",
+            "type": "identifier",
+            "value": "RECORDING_LOAD_MAX_WAIT",
+            "unit": null
+          },
+          {
+            "ledger_id": "tramontana.owner",
+            "type": "owner",
+            "value": "tango",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "tramontana.timeout.production",
+            "type": "duration",
+            "value": 7,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] solano APP4218: song request sr-66031 was the tenth from listener ls-908 today\n\nWhat should be checked, and in what order? Include the method and path with which the song request can be looked up, the port of the program that knows the listener, and the team to call.",
+      "rubric": {
+        "services": [
+          "solano",
+          "zephyr"
+        ],
+        "facts": [
+          {
+            "ledger_id": "solano.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v6/song-requests/{request_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "zephyr.port",
+            "type": "port",
+            "value": 24480,
+            "unit": null
+          },
+          {
+            "ledger_id": "solano.owner",
+            "type": "owner",
+            "value": "kilo",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "zephyr.port",
+            "type": "port",
+            "value": 24420,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_add",
+      "question": "Transcripts should appear beside each podcast episode, with the names of the speakers. What must change, and where? Name the program that writes transcripts and the team responsible for it, the method and path that return one episode, and the largest body that may be sent with an episode.",
+      "rubric": {
+        "services": [
+          "harmattan",
+          "ostro"
+        ],
+        "facts": [
+          {
+            "ledger_id": "harmattan.owner",
+            "type": "owner",
+            "value": "tango",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostro.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/published-episodes/{episode_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostro.payload_limit",
+            "type": "size",
+            "value": 250,
+            "unit": "MiB"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "harmattan.owner",
+            "type": "owner",
+            "value": "romeo",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostro.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/episodes/{episode_id}",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] ostro EPI2309: episode ep-1409 was not published, waited 395s\n\nWhat should be checked, and in what order? Include the max wait that applies, the name under which it is set, and every program it calls.",
+      "rubric": {
+        "services": [
+          "ostro"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ostro.timeout.production",
+            "type": "duration",
+            "value": 150,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "ostro.config_key",
+            "type": "identifier",
+            "value": "EPISODE_PUBLISH_MAX_WAIT",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostro.dependencies",
+            "type": "service_list",
+            "value": [
+              "bora",
+              "sirocco"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ostro.timeout.production",
+            "type": "duration",
+            "value": 240,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "Listeners would like to see the composer of the song that is playing, right in the app. What must change, and where? Say which program holds the composers, whether the app backend may call it, the method and path that return one recording, and the port.",
+      "rubric": {
+        "services": [
+          "solano",
+          "tramontana"
+        ],
+        "facts": [
+          {
+            "ledger_id": "tramontana.forbidden_caller",
+            "type": "service",
+            "value": "solano",
+            "unit": null
+          },
+          {
+            "ledger_id": "tramontana.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v3/recordings/{recording_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "tramontana.port",
+            "type": "port",
+            "value": 22220,
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] sirocco PRG2106: programme pg-8816 was not saved, waited 58s\n\nWhat should be checked, and in what order? Include the max wait that applies, how many retries are allowed after a failed call, and the port of the program it was waiting for.",
+      "rubric": {
+        "services": [
+          "sirocco",
+          "tramontana"
+        ],
+        "facts": [
+          {
+            "ledger_id": "sirocco.timeout.staging",
+            "type": "duration",
+            "value": 22,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "sirocco.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "tramontana.port",
+            "type": "port",
+            "value": 22220,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "sirocco.timeout.staging",
+            "type": "duration",
+            "value": 37,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] levanter AIR3105: booking ab-2291 was not confirmed, waited 41s\n\nWhat should be checked, and in what order? Include the max wait that applies, how many retries are allowed after a failed call, and the port of the programme schedule.",
+      "rubric": {
+        "services": [
+          "levanter",
+          "sirocco"
+        ],
+        "facts": [
+          {
+            "ledger_id": "levanter.timeout.production",
+            "type": "duration",
+            "value": 27,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "levanter.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "sirocco.port",
+            "type": "port",
+            "value": 22210,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "levanter.timeout.production",
+            "type": "duration",
+            "value": 19,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "levanter.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] khamsin WIR1304: agency northwire sent nothing, waited 112s\n\nWhat should be checked, and in what order? Include the max wait that applies, the name under which it is set, and the team to call.",
+      "rubric": {
+        "services": [
+          "khamsin"
+        ],
+        "facts": [
+          {
+            "ledger_id": "khamsin.timeout.production",
+            "type": "duration",
+            "value": 70,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "khamsin.config_key",
+            "type": "identifier",
+            "value": "AGENCY_FETCH_MAX_WAIT",
+            "unit": null
+          },
+          {
+            "ledger_id": "khamsin.owner",
+            "type": "owner",
+            "value": "romeo",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "khamsin.config_key",
+            "type": "identifier",
+            "value": "WIRE_FETCH_MAX_WAIT",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "A sixth station is to be streamed from next month, which will bring many more requests. What must change, and where? Name the program that makes the streams and the team responsible for it, the memory one copy may use, the rate limit for one key, and the number of copies in production.",
+      "rubric": {
+        "services": [
+          "bora"
+        ],
+        "facts": [
+          {
+            "ledger_id": "bora.owner",
+            "type": "owner",
+            "value": "kilo",
+            "unit": null
+          },
+          {
+            "ledger_id": "bora.memory_limit",
+            "type": "size",
+            "value": 4096,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "bora.rate_limit",
+            "type": "rate",
+            "value": 12500,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "bora.replicas.production",
+            "type": "count",
+            "value": 6,
+            "unit": "replicas"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "bora.owner",
+            "type": "owner",
+            "value": "foxtrot",
+            "unit": null
+          },
+          {
+            "ledger_id": "bora.memory_limit",
+            "type": "size",
+            "value": 3072,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "bora.rate_limit",
+            "type": "rate",
+            "value": 9000,
+            "unit": "requests per minute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_add",
+      "question": "Songs that are played in podcasts are to be reported to the collecting societies too. What must change, and where? Name the program that makes the report, everything it calls today, its max wait in production, and the setting for that.",
+      "rubric": {
+        "services": [
+          "pampero",
+          "ostro"
+        ],
+        "facts": [
+          {
+            "ledger_id": "pampero.dependencies",
+            "type": "service_list",
+            "value": [
+              "chinook",
+              "tramontana",
+              "ostro"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "pampero.timeout.production",
+            "type": "duration",
+            "value": 1800,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "pampero.config_key",
+            "type": "identifier",
+            "value": "royaltyRunMaxWait",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "pampero.dependencies",
+            "type": "service_list",
+            "value": [
+              "chinook",
+              "tramontana"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "The sales people want an advertisement to start by itself when a break begins, so airtime sales should place the cue. What must change, and where? Name the programs involved, everything that airtime sales calls today, the method and path for placing a cue, how many retries airtime sales is allowed after a failed call, and the port of the program that starts the cue.",
+      "rubric": {
+        "services": [
+          "levanter",
+          "chinook"
+        ],
+        "facts": [
+          {
+            "ledger_id": "levanter.dependencies",
+            "type": "service_list",
+            "value": [
+              "sirocco",
+              "chinook"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "chinook.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/cue-requests",
+            "unit": null
+          },
+          {
+            "ledger_id": "levanter.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "chinook.port",
+            "type": "port",
+            "value": 21110,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "levanter.dependencies",
+            "type": "service_list",
+            "value": [
+              "sirocco"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "chinook.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/cues",
+            "unit": null
+          },
+          {
+            "ledger_id": "levanter.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "fact_id": "casselyn-refunds.timeout.production",
+    "kind": "timeout raised",
+    "service": "casselyn-refunds",
+    "key": "request timeout",
+    "old_value": 12,
+    "new_value": 20,
+    "unit": "s",
+    "files": [
+      "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+      "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "brindle-orders.timeout.production",
+    "kind": "timeout raised",
+    "service": "brindle-orders",
+    "key": "request timeout",
+    "old_value": 8,
+    "new_value": 11,
+    "unit": "s",
+    "files": [
+      "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+      "repos/order-core/services/brindle-orders/docs/runbook.md",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "wexel-returns.timeout.staging",
+    "kind": "timeout raised",
+    "service": "wexel-returns",
+    "key": "request timeout",
+    "old_value": 22,
+    "new_value": 35,
+    "unit": "s",
+    "files": [
+      "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+      "repos/fulfilment/services/wexel-returns/docs/runbook.md",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "marrow-ledger.port",
+    "kind": "port moved",
+    "service": "marrow-ledger",
+    "key": "port",
+    "old_value": 7443,
+    "new_value": 7491,
+    "unit": null,
+    "files": [
+      "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+      "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+      "repos/money-flows/services/marrow-ledger/README.md",
+      "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+      "repos/money-flows/services/marrow-ledger/deploy/production/service.yaml",
+      "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml",
+      "repos/money-flows/services/marrow-ledger/deploy/staging/service.yaml",
+      "repos/money-flows/services/marrow-ledger/openapi.yaml",
+      "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+      "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+      "repos/platform-docs/on-call-guide.md"
+    ]
+  },
+  {
+    "fact_id": "ospry-notify.port",
+    "kind": "port moved",
+    "service": "ospry-notify",
+    "key": "port",
+    "old_value": 7464,
+    "new_value": 7478,
+    "unit": null,
+    "files": [
+      "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+      "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+      "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+      "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+      "repos/fulfilment/services/ospry-notify/README.md",
+      "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+      "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+      "repos/fulfilment/services/ospry-notify/openapi.json",
+      "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+      "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.staging.yml",
+      "repos/platform-docs/on-call-guide.md"
+    ]
+  },
+  {
+    "fact_id": "casselyn-refunds.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "casselyn-refunds",
+    "key": "write endpoint",
+    "old_value": "POST /v2/refund-claims",
+    "new_value": "POST /v2/refund-requests",
+    "unit": null,
+    "files": [
+      "repos/money-flows/services/casselyn-refunds/README.md",
+      "repos/money-flows/services/casselyn-refunds/openapi.json",
+      "repos/money-flows/services/casselyn-refunds/src/handler.py"
+    ]
+  },
+  {
+    "fact_id": "wexel-returns.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "wexel-returns",
+    "key": "read endpoint",
+    "old_value": "GET /v1/return-slips/{slipId}",
+    "new_value": "GET /v1/return-slips/{slipId}/status",
+    "unit": null,
+    "files": [
+      "repos/fulfilment/services/wexel-returns/README.md",
+      "repos/fulfilment/services/wexel-returns/openapi.yaml",
+      "repos/fulfilment/services/wexel-returns/src/handler.py"
+    ]
+  },
+  {
+    "fact_id": "brindle-orders.dependencies",
+    "kind": "dependency removed",
+    "service": "brindle-orders",
+    "key": "dependencies",
+    "old_value": [
+      "varnholt-pricing",
+      "pellin-catalog",
+      "marrow-ledger"
+    ],
+    "new_value": [
+      "varnholt-pricing",
+      "marrow-ledger"
+    ],
+    "unit": null,
+    "files": [
+      "repos/order-core/services/brindle-orders/README.md",
+      "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+      "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+      "repos/platform-docs/service-directory.md"
+    ]
+  },
+  {
+    "fact_id": "wexel-returns.dependencies",
+    "kind": "dependency removed",
+    "service": "wexel-returns",
+    "key": "dependencies",
+    "old_value": [
+      "casselyn-refunds",
+      "lindrop-dispatch"
+    ],
+    "new_value": [
+      "casselyn-refunds"
+    ],
+    "unit": null,
+    "files": [
+      "repos/fulfilment/services/wexel-returns/README.md",
+      "repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml",
+      "repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml",
+      "repos/platform-docs/service-directory.md"
+    ]
+  },
+  {
+    "fact_id": "pellin-catalog.owner",
+    "kind": "owner changed",
+    "service": "pellin-catalog",
+    "key": "owning team",
+    "old_value": "team-osier",
+    "new_value": "team-sable",
+    "unit": null,
+    "files": [
+      "repos/order-core/CODEOWNERS",
+      "repos/order-core/services/pellin-catalog/README.md",
+      "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+      "repos/order-core/services/pellin-catalog/deploy/staging/deployment.yaml",
+      "repos/order-core/services/pellin-catalog/openapi.yaml",
+      "repos/platform-docs/on-call-guide.md"
+    ]
+  },
+  {
+    "fact_id": "lindrop-dispatch.owner",
+    "kind": "owner changed",
+    "service": "lindrop-dispatch",
+    "key": "owning team",
+    "old_value": "team-sable",
+    "new_value": "team-rook",
+    "unit": null,
+    "files": [
+      "repos/fulfilment/CODEOWNERS",
+      "repos/fulfilment/services/lindrop-dispatch/README.md",
+      "repos/fulfilment/services/lindrop-dispatch/openapi.json",
+      "repos/platform-docs/on-call-guide.md"
+    ]
+  },
+  {
+    "fact_id": "quenby-identity.version",
+    "kind": "version released",
+    "service": "quenby-identity",
+    "key": "service version",
+    "old_value": "3.1.0",
+    "new_value": "3.2.0",
+    "unit": null,
+    "files": [
+      "repos/edge-access/services/quenby-identity/README.md",
+      "repos/edge-access/services/quenby-identity/deploy/docker-compose.production.yml",
+      "repos/edge-access/services/quenby-identity/deploy/docker-compose.staging.yml",
+      "repos/edge-access/services/quenby-identity/openapi.json",
+      "repos/platform-docs/service-directory.md"
+    ]
+  },
+  {
+    "fact_id": "thrushgate.rate_limit",
+    "kind": "limit raised",
+    "service": "thrushgate",
+    "key": "rate limit",
+    "old_value": 2400,
+    "new_value": 3000,
+    "unit": "requests per minute",
+    "files": [
+      "repos/edge-access/services/thrushgate/README.md",
+      "repos/edge-access/services/thrushgate/openapi.yaml",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "thrushgate.replicas.production",
+    "kind": "replicas added",
+    "service": "thrushgate",
+    "key": "replicas",
+    "old_value": 6,
+    "new_value": 8,
+    "unit": "replicas",
+    "files": [
+      "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+      "repos/edge-access/services/thrushgate/docs/runbook.md"
+    ]
+  },
+  {
+    "fact_id": "varnholt-pricing.retries",
+    "kind": "retries introduced",
+    "service": "varnholt-pricing",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/order-core/services/varnholt-pricing/README.md",
+      "repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml",
+      "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "ospry-notify.retries",
+    "kind": "retries removed",
+    "service": "ospry-notify",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/fulfilment/services/ospry-notify/README.md",
+      "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+      "repos/fulfilment/services/ospry-notify/deploy/docker-compose.staging.yml",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "marrow-ledger.payload_limit",
+    "kind": "limit raised",
+    "service": "marrow-ledger",
+    "key": "maximum request size",
+    "old_value": 1,
+    "new_value": 3,
+    "unit": "MiB",
+    "files": [
+      "repos/money-flows/services/marrow-ledger/README.md",
+      "repos/money-flows/services/marrow-ledger/openapi.yaml",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "fact_id": "lindrop-dispatch.memory_limit",
+    "kind": "limit raised",
+    "service": "lindrop-dispatch",
+    "key": "memory limit",
+    "old_value": 896,
+    "new_value": 1280,
+    "unit": "MiB",
+    "files": [
+      "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.production.yml",
+      "repos/fulfilment/services/lindrop-dispatch/deploy/docker-compose.staging.yml",
+      "repos/fulfilment/services/lindrop-dispatch/docs/runbook.md",
+      "repos/platform-docs/limits-and-timeouts.md"
+    ]
+  }
+]

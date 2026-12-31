@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "6 minutes", "confidence": "high", "files": ["repos/studio-manual/docs/on-call/first-ten-minutes.md"]},
+  {"id": "Q50", "answer": "POST /v2/episodes", "confidence": "high", "files": ["repos/editorial/ostro/schema.yaml", "repos/editorial/ostro/README.md"]},
+  {"id": "Q51", "answer": "1300 ms", "confidence": "high", "files": ["repos/airchain/deploy/units/chinook.container.d/staging.conf"]},
+  {"id": "Q52", "answer": "3", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q53", "answer": "150 requests per minute", "confidence": "high", "files": ["repos/signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q54", "answer": "23320", "confidence": "high", "files": ["repos/commercial/pampero/config/default.json5", "repos/commercial/README.md", "repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q55", "answer": "98 days", "confidence": "high", "files": ["repos/studio-manual/docs/habits/recordings.md"]},
+  {"id": "Q56", "answer": "480 requests per minute", "confidence": "high", "files": ["repos/signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q57", "answer": "0", "confidence": "high", "files": ["repos/commercial/levanter/config/default.json5", "repos/commercial/README.md"]},
+  {"id": "Q58", "answer": "harmattan", "confidence": "high", "files": ["repos/studio-manual/docs/picture/calls-we-do-not-make.md"]},
+  {"id": "Q59", "answer": "sirocco, zephyr", "confidence": "high", "files": ["repos/listeners/solano/src/main/resources/application.yaml", "repos/listeners/solano/README.md", "repos/signal-infra/cluster/calls.tf"]},
+  {"id": "Q60", "answer": "royaltyRunMaxWait", "confidence": "high", "files": ["repos/commercial/pampero/config/production.json5", "repos/commercial/README.md"]}
+]

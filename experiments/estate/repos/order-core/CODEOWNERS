@@ -1,0 +1,4 @@
+# Owners of order-core. The last matching line wins.
+/services/brindle-orders/ @tarnwick/team-osier
+/services/varnholt-pricing/ @tarnwick/team-osier
+/services/pellin-catalog/ @tarnwick/team-sable

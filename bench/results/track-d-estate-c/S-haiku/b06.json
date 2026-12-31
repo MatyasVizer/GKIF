@@ -1,0 +1,71 @@
+[
+  {
+    "id": "T01",
+    "answer": "This is staging, so the limit that applies is 15 s: REGISTRATION_TIME_LIMIT in repos/delivery/apps/sample-registration/values-staging.yaml. The wiki's 24 s figure is out of date; the deployment file decides. sample-registration retries outgoing calls 2 times (OUTBOUND_RETRIES). Check in this order: (1) result-store, the service the line names as silent. Its port is 5210 (repos/delivery/apps/result-store/values.yaml and the README), owned by Clinical Data. Check its dashboard and health first. (2) test-billing, the other dependency of sample-registration, staging port 7710, in case result-store is fine. (3) sample-registration itself, owned by Specimen Desk. Do not raise REGISTRATION_TIME_LIMIT during the incident; write down what you saw and raise it the next day, if at all. Note: the logged 39 s is well above a 15 s limit, so the elapsed figure or the limit configuration needs checking; a single 15 s limit should have fired earlier.",
+    "confidence": "high",
+    "files": [
+      "repos/delivery/apps/sample-registration/values-staging.yaml",
+      "repos/delivery/apps/sample-registration/values.yaml",
+      "repos/engineering-docs/runbooks/sample-registration.md",
+      "repos/delivery/apps/result-store/values.yaml",
+      "repos/delivery/apps/result-store/values-staging.yaml",
+      "repos/clinical/src/ResultStore/README.md",
+      "repos/specimen-services/sample-registration/README.md",
+      "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java",
+      "repos/engineering-docs/docs/service-catalogue.md",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md"
+    ]
+  },
+  {
+    "id": "T02",
+    "answer": "The change goes in analyser-bridge, the service that accepts instrument runs. Before it accepts a run, it should look up each reagent batch the run used with GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741 (repos/back-office/packages/reagent-stock/openapi.yaml). reagent-stock already blocks expired batches with SHELF_BATCH_EXPIRED (repos/back-office/packages/reagent-stock/src/main.ts); the bridge does not yet check. analyser-bridge's production values already set REAGENT_STOCK_URL (repos/delivery/apps/analyser-bridge/values-production.yaml), but the Java source in the folder is a stub, so I could not confirm an existing call path. Holding the run means not accepting it: under RFC 9 the instrument keeps the run and resends it, and the bridge does not retry. The batch data is owned by Finance Systems (group finance-systems in repos/back-office/packages/reagent-stock/catalog-info.yaml and repos/engineering-docs/docs/teams.md). The wiki names Site Logistics, which conflicts with the catalog. analyser-bridge's catalog-info names Clinical Data, while teams.md names Specimen Desk, so that ownership is also inconsistent. The production acceptance limit is 200 s (INSTRUMENT_RUN_TIME_LIMIT in repos/delivery/apps/analyser-bridge/values-production.yaml); the wiki's 120 s is out of date.",
+    "confidence": "medium",
+    "files": [
+      "repos/back-office/packages/reagent-stock/openapi.yaml",
+      "repos/back-office/packages/reagent-stock/src/main.ts",
+      "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+      "repos/back-office/packages/reagent-stock/README.md",
+      "repos/delivery/apps/analyser-bridge/values-production.yaml",
+      "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+      "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+      "repos/specimen-services/analyser-bridge/catalog-info.yaml",
+      "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md",
+      "repos/engineering-docs/docs/teams.md",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/analyser-bridge.md",
+      "wiki/services/analyser-bridge.md",
+      "wiki/services/reagent-stock.md"
+    ]
+  },
+  {
+    "id": "T03",
+    "answer": "Check in this order. (1) The carrier: coldline did not confirm pickup pk-5590 in time. If a carrier rejects everything, the contract number has changed and the new one is on the wall in the depot (repos/engineering-docs/runbooks/courier-booking.md). (2) sample-registration, which courier-booking calls at port 6110 through SAMPLE_REGISTRATION_URL. The runbook says it may be the slow service, so check its dashboard. (3) Do not raise the limit during the incident. The timeout that applies in production is 18 s: PICKUP_CONFIRM_TIMEOUT_MS = 18000 in repos/back-office/infra/production/courier-booking.tf. The wiki's 28 s is out of date. Retries: 0, from OUTBOUND_RETRIES = 0 in the same file; the wiki's 6 retries is out of date. Team to call in: Site Logistics, the owner in repos/back-office/packages/courier-booking/catalog-info.yaml. Note: the logged 47 s is well above the 18 s limit, so the elapsed figure or the timer's start point should be checked.",
+    "confidence": "high",
+    "files": [
+      "repos/back-office/infra/production/courier-booking.tf",
+      "repos/back-office/infra/staging/courier-booking.tf",
+      "repos/back-office/packages/courier-booking/src/main.ts",
+      "repos/back-office/packages/courier-booking/catalog-info.yaml",
+      "repos/engineering-docs/runbooks/courier-booking.md",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/docs/teams.md",
+      "wiki/services/courier-booking.md"
+    ]
+  },
+  {
+    "id": "T04",
+    "answer": "Two services take the upload, and sample-registration needs a change. Path: the practice's browser to practice-portal (port 4300; ingress body limit 15 MiB in repos/delivery/apps/practice-portal/values.yaml), then to sample-registration with POST /v2/samples on port 6110 (repos/specimen-services/contracts/sample-registration.openapi.yaml). sample-registration's ingress body limit is 12 MiB (proxy-body-size 12m in repos/delivery/apps/sample-registration/values.yaml, which applies to every environment). A raw 10 MiB photo fits both limits. If the photo is sent base64-encoded in JSON, it grows to about 13.3 MiB, which exceeds 12 MiB. So raise sample-registration's proxy-body-size to at least 14m in that values file, or send the photo as multipart. RFC 13 requires the reason for the increase in the pull request. Caveat: practice-portal calls sample-registration by its in-cluster address (repos/practice-web/config/production.env), which may bypass the nginx ingress, so whether 12 MiB is enforced on that hop is unconfirmed. Owners: Specimen Desk (sample-registration) and Practice Experience (practice-portal).",
+    "confidence": "medium",
+    "files": [
+      "repos/delivery/apps/sample-registration/values.yaml",
+      "repos/delivery/apps/practice-portal/values.yaml",
+      "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+      "repos/specimen-services/sample-registration/README.md",
+      "repos/practice-web/config/production.env",
+      "repos/practice-web/README.md",
+      "repos/engineering-docs/rfcs/0013-each-service-sets-its-own-body-limit.md",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "wiki/limits-and-timeouts.md"
+    ]
+  }
+]

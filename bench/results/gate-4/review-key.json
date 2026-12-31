@@ -1,0 +1,368 @@
+{
+ "R01": {
+  "collection": "G small",
+  "finding_id": "4b39237be8f5f5376462e8209cf582223b744f048861d10c1a2da7243275ec16",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R02": {
+  "collection": "G small",
+  "finding_id": "5232e304bda3b7172d6a10b78215b21ccd4a71035a63bc06179461d4bd6549de",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R03": {
+  "collection": "G small",
+  "finding_id": "8adbb40b594440d54764f3733e60c6486131daf8a600eebf28eb42fc11438e5d",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R04": {
+  "collection": "G small",
+  "finding_id": "939d3a1f1544a56a34532fd4d6152733249295a68f3fd1a499578ec00b6452e3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R05": {
+  "collection": "G small",
+  "finding_id": "a44871f978e4891671935739da5d4c122b2bfd1971246564161bb9ea5945b50b",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R06": {
+  "collection": "G small",
+  "finding_id": "c02a72c8f1667e870bcb94b0c1794a013749754d6ed59d30c242d6de799c32c1",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R07": {
+  "collection": "G small",
+  "finding_id": "d5860c603686439dca934d7295a1f5793b2e547e2aa5f9595bc15d1d264cd816",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R08": {
+  "collection": "G small",
+  "finding_id": "e9d6143a60015211803bf03ccbf0fdf518a71fc6021809a7b8f60e5ecd3a6cac",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R09": {
+  "collection": "G small",
+  "finding_id": "866021ec27c7459f3e397c2c4a08be58e3f03c497754497b10f4bfcad7b444cd",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R10": {
+  "collection": "G small",
+  "finding_id": "450dd059906d0b32e6c66432ec7f93a987ae17b1e35067e913fb450015bd492e",
+  "type": "value_differs",
+  "detector": "conformance.endpoint"
+ },
+ "R11": {
+  "collection": "G small",
+  "finding_id": "c096d854b0bf67e1edd02b8922356880d9c1af717bbb4bd37dde919b6ff98281",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R12": {
+  "collection": "G small",
+  "finding_id": "d4d90ad5edafa0e578c02436ef5f726ba44fa49e72f0c459dc1ccc84822c24da",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R13": {
+  "collection": "G small",
+  "finding_id": "2b96471e9fbeb58794f8189daa3f2699eb82dd17eb2f64074d584919e35708fb",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R14": {
+  "collection": "G small",
+  "finding_id": "94c6d24d76a99068c4519ac6724209150d0014c27c77cddb630bf1ff76eaed4d",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R15": {
+  "collection": "G small",
+  "finding_id": "b5356fd7393fbacbfc947bcad308f5489e95411496567fb7cd728b06c56c6b11",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R16": {
+  "collection": "G small",
+  "finding_id": "d1b8e13582293f50f1b8cfd249e47f7ace59120515c2b52c5c359afe35fa4b07",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R17": {
+  "collection": "G small",
+  "finding_id": "f97266c6b53cfecd8c8383c0295b94551f8576bed1df51c976a6e9f3eb7aebd5",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R18": {
+  "collection": "G small",
+  "finding_id": "54c885f2392f9358044036a10d5dee3c2c2372f4d9964603cfc4af60e61e7864",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R19": {
+  "collection": "G small",
+  "finding_id": "765be68985e671416a1c91742162616dca738137cf5848fafa108727f8a99f8a",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R20": {
+  "collection": "G small",
+  "finding_id": "b012b26833701d1dac88d2e01b237ed0bbf76321dd71a21cb8c1db8a291d6bc0",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R21": {
+  "collection": "G small",
+  "finding_id": "ad5671c7992c435f34f35433d45e4048765dc1c9e02cc9dd425a4bb2fb44fe16",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R22": {
+  "collection": "G small",
+  "finding_id": "159729934b2695602029b5ccd521e2ac790b7924c6765096904ed4b242965e08",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R23": {
+  "collection": "G small",
+  "finding_id": "d534d70d6e2730f5338796c36b14040d128fd71c470004d10b09b57c27f4a020",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R24": {
+  "collection": "G small",
+  "finding_id": "e7e111597c039ab583ed760126c1944363b296136c26b94757858d45d61abd38",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R25": {
+  "collection": "G small",
+  "finding_id": "b56538c4d5f17299a5b0d9c541d91662b114626e55852a36825b63a5114dca14",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R26": {
+  "collection": "G small",
+  "finding_id": "d49dade431e8fc5b426fdfdd54b850acc61c1c0c73a8fe2bf78fbc7a1438fdfd",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R27": {
+  "collection": "G small",
+  "finding_id": "a336ca9b46eaf0ff0e24acd450e02e2a25983aa6c543718a65c3875f3e1a0806",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R28": {
+  "collection": "G mid",
+  "finding_id": "4b39237be8f5f5376462e8209cf582223b744f048861d10c1a2da7243275ec16",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R29": {
+  "collection": "G mid",
+  "finding_id": "5232e304bda3b7172d6a10b78215b21ccd4a71035a63bc06179461d4bd6549de",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R30": {
+  "collection": "G mid",
+  "finding_id": "8adbb40b594440d54764f3733e60c6486131daf8a600eebf28eb42fc11438e5d",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R31": {
+  "collection": "G mid",
+  "finding_id": "939d3a1f1544a56a34532fd4d6152733249295a68f3fd1a499578ec00b6452e3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R32": {
+  "collection": "G mid",
+  "finding_id": "a44871f978e4891671935739da5d4c122b2bfd1971246564161bb9ea5945b50b",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R33": {
+  "collection": "G mid",
+  "finding_id": "c02a72c8f1667e870bcb94b0c1794a013749754d6ed59d30c242d6de799c32c1",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R34": {
+  "collection": "G mid",
+  "finding_id": "d5860c603686439dca934d7295a1f5793b2e547e2aa5f9595bc15d1d264cd816",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R35": {
+  "collection": "G mid",
+  "finding_id": "e9d6143a60015211803bf03ccbf0fdf518a71fc6021809a7b8f60e5ecd3a6cac",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R36": {
+  "collection": "G mid",
+  "finding_id": "866021ec27c7459f3e397c2c4a08be58e3f03c497754497b10f4bfcad7b444cd",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R37": {
+  "collection": "G mid",
+  "finding_id": "2d82435b235e5cd2ae0d7512ca01429ca24fc06bd14fac2dcefc52ebd9804cc7",
+  "type": "value_differs",
+  "detector": "conformance.endpoint"
+ },
+ "R38": {
+  "collection": "G mid",
+  "finding_id": "c096d854b0bf67e1edd02b8922356880d9c1af717bbb4bd37dde919b6ff98281",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R39": {
+  "collection": "G mid",
+  "finding_id": "d4d90ad5edafa0e578c02436ef5f726ba44fa49e72f0c459dc1ccc84822c24da",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R40": {
+  "collection": "G mid",
+  "finding_id": "2b96471e9fbeb58794f8189daa3f2699eb82dd17eb2f64074d584919e35708fb",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R41": {
+  "collection": "G mid",
+  "finding_id": "94c6d24d76a99068c4519ac6724209150d0014c27c77cddb630bf1ff76eaed4d",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R42": {
+  "collection": "G mid",
+  "finding_id": "b5356fd7393fbacbfc947bcad308f5489e95411496567fb7cd728b06c56c6b11",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R43": {
+  "collection": "G mid",
+  "finding_id": "d1b8e13582293f50f1b8cfd249e47f7ace59120515c2b52c5c359afe35fa4b07",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R44": {
+  "collection": "G mid",
+  "finding_id": "f97266c6b53cfecd8c8383c0295b94551f8576bed1df51c976a6e9f3eb7aebd5",
+  "type": "value_differs",
+  "detector": "compare.values"
+ },
+ "R45": {
+  "collection": "G mid",
+  "finding_id": "70c1a782004ca927e4880c1100076ca291ab3c2a4eb23bcb7e57d9432282b837",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R46": {
+  "collection": "G mid",
+  "finding_id": "54c885f2392f9358044036a10d5dee3c2c2372f4d9964603cfc4af60e61e7864",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R47": {
+  "collection": "G mid",
+  "finding_id": "f06b9187243310fe475332d5fd759e946b3188dac617e894015e460d3b047e18",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R48": {
+  "collection": "G mid",
+  "finding_id": "765be68985e671416a1c91742162616dca738137cf5848fafa108727f8a99f8a",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R49": {
+  "collection": "G mid",
+  "finding_id": "b012b26833701d1dac88d2e01b237ed0bbf76321dd71a21cb8c1db8a291d6bc0",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R50": {
+  "collection": "G mid",
+  "finding_id": "34e6c93d6714668287c1839b728224976321892e24a99f705d499f7201329746",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R51": {
+  "collection": "G mid",
+  "finding_id": "6f3a78059133361f64f47db44647dd28cfd276457f65330242fa9f9a56a30114",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R52": {
+  "collection": "G mid",
+  "finding_id": "2d14cb8ba6a711d5a296a065e0d5cfe7995e19114503f45f51c7183f05c3a3c8",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R53": {
+  "collection": "G mid",
+  "finding_id": "710bf1197016862152d2b3e15bf48d0c94b4b44560f5c8ab001557e89a73087d",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R54": {
+  "collection": "G mid",
+  "finding_id": "ad5671c7992c435f34f35433d45e4048765dc1c9e02cc9dd425a4bb2fb44fe16",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R55": {
+  "collection": "G mid",
+  "finding_id": "159729934b2695602029b5ccd521e2ac790b7924c6765096904ed4b242965e08",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R56": {
+  "collection": "G mid",
+  "finding_id": "d534d70d6e2730f5338796c36b14040d128fd71c470004d10b09b57c27f4a020",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R57": {
+  "collection": "G mid",
+  "finding_id": "e7e111597c039ab583ed760126c1944363b296136c26b94757858d45d61abd38",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R58": {
+  "collection": "G mid",
+  "finding_id": "b56538c4d5f17299a5b0d9c541d91662b114626e55852a36825b63a5114dca14",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R59": {
+  "collection": "G mid",
+  "finding_id": "d49dade431e8fc5b426fdfdd54b850acc61c1c0c73a8fe2bf78fbc7a1438fdfd",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R60": {
+  "collection": "G mid",
+  "finding_id": "a336ca9b46eaf0ff0e24acd450e02e2a25983aa6c543718a65c3875f3e1a0806",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R61": {
+  "collection": "bank-of-anthos",
+  "finding_id": "fac56c5d0a49ef6bd3eab9c552c26ede6fadc7adb85bc7bd8e8d88ef345076eb",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ }
+}

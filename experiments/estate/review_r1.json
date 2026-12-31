@@ -1,0 +1,442 @@
+[
+  {
+    "id": "thrushgate.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "0 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/brindle-orders.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+      },
+      {
+        "page": "services/quenby-identity.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "two",
+        "why": "several services in one sentence",
+        "text": "It calls [ospry-notify](ospry-notify.md) and repeats a failed call up to two times. [thrushgate](thrushgate.md) calls it."
+      },
+      {
+        "page": "services/thrushgate.md",
+        "line": 40,
+        "outcome": "correct",
+        "found": "No retries",
+        "why": "one value for this service and key",
+        "text": "No retries"
+      },
+      {
+        "page": "services/wexel-returns.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "quenby-identity.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 84,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "brindle-orders.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "3 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 85,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+      },
+      {
+        "page": "services/lindrop-dispatch.md",
+        "line": 48,
+        "outcome": "undecided",
+        "found": "five",
+        "why": "several services in one sentence",
+        "text": "It calls [brindle-orders](brindle-orders.md), [ospry-notify](ospry-notify.md) and the outside carriers, and repeats a failed call up to five times. [wexel-returns](wexel-returns.md) calls it."
+      },
+      {
+        "page": "services/pellin-catalog.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "two",
+        "why": "several services in one sentence",
+        "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+      },
+      {
+        "page": "services/varnholt-pricing.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "does not retry; one",
+        "why": "several services in one sentence",
+        "text": "It calls [pellin-catalog](pellin-catalog.md) for article data and does not retry: a late quote is worthless, so the caller asks for a new one. [brindle-orders](brindle-orders.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "pellin-catalog.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 87,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+      },
+      {
+        "page": "services/brindle-orders.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/varnholt-pricing.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "does not retry; one",
+        "why": "several services in one sentence",
+        "text": "It calls [pellin-catalog](pellin-catalog.md) for article data and does not retry: a late quote is worthless, so the caller asks for a new one. [brindle-orders](brindle-orders.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "casselyn-refunds.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "3 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 88,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+      },
+      {
+        "page": "services/brindle-orders.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/wexel-returns.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "casselyn-refunds.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "lindrop-dispatch",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 58,
+        "outcome": "undecided",
+        "found": "returns service",
+        "why": "another value in running text",
+        "text": "**ADR 11: for claims, only casselyn-refunds asks the ledger to book money.** The returns service and the refund service once each booked a payment for the same parcel."
+      },
+      {
+        "page": "services/marrow-ledger.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "brindle-orders; brindle-orders; wexel-returns; wexel-returns",
+        "why": "several values",
+        "text": "It calls none of our services. [brindle-orders](brindle-orders.md) and [casselyn-refunds](casselyn-refunds.md) call it. [wexel-returns](wexel-returns.md) must not: it opens a claim with the refund service instead ([ADR 11](../dependencies.md))."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "marrow-ledger.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "0 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/brindle-orders.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+      },
+      {
+        "page": "services/marrow-ledger.md",
+        "line": 33,
+        "outcome": "undecided",
+        "found": "does not retry; one",
+        "why": "several values",
+        "text": "- **The ledger does not retry.** The caller decides whether to repeat a booking, because only the caller knows whether the first one counted."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "lindrop-dispatch.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "5 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 90,
+        "outcome": "correct",
+        "found": "5",
+        "why": "one value for this service and key",
+        "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+      },
+      {
+        "page": "services/brindle-orders.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 41,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+      },
+      {
+        "page": "services/wexel-returns.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "four",
+        "why": "several services in one sentence",
+        "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "wexel-returns.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "4 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 91,
+        "outcome": "correct",
+        "found": "4",
+        "why": "one value for this service and key",
+        "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "three",
+        "why": "several services in one sentence",
+        "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+      },
+      {
+        "page": "services/lindrop-dispatch.md",
+        "line": 48,
+        "outcome": "undecided",
+        "found": "five",
+        "why": "several services in one sentence",
+        "text": "It calls [brindle-orders](brindle-orders.md), [ospry-notify](ospry-notify.md) and the outside carriers, and repeats a failed call up to five times. [wexel-returns](wexel-returns.md) calls it."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "ospry-notify.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "thrushgate",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 54,
+        "outcome": "undecided",
+        "found": "pellin-catalog",
+        "why": "another value in running text",
+        "text": "| ospry-notify | pellin-catalog | None recorded |"
+      },
+      {
+        "page": "services/pellin-catalog.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "brindle-orders; brindle-orders; varnholt-pricing; varnholt-pricing",
+        "why": "several values",
+        "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+      },
+      {
+        "page": "services/thrushgate.md",
+        "line": 48,
+        "outcome": "undecided",
+        "found": "varnholt-pricing; varnholt-pricing",
+        "why": "another value in running text",
+        "text": "It must not call [varnholt-pricing](varnholt-pricing.md) or [ospry-notify](ospry-notify.md). [ADR 14](../dependencies.md) limits it to services with a merchant-facing interface, so a new public function starts in one of those, not here."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

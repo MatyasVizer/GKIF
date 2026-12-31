@@ -1,0 +1,1288 @@
+{
+  "seed": 20261224,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "With which call (method and path) does one fetch a single item from the letter service (fenwright)?",
+      "ledger_id": "fenwright.endpoint.read",
+      "service": "fenwright",
+      "type": "endpoint",
+      "accepted": "GET /api/v3/letters/{letter_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "Which other services of ours does the customer portal (dunmere) call? Give the complete list and nothing else.",
+      "ledger_id": "dunmere.dependencies",
+      "service": "dunmere",
+      "type": "service_list",
+      "accepted": [
+        "corvane",
+        "yarrick"
+      ],
+      "unit": null,
+      "outdated": [
+        "corvane",
+        "tambrel",
+        "yarrick"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "What time limit applies to one request of the tariff service (brackle) in staging?",
+      "ledger_id": "brackle.timeout.staging",
+      "service": "brackle",
+      "type": "duration",
+      "accepted": 2000,
+      "unit": "ms",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "Which code appears in the log when the reading checker (skerrow) exceeds its time limit?",
+      "ledger_id": "skerrow.error_code",
+      "service": "skerrow",
+      "type": "identifier",
+      "accepted": "SKR-E21",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "How long may a single request or job of the reading checker (skerrow) take in production before it is cut off?",
+      "ledger_id": "skerrow.timeout.production",
+      "service": "skerrow",
+      "type": "duration",
+      "accepted": 70,
+      "unit": "s",
+      "outdated": 45,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "On which port can the payment matcher (wendle) be reached?",
+      "ledger_id": "wendle.port",
+      "service": "wendle",
+      "type": "port",
+      "accepted": 8255,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "With which call (method and path) does one create something in the invoice service (corvane)?",
+      "ledger_id": "corvane.endpoint.create",
+      "service": "corvane",
+      "type": "endpoint",
+      "accepted": "POST /api/v4/invoice-runs",
+      "unit": null,
+      "outdated": "POST /api/v4/invoices",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "How much memory may one copy of the reading archive (ostwick) use at most?",
+      "ledger_id": "ostwick.memory_limit",
+      "service": "ostwick",
+      "type": "size",
+      "accepted": 6144,
+      "unit": "MiB",
+      "outdated": 4096,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "Which crew is responsible for the reading archive (ostwick)?",
+      "ledger_id": "ostwick.owner",
+      "service": "ostwick",
+      "type": "owner",
+      "accepted": "crew-cobalt",
+      "unit": null,
+      "outdated": "crew-lantern",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "Which service is not allowed to call the reading archive (ostwick)?",
+      "ledger_id": "ostwick.forbidden_caller",
+      "service": "ostwick",
+      "type": "service",
+      "accepted": "dunmere",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "How many copies of the intake service (tambrel) do we run in production?",
+      "ledger_id": "tambrel.replicas.production",
+      "service": "tambrel",
+      "type": "count",
+      "accepted": 9,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "How long may a single request or job of the customer portal (dunmere) take in production before it is cut off?",
+      "ledger_id": "dunmere.timeout.production",
+      "service": "dunmere",
+      "type": "duration",
+      "accepted": 6,
+      "unit": "s",
+      "outdated": 10,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "Which crew is responsible for the letter service (fenwright)?",
+      "ledger_id": "fenwright.owner",
+      "service": "fenwright",
+      "type": "owner",
+      "accepted": "crew-thimble",
+      "unit": null,
+      "outdated": "crew-gannet",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "Which release of the intake service (tambrel) is running?",
+      "ledger_id": "tambrel.version",
+      "service": "tambrel",
+      "type": "version",
+      "accepted": "1.15.0",
+      "unit": null,
+      "outdated": "1.14.2",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "Which code appears in the log when the alarm service (mossop) exceeds its time limit?",
+      "ledger_id": "mossop.error_code",
+      "service": "mossop",
+      "type": "identifier",
+      "accepted": "MOS-E26",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "How long is the release freeze before an invoice run?",
+      "ledger_id": "platform.freeze_length",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 5,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "What time limit applies to one request of the alarm service (mossop) in staging?",
+      "ledger_id": "mossop.timeout.staging",
+      "service": "mossop",
+      "type": "duration",
+      "accepted": 12,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "How long do we keep backups?",
+      "ledger_id": "platform.backup_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 35,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "How many copies of the reading checker (skerrow) do we run in production?",
+      "ledger_id": "skerrow.replicas.production",
+      "service": "skerrow",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the time limit of the reading archive (ostwick)?",
+      "ledger_id": "ostwick.config_key",
+      "service": "ostwick",
+      "type": "identifier",
+      "accepted": "ARCHIVE_QUERY_DEADLINE",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "How large may the body of a request to the letter service (fenwright) be?",
+      "ledger_id": "fenwright.payload_limit",
+      "service": "fenwright",
+      "type": "size",
+      "accepted": 20,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "How often does the payment matcher (wendle) try a failed outgoing call again? Answer 0 if it does not.",
+      "ledger_id": "wendle.retries",
+      "service": "wendle",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "Which code appears in the log when the payment matcher (wendle) exceeds its time limit?",
+      "ledger_id": "wendle.error_code",
+      "service": "wendle",
+      "type": "identifier",
+      "accepted": "WEN-E73",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "What time limit applies to one request of the invoice service (corvane) in staging?",
+      "ledger_id": "corvane.timeout.staging",
+      "service": "corvane",
+      "type": "duration",
+      "accepted": 50,
+      "unit": "s",
+      "outdated": 75,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "How long is a shift of the person on duty?",
+      "ledger_id": "platform.handover_length",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 12,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "With which call (method and path) does one withdraw or end something in the visit planner (yarrick)?",
+      "ledger_id": "yarrick.endpoint.cancel",
+      "service": "yarrick",
+      "type": "endpoint",
+      "accepted": "DELETE /api/v2/field-visits/{visit_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "Which release of the alarm service (mossop) is running?",
+      "ledger_id": "mossop.version",
+      "service": "mossop",
+      "type": "version",
+      "accepted": "0.10.1",
+      "unit": null,
+      "outdated": "0.9.12",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "On which port can the intake service (tambrel) be reached?",
+      "ledger_id": "tambrel.port",
+      "service": "tambrel",
+      "type": "port",
+      "accepted": 8110,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "How quickly does the person on duty have to answer a page?",
+      "ledger_id": "platform.first_response",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 15,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "What is the rate limit of the visit planner (yarrick), in requests per minute?",
+      "ledger_id": "yarrick.rate_limit",
+      "service": "yarrick",
+      "type": "rate",
+      "accepted": 360,
+      "unit": "requests per minute",
+      "outdated": 480,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the time limit of the tariff service (brackle)?",
+      "ledger_id": "brackle.config_key",
+      "service": "brackle",
+      "type": "identifier",
+      "accepted": "TARIFF_PRICE_TIMEOUT",
+      "unit": null,
+      "outdated": "TARIFF_LOOKUP_TIMEOUT",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "Which release of the valve controller (lathby) is running?",
+      "ledger_id": "lathby.version",
+      "service": "lathby",
+      "type": "version",
+      "accepted": "5.2.6",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "How often does the visit planner (yarrick) try a failed outgoing call again? Answer 0 if it does not.",
+      "ledger_id": "yarrick.retries",
+      "service": "yarrick",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "Which other services of ours does the alarm service (mossop) call? Give the complete list and nothing else.",
+      "ledger_id": "mossop.dependencies",
+      "service": "mossop",
+      "type": "service_list",
+      "accepted": [
+        "fenwright"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "How much memory may one copy of the valve controller (lathby) use at most?",
+      "ledger_id": "lathby.memory_limit",
+      "service": "lathby",
+      "type": "size",
+      "accepted": 320,
+      "unit": "MiB",
+      "outdated": 256,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "With which call (method and path) does one create something in the tariff service (brackle)?",
+      "ledger_id": "brackle.endpoint.create",
+      "service": "brackle",
+      "type": "endpoint",
+      "accepted": "POST /api/v2/tariff-tables",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "What is the rate limit of the customer portal (dunmere), in requests per minute?",
+      "ledger_id": "dunmere.rate_limit",
+      "service": "dunmere",
+      "type": "rate",
+      "accepted": 1700,
+      "unit": "requests per minute",
+      "outdated": 1100,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "What is the name of the setting that holds the time limit of the invoice service (corvane)?",
+      "ledger_id": "corvane.config_key",
+      "service": "corvane",
+      "type": "identifier",
+      "accepted": "INVOICE_RUN_DEADLINE",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "With which call (method and path) does one fetch a single item from the visit planner (yarrick)?",
+      "ledger_id": "yarrick.endpoint.read",
+      "service": "yarrick",
+      "type": "endpoint",
+      "accepted": "GET /api/v2/field-visits/{visit_id}/plan",
+      "unit": null,
+      "outdated": "GET /api/v2/field-visits/{visit_id}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "How large may the body of a request to the valve controller (lathby) be?",
+      "ledger_id": "lathby.payload_limit",
+      "service": "lathby",
+      "type": "size",
+      "accepted": 2,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Which crew is responsible for the tariff service (brackle)?",
+      "ledger_id": "brackle.owner",
+      "service": "brackle",
+      "type": "owner",
+      "accepted": "crew-bramble",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "With which call (method and path) does one withdraw or end something in the customer portal (dunmere)?",
+      "ledger_id": "dunmere.endpoint.cancel",
+      "service": "dunmere",
+      "type": "endpoint",
+      "accepted": "DELETE /api/v6/portal-logins/{login_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which service is not allowed to call the valve controller (lathby)?",
+      "ledger_id": "lathby.forbidden_caller",
+      "service": "lathby",
+      "type": "service",
+      "accepted": "dunmere",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "How long may a single request or job of the intake service (tambrel) take in production before it is cut off?",
+      "ledger_id": "tambrel.timeout.production",
+      "service": "tambrel",
+      "type": "duration",
+      "accepted": 40,
+      "unit": "s",
+      "outdated": 30,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "With which call (method and path) does one create something in the visit planner (yarrick)?",
+      "ledger_id": "yarrick.endpoint.create",
+      "service": "yarrick",
+      "type": "endpoint",
+      "accepted": "POST /api/v2/field-visits",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "How long may a single request or job of the payment matcher (wendle) take in production before it is cut off?",
+      "ledger_id": "wendle.timeout.production",
+      "service": "wendle",
+      "type": "duration",
+      "accepted": 90,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "Which service is not allowed to call the alarm service (mossop)?",
+      "ledger_id": "mossop.forbidden_caller",
+      "service": "mossop",
+      "type": "service",
+      "accepted": "tambrel",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "How many copies of the valve controller (lathby) do we run in production?",
+      "ledger_id": "lathby.replicas.production",
+      "service": "lathby",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "What is the rate limit of the intake service (tambrel), in requests per minute?",
+      "ledger_id": "tambrel.rate_limit",
+      "service": "tambrel",
+      "type": "rate",
+      "accepted": 7200,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "How often does the reading checker (skerrow) try a failed outgoing call again? Answer 0 if it does not.",
+      "ledger_id": "skerrow.retries",
+      "service": "skerrow",
+      "type": "count",
+      "accepted": 6,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "How much memory may one copy of the invoice service (corvane) use at most?",
+      "ledger_id": "corvane.memory_limit",
+      "service": "corvane",
+      "type": "size",
+      "accepted": 1408,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "How often does the letter service (fenwright) try a failed outgoing call again? Answer 0 if it does not.",
+      "ledger_id": "fenwright.retries",
+      "service": "fenwright",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "Which other services of ours does the payment matcher (wendle) call? Give the complete list and nothing else.",
+      "ledger_id": "wendle.dependencies",
+      "service": "wendle",
+      "type": "service_list",
+      "accepted": [
+        "corvane",
+        "fenwright"
+      ],
+      "unit": null,
+      "outdated": [
+        "corvane"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "What is the rate limit of the letter service (fenwright), in requests per minute?",
+      "ledger_id": "fenwright.rate_limit",
+      "service": "fenwright",
+      "type": "rate",
+      "accepted": 240,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "Which other services of ours does the visit planner (yarrick) call? Give the complete list and nothing else.",
+      "ledger_id": "yarrick.dependencies",
+      "service": "yarrick",
+      "type": "service_list",
+      "accepted": [
+        "fenwright",
+        "mossop"
+      ],
+      "unit": null,
+      "outdated": [
+        "fenwright"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "On which port can the tariff service (brackle) be reached?",
+      "ledger_id": "brackle.port",
+      "service": "brackle",
+      "type": "port",
+      "accepted": 8236,
+      "unit": null,
+      "outdated": 8230,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "With which call (method and path) does one fetch a single item from the reading archive (ostwick)?",
+      "ledger_id": "ostwick.endpoint.read",
+      "service": "ostwick",
+      "type": "endpoint",
+      "accepted": "GET /api/v3/archive-entries/{entry_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "Which release of the customer portal (dunmere) is running?",
+      "ledger_id": "dunmere.version",
+      "service": "dunmere",
+      "type": "version",
+      "accepted": "6.8.4",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "How large may the body of a request to the invoice service (corvane) be?",
+      "ledger_id": "corvane.payload_limit",
+      "service": "corvane",
+      "type": "size",
+      "accepted": 4,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "Which crew is responsible for the reading checker (skerrow)?",
+      "ledger_id": "skerrow.owner",
+      "service": "skerrow",
+      "type": "owner",
+      "accepted": "crew-lantern",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] wendle WEN-E73: batch b-1207 closed after 118s with 342 payments left\n\nWhat should be checked, and in what order? Include the time limit in force, whether failed calls are tried again, and the crew to involve.",
+      "rubric": {
+        "services": [
+          "wendle"
+        ],
+        "facts": [
+          {
+            "ledger_id": "wendle.timeout.production",
+            "type": "duration",
+            "value": 90,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "wendle.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "wendle.owner",
+            "type": "owner",
+            "value": "crew-bramble",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "wendle.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] ostwick OST-E12: entry e-3310087 refers to missing entry e-3298114\n\nWhat should be checked, and in what order? Include which service writes readings into it, the port it is reached on, and the crew to involve.",
+      "rubric": {
+        "services": [
+          "ostwick",
+          "tambrel"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ostwick.owner",
+            "type": "owner",
+            "value": "crew-cobalt",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostwick.port",
+            "type": "port",
+            "value": 8131,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ostwick.owner",
+            "type": "owner",
+            "value": "crew-lantern",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_add",
+      "question": "We want to raise an alarm at once when a collector sends readings with a bad signature. What must change, and where? Say which service notices it, whether that service may call the alarm service, which service raises alarms about readings today, and the time limit of the noticing service in production.",
+      "rubric": {
+        "services": [
+          "tambrel",
+          "mossop",
+          "skerrow"
+        ],
+        "facts": [
+          {
+            "ledger_id": "mossop.forbidden_caller",
+            "type": "service",
+            "value": "tambrel",
+            "unit": null
+          },
+          {
+            "ledger_id": "tambrel.timeout.production",
+            "type": "duration",
+            "value": 40,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "tambrel.timeout.production",
+            "type": "duration",
+            "value": 30,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_add",
+      "question": "We want to let the office start an invoice run for a single household. What must change, and where? Name the services involved, the existing call that starts a run, the port and the setting name of the tariff lookup it relies on, and which service must not be the one that triggers it.",
+      "rubric": {
+        "services": [
+          "corvane",
+          "brackle"
+        ],
+        "facts": [
+          {
+            "ledger_id": "corvane.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /api/v4/invoice-runs",
+            "unit": null
+          },
+          {
+            "ledger_id": "brackle.port",
+            "type": "port",
+            "value": 8236,
+            "unit": null
+          },
+          {
+            "ledger_id": "brackle.config_key",
+            "type": "identifier",
+            "value": "TARIFF_PRICE_TIMEOUT",
+            "unit": null
+          },
+          {
+            "ledger_id": "corvane.forbidden_caller",
+            "type": "service",
+            "value": "yarrick",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "corvane.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /api/v4/invoices",
+            "unit": null
+          },
+          {
+            "ledger_id": "brackle.port",
+            "type": "port",
+            "value": 8230,
+            "unit": null
+          },
+          {
+            "ledger_id": "brackle.config_key",
+            "type": "identifier",
+            "value": "TARIFF_LOOKUP_TIMEOUT",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_add",
+      "question": "We want to show a member's consumption of the last ten years on the portal. What must change, and where? Say which service has the data, whether the portal may call it directly, which call returns an entry, and the crew that has to agree.",
+      "rubric": {
+        "services": [
+          "dunmere",
+          "ostwick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ostwick.forbidden_caller",
+            "type": "service",
+            "value": "dunmere",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostwick.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /api/v3/archive-entries/{entry_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostwick.owner",
+            "type": "owner",
+            "value": "crew-cobalt",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ostwick.owner",
+            "type": "owner",
+            "value": "crew-lantern",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] corvane CRV-E60: run q3-02 stuck at household h-77120, brackle silent for 104s\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the port of the service it was waiting for.",
+      "rubric": {
+        "services": [
+          "corvane",
+          "brackle"
+        ],
+        "facts": [
+          {
+            "ledger_id": "corvane.timeout.staging",
+            "type": "duration",
+            "value": 50,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "corvane.config_key",
+            "type": "identifier",
+            "value": "INVOICE_RUN_DEADLINE",
+            "unit": null
+          },
+          {
+            "ledger_id": "brackle.port",
+            "type": "port",
+            "value": 8236,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "corvane.timeout.staging",
+            "type": "duration",
+            "value": 75,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "brackle.port",
+            "type": "port",
+            "value": 8230,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] dunmere DUN-E05: page /visits given up after 17s, still waiting for yarrick\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the port of the service it was waiting for.",
+      "rubric": {
+        "services": [
+          "dunmere",
+          "yarrick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "dunmere.timeout.production",
+            "type": "duration",
+            "value": 6,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "dunmere.config_key",
+            "type": "identifier",
+            "value": "PORTAL_UPSTREAM_DEADLINE",
+            "unit": null
+          },
+          {
+            "ledger_id": "yarrick.port",
+            "type": "port",
+            "value": 9310,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "dunmere.timeout.production",
+            "type": "duration",
+            "value": 10,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "A closed valve should show up in the fitter's plan. What must change, and where? Name the services, the call that returns a valve order and its port, what to know about sending an order twice, and which services the planner calls today.",
+      "rubric": {
+        "services": [
+          "lathby",
+          "yarrick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "lathby.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /api/v5/valve-orders/{order_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "lathby.port",
+            "type": "port",
+            "value": 9322,
+            "unit": null
+          },
+          {
+            "ledger_id": "lathby.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "yarrick.dependencies",
+            "type": "service_list",
+            "value": [
+              "fenwright",
+              "mossop"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "yarrick.dependencies",
+            "type": "service_list",
+            "value": [
+              "fenwright"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] tambrel TAM-E17: reading r-5520917 from collector k-204 not stored in 58s\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the port of the service that should have stored the reading.",
+      "rubric": {
+        "services": [
+          "tambrel",
+          "ostwick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "tambrel.timeout.production",
+            "type": "duration",
+            "value": 40,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "tambrel.config_key",
+            "type": "identifier",
+            "value": "INTAKE_REQUEST_DEADLINE",
+            "unit": null
+          },
+          {
+            "ledger_id": "ostwick.port",
+            "type": "port",
+            "value": 8131,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "tambrel.timeout.production",
+            "type": "duration",
+            "value": 30,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "Members should be able to see on the portal when the fitter will arrive. What must change, and where? Name the services, the existing call that returns the visit and its port, how many requests per minute that service accepts, and how long the portal waits in production before it gives up.",
+      "rubric": {
+        "services": [
+          "dunmere",
+          "yarrick"
+        ],
+        "facts": [
+          {
+            "ledger_id": "yarrick.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /api/v2/field-visits/{visit_id}/plan",
+            "unit": null
+          },
+          {
+            "ledger_id": "yarrick.port",
+            "type": "port",
+            "value": 9310,
+            "unit": null
+          },
+          {
+            "ledger_id": "yarrick.rate_limit",
+            "type": "rate",
+            "value": 360,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "dunmere.timeout.production",
+            "type": "duration",
+            "value": 6,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "yarrick.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /api/v2/field-visits/{visit_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "yarrick.rate_limit",
+            "type": "rate",
+            "value": 480,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "dunmere.timeout.production",
+            "type": "duration",
+            "value": 10,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] fenwright FEN-E33: letter l-90433 not rendered in 61s, template reminder-2\n\nWhat should be checked, and in what order? Include the time limit in force, whether failed calls are tried again, and the crew to involve.",
+      "rubric": {
+        "services": [
+          "fenwright"
+        ],
+        "facts": [
+          {
+            "ledger_id": "fenwright.timeout.production",
+            "type": "duration",
+            "value": 35,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "fenwright.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "fenwright.owner",
+            "type": "owner",
+            "value": "crew-thimble",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "fenwright.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "fenwright.owner",
+            "type": "owner",
+            "value": "crew-gannet",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "We want to send members a letter when a payment could not be matched. What must change, and where? Say which services are involved, whether the matcher already calls the letter service, the call that makes a letter and its port, what happens when that call fails on the matcher's side, and the crew to talk to about letters.",
+      "rubric": {
+        "services": [
+          "wendle",
+          "fenwright"
+        ],
+        "facts": [
+          {
+            "ledger_id": "fenwright.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /api/v3/letters",
+            "unit": null
+          },
+          {
+            "ledger_id": "fenwright.port",
+            "type": "port",
+            "value": 8460,
+            "unit": null
+          },
+          {
+            "ledger_id": "wendle.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "fenwright.owner",
+            "type": "owner",
+            "value": "crew-thimble",
+            "unit": null
+          },
+          {
+            "ledger_id": "wendle.dependencies",
+            "type": "service_list",
+            "value": [
+              "corvane",
+              "fenwright"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "wendle.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "fenwright.owner",
+            "type": "owner",
+            "value": "crew-gannet",
+            "unit": null
+          },
+          {
+            "ledger_id": "wendle.dependencies",
+            "type": "service_list",
+            "value": [
+              "corvane"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    }
+  ]
+}

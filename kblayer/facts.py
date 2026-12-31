@@ -1,0 +1,809 @@
+"""What the source files say about one service: the system map as an answer.
+
+An agent goes through a service, a kind of fact and an environment instead of searching pages.
+Everything here is read from the map that a scan has built; no file is opened and nothing is decided.
+Where files disagree, all their values are shown.
+
+Copied text stays in the fields that ``api.DATA_NOTICE`` names. Generated sentences take names
+through ``verdicts.show_name`` only.
+"""
+
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import sqlite3
+from collections import defaultdict
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field, replace
+
+from kblayer import conformance, generic, readings, store, sysmap, verdicts
+
+#: Kinds in the order of an answer: name, what a person calls it, words that ask for it.
+KINDS = (
+    ("owner", "owner", r"who (?:owns|maintains|runs|looks after)|own(?:s|er|ers|ed|ership)?|teams?|squads?|maintain(?:s|ed|er|ers)?|responsible"),
+    ("version", "version", r"versions?|releases?"),
+    ("port", "port", r"ports?|listens?"),
+    ("timeout", "time limit", r"time[ _-]?outs?|time[ _-]limits?|deadlines?|limits?|how long"),
+    ("retries", "retries", r"retr(?:y|ies)|max[ _-]retries"),
+    ("rate", "rate limit", r"rates?|rate[ _-]limits?|limits?|requests[ _]per[ _](?:second|minute|hour)|rps|rpm"),
+    ("body", "largest request body", r"(?:max(?:imum)?[ _-]|largest )?(?:request[ _-])?(?:body|payload)(?:[ _-](?:size|limit))*|limits?"),
+    ("memory", "memory limit", r"memory(?:[ _-](?:limit|size))?|ram|limits?"),
+    ("replicas", "replicas", r"replicas?|replica[ _-]count|instances|copies"),
+    ("calls", "calls", r"calls?|depend(?:s on|s|ency|encies)|downstream"),
+    ("forbidden", "must not call", r"forbidden|must (?:not|never) call"),
+    ("endpoints", "endpoints", r"endpoints?|routes?|api|method and path"),
+    ("callers", "called by", r"callers?|called by|who calls|upstream"),
+    ("setting", "settings", r"settings?|config(?:uration)?(?:[ _-]keys?)?|keys?"),
+)
+_TITLES = {name: title for name, title, _ in KINDS}
+#: Kinds that are given only when they are asked for.
+ON_REQUEST = ("callers", "setting")
+#: The names under which ``conformance`` knows the kinds that are values.
+_VALUES = {"version": "version", "timeout": "timeout", "retries": "retries", "rate": "rate",
+           "body": "max_body", "memory": "memory_limit", "replicas": "replicas"}
+_SINGLE = ("owner", "version", "timeout", "retries", "rate", "body", "memory", "replicas", "setting")
+#: Two keys of these kinds may be two settings, so that different values need not disagree.
+_BY_KEY = ("timeout", "retries", "setting")
+_ENVIRONMENT_NAMES = {"prod": "production", "dev": "development"}
+_FILLER = frozenset(
+    "a an the of for in on at to is are was be does do has have it its what which who whom when how many much long "
+    "service app component and value values current currently now set configured please show me tell about".split())
+_ENDPOINT = re.compile(r"(?:(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+)?(/\S*)", re.I)
+
+MAX_TEXT_CHARS = 140
+#: The same when the answer would otherwise be cut.
+SHORT_TEXT_CHARS = 60
+MAX_VALUE_CHARS = 160
+MAX_PAGES = 6
+#: Characters kept free for what is added when values are left out.
+_RESERVE = 300
+
+MEANING = ("This is what the source files say, not what is true. A kind that is not listed was not read or is not stated in a file "
+           "that was read; that never means 'none'. Under 'rests_on', 'fixed rule' means that the layer knows this kind of file, "
+           "'general rule' that it only knows the notation, and 'text checked' that the quoted text stands on that line; what it "
+           "means is the reader's judgement.")
+UNSURE_SHARED = "settings that several services load; no file of this service names the key"
+
+
+# --------------------------------------------------------------------------- the question
+
+@dataclass(frozen=True)
+class Question:
+    """What a text asks for, as far as it can be read without guessing."""
+
+    service: int | None
+    several: tuple[int, ...] = ()       # when the text names more than one service
+    kinds: tuple[str, ...] = ()
+    environment: str = ""
+    is_plain: bool = False              # nothing but the service, a kind and an environment
+    key: str = ""                       # a configuration key of the service
+
+
+def kinds_of(text: str) -> tuple[str, ...]:
+    """The kinds that a word or name means: "time limit", "memory_limit", "limits"."""
+    flat = " ".join(re.split(r"[\s_-]+", text.strip().lower()))
+    return tuple(name for name, title, words in KINDS if flat in (name, title) or re.fullmatch(words, flat))
+
+
+def understand(known: conformance._Map, text: str) -> Question:
+    """The service, kinds and environment that a query names."""
+    plain = conformance._plain(text).strip()
+    whole = known.names.exactly(plain.strip(" ?.!,:;'\""))
+    if whole is not None:
+        return Question(whole, is_plain=True)
+    names = known.names.find(plain)
+    services = tuple(dict.fromkeys(name.service for name in names))
+    rest = plain
+    for name in reversed(names):
+        rest = rest[:name.start] + " \n " + rest[name.end:]
+    rest, kinds = rest.lower(), []
+    for kind, _, words in sorted(KINDS, key=lambda entry: -max(map(len, entry[2].split("|")))):
+        if re.search(rf"(?<![\w-])(?:{words})(?![\w-])", rest):
+            kinds.append(kind)
+    if "callers" in kinds and re.search(r"(?<!\w)(?:called by|who calls|callers?|upstream)", rest):
+        kinds = [kind for kind in kinds if kind not in ("calls", "owner")]
+    exact = [kind for kind in kinds if kind not in ("timeout", "rate", "body", "memory")
+             or not re.search(r"(?<![\w-])limits?(?![\w-])", rest)
+             or re.search(rf"(?<![\w-])(?:{_without_limit(kind)})(?![\w-])", rest)]
+    kinds = exact or kinds
+    for _, _, words in KINDS:
+        rest = re.sub(rf"(?<![\w-])(?:{words})(?![\w-])", " ", rest)
+    left, environment = [], ""
+    for word in re.findall(r"[\w.-]+", rest):
+        if sysmap.environment_word(word):
+            environment = environment or sysmap.environment_word(word)
+        elif word not in _FILLER:
+            left.append(word)
+    if len(services) != 1:
+        return Question(None, services, _in_order(kinds), environment)
+    is_plain, held = not left, {sysmap.key_words(conformance._last_part(fact.key))
+                                for fact in known.values.get(services[0], ())}
+    key = next((word for word in left if "_" in (words := sysmap.key_words(conformance._last_part(word))) and words in held), "")
+    if key:
+        return Question(services[0], (), ("setting",), environment, len(left) == 1, key)
+    if not is_plain and not kinds and not any(name.is_strong for name in names):
+        return Question(None, services, _in_order(kinds), environment)     # an ordinary word in a sentence
+    return Question(services[0], (), _in_order(kinds), environment, is_plain)
+
+
+def _without_limit(kind: str) -> str:
+    words = next(words for name, _, words in KINDS if name == kind)
+    return "|".join(part for part in _alternatives(words) if part != "limits?")
+
+
+def _alternatives(words: str) -> list[str]:
+    """The alternatives of a pattern at its top level."""
+    parts, depth, start = [], 0, 0
+    for at, char in enumerate(words):
+        depth += (char == "(") - (char == ")")
+        if char == "|" and not depth:
+            parts.append(words[start:at])
+            start = at + 1
+    return [*parts, words[start:]]
+
+
+def _in_order(kinds: Iterable[str]) -> tuple[str, ...]:
+    wanted = set(kinds)
+    return tuple(name for name, _, _ in KINDS if name in wanted)
+
+
+# --------------------------------------------------------------------------- places
+
+@dataclass
+class _Group:
+    """The places that give one value."""
+
+    norm: str
+    label: str
+    facts: list[conformance._Fact] = field(default_factory=list)
+    environments: set[str] = field(default_factory=set)         # "" for a place that names none
+    unsure: str = ""
+    used_at: tuple | None = None        # for a setting that several services load: where this one names its key
+
+    @property
+    def places(self) -> set[tuple]:
+        return {(fact.root_id, fact.path, fact.line) for fact in self.facts}
+
+
+def has_map(conn: sqlite3.Connection) -> bool:
+    """Whether a scan has built the system map in this state."""
+    return conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('sysmap_fact', 'sysmap_scope')"
+                        ).fetchone()[0] == 2
+
+
+class Sheet:
+    """Answers questions about the services of one scan."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self.conn = conn
+        self.known = conformance._Map(conn)
+        self.scan_id = store.latest_scan_id(conn)
+        self.labels = {row["root_id"]: row["label"] for row in conn.execute("SELECT * FROM root")}
+        self.files = {(row["root_id"], row["path"]): row for row in conn.execute(
+            "SELECT * FROM item WHERE scan_id = ? AND state = 'captured'", (self.scan_id,))}
+        self._lines: dict[tuple[int, str], list[str]] = {}
+        self._readers: dict[str, readings.Reading | None] = {}
+        self._paths: dict[str, str] = {}        # by the place as shown
+        #: Addresses and settings that a file gives to several services at once.
+        holders: dict[tuple, set[int]] = defaultdict(set)
+        for table in (self.known.dependencies, self.known.values):
+            for service, facts in table.items():
+                for fact in facts:
+                    if not fact.origin and fact.line:
+                        holders[(fact.root_id, fact.path, fact.line)].add(service)
+        self.shared = {place for place, services in holders.items() if len(services) > 1}
+        self._used: dict[tuple[int, str], tuple | None] = {}
+        self._best: dict[int, conformance._Fact] = {}       # by the id of the entry made from it
+        self.forbidden: dict[int, list[conformance._Fact]] = defaultdict(list)
+        for row in conn.execute("SELECT * FROM sysmap_fact WHERE kind = 'forbidden' ORDER BY root_id, path, line"):
+            service, target = self.known.group.get(row["service_id"]), self.known.group.get(row["target_id"])
+            if service is not None and target is not None:
+                self.forbidden[service].append(conformance._Fact(
+                    self.name(target), str(target), row["root_id"], row["path"], row["line"], "", target,
+                    row["origin"], row["doubt"], row["witness"], row["key"], reading=row["reading"]))
+
+    def name(self, service: int) -> str:
+        return self.known.nodes[service]["name"]
+
+    # ---- one place
+
+    def at(self, root_id: int, path: str, line: int) -> str:
+        shown = f"{self.labels[root_id]}/{path}" if len(self.labels) > 1 else path
+        shown = verdicts.one_line(shown, 300) + (f":{line}" if line else "")
+        self._paths[shown] = path
+        return shown
+
+    def served(self, value: object) -> list[str]:
+        """The files whose lines are in a finished answer, in its order."""
+        if isinstance(value, dict):
+            own = [self._paths[value[key]] for key in ("at", "used_at") if value.get(key) in self._paths]
+            value = value.values()
+        elif isinstance(value, list):
+            own = []
+        else:
+            return []
+        return list(dict.fromkeys([*own, *(path for item in value for path in self.served(item))]))
+
+    def _lines_of(self, place: tuple[int, str]) -> list[str]:
+        if place not in self._lines:
+            row = self.files.get(place)
+            self._lines[place] = ((row and readings._stored_text(self.conn, row["sha256"])) or "").split("\n")
+        return self._lines[place]
+
+    def own_files(self, service: int) -> set[tuple[int, str]]:
+        """Captured files that are no documents and lie in a folder, or have a name, called like the service."""
+        names = {self.known.nodes[node]["norm"] for node, one in self.known.group.items() if one == service}
+        roots = {root for root, label in self.labels.items() if sysmap.canonical(label) in names}
+        return {place for place, row in self.files.items() if row["kind"] != "doc" and (
+            place[0] in roots or any(sysmap.canonical(part) in names for part in re.split(r"[/.]", place[1])))}
+
+    def use_of(self, service: int, facts: list[conformance._Fact]) -> tuple | None:
+        """Where a file of the service names the key under which a shared setting stands."""
+        places = {(fact.root_id, fact.path, fact.line) for fact in facts}
+        # From the table, because the value of a key may be withheld as a secret while its name is not.
+        keys = {row["name"] for place in places for row in self.conn.execute(
+            "SELECT n.name FROM sysmap_value v JOIN map_node n ON n.node_id = v.node_id"
+            " WHERE v.root_id = ? AND v.path = ? AND v.line = ?", place)}
+        for key in sorted(keys):
+            if (service, key) not in self._used:
+                pattern = re.compile(rf"(?<![\w.-]){re.escape(key)}(?![\w-])")
+                self._used[service, key] = next(
+                    ((*place, number) for place in sorted(self.own_files(service))
+                     for number, line in enumerate(self._lines_of(place), start=1)
+                     if key in line and pattern.search(line) and (*place, number) not in places), None)
+            if self._used[service, key]:
+                return self._used[service, key]
+        return None
+
+    def _text_at(self, fact: conformance._Fact, most: int = MAX_TEXT_CHARS) -> str:
+        """The file's own line, cut around the value."""
+        lines = self._lines_of((fact.root_id, fact.path))
+        if not 0 < fact.line <= len(lines):
+            return ""
+        line = " ".join(verdicts.strip_controls(lines[fact.line - 1]).split())
+        if len(line) > most:
+            middle = max(line.find(fact.text), 0)
+            start = max(0, min(middle - most // 3, len(line) - most))
+            line = line[start:start + most]
+        return verdicts.one_line(line, most)
+
+    def shorten(self, entry: dict) -> None:
+        """Cut the quoted line of an entry further."""
+        if len(entry.get("text", "")) > SHORT_TEXT_CHARS:
+            entry["text"] = self._text_at(self._best[id(entry)], SHORT_TEXT_CHARS)
+
+    def _reading(self, fact: conformance._Fact) -> readings.Reading | None:
+        if fact.reading not in self._readers:
+            self._readers[fact.reading] = readings.by_ident(self.conn, fact.reading) if fact.reading else None
+        return self._readers[fact.reading]
+
+    def _rests_on(self, facts: list[conformance._Fact]) -> str:
+        """Who says that this line gives this value."""
+        parts = []
+        if any(fact.origin == "declared" for fact in facts):
+            parts.append("declared as the original")
+        if any(not fact.origin for fact in facts):
+            parts.append("fixed rule")
+        read = next((fact for fact in facts if fact.origin == "proposed"), None)
+        if read is not None:
+            reading = self._reading(read)
+            who = verdicts.show_name(reading.reader) if reading else "an assisted reader"
+            parts.append(f"read by {who}, text checked")
+            unit = reading.unit_stated_by_reader if reading else ""
+            if unit:
+                parts.append(f"unit {verdicts.show_name(unit)} not shown on the line")
+        if not parts:
+            parts.append("general rule")
+        return "; ".join(parts)
+
+    # ---- the facts of a kind
+
+    def _value(self, kind: str, fact: conformance._Fact) -> tuple[str, str]:
+        """(value as shown with its unit, comparable form)."""
+        if kind == "endpoints":                 # ``/crates/:no`` and ``/crates/{no}`` are one path
+            return fact.text, re.sub(r"/:[A-Za-z_]\w*", "/{}", fact.norm)
+        if kind not in _VALUES:
+            return fact.text, fact.norm
+        name = _VALUES[kind]
+        if name in ("memory_limit", "max_body") and fact.key == name and not fact.norm.isdigit():
+            return fact.text, fact.norm
+        try:
+            atom = conformance._fact_atom(name, fact)
+        except ValueError:
+            atom = None
+        if atom is None:
+            return fact.text, fact.norm
+        return conformance._with_noun(name, atom), atom.norm
+
+    def facts_of(self, service: int, kind: str) -> list[conformance._Fact]:
+        """The map's facts of one kind, with those that only the name of a key suggests marked by a doubt."""
+        known = self.known
+        if kind == "callers":
+            return [replace(fact, text=self.name(caller), norm=str(caller), node_id=caller)
+                    for caller, facts in known.dependencies.items() if caller != service
+                    for fact in facts if fact.node_id == service]
+        table = {"owner": known.owners, "port": known.ports, "calls": known.dependencies, "forbidden": self.forbidden,
+                 "endpoints": known.endpoints, "setting": known.values}.get(kind)
+        if table is not None:
+            facts = list(table[service]) if service in table else []
+            if kind == "owner" and service in known.owners:
+                facts = [replace(fact, doubt="only the line of CODEOWNERS for everything covers the service")
+                         if not fact.origin and (fact.root_id, fact.path, fact.line) in known.catch_all
+                         and fact.root_id not in known.single_service_roots else fact for fact in facts]
+            return facts
+        name = _VALUES[kind]
+        wanted = conformance._SETTINGS_OF.get(name, (name,))
+        facts = [fact for fact in known.settings.get(service, ()) if fact.key in wanted]
+        places = {(fact.root_id, fact.path, fact.line) for fact in facts}
+        pattern = conformance._VALUE_KEYS.get(name)
+        meant = {sysmap.key_words(conformance._last_part(fact.written)) for fact in facts if fact.written}
+        for fact in known.values.get(service, ()) if pattern else ():
+            words = sysmap.key_words(fact.key)
+            if (fact.root_id, fact.path, fact.line) in places or not pattern.search(words) \
+                    or conformance._OTHER_SUBJECT.search(words):
+                continue
+            if conformance._fact_atom(name, fact) is None:
+                if fact.text.strip().isdigit():
+                    reading = self._reading(fact) if fact.reading else None
+                    unit = reading.unit_stated_by_reader if reading else ""
+                    stated = replace(fact, text=f"{fact.text.strip()} {unit}")
+                    facts.append(stated if unit and conformance._fact_atom(name, stated)
+                                 else replace(fact, doubt="the file gives no unit"))
+                continue
+            same = sysmap.key_words(conformance._last_part(fact.key)) in meant
+            doubt = "" if same or not facts else "only the name of the key suggests this"
+            facts.append(replace(fact, doubt=fact.doubt or doubt))
+        return facts
+
+    def _label(self, kind: str, fact: conformance._Fact) -> str:
+        if kind == "setting":
+            return fact.key
+        key = fact.written or (fact.key if fact.key not in _VALUES.values() else "")
+        if kind == "version":
+            return "version in the API description" if fact.key == "api_version" else ""
+        return conformance._last_part(key) if kind in _BY_KEY else ""
+
+    def groups(self, service: int, kind: str, environment: str = "") -> tuple[list[_Group], set[str]]:
+        """One group for each value, and the environments that are known when the wanted one is not."""
+        facts = self.facts_of(service, kind)
+        if environment and facts:
+            others = set().union(*(fact.environments for fact in facts))
+            facts = conformance._in_environment(facts, [environment])
+            if not facts:
+                return [], others
+        descriptions = {(f.root_id, f.path, f.line) for f in facts if f.key == "api_version"}
+        found: dict[tuple, _Group] = {}
+        for fact in facts:
+            label = self._label(kind, fact)
+            if (fact.root_id, fact.path, fact.line) in descriptions:
+                label = "version in the API description"
+            norm = self._value(kind, fact)[1]
+            by_key = sysmap.key_words(label) if kind in _BY_KEY else label
+            # One key in two environments is two values, also when they happen to be equal.
+            group = found.setdefault((norm, by_key), _Group(norm, label))
+            group.facts.append(fact)
+            group.environments |= fact.environments or {""}
+        for group in found.values():
+            certain = [fact for fact in group.facts if not fact.doubt]
+            if not certain:
+                group.unsure = group.facts[0].doubt
+            elif kind in ("calls", "callers", "setting") and all((f.root_id, f.path, f.line) in self.shared for f in certain):
+                holder = certain[0].node_id if kind == "callers" else service
+                group.used_at = self.use_of(holder, certain)
+                group.unsure = "" if group.used_at else UNSURE_SHARED
+        if kind in _VALUES:                     # "the file gives no unit" is settled when a reader stated it
+            settled = {place for group in found.values() if not group.unsure for place in group.places}
+            found = {key: group for key, group in found.items() if not group.unsure or group.places - settled}
+        return sorted(found.values(), key=lambda g: self._order(kind, g)), set()
+
+    def _order(self, kind: str, group: _Group) -> tuple:
+        declared = any(fact.origin == "declared" for fact in group.facts)
+        environments = [e for e in ("prod", "", "staging") if e in group.environments]
+        rank = {"prod": 0, "": 1, "staging": 2}.get(environments[0], 3) if environments else 3
+        text = group.facts[0].text
+        if kind == "endpoints":
+            return bool(group.unsure), text.split(" ", 1)[-1], text
+        return (bool(group.unsure), not declared, group.label.lower() if kind in _BY_KEY else "", rank, -len(group.places), text)
+
+    def entry(self, kind: str, group: _Group, service: int) -> dict:
+        """One value with its best place."""
+        own = self.known.names
+
+        def rank(fact: conformance._Fact) -> tuple:
+            in_own = any(own.exactly(part) == service for part in [self.labels[fact.root_id], *fact.path.split("/")])
+            shows_path = kind != "endpoints" or fact.text.split(" ", 1)[-1] in self._text_at(fact, 10_000)
+            return (bool(fact.doubt), fact.origin != "declared", not in_own, not shows_path, not fact.line, fact.origin == "generic", fact.origin == "proposed",
+                    fact.path.count("/"), fact.path, fact.line)
+
+        best = min(group.facts, key=rank)
+        place = best.root_id, best.path, best.line
+        here = [fact for fact in group.facts if (fact.root_id, fact.path, fact.line) == place]
+        value = self._value(kind, best)[0]
+        if kind in ("calls", "forbidden") and not best.node_id:
+            value = "calls no other service"
+        made: dict = {"value": verdicts.one_line(value, MAX_VALUE_CHARS) or "(value not shown)"}
+        stated = sorted(group.environments - {""}, key=lambda e: (e != "prod", e != "staging", e))
+        if stated:
+            names = [_ENVIRONMENT_NAMES.get(e, e) for e in stated]
+            made["environment"] = ", ".join(names + (["not stated"] if "" in group.environments else []))
+        if group.label:
+            made["label"] = verdicts.one_line(group.label, 100)
+        made["at"] = self.at(*place)
+        text = self._text_at(best)
+        if text:
+            made["text"] = text
+        made["rests_on"] = self._rests_on([fact for fact in here if bool(fact.doubt) == bool(best.doubt)])
+        if group.used_at:
+            made["used_at"] = self.at(*group.used_at)
+        if group.unsure:
+            made["unsure"] = verdicts.one_line(group.unsure, 160)
+        more = len(group.places) - 1
+        if more:
+            made["same_in_other_places"] = more
+        self._best[id(made)] = best
+        return made
+
+    # ---- what the answer says about a kind
+
+    def remark(self, kind: str, groups: list[_Group], service: int) -> str:
+        """Whether files disagree; for calls, whether the list is known to be whole."""
+        if kind == "calls":
+            return self._about_calls(service, groups)
+        if kind == "endpoints" and groups:
+            return "Only what a file states with method and path; there may be more."
+        certain = [group for group in groups if not group.unsure and group.label != "version in the API description"]
+        if kind not in _SINGLE:
+            return ""
+        clashes: dict[str, int] = {}
+        for environment in sorted(set().union(*(group.environments for group in certain)) if certain else ()):
+            by_key: dict[str, set[str]] = defaultdict(set)
+            for group in certain:
+                if environment in group.environments:
+                    by_key[sysmap.key_words(group.label) if kind in _BY_KEY else ""].add(group.norm)
+            most = max(map(len, by_key.values()))
+            if most > 1:
+                clashes[environment] = most
+        if not clashes:
+            return ""
+        where = ", ".join(f"{_ENVIRONMENT_NAMES.get(e, e) or 'places that name no environment'}: {count} values"
+                          for e, count in clashes.items())
+        return f"The files disagree ({where}). This layer does not choose; look at the places."
+
+    def _about_calls(self, service: int, groups: list[_Group]) -> str:
+        facts = [fact for fact in self.known.dependencies.get(service, ()) if not fact.doubt]
+        listed = {fact.norm for fact in facts if fact.witness == "list"}
+        sure = {group.norm for group in groups if not group.unsure}
+        if listed and listed >= sure:
+            return "A file gives this as its list of calls, and no other file adds one."
+        if groups and all(not fact.node_id for fact in facts) and facts:
+            return "A file says so, and no other file names a call."
+        return "Not known to be the whole list: an address in a file shows a call, and a call without one is not seen."
+
+    # ---- pages
+
+    def pages(self, service: int) -> dict[str, list[dict]]:
+        """What pages say where a shown finding says that it differs, by kind."""
+        kinds: dict[tuple, str] = {}
+        for kind, _, _ in KINDS:
+            if kind != "callers":
+                for fact in self.facts_of(service, kind):
+                    kinds.setdefault((fact.root_id, fact.path, fact.line), kind)
+        others = {(f.root_id, f.path, f.line) for table in (self.known.settings, self.known.values, self.known.ports)
+                  for one, facts in table.items() if one != service for f in facts}
+        found: dict[str, dict[tuple, dict]] = defaultdict(dict)
+        for row in self.conn.execute(
+                "SELECT * FROM finding WHERE display = 1 AND type IN ('value_differs', 'contested', 'stale')"
+                " AND (detector LIKE 'conformance.%' OR detector = 'compare.values')"):
+            detail = json.loads(row["detail_json"])
+            left, right = detail.get("left") or {}, detail.get("right") or {}
+            page, source = detail.get("left_at") or {}, detail.get("right_at") or {}
+            place = source.get("root_id"), source.get("path"), source.get("line")
+            check = detail.get("check", "")
+            if check:
+                if detail.get("node_id") != service:
+                    continue
+                kind = {"owner": "owner", "endpoint": "endpoints", "port": "port", "dependencies": "calls"}.get(
+                    check) or kinds.get(place, "setting")
+            elif row["type"] == "contested" or place not in kinds or place in others:
+                continue
+            else:
+                kind = kinds[place]
+            if not page.get("path"):
+                continue
+            value = verdicts.one_line(str(left.get("raw", "")), MAX_VALUE_CHARS)
+            if kind == "calls":
+                value = f"does not name {value[3:]}" if value.startswith("no ") else f"names {value}"
+            made = {"at": "", "value": value, "_source": place}
+            stated = ((detail.get("scope") or {}).get("left") or {}).get("environment") or []
+            stated = [stated] if isinstance(stated, str) else stated
+            if stated:
+                made["environment"] = ", ".join(_ENVIRONMENT_NAMES.get(e, e) for e in stated)
+                made["_environments"] = set(stated)
+            if check == "config_key":
+                made["label"] = "name of the setting"
+            for at in self._everywhere(row["left_hash"], page):
+                found[kind].setdefault((at, value), {**made, "at": at})
+        return {kind: sorted(entries.values(), key=lambda entry: entry["at"]) for kind, entries in found.items()}
+
+    def _everywhere(self, body_hash: str, page: dict) -> list[str]:
+        """All pages that hold the passage of a finding; the finding itself names one of them."""
+        places = [place for place in verdicts.places_of(self.conn, self.scan_id, body_hash) if place.item_kind == "doc"]
+        first = next((place for place in places if (place.root_id, place.path) == (page["root_id"], page["path"])
+                      and place.start_line <= page.get("line", 0) <= place.end_line), None)
+        if first is None:
+            return [self.at(page["root_id"], page["path"], page.get("line", 0))]
+        offset = page["line"] - first.start_line
+        return [self.at(place.root_id, place.path, place.start_line + offset) for place in places]
+
+    def only_on_pages(self, service: int, kind: str, environment: str) -> list[dict]:
+        """What readers found on pages about a kind for which no source is known. Nothing confirms it."""
+        stored = {"calls": ("dependency",), "endpoints": ("endpoint",), "owner": ("owner",), "port": ("port",)}.get(
+            kind) or conformance._SETTINGS_OF.get(_VALUES.get(kind, ""), (_VALUES.get(kind, ""),))
+        if not readings.any_imported(self.conn):
+            return []
+        names = {self.known.nodes[node]["norm"] for node, one in self.known.group.items() if one == service}
+        found: dict[str, dict] = {}
+        for row in self.conn.execute(
+                "SELECT DISTINCT f.root_id, f.path, f.line, f.service, f.kind, f.text, f.norm, f.environment FROM readings_fact f"
+                " JOIN item i ON i.root_id = f.root_id AND i.path = f.path AND i.sha256 = f.sha256 AND i.scan_id = ?"
+                " AND i.state = 'captured' WHERE f.role = 'statement' AND f.doubt = '' ORDER BY f.root_id, f.path, f.line",
+                (self.scan_id,)):
+            if row["service"] not in names or row["kind"] not in stored or not row["text"] \
+                    or environment and row["environment"] not in ("", environment):
+                continue
+            fact = conformance._Fact(row["text"], row["norm"], row["root_id"], row["path"], row["line"], row["kind"])
+            value, norm = self._value(kind, fact)
+            entry = found.setdefault(f"{norm} {row['environment']}", {
+                "value": verdicts.one_line(value, MAX_VALUE_CHARS), "at": self.at(row["root_id"], row["path"], row["line"])})
+            if row["environment"]:
+                entry["environment"] = _ENVIRONMENT_NAMES.get(row["environment"], row["environment"])
+        return list(found.values())[:4]
+
+    # ---- how much was read
+
+    def reading_state(self, service: int) -> str:
+        """How many of the service's source files have a current reading."""
+        places = self.own_files(service)
+        for kind, _, _ in KINDS:
+            if kind != "callers":
+                places |= {(f.root_id, f.path) for f in self.facts_of(service, kind) if (f.root_id, f.path) in self.files}
+        total = len(places)
+        about = f"{total} source files name {verdicts.show_name(self.name(service))} in their path or gave a fact here"
+        if not readings.any_imported(self.conn):
+            return f"{about}; none has a reading by an assisted reader, so only what fixed rules recognise is known."
+        done = {tuple(row) for row in self.conn.execute("SELECT DISTINCT root_id, path, sha256 FROM readings_file")}
+        read = sum((root, path, self.files[root, path]["sha256"]) in done for root, path in places)
+        text = f"{about}; {read} of them have a current reading by an assisted reader"
+        return text + ("." if read == total else ", the others are known only as far as fixed rules go.")
+
+    # ---- names
+
+    def nearest(self, text: str, most: int = 6) -> list[dict]:
+        """Known services whose name, or the title of whose page, is like the text."""
+        flat = sysmap.canonical(" ".join(conformance._plain(text).split()))
+        by_norm = {node["norm"]: self.known.group[node_id] for node_id, node in self.known.nodes.items() if node_id in self.known.group}
+        words = {word for word in re.findall(r"\w+", text.lower()) if word not in _FILLER and len(word) > 2}
+        found: dict[int, dict] = {}
+        for norm in difflib.get_close_matches(flat, by_norm, n=most, cutoff=0.6):
+            found.setdefault(by_norm[norm], {"service": self.name(by_norm[norm]), "because": "similar name"})
+        for norm, service in by_norm.items():
+            if words & set(norm.split("-")):
+                found.setdefault(service, {"service": self.name(service), "because": "a common word"})
+        titles = self.conn.execute(
+            "SELECT i.root_id, i.path, p.heading_path, MIN(p.ord) FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
+            " JOIN passage p ON p.doc_text_id = d.doc_text_id WHERE i.scan_id = ? AND i.state = 'captured' AND i.kind = 'doc'"
+            " AND p.heading_path <> '' GROUP BY i.root_id, i.path", (self.scan_id,)) if words else ()
+        for root_id, path, headings, _ in titles:
+            title = headings.split(" > ")[0]
+            service = conformance._title_service(self.known, title, "", path)
+            if service is not None and words <= set(re.findall(r"\w+", title.lower())):
+                found[service] = {"service": self.name(service), "because": "title of a page",
+                                  "title": verdicts.one_line(title, 100), "at": self.at(root_id, path, 0)}
+        return sorted(found.values(), key=lambda entry: entry["because"] != "title of a page")[:most]
+
+
+# --------------------------------------------------------------------------- the answer
+
+def commands(subject: str, kind: str = "") -> str:
+    """The two forms in which an agent asks for facts."""
+    name = f'"{subject}"' if re.search(r"\s", subject) else subject
+    shell = f"kblayer facts {name}" + (f" --kind {kind}" if kind else "")
+    return f'{shell} (or kb_facts with subject "{subject}"' + (f' and kind "{kind}")' if kind else ")")
+
+
+def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None, cap: int,
+           size: Callable[[dict], int], head: dict) -> dict:
+    """The result of ``api.facts`` on top of ``head``, at most ``cap`` characters by ``size``."""
+    known, text = sheet.known, " ".join(verdicts.strip_controls(subject).split())
+    question = understand(known, text)
+    if environment and not (wanted := sysmap.environment_word(environment)):
+        wanted = environment.strip().lower()
+    elif not environment:
+        wanted = question.environment
+    if question.service is None:
+        return _other_subject(sheet, text, question, cap, size, head)
+    service = question.service
+    kinds, key = question.kinds, question.key
+    if kind:
+        kinds, key = kinds_of(kind), ""
+        if not kinds:
+            kinds, key = ("setting",), kind
+    result = {**head, "service": sheet.name(service), "meaning": MEANING, "read": sheet.reading_state(service)}
+    if wanted:
+        result["environment"] = _ENVIRONMENT_NAMES.get(wanted, wanted)
+        result["about_environment"] = "Values that name no environment are given too; they may hold for all."
+    return _fill(sheet, result, service, kinds, key, wanted, cap, size)
+
+
+def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key: str, environment: str,
+          cap: int, size: Callable[[dict], int]) -> dict:
+    """Add the facts, and cut from the end what does not fit."""
+    asked = kinds or tuple(name for name, _, _ in KINDS if name not in ON_REQUEST)
+    pages = sheet.pages(service)
+    blocks, nothing, only_pages = [], [], []
+    if not kinds and pages.get("setting"):
+        asked += ("setting",)                   # only the settings about which a page says something else
+    for kind in asked:
+        groups, others = sheet.groups(service, kind, environment)
+        differing = [entry for entry in pages.get(kind, ()) if not environment
+                     or not entry.get("_environments") or environment in entry["_environments"]]
+        if key:
+            wanted = sysmap.key_words(key)
+            groups = [group for group in groups if wanted in (
+                sysmap.key_words(group.label), sysmap.key_words(conformance._last_part(group.label)))]
+            places = set().union(*(group.places for group in groups))
+            differing = [entry for entries in pages.values() for entry in entries if entry["_source"] in places]
+        elif kind == "setting" and not kinds:
+            places = {entry["_source"] for entry in differing}
+            groups = [group for group in groups if group.places & places]
+        if not groups and not (differing and not key):
+            if kinds or kind != "forbidden":    # few files say it, so its absence is no news
+                nothing.append(_nothing(kind, others, key))
+                claims = [] if key or others else sheet.only_on_pages(service, kind, environment)
+                if claims:
+                    only_pages.append({"kind": _TITLES[kind], "pages": claims})
+            continue
+        block: dict = {"kind": _TITLES[kind], "sources": [sheet.entry(kind, group, service) for group in groups]}
+        remark = sheet.remark(kind, groups, service)
+        if remark:
+            block["about"] = remark
+        if differing:
+            block["pages_that_differ"] = [{k: v for k, v in entry.items() if k[0] != "_"} for entry in differing[:MAX_PAGES]]
+            if len(differing) > MAX_PAGES:
+                block["more_pages_that_differ"] = len(differing) - MAX_PAGES
+        blocks.append((kind, block))
+    result["facts"] = [block for _, block in blocks]
+    if nothing:
+        result["not_found"] = nothing
+        result["about_not_found"] = "Not read, or not stated in a file that was read. That is not 'none'."
+    if only_pages:
+        result["only_pages_say"] = only_pages
+        result["about_only_pages"] = "Read on pages; no source file that was read confirms or contradicts it."
+    if not kinds:
+        result["on_request"] = (f"Settings and callers: {commands(sheet.name(service), 'setting')}, kind callers, or the name of a key "
+                                "as the kind. One environment: --environment production.")
+    return _fit(sheet, result, blocks, service, key, cap, size)
+
+
+def _nothing(kind: str, others: set[str], key: str) -> str:
+    title = f"a setting named {verdicts.show_name(key)}" if key else _TITLES[kind]
+    if others:
+        return f"{title} (only for {', '.join(sorted(_ENVIRONMENT_NAMES.get(e, e) for e in others))})"
+    return title
+
+
+def _make_compact(block: dict) -> None:
+    """A list without quoted lines, and with the ground said once when it is the same for all."""
+    for entry in block["sources"]:
+        entry.pop("text", None)
+    block["quoted_lines_left_out"] = True
+    grounds = {entry["rests_on"] for entry in block["sources"]}
+    if len(grounds) == 1:
+        block["all_rest_on"] = grounds.pop()
+        for entry in block["sources"]:
+            del entry["rests_on"]
+
+
+def _fit(sheet: Sheet, result: dict, blocks: list[tuple[str, dict]], service: int, key: str, cap: int,
+         size: Callable[[dict], int]) -> dict:
+    """First the quoted lines of long lists go, then all are cut shorter, then whole kinds go from the end, then values."""
+    result["truncated"] = False
+    if size(result) <= cap:
+        return result
+    for claim in result.get("only_pages_say", ()):
+        claim["pages"] = claim["pages"][:2]
+    for least in (4, 2):
+        for kind, block in blocks:
+            if kind in ("endpoints", "calls", "callers", "setting") and len(block["sources"]) >= least \
+                    and "quoted_lines_left_out" not in block:
+                _make_compact(block)
+        if size(result) <= cap:
+            return result
+    for _, block in blocks:
+        for entry in block["sources"]:
+            sheet.shorten(entry)
+    if size(result) <= cap:
+        return result
+    result["truncated"] = True
+    left_out: dict[str, int] = {}
+    name = sheet.name(service)
+    while len(blocks) > 1 and size(result) + _RESERVE > cap:
+        kind, block = blocks.pop()
+        result["facts"].pop()
+        left_out = {kind: len(block["sources"]), **left_out}
+        result["left_out"] = left_out           # kind, as the command takes it, and number of values
+        result["for_the_rest"] = f"{commands(name, next(iter(left_out)))}; the same for each kind under 'left_out'."
+    kind, block = blocks[-1]
+    total = len(block["sources"])
+    dropped: list[str] = []
+    while len(block["sources"]) > 1 and size(result) + _RESERVE + sum(len(one) + 4 for one in dropped[-25:]) > cap:
+        dropped.append(block["sources"].pop().get("label", ""))
+    missing = total - len(block["sources"])
+    if missing:
+        block["values_left_out"] = missing
+        labels = sorted(dict.fromkeys(filter(None, dropped[-25:])))
+        if kind == "setting" and labels:
+            block["keys_left_out"] = labels
+        block["ask"] = ("give one environment, or the name of a key as the kind: " if kind == "setting" else "give one environment: ") \
+            + commands(name, "KEY" if kind == "setting" else kind)
+    return result
+
+
+def _other_subject(sheet: Sheet, text: str, question: Question, cap: int, size: Callable[[dict], int], head: dict) -> dict:
+    """A team, an endpoint, several services, or nothing that is known."""
+    known = sheet.known
+    result = {**head, "asked": verdicts.one_line(text, 200)}
+    if len(question.several) > 1:
+        return {**result, "message": "The subject names several services; ask for one of them.",
+                "services": [sheet.name(service) for service in question.several[:20]], "truncated": False}
+    match = _ENDPOINT.fullmatch(text)
+    entries: list[dict] = []
+    if match:
+        method, wanted = (match[1] or "").upper(), sysmap.endpoint_norm(match[1] or "GET", match[2])
+        for service in known.endpoints:
+            for group in sheet.groups(service, "endpoints")[0]:
+                one = group.norm if method else "GET " + group.norm.split(" ", 1)[-1]
+                if one == wanted or conformance._same_below_prefix(one, wanted):
+                    entries.append({"service": sheet.name(service), **sheet.entry("endpoints", group, service)})
+        about = "Services that offer it, as far as a file that was read says so."
+    else:
+        keys = {known.teams.key(team) for team in known.teams.find(text)}
+        for service in known.owners:
+            for group in sheet.groups(service, "owner")[0]:
+                if group.norm in keys:
+                    entries.append({"service": sheet.name(service), **sheet.entry("owner", group, service)})
+        about = "Services that name it as their owner, as far as a file that was read says so."
+    if entries:
+        entries.sort(key=lambda entry: entry["service"])
+        result |= {"meaning": MEANING, "about": about, "services": entries, "truncated": False}
+        while len(entries) > 1 and size(result) > cap:
+            entries.pop()
+            result |= {"truncated": True, "values_left_out": result.get("values_left_out", 0) + 1}
+        return result
+    result |= {"message": "No known service, owner or endpoint has this name. Nothing was guessed.", "truncated": False}
+    near = sheet.nearest(text)
+    if near:
+        result["nearest"] = near
+    names = sorted(sheet.name(service) for service in set(known.group.values()))
+    result["known_services"] = names[:40]
+    if len(names) > 40:
+        result["more_known_services"] = len(names) - 40
+    return result
+
+
+def lead(sheet: Sheet, query: str, cap: int, size: Callable[[dict], int]) -> dict | None:
+    """The part of a fact sheet that a search query asks for, or None when it asks for something else."""
+    question = understand(sheet.known, query)
+    if question.service is None or not (question.is_plain or question.kinds):
+        return None
+    result = {"service": sheet.name(question.service), "meaning": MEANING}
+    if question.environment:
+        result["environment"] = _ENVIRONMENT_NAMES.get(question.environment, question.environment)
+    filled = _fill(sheet, result, question.service, question.kinds, question.key, question.environment, cap, size)
+    if not filled["facts"] and not question.kinds:
+        return None
+    filled.pop("on_request", None)
+    filled["all_facts"] = commands(sheet.name(question.service))
+    return filled

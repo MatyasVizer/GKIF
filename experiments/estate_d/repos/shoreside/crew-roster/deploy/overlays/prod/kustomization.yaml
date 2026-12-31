@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shoreside
+resources:
+  - ../../base
+images:
+  - name: cr.tolvanes.example/crew-roster
+    newTag: "6.5.0"
+replicas:
+  - name: crew-roster
+    count: 2
+configMapGenerator:
+  - name: crew-roster-settings
+    literals:
+      - ROSTER_CHECK_TIMEOUT_SECONDS=20
+      - HTTP_RETRIES=2
+      - TIMETABLE_API_BASE=http://timetable-api.sailing-platform:10117
+      - NOTICE_SENDER_BASE=http://notice-sender.shoreside:10385
+      - LOG_LEVEL=warn

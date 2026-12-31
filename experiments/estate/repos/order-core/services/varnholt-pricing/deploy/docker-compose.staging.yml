@@ -1,0 +1,15 @@
+services:
+  varnholt-pricing:
+    image: registry.tarnwick.example/varnholt-pricing:5.0.2
+    ports:
+      - "7422:7422"
+    environment:
+      VRN_QUOTE_DEADLINE_MS: "7000"
+      VRN_MAX_RETRIES: "2"
+      VRN_LOG_LEVEL: "debug"
+      PELLIN_CATALOG_URL: http://pellin-catalog:7429
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 640M

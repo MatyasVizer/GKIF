@@ -1,0 +1,563 @@
+{
+  "statements": {
+    "bad": 38,
+    "correct": 267,
+    "other": 34
+  },
+  "recall": {
+    "caught": 34,
+    "of": 38
+  },
+  "shown_findings": 64,
+  "true_alarms": 37,
+  "false_alarms": 11,
+  "unlabelled": 16,
+  "missed_examples": [
+    {
+      "fact_id": "bannock.memory_limit",
+      "page": "on-call-cheat-sheet.md",
+      "line": 54,
+      "outcome": "outdated",
+      "found": "2048"
+    },
+    {
+      "fact_id": "bannock.endpoint.cancel",
+      "page": "faq.md",
+      "line": 66,
+      "outcome": "outdated",
+      "found": "POST /v4/shop-orders/{order_no}/cancellation"
+    },
+    {
+      "fact_id": "focaccia.timeout.production",
+      "page": "limits-and-timeouts.md",
+      "line": 36,
+      "outcome": "outdated",
+      "found": "55 s"
+    },
+    {
+      "fact_id": "farinata.memory_limit",
+      "page": "on-call-cheat-sheet.md",
+      "line": 63,
+      "outcome": "outdated",
+      "found": "512"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:48",
+      "here": "POST /v1/delivery-rounds [endpoint]",
+      "there": "POST /v1/round-drafts [endpoint] at injera/api/main.tsp:23",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:37",
+      "here": "POST /v4/shop-orders/{order_no}/cancellation [endpoint]",
+      "there": "no POST /v4/shop-orders/{order_no}/cancellation [endpoint] at bannock/src/main/resources/META-INF/openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:43",
+      "here": "GET /v6/recipes/{recipe_no} [endpoint]",
+      "there": "GET /v6/recipes/{recipe_no}/current [endpoint] at lavash/openapi.json:40",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:54",
+      "here": "stock-count-timeout [configuration key]",
+      "there": "production.shelf-count-timeout [production.shelf-count-timeout] at stollen/settings.toml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:38",
+      "here": "stock-count-timeout [configuration key]",
+      "there": "production.shelf-count-timeout [production.shelf-count-timeout] at stollen/settings.toml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:35",
+      "here": "44 s [staging timeout]",
+      "there": "26 s [panettone.statement-run-timeout] at panettone/src/main/resources/application.properties:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:42",
+      "here": "28 s [production]",
+      "there": "16s [round-plan-timeout] at injera/config/production.toml:2",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:55",
+      "here": "3 MiB [panettone largest body]",
+      "there": "3MB [panettone largest body] at src/night/turned-away.md:28",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:57",
+      "here": "12 MiB [lavash largest body]",
+      "there": "12MB [lavash largest body] at src/night/turned-away.md:30",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:58",
+      "here": "5 MiB [stollen largest body]",
+      "there": "5MB [stollen largest body] at src/night/turned-away.md:31",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:59",
+      "here": "1 MiB [challah largest body]",
+      "there": "1MB [challah largest body] at src/night/turned-away.md:32",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:57",
+      "here": "2900 requests per minute [requests per minute per client]",
+      "there": "4700 requests per minute [client_max_rate] at gateway/krakend.json:99",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:58",
+      "here": "760 requests per minute [requests per minute per client]",
+      "there": "450 requests per minute [client_max_rate] at gateway/krakend.json:139",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:59",
+      "here": "4 retries [retries on failed calls]",
+      "there": "no retries [default.max-retries] at challah/settings.toml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:55",
+      "here": "no retries [retries on failed calls]",
+      "there": "2 retries [panettone.max-retries] at panettone/src/main/resources/application.properties:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:76",
+      "here": "2147483648 bytes [memory limit]",
+      "there": "3072 MiB [Memory] at bannock/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:85",
+      "here": "536870912 bytes [memory limit]",
+      "there": "1024 MiB [Memory] at farinata/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:33",
+      "here": "Teme [squad]",
+      "there": "sq-wye [api] at register/programs.csv:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:35",
+      "here": "Wye [squad]",
+      "there": "sq-tamar [job] at register/programs.csv:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:54",
+      "here": "3.6.3 [focaccia release]",
+      "there": "3.8.0 [focaccia release] at src/lookup/running.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:62",
+      "here": "18.2.1 [chapati release]",
+      "there": "18.3.0 [chapati release] at src/lookup/running.md:17",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:21",
+      "here": "no farinata [calls]",
+      "there": "farinata [calls] at src/fits/calls.dot:8",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:25",
+      "here": "no stollen [calls]",
+      "there": "stollen [calls] at src/fits/calls.dot:14",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:30",
+      "here": "challah [calls]",
+      "there": "no challah [calls] at src/fits/calls.dot:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bannock.md:40",
+      "here": "POST /v4/shop-orders/{order_no}/cancellation [endpoint]",
+      "there": "no POST /v4/shop-orders/{order_no}/cancellation [endpoint] at bannock/src/main/resources/META-INF/openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/challah.md:22",
+      "here": "sq-teme [owner]",
+      "there": "sq-wye [squad] at challah/cloudformation.yaml:36",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/challah.md:45",
+      "here": "4 retries [retries on failed calls]",
+      "there": "no retries [default.max-retries] at challah/settings.toml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/chapati.md:30",
+      "here": "18.2.1 [release]",
+      "there": "18.3.0 [release] at README.md:7",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/ciabatta.md:23",
+      "here": "sq-wye [owner]",
+      "there": "sq-tamar [squad] at ciabatta/cloudformation.yaml:33",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/farinata.md:27",
+      "here": "17420 [port]",
+      "there": "17460 [port] at farinata/Dockerfile:9",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/focaccia.md:26",
+      "here": "3.6.3 [release]",
+      "there": "3.8.0 [version] at focaccia/pyproject.toml:3",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/injera.md:36",
+      "here": "POST /v1/delivery-rounds [endpoint]",
+      "there": "POST /v1/round-drafts [endpoint] at injera/api/main.tsp:23",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lavash.md:37",
+      "here": "GET /v6/recipes/{recipe_no} [endpoint]",
+      "there": "GET /v6/recipes/{recipe_no}/current [endpoint] at lavash/openapi.json:40",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lavash.md:47",
+      "here": "2900 requests per minute [rate]",
+      "there": "4700 requests per minute [client_max_rate] at gateway/krakend.json:99",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/panettone.md:45",
+      "here": "no retries [retries on failed calls]",
+      "there": "2 retries [panettone.max-retries] at panettone/src/main/resources/application.properties:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/stollen.md:45",
+      "here": "760 requests per minute [rate]",
+      "there": "450 requests per minute [client_max_rate] at gateway/krakend.json:139",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/stollen.md:43",
+      "here": "stock-count-timeout [configuration key]",
+      "there": "production.shelf-count-timeout [production.shelf-count-timeout] at stollen/settings.toml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:51",
+      "here": "17420 [port]",
+      "there": "17460 [port] at farinata/Dockerfile:9",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:67",
+      "here": "POST /v4/shop-orders/{order_no}/cancellation [endpoint]",
+      "there": "no POST /v4/shop-orders/{order_no}/cancellation [endpoint] at bannock/src/main/resources/META-INF/openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:54",
+      "here": "2 MiB [bannock largest body]",
+      "there": "2MB [bannock largest body] at src/night/turned-away.md:27",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:56",
+      "here": "10 MiB [focaccia largest body]",
+      "there": "10MB [focaccia largest body] at src/night/turned-away.md:29",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:62",
+      "here": "4 MiB [injera largest body]",
+      "there": "4MB [injera largest body] at src/night/turned-away.md:33",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:63",
+      "here": "6 MiB [farinata largest body]",
+      "there": "6MB [farinata largest body] at src/night/turned-away.md:34",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:64",
+      "here": "7 MiB [chapati largest body]",
+      "there": "7MB [chapati largest body] at src/night/turned-away.md:35",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:40",
+      "here": "28 s [timeout]",
+      "there": "16 s [round-plan-timeout] at injera/config/production.toml:2",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:42",
+      "here": "challah [dependency]",
+      "there": "no challah [dependency] at src/fits/calls.dot:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/injera.md:46",
+      "here": "28 s [time limit]",
+      "there": "16 s [round-plan-timeout] at injera/config/production.toml:2",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/panettone.md:42",
+      "here": "44 s [time limit]",
+      "there": "26 s [panettone.statement-run-timeout] at panettone/src/main/resources/application.properties:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "faq.md:92",
+      "here": "40 hours [staging comes first]",
+      "there": "5 hours [order cut] at src/doing/day-of-an-order.md:3",
+      "aligned_by": "only_value_of_type",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "lessons-from-incidents.md:38",
+      "here": "no retries [retries]",
+      "there": "2 retries [panettone.max-retries] at panettone/src/main/resources/application.properties:7",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:68",
+      "here": "no retries [retries]",
+      "there": "2 retries [panettone.max-retries] at panettone/src/main/resources/application.properties:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:76",
+      "here": "2147483648 bytes [memory limit]",
+      "there": "3072 MiB [Memory] at bannock/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:85",
+      "here": "536870912 bytes [memory limit]",
+      "there": "1024 MiB [Memory] at farinata/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:24",
+      "here": "Wye for ciabatta [squad]",
+      "there": "sq-tamar [job] at register/programs.csv:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:25",
+      "here": "Teme for challah [squad]",
+      "there": "sq-wye [api] at register/programs.csv:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:34",
+      "here": "Teme for challah [owner]",
+      "there": "sq-wye [api] at register/programs.csv:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:35",
+      "here": "Wye for ciabatta [owner]",
+      "there": "sq-tamar [job] at register/programs.csv:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bannock.md:31",
+      "here": "2048 MiB [memory limit]",
+      "there": "3072 MiB [Memory] at bannock/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bannock.md:32",
+      "here": "2048 MiB [memory limit]",
+      "there": "3072 MiB [Memory] at bannock/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/challah.md:49",
+      "here": "no stollen [dependency]",
+      "there": "stollen [dependency] at challah/settings.toml:8",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/chapati.md:66",
+      "here": "challah [dependency]",
+      "there": "no challah [dependency] at src/fits/calls.dot:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/farinata.md:28",
+      "here": "512 MiB [memory limit]",
+      "there": "1024 MiB [Memory] at farinata/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/farinata.md:29",
+      "here": "512 MiB [memory limit]",
+      "there": "1024 MiB [Memory] at farinata/cloudformation.yaml:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/panettone.md:51",
+      "here": "no farinata [dependency]",
+      "there": "farinata [dependency] at panettone/src/main/resources/application.properties:11",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

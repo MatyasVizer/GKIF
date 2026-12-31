@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+[hire-desk] --> [price-list]
+[hire-desk] --> [machine-register]
+[hire-desk] --> [deposit-box]
+[yard-board] --> [machine-register]
+[workshop-queue] --> [machine-register]
+[workshop-queue] --> [yard-board]
+[haulage-planner] --> [hire-desk]
+[haulage-planner] --> [yard-board]
+[machine-pulse] --> [machine-register]
+[machine-pulse] --> [workshop-queue]
+[invoice-press] --> [hire-desk]
+[invoice-press] --> [price-list]
+[invoice-press] --> [deposit-box]
+[credit-watch] --> [hire-desk]
+[credit-watch] --> [invoice-press]
+[web-counter] --> [hire-desk]
+[web-counter] --> [price-list]
+@enduml

@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "GET /api/v3/letters/{letter_id}", "confidence": "high", "files": ["repos/fenwright/openapi.json", "repos/fenwright/src/server.js", "repos/fenwright/README.md"]},
+  {"id": "Q02", "answer": "corvane, yarrick", "confidence": "high", "files": ["repos/dunmere/README.md", "repos/dunmere/compose.yaml", "repos/dunmere/compose.staging.yaml", "repos/platform/handbook/who-calls-whom.md"]},
+  {"id": "Q03", "answer": "2000 ms", "confidence": "high", "files": ["repos/billing/deploy/staging/brackle-settings.yaml", "repos/billing/docs/ops/brackle.md"]},
+  {"id": "Q04", "answer": "SKR-E21", "confidence": "high", "files": ["repos/telemetry/apps/skerrow/main.go", "repos/telemetry/apps/skerrow/OPERATIONS.md"]},
+  {"id": "Q05", "answer": "70 seconds", "confidence": "high", "files": ["repos/telemetry/apps/skerrow/k8s/production/configmap.yaml", "repos/telemetry/apps/skerrow/OPERATIONS.md"]},
+  {"id": "Q06", "answer": "8255", "confidence": "high", "files": ["repos/billing/deploy/prod/wendle.yaml", "repos/billing/deploy/prod/wendle-service.yaml", "repos/billing/README.md"]},
+  {"id": "Q07", "answer": "POST /api/v4/invoice-runs", "confidence": "high", "files": ["repos/billing/corvane/openapi.json", "repos/billing/corvane/README.md", "repos/billing/corvane/src/errors.py"]},
+  {"id": "Q08", "answer": "6144Mi", "confidence": "high", "files": ["repos/telemetry/apps/ostwick/k8s/production/deployment.yaml", "repos/telemetry/apps/ostwick/OPERATIONS.md"]},
+  {"id": "Q09", "answer": "crew-cobalt", "confidence": "high", "files": ["repos/telemetry/.github/CODEOWNERS", "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml", "repos/telemetry/apps/ostwick/README.md"]},
+  {"id": "Q10", "answer": "dunmere", "confidence": "high", "files": ["repos/platform/decisions/09-the-portal-stays-out-of-the-archive.md", "repos/platform/handbook/who-calls-whom.md", "repos/telemetry/apps/ostwick/README.md"]},
+  {"id": "Q11", "answer": "9", "confidence": "high", "files": ["repos/telemetry/apps/tambrel/k8s/production/deployment.yaml"]},
+  {"id": "Q12", "answer": "6 seconds", "confidence": "high", "files": ["repos/dunmere/compose.yaml", "repos/dunmere/docs/operations.md"]}
+]

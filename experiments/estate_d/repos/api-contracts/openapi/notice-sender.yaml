@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: notice-sender
+  version: "3.6.5"
+  summary: Tells passengers by text message or mail that their ship is late, early or not going.
+servers:
+  - url: http://notice-sender.shoreside:10385
+paths:
+  /v2/passenger-notices:
+    post:
+      operationId: addPassengerNotice
+      tags:
+        - notice-sender
+      summary: Add a passenger notice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PassengerNotice"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PassengerNotice"
+        "503":
+          description: Out of time, with ERR_NOTICE_DELIVERY_TIMEOUT in the field code
+  /v2/passenger-notices/{noticeId}:
+    get:
+      operationId: showPassengerNotice
+      tags:
+        - notice-sender
+      summary: Show one passenger notice
+      parameters:
+        - name: noticeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PassengerNotice"
+        "503":
+          description: Out of time, with ERR_NOTICE_DELIVERY_TIMEOUT in the field code
+components:
+  schemas:
+    PassengerNotice:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

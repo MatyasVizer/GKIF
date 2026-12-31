@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: stollen, ingredient store
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues:
+      - production
+      - staging
+Mappings:
+  Size:
+    production:
+      Tasks: 3
+    staging:
+      Tasks: 1
+Resources:
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: stollen
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: 1024
+      Memory: 2048
+      ContainerDefinitions:
+        - Name: stollen
+          Image: registry.wrenbury.example/stollen:4.7.2
+          PortMappings:
+            - ContainerPort: 17230
+          Environment:
+            - Name: STAGE
+              Value:
+                Ref: Stage
+      Tags:
+        - Key: squad
+          Value: sq-teme
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster:
+        Fn::Sub: wrenbury-${Stage}
+      TaskDefinition:
+        Ref: TaskDefinition
+      LaunchType: FARGATE
+      DesiredCount:
+        Fn::FindInMap:
+          - Size
+          - Ref: Stage
+          - Tasks
+      ServiceRegistries:
+        - RegistryArn:
+            Fn::ImportValue: wrenbury-names-stollen

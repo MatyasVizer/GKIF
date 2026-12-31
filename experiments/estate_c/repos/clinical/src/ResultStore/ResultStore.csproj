@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Quillhaven.Clinical.ResultStore</AssemblyName>
+    <Version>9.1.0</Version>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

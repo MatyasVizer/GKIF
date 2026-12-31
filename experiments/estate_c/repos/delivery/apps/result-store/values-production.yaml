@@ -1,0 +1,8 @@
+replicaCount: 5
+
+env:
+  RESULT_QUERY_TIMEOUT_MS: "1500"
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

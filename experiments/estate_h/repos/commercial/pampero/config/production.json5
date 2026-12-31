@@ -1,0 +1,5 @@
+{
+  // milliseconds
+  royaltyRunMaxWait: 1800000,
+  logLevel: 'info',
+}

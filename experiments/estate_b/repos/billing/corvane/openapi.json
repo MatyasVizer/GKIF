@@ -1,0 +1,44 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Invoice service",
+        "version": "4.11.0",
+        "contact": {
+            "name": "crew-bramble"
+        }
+    },
+    "paths": {
+        "/api/v4/invoice-runs": {
+            "post": {
+                "summary": "Create",
+                "tags": [
+                    "corvane"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (CRV-E60)."
+                    }
+                }
+            }
+        },
+        "/api/v4/invoices/{invoice_no}": {
+            "get": {
+                "summary": "Fetch one",
+                "tags": [
+                    "corvane"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Found."
+                    },
+                    "503": {
+                        "description": "Time limit exceeded (CRV-E60)."
+                    }
+                }
+            }
+        }
+    }
+}

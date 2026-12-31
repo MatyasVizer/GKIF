@@ -1,0 +1,13 @@
+# Read by the pager and by the monthly cost report
+repository: consignment
+components:
+  - name: consigndesk
+    owner: umber
+    kind: api
+    chat: "#umber-help"
+    purpose: Records what a seller hands in, on which terms, and prints the receipt.
+  - name: cratework
+    owner: viridian
+    kind: api
+    chat: "#viridian-help"
+    purpose: Finds a carrier for sold and unsold objects, orders the crate and prepares the export papers.

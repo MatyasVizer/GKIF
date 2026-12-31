@@ -1,0 +1,27 @@
+openapi: 3.0.1
+info:
+  title: Sample registration service API
+  description: Gives every tube that arrives a laboratory number and ties it to an animal, an owner and the tests that were ordered.
+  version: "7.4.0"
+servers:
+  - url: http://localhost:6110
+    description: On your own machine
+paths:
+  /v2/samples:
+    post:
+      operationId: createSampleRegistrationEntry
+      summary: Add an entry
+      responses:
+        "201":
+          description: Done
+        "504":
+          description: Problem document with code REGISTRATION_TIMED_OUT
+  /v2/samples/{sampleId}:
+    get:
+      operationId: getSampleRegistrationEntry
+      summary: Return one entry
+      responses:
+        "200":
+          description: Done
+        "504":
+          description: Problem document with code REGISTRATION_TIMED_OUT

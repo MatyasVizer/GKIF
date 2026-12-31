@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <set-backend-service base-url="http://lotbook.apps.everscombe.example:9050" />
+    <rate-limit-by-key calls="6200" renewal-period="60" counter-key="@(context.Subscription?.Id ?? context.Request.IpAddress)" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <set-header name="Server" exists-action="delete" />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

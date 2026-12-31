@@ -1,0 +1,11 @@
+ktor:
+  application:
+    modules:
+      - example.calderwick.solano.ApplicationKt.module
+  deployment:
+    port: 24410
+solano:
+  maxRetries: 3
+  programs:
+    sirocco: http://sirocco.calderwick.lan:22210
+    zephyr: http://zephyr.calderwick.lan:24480

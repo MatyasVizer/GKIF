@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "APP4207", "confidence": "medium", "files": ["repos/listeners/solano/src/main/kotlin/Faults.kt", "repos/listeners/solano/src/main/resources/openapi/documentation.yaml", "repos/studio-manual/docs/on-call/kilo.md"]},
+  {"id": "Q38", "answer": "6", "confidence": "high", "files": ["repos/airchain/deploy/units/khamsin.container", "repos/airchain/cmd/khamsin/main.go", "repos/airchain/docs/khamsin.md"]},
+  {"id": "Q39", "answer": "2", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars", "repos/commercial/README.md"]},
+  {"id": "Q40", "answer": "3", "confidence": "high", "files": ["repos/listeners/solano/src/main/resources/application.yaml", "repos/listeners/solano/README.md"]},
+  {"id": "Q41", "answer": "AGENCY_FETCH_MAX_WAIT", "confidence": "high", "files": ["repos/airchain/cmd/khamsin/main.go", "repos/airchain/deploy/units/khamsin.container.d/production.conf", "repos/airchain/deploy/units/khamsin.container.d/staging.conf"]},
+  {"id": "Q42", "answer": "4096 MiB", "confidence": "high", "files": ["repos/airchain/deploy/units/bora.container", "repos/airchain/docs/bora.md"]},
+  {"id": "Q43", "answer": "250 MiB", "confidence": "medium", "files": ["repos/editorial/ostro/README.md", "repos/editorial/ostro/src/ostro/settings/production.py"]},
+  {"id": "Q44", "answer": "7", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars", "repos/studio-manual/docs/on-call/kilo.md"]},
+  {"id": "Q45", "answer": "1792 MiB", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars", "repos/studio-manual/docs/lists/sizes.md"]},
+  {"id": "Q46", "answer": "27 s", "confidence": "high", "files": ["repos/commercial/levanter/config/production.json5", "repos/commercial/levanter/src/main.ts"]},
+  {"id": "Q47", "answer": "1500 s", "confidence": "high", "files": ["repos/editorial/harmattan/src/harmattan/settings/staging.py", "repos/editorial/harmattan/src/harmattan/settings/production.py"]},
+  {"id": "Q48", "answer": "22 s", "confidence": "high", "files": ["repos/editorial/sirocco/src/sirocco/settings/staging.py", "repos/editorial/sirocco/src/sirocco/settings/production.py"]}
+]

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knowledge base alerts</title><style>
+:root { color-scheme: light dark; --line: #8886; --soft: #8881; --mark: #f5c04266; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.6rem; } h2 { margin-top: 2.5rem; } h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+section.alert { border: 1px solid var(--line); border-left-width: 6px; border-radius: 6px;
+  padding: 1rem; margin: 1rem 0; }
+.high { border-left-color: #c62828 !important; } .medium { border-left-color: #d98200 !important; }
+.low { border-left-color: #607d8b !important; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+.sides > div { min-width: 0; }
+pre { background: var(--soft); padding: .75rem; border-radius: 4px; white-space: pre-wrap;
+  overflow-wrap: anywhere; margin: .25rem 0; }
+mark { background: var(--mark); color: inherit; outline: 1px solid #d98200; }
+code { overflow-wrap: anywhere; } table { border-collapse: collapse; }
+td, th { border: 1px solid var(--line); padding: .25rem .6rem; text-align: left; vertical-align: top; }
+.notice { border: 1px solid var(--line); background: var(--soft); padding: .75rem 1rem; }
+</style></head>
+<body>
+<h1>Knowledge base alerts</h1><p><strong>76 alerts: 20 high, 56 medium.</strong></p>
+<p class="notice">Files without an alert are unverified, not approved.</p>
+<h2>Coverage</h2><p>Scan 1, finished 2026-12-23T13:08:41Z: 130 of 133 entries captured. Not captured: unsupported type 3.</p>
+<table><thead><tr><th>State</th><th>Entries</th></tr></thead><tbody><tr><td>captured</td><td>130</td></tr><tr><td>unsupported type</td><td>3</td></tr></tbody></table><details><summary>Entries that were not captured</summary><table><thead><tr><th>Root</th><th>Path</th><th>State</th><th>Reason</th></tr></thead><tbody><tr><td>clinical</td><td>src/ReferenceRanges/ReferenceRanges.csproj</td><td>unsupported type</td><td>extension .csproj</td></tr><tr><td>clinical</td><td>src/ResultStore/ResultStore.csproj</td><td>unsupported type</td><td>extension .csproj</td></tr><tr><td>clinical</td><td>src/ReviewQueue/ReviewQueue.csproj</td><td>unsupported type</td><td>extension .csproj</td></tr></tbody></table></details>
+<h2>Alerts</h2>
+<p>903 doubtful findings are recorded but not listed.</p>
+<section class="alert high"><h3>1. High: Differs from its declared source</h3><p>sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml</p><div class="sides"><div><strong>Here</strong><div><code>wiki/api-reference.md:31</code></div><div>Section: API reference &gt; Endpoints</div><div>Value: <code>POST /v2/samples/{sampleId}/withdrawal</code></div><pre>| Service | Port | Method and path | Purpose | Success |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |
+| | | `GET /v2/samples/{sampleId}` | Read a sample | 200 |
+| | | `<mark>POST /v2/samples/{sampleId}/withdrawal</mark>` | Take a sample back before testing begins | 204 |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |
+| | | `GET /v5/instrument-runs/{runId}` | Read a run | 200 |
+| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |
+| | | `GET /v3/result-sheets/{sheet_id}` | Read a sheet | see contract |
+| [reference-ranges](services/reference-ranges.md) | 5224 | `POST /v1/normal-ranges` | Store a range | see contract |
+| | | `GET /v1/normal-ranges/{range_id}` | Read a range | see contract |
+| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |
+| | | `GET /v1/practice-sessions/{sessionId}` | Read a session | 200 |
+| | | `DELETE /v1/practice-sessions/{sessionId}` | Close a session | 204 |
+| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |
+| | | `GET /v4/reports/{reportId}` | Read a report | 200 |
+| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |
+| | | `GET /v2/account-lines/{lineId}` | Read a line | 200 |
+| [courier-booking](services/courier-booking.md) | 7726 | `POST /v3/pickups` | Book a pickup | 201 |
+| | | `GET /v3/pickups/{pickupId}` | Read a pickup | 200 |
+| | | `DELETE /v3/pickups/{pickupId}` | Cancel a pickup | 204 |
+| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |
+| | | `GET /v1/reagent-batches/{batchId}` | Read a batch | 200 |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/contracts/sample-registration.openapi.yaml</code></div><div>Section: openapi</div><div>Value: <code>no POST /v2/samples/{sampleId}/withdrawal</code></div><pre>openapi: 3.0.1
+</pre></div></div><p>Finding <code>eb06d0fd723d21450ed6a45e885aaa5c253fe6fb59e54522826991676d367afa</code></p></section>
+<section class="alert high"><h3>2. High: Differs from its declared source</h3><p>report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30</p><div class="sides"><div><strong>Here</strong><div><code>wiki/api-reference.md:42</code></div><div>Section: API reference &gt; Endpoints</div><div>Value: <code>GET /v4/reports/{reportId}</code></div><pre>| Service | Port | Method and path | Purpose | Success |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |
+| | | `GET /v2/samples/{sampleId}` | Read a sample | 200 |
+| | | `POST /v2/samples/{sampleId}/withdrawal` | Take a sample back before testing begins | 204 |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |
+| | | `GET /v5/instrument-runs/{runId}` | Read a run | 200 |
+| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |
+| | | `GET /v3/result-sheets/{sheet_id}` | Read a sheet | see contract |
+| [reference-ranges](services/reference-ranges.md) | 5224 | `POST /v1/normal-ranges` | Store a range | see contract |
+| | | `GET /v1/normal-ranges/{range_id}` | Read a range | see contract |
+| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |
+| | | `GET /v1/practice-sessions/{sessionId}` | Read a session | 200 |
+| | | `DELETE /v1/practice-sessions/{sessionId}` | Close a session | 204 |
+| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |
+| | | `<mark>GET /v4/reports/{reportId}</mark>` | Read a report | 200 |
+| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |
+| | | `GET /v2/account-lines/{lineId}` | Read a line | 200 |
+| [courier-booking](services/courier-booking.md) | 7726 | `POST /v3/pickups` | Book a pickup | 201 |
+| | | `GET /v3/pickups/{pickupId}` | Read a pickup | 200 |
+| | | `DELETE /v3/pickups/{pickupId}` | Cancel a pickup | 204 |
+| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |
+| | | `GET /v1/reagent-batches/{batchId}` | Read a batch | 200 |
+</pre></div><div><strong>Other side</strong><div><code>report-composer/docs/openapi.json:30</code></div><div>Section: paths &gt; /v4/reports/{reportId}/document</div><div>Value: <code>GET /v4/reports/{reportId}/document</code></div><pre>    &quot;/v4/reports/{reportId}/document&quot;: {
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;getReportComposerEntry&quot;,
+        &quot;summary&quot;: &quot;Return one entry&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Done&quot;
+          },
+          &quot;504&quot;: {
+            &quot;description&quot;: &quot;Problem document with code REPORT_BUILD_TIMED_OUT&quot;
+          }
+        }
+      }
+    }
+  }
+}
+</pre></div></div><p>Finding <code>7f4808d60ac8cb033b11925ce69af10afa236fdcce848b56e4f2eeb25f8a79ee</code></p></section>
+<section class="alert high"><h3>3. High: Differs from its declared source</h3><p>courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/api-reference.md:45</code></div><div>Section: API reference &gt; Endpoints</div><div>Value: <code>POST /v3/pickups</code></div><pre>| Service | Port | Method and path | Purpose | Success |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |
+| | | `GET /v2/samples/{sampleId}` | Read a sample | 200 |
+| | | `POST /v2/samples/{sampleId}/withdrawal` | Take a sample back before testing begins | 204 |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |
+| | | `GET /v5/instrument-runs/{runId}` | Read a run | 200 |
+| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |
+| | | `GET /v3/result-sheets/{sheet_id}` | Read a sheet | see contract |
+| [reference-ranges](services/reference-ranges.md) | 5224 | `POST /v1/normal-ranges` | Store a range | see contract |
+| | | `GET /v1/normal-ranges/{range_id}` | Read a range | see contract |
+| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |
+| | | `GET /v1/practice-sessions/{sessionId}` | Read a session | 200 |
+| | | `DELETE /v1/practice-sessions/{sessionId}` | Close a session | 204 |
+| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |
+| | | `GET /v4/reports/{reportId}` | Read a report | 200 |
+| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |
+| | | `GET /v2/account-lines/{lineId}` | Read a line | 200 |
+| [courier-booking](services/courier-booking.md) | 7726 | `<mark>POST /v3/pickups</mark>` | Book a pickup | 201 |
+| | | `GET /v3/pickups/{pickupId}` | Read a pickup | 200 |
+| | | `DELETE /v3/pickups/{pickupId}` | Cancel a pickup | 204 |
+| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |
+| | | `GET /v1/reagent-batches/{batchId}` | Read a batch | 200 |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/courier-booking/openapi.yaml:11</code></div><div>Section: paths &gt; /v3/pickup-requests</div><div>Value: <code>POST /v3/pickup-requests</code></div><pre>  /v3/pickup-requests:
+    post:
+      operationId: createCourierBookingEntry
+      summary: Add an entry
+      responses:
+        &quot;201&quot;:
+          description: Done
+        &quot;504&quot;:
+          description: Problem document with code PICKUP_CONFIRM_TIMED_OUT
+</pre></div></div><p>Finding <code>d51482e6703d45e09b35a0cd0b5efae4fc02ddc627c11cc9e893e5b268aca83f</code></p></section>
+<section class="alert high"><h3>4. High: Differs from its declared source</h3><p>sample-registration, staging: 24s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:59</code></div><div>Section: Configuration &gt; Time limits</div><div>Value: <code>24s</code></div><pre>| Service | Variable | Production | Staging |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `<mark>24s</mark>` |
+| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |
+| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |
+| [result-store](services/result-store.md) | `RESULT_QUERY_TIMEOUT_MS` | `1500` | `4000` |
+| [reference-ranges](services/reference-ranges.md) | `RANGE_LOOKUP_TIMEOUT_MS` | `600` | `1800` |
+| [review-queue](services/review-queue.md) | `REVIEW_STEP_TIMEOUT_MS` | `75000` | – |
+| [practice-portal](services/practice-portal.md) | `PORTAL_PAGE_TIMEOUT_MS` | `14000` | `36000` |
+| [report-composer](services/report-composer.md) | `REPORT_BUILD_TIMEOUT_MS` | `65000` | `150000` |
+| [test-billing](services/test-billing.md) | `ACCOUNT_POSTING_TIMEOUT_MS` | `22000` | `45000` |
+| [courier-booking](services/courier-booking.md) | `PICKUP_CONFIRM_TIMEOUT_MS` | `28000` | `80000` |
+| [reagent-stock](services/reagent-stock.md) | `SHELF_COUNT_TIMEOUT_MS` | `11000` | `33000` |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/sample-registration/values-staging.yaml:4</code></div><div>Section: env</div><div>Value: <code>15s</code></div><pre>env:
+  REGISTRATION_TIME_LIMIT: <mark>15s</mark>
+  OUTBOUND_RETRIES: &quot;2&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  TEST_BILLING_URL: http://test-billing.ecs.quillhaven.internal:7710
+  LOG_LEVEL: debug
+</pre></div></div><p>Finding <code>9e03b50bc6f4091d8c069d71aa8b56a55b0b60489fca92667f5e5e42a3f62fe1</code></p></section>
+<section class="alert high"><h3>5. High: Differs from its declared source</h3><p>analyser-bridge, production: 120s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:61</code></div><div>Section: Configuration &gt; Time limits</div><div>Value: <code>120s</code></div><pre>| Service | Variable | Production | Staging |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |
+| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |
+| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `<mark>120s</mark>` | `180s` |
+| [result-store](services/result-store.md) | `RESULT_QUERY_TIMEOUT_MS` | `1500` | `4000` |
+| [reference-ranges](services/reference-ranges.md) | `RANGE_LOOKUP_TIMEOUT_MS` | `600` | `1800` |
+| [review-queue](services/review-queue.md) | `REVIEW_STEP_TIMEOUT_MS` | `75000` | – |
+| [practice-portal](services/practice-portal.md) | `PORTAL_PAGE_TIMEOUT_MS` | `14000` | `36000` |
+| [report-composer](services/report-composer.md) | `REPORT_BUILD_TIMEOUT_MS` | `65000` | `150000` |
+| [test-billing](services/test-billing.md) | `ACCOUNT_POSTING_TIMEOUT_MS` | `22000` | `45000` |
+| [courier-booking](services/courier-booking.md) | `PICKUP_CONFIRM_TIMEOUT_MS` | `28000` | `80000` |
+| [reagent-stock](services/reagent-stock.md) | `SHELF_COUNT_TIMEOUT_MS` | `11000` | `33000` |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/analyser-bridge/values-production.yaml:4</code></div><div>Section: env</div><div>Value: <code>200s</code></div><pre>env:
+  INSTRUMENT_RUN_TIME_LIMIT: <mark>200s</mark>
+  OUTBOUND_RETRIES: &quot;0&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REAGENT_STOCK_URL: http://reagent-stock.ecs.quillhaven.internal:7741
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>6695fb22be54d2666012c10c0b16398bf336ff934119d447afdfac0931a1a9ac</code></p></section>
+<section class="alert high"><h3>6. High: Differs from its declared source</h3><p>review-queue, config_key: REVIEW_STEP_TIMEOUT_MS here; REVIEW_CASE_TIMEOUT_MS in declared source delivery/apps/review-queue/values-production.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:64</code></div><div>Section: Configuration &gt; Time limits</div><div>Value: <code>REVIEW_STEP_TIMEOUT_MS</code></div><pre>| Service | Variable | Production | Staging |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |
+| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |
+| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |
+| [result-store](services/result-store.md) | `RESULT_QUERY_TIMEOUT_MS` | `1500` | `4000` |
+| [reference-ranges](services/reference-ranges.md) | `RANGE_LOOKUP_TIMEOUT_MS` | `600` | `1800` |
+| [review-queue](services/review-queue.md) | `<mark>REVIEW_STEP_TIMEOUT_MS</mark>` | `75000` | – |
+| [practice-portal](services/practice-portal.md) | `PORTAL_PAGE_TIMEOUT_MS` | `14000` | `36000` |
+| [report-composer](services/report-composer.md) | `REPORT_BUILD_TIMEOUT_MS` | `65000` | `150000` |
+| [test-billing](services/test-billing.md) | `ACCOUNT_POSTING_TIMEOUT_MS` | `22000` | `45000` |
+| [courier-booking](services/courier-booking.md) | `PICKUP_CONFIRM_TIMEOUT_MS` | `28000` | `80000` |
+| [reagent-stock](services/reagent-stock.md) | `SHELF_COUNT_TIMEOUT_MS` | `11000` | `33000` |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/review-queue/values-production.yaml:4</code></div><div>Section: env</div><div>Value: <code>REVIEW_CASE_TIMEOUT_MS</code></div><pre>env:
+  <mark>REVIEW_CASE_TIMEOUT_MS</mark>: &quot;75000&quot;
+  OUTBOUND_RETRIES: &quot;3&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REFERENCE_RANGES_URL: http://reference-ranges.clinical.svc:5261
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>8086df05a242dad29a6aa4aafd74b08463e62d96190394e70182c3e6fb937843</code></p></section>
+<section class="alert high"><h3>7. High: Differs from its declared source</h3><p>report-composer, production: 65000 ms here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:66</code></div><div>Section: Configuration &gt; Time limits</div><div>Value: <code>65000 ms</code></div><pre>| Service | Variable | Production | Staging |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |
+| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |
+| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |
+| [result-store](services/result-store.md) | `RESULT_QUERY_TIMEOUT_MS` | `1500` | `4000` |
+| [reference-ranges](services/reference-ranges.md) | `RANGE_LOOKUP_TIMEOUT_MS` | `600` | `1800` |
+| [review-queue](services/review-queue.md) | `REVIEW_STEP_TIMEOUT_MS` | `75000` | – |
+| [practice-portal](services/practice-portal.md) | `PORTAL_PAGE_TIMEOUT_MS` | `14000` | `36000` |
+| [report-composer](services/report-composer.md) | `REPORT_BUILD_TIMEOUT_MS` | `65000` | `150000` |
+| [test-billing](services/test-billing.md) | `ACCOUNT_POSTING_TIMEOUT_MS` | `22000` | `45000` |
+| [courier-booking](services/courier-booking.md) | `PICKUP_CONFIRM_TIMEOUT_MS` | `28000` | `80000` |
+| [reagent-stock](services/reagent-stock.md) | `SHELF_COUNT_TIMEOUT_MS` | `11000` | `33000` |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/report-composer/values-production.yaml:4</code></div><div>Section: env</div><div>Value: <code>90000 ms</code></div><pre>env:
+  REPORT_BUILD_TIMEOUT_MS: &quot;90000&quot;
+  OUTBOUND_RETRIES: &quot;4&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REFERENCE_RANGES_URL: http://reference-ranges.clinical.svc:5261
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>31684bae4e94889d1034d9b4e1d6d58780a4d0a95206aacede7d49f778e419f0</code></p></section>
+<section class="alert high"><h3>8. High: Differs from its declared source</h3><p>tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:92</code></div><div>Section: Limits and timeouts &gt; Replicas and memory</div><div>Value: <code>480 MiB</code></div><pre>| Service | Replicas in production | Replicas in staging | Memory per replica |
+|---|---|---|---|
+| sample-registration | 6 | 1 | 960 MiB |
+| tube-tracker | 2 | – | <mark>480 MiB</mark> |
+| analyser-bridge | 3 | 1 | 1344 MiB |
+| result-store | 5 | 1 | 5120 MiB |
+| reference-ranges | 4 | 1 | 352 MiB |
+| review-queue | 2 | – | 832 MiB |
+| practice-portal | 8 | 1 | 672 MiB |
+| report-composer | 3 | 1 | 3072 MiB |
+| test-billing | 2 | 1 | 544 MiB |
+| courier-booking | 2 | 1 | 416 MiB |
+| reagent-stock | 3 | 1 | 288 MiB |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/tube-tracker/values.yaml:16</code></div><div>Section: resources &gt; limits</div><div>Value: <code>640 MiB</code></div><pre>  limits:
+    memory: 640Mi
+</pre></div></div><p>Finding <code>9bed9b8834c4301a5251287ae63a2b086314922c283b17d3c76c8cd6acb998bf</code></p></section>
+<section class="alert high"><h3>9. High: Differs from its declared source</h3><p>result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:94</code></div><div>Section: Limits and timeouts &gt; Replicas and memory</div><div>Value: <code>5120 MiB</code></div><pre>| Service | Replicas in production | Replicas in staging | Memory per replica |
+|---|---|---|---|
+| sample-registration | 6 | 1 | 960 MiB |
+| tube-tracker | 2 | – | 480 MiB |
+| analyser-bridge | 3 | 1 | 1344 MiB |
+| result-store | 5 | 1 | <mark>5120 MiB</mark> |
+| reference-ranges | 4 | 1 | 352 MiB |
+| review-queue | 2 | – | 832 MiB |
+| practice-portal | 8 | 1 | 672 MiB |
+| report-composer | 3 | 1 | 3072 MiB |
+| test-billing | 2 | 1 | 544 MiB |
+| courier-booking | 2 | 1 | 416 MiB |
+| reagent-stock | 3 | 1 | 288 MiB |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/result-store/values.yaml:16</code></div><div>Section: resources &gt; limits</div><div>Value: <code>7168 MiB</code></div><pre>  limits:
+    memory: 7168Mi
+</pre></div></div><p>Finding <code>4e6956ddf5fa9641df3d29a1605075fa337b2df5eb562b15567106dedcd6caab</code></p></section>
+<section class="alert high"><h3>10. High: Differs from its declared source</h3><p>analyser-bridge, owner: Specimen Desk here; clinical-data in declared source specimen-services/analyser-bridge/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/analyser-bridge.md:25</code></div><div>Section: Analyser bridge</div><div>Value: <code>Specimen Desk</code></div><pre>| | |
+|---|---|
+| Owner | <mark>Specimen Desk</mark> (`specimen-desk`) |
+| Code | `specimen-services`, folder `analyser-bridge` (Java 21, Spring Boot) |
+| Port | 6140 |
+| Version | 5.4.3 |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/analyser-bridge/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>clinical-data</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>clinical-data</mark>
+  system: specimen-services
+</pre></div></div><p>Finding <code>4e353b700e72b05401ecf48a5fe9d120a8bee45305d408c5b5b2b8957d04bcd4</code></p></section>
+<section class="alert high"><h3>11. High: Differs from its declared source</h3><p>analyser-bridge, request timeout: 120 s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/analyser-bridge.md:44</code></div><div>Section: Analyser bridge &gt; Limits</div><div>Value: <code>120 s</code></div><pre>| Limit | Value |
+|---|---|
+| Request timeout | <mark>120 s</mark> in production, 180 s in staging (`INSTRUMENT_RUN_TIME_LIMIT`) |
+| Rate limit | 3600 requests per minute per client |
+| Request body | 25 MiB, the largest on the platform, because instruments may send curves |
+| Memory per replica | 1344 MiB |
+| Retries on outgoing calls | none |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/analyser-bridge/values-production.yaml:4</code></div><div>Section: env</div><div>Value: <code>200s</code></div><pre>env:
+  INSTRUMENT_RUN_TIME_LIMIT: <mark>200s</mark>
+  OUTBOUND_RETRIES: &quot;0&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REAGENT_STOCK_URL: http://reagent-stock.ecs.quillhaven.internal:7741
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>7dccc9ff5591d77b0a43d776678891badf31768498588a5b98dc754d97ccf96c</code></p></section>
+<section class="alert high"><h3>12. High: Differs from its declared source</h3><p>courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/courier-booking.md:32</code></div><div>Section: Courier booking &gt; Calling it</div><div>Value: <code>POST /v3/pickups</code></div><pre>| Call | Effect |
+|---|---|
+| `<mark>POST /v3/pickups</mark>` | Book a pickup (201) |
+| `GET /v3/pickups/{pickupId}` | Read a pickup (200) |
+| `DELETE /v3/pickups/{pickupId}` | Cancel a pickup (204) |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/courier-booking/openapi.yaml:11</code></div><div>Section: paths &gt; /v3/pickup-requests</div><div>Value: <code>POST /v3/pickup-requests</code></div><pre>  /v3/pickup-requests:
+    post:
+      operationId: createCourierBookingEntry
+      summary: Add an entry
+      responses:
+        &quot;201&quot;:
+          description: Done
+        &quot;504&quot;:
+          description: Problem document with code PICKUP_CONFIRM_TIMED_OUT
+</pre></div></div><p>Finding <code>5109e7af00e2944cae20733f866a58a77b4b3f32a1a6c36efabc68a82dc9d1c2</code></p></section>
+<section class="alert high"><h3>13. High: Differs from its declared source</h3><p>practice-portal, dependencies: courier-booking here; no courier-booking in declared source practice-web/catalog-info.yaml</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/practice-portal.md:57</code></div><div>Section: Practice portal &gt; Dependencies</div><div>Value: <code>courier-booking</code></div><pre>It calls [sample-registration](sample-registration.md), [report-composer](report-composer.md) and [courier-booking](courier-booking.md). No service calls it.
+</pre></div><div><strong>Other side</strong><div><code>practice-web/catalog-info.yaml</code></div><div>Value: <code>no courier-booking</code></div><pre>apiVersion: backstage.io/v1alpha1
+kind: Component
+</pre></div></div><p>Finding <code>ba03f28733580a5ec32e25955a3f68e0bd9948db6516bd9733b71de9e7f494db</code></p></section>
+<section class="alert high"><h3>14. High: Differs from its declared source</h3><p>reagent-stock, owner: Site Logistics here; finance-systems in declared source back-office/packages/reagent-stock/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/reagent-stock.md:22</code></div><div>Section: Reagent stock</div><div>Value: <code>Site Logistics</code></div><pre>| | |
+|---|---|
+| Owner | <mark>Site Logistics</mark> (`site-logistics`) |
+| Code | `back-office`, folder `packages/reagent-stock` (TypeScript) |
+| Port | 7741 |
+| Version | 2026.10.2 |
+| Runs on | Amazon ECS, 3 tasks in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>finance-systems</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>finance-systems</mark>
+  system: back-office
+</pre></div></div><p>Finding <code>2650063d855416a5e1f421277a8e2179128df86d25a0ec8b95f85b666639ddc7</code></p></section>
+<section class="alert high"><h3>15. High: Differs from its declared source</h3><p>report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/report-composer.md:36</code></div><div>Section: Report composer &gt; Calling it</div><div>Value: <code>GET /v4/reports/{reportId}</code></div><pre>| Call | Effect |
+|---|---|
+| `POST /v4/reports` | Create a report (201) |
+| `<mark>GET /v4/reports/{reportId}</mark>` | Read a report (200) |
+</pre></div><div><strong>Other side</strong><div><code>report-composer/docs/openapi.json:30</code></div><div>Section: paths &gt; /v4/reports/{reportId}/document</div><div>Value: <code>GET /v4/reports/{reportId}/document</code></div><pre>    &quot;/v4/reports/{reportId}/document&quot;: {
+      &quot;get&quot;: {
+        &quot;operationId&quot;: &quot;getReportComposerEntry&quot;,
+        &quot;summary&quot;: &quot;Return one entry&quot;,
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Done&quot;
+          },
+          &quot;504&quot;: {
+            &quot;description&quot;: &quot;Problem document with code REPORT_BUILD_TIMED_OUT&quot;
+          }
+        }
+      }
+    }
+  }
+}
+</pre></div></div><p>Finding <code>a8ede0f09aaa5101b50a0f461ae2dec82625fc16aecd2cb7e4028f63e2b2dd84</code></p></section>
+<section class="alert high"><h3>16. High: Differs from its declared source</h3><p>report-composer, request timeout: 65 s here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/report-composer.md:48</code></div><div>Section: Report composer &gt; Limits</div><div>Value: <code>65 s</code></div><pre>| Limit | Value |
+|---|---|
+| Request timeout | <mark>65 s</mark> in production, 150 s in staging (`REPORT_BUILD_TIMEOUT_MS`) |
+| Rate limit | 420 requests per minute per client |
+| Request body | 6 MiB |
+| Memory per replica | 3072 MiB |
+| Retries on outgoing calls | 4 |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/report-composer/values-production.yaml:4</code></div><div>Section: env</div><div>Value: <code>90000 ms</code></div><pre>env:
+  REPORT_BUILD_TIMEOUT_MS: &quot;90000&quot;
+  OUTBOUND_RETRIES: &quot;4&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REFERENCE_RANGES_URL: http://reference-ranges.clinical.svc:5261
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>1cdcea241b6aa8a9a7cc9c2414a7066122a7d0ae9c88164f35483f134cabdb92</code></p></section>
+<section class="alert high"><h3>17. High: Differs from its declared source</h3><p>result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/result-store.md:52</code></div><div>Section: Result store &gt; Limits</div><div>Value: <code>5120 MiB</code></div><pre>| Limit | Value |
+|---|---|
+| Request timeout | 1500 ms in production, 4000 ms in staging (`RESULT_QUERY_TIMEOUT_MS`) |
+| Rate limit | 6600 requests per minute per client |
+| Request body | 9 MiB |
+| Memory per replica | <mark>5120 MiB</mark> |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/result-store/values.yaml:16</code></div><div>Section: resources &gt; limits</div><div>Value: <code>7168 MiB</code></div><pre>  limits:
+    memory: 7168Mi
+</pre></div></div><p>Finding <code>a5c422c717557d112936ae8c791cd35bd8ac344695b6805a7864839b4f7e520d</code></p></section>
+<section class="alert high"><h3>18. High: Differs from its declared source</h3><p>sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:38</code></div><div>Section: Sample registration &gt; Calling it</div><div>Value: <code>POST /v2/samples/{sampleId}/withdrawal</code></div><pre>| Call | Effect |
+|---|---|
+| `POST /v2/samples` | Register a sample (201) |
+| `GET /v2/samples/{sampleId}` | Read a sample (200) |
+| `<mark>POST /v2/samples/{sampleId}/withdrawal</mark>` | Take a sample back (204); only possible until the first test has begun |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/contracts/sample-registration.openapi.yaml</code></div><div>Section: openapi</div><div>Value: <code>no POST /v2/samples/{sampleId}/withdrawal</code></div><pre>openapi: 3.0.1
+</pre></div></div><p>Finding <code>db6f6e0e0d42c7d0a43acb053687c444ea4d3daf7272a98577dedff355e5bb9b</code></p></section>
+<section class="alert high"><h3>19. High: Differs from its declared source</h3><p>sample-registration, request timeout: 24 s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:48</code></div><div>Section: Sample registration &gt; Limits</div><div>Value: <code>24 s</code></div><pre>| Limit | Value |
+|---|---|
+| Request timeout | 8 s in production, <mark>24 s</mark> in staging (`REGISTRATION_TIME_LIMIT`) |
+| Rate limit | 1300 requests per minute per client |
+| Request body | 12 MiB |
+| Memory per replica | 960 MiB |
+| Retries on outgoing calls | 2 |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/sample-registration/values-staging.yaml:4</code></div><div>Section: env</div><div>Value: <code>15s</code></div><pre>env:
+  REGISTRATION_TIME_LIMIT: <mark>15s</mark>
+  OUTBOUND_RETRIES: &quot;2&quot;
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  TEST_BILLING_URL: http://test-billing.ecs.quillhaven.internal:7710
+  LOG_LEVEL: debug
+</pre></div></div><p>Finding <code>eb0854f8a99ac33e6b83d3fb4e0bb0551197089191aa3eb47c49d080a43b21a3</code></p></section>
+<section class="alert high"><h3>20. High: Differs from its declared source</h3><p>tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/tube-tracker.md:37</code></div><div>Section: Tube tracker &gt; Limits</div><div>Value: <code>480 MiB</code></div><pre>| Limit | Value |
+|---|---|
+| Time limit per scan | 50 s in production (`RACK_SCAN_TIME_LIMIT`) |
+| Memory per replica | <mark>480 MiB</mark> |
+| Retries on outgoing calls | 5 |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/tube-tracker/values.yaml:16</code></div><div>Section: resources &gt; limits</div><div>Value: <code>640 MiB</code></div><pre>  limits:
+    memory: 640Mi
+</pre></div></div><p>Finding <code>51d47700403dddf4a7507478da8b2273dac7311fa5d14c63a5e584c8536c3ed0</code></p></section>
+<section class="alert medium"><h3>21. Medium: Two passages disagree</h3><p>reference ranges port: 5261 here; 5224 in wiki/api-reference.md:36; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>engineering-docs/docs/service-catalogue.md:11</code></div><div>Section: Service catalogue</div><div>Value: <code>5261</code></div><pre>| Service | Port | Version | Repository |
+|---|---|---|---|
+| analyser-bridge | 6140 | 5.4.3 | specimen-services |
+| courier-booking | 7726 | 2026.9.4 | back-office |
+| practice-portal | 4300 | 12.6.0 | practice-web |
+| reagent-stock | 7741 | 2026.10.2 | back-office |
+| reference-ranges | <mark>5261</mark> | 1.28.2 | clinical |
+| report-composer | 4415 | 4.0.9 | report-composer |
+| result-store | 5210 | 9.1.0 | clinical |
+| review-queue | 5238 | 0.17.5 | clinical |
+| sample-registration | 6110 | 7.4.0 | specimen-services |
+| test-billing | 7710 | 2026.12.0 | back-office |
+| tube-tracker | 6125 | 2.16.0 | specimen-services |
+</pre></div><div><strong>Other side</strong><div><code>wiki/api-reference.md:36</code></div><div>Section: API reference &gt; Endpoints</div><div>Value: <code>5224</code></div><pre>| Service | Port | Method and path | Purpose | Success |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |
+| | | `GET /v2/samples/{sampleId}` | Read a sample | 200 |
+| | | `POST /v2/samples/{sampleId}/withdrawal` | Take a sample back before testing begins | 204 |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |
+| | | `GET /v5/instrument-runs/{runId}` | Read a run | 200 |
+| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |
+| | | `GET /v3/result-sheets/{sheet_id}` | Read a sheet | see contract |
+| [reference-ranges](services/reference-ranges.md) | <mark>5224</mark> | `POST /v1/normal-ranges` | Store a range | see contract |
+| | | `GET /v1/normal-ranges/{range_id}` | Read a range | see contract |
+| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |
+| | | `GET /v1/practice-sessions/{sessionId}` | Read a session | 200 |
+| | | `DELETE /v1/practice-sessions/{sessionId}` | Close a session | 204 |
+| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |
+| | | `GET /v4/reports/{reportId}` | Read a report | 200 |
+| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |
+| | | `GET /v2/account-lines/{lineId}` | Read a line | 200 |
+| [courier-booking](services/courier-booking.md) | 7726 | `POST /v3/pickups` | Book a pickup | 201 |
+| | | `GET /v3/pickups/{pickupId}` | Read a pickup | 200 |
+| | | `DELETE /v3/pickups/{pickupId}` | Cancel a pickup | 204 |
+| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |
+| | | `GET /v1/reagent-batches/{batchId}` | Read a batch | 200 |
+</pre></div></div><p>Finding <code>db325f35672e8fb6a470fbc92a2ef0d4ce4e4126e897dae639b503ce81ed886b</code></p></section>
+<section class="alert medium"><h3>22. Medium: Two passages disagree</h3><p>outbound retries staging: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>report-composer/README.md:20</code></div><div>Section: @quillhaven/report-composer &gt; Environment variables</div><div>Value: <code>4</code></div><pre>| Variable | Production | Staging |
+|---|---|---|
+| `REPORT_BUILD_TIMEOUT_MS` | 90000 | 150000 |
+| `OUTBOUND_RETRIES` | 4 | 4 |
+</pre></div><div><strong>Other side</strong><div><code>practice-web/README.md:20</code></div><div>Section: @quillhaven/practice-portal &gt; Environment variables</div><div>Value: <code>1</code></div><pre>| Variable | Production | Staging |
+|---|---|---|
+| `PORTAL_PAGE_TIMEOUT_MS` | 14000 | 36000 |
+| `OUTBOUND_RETRIES` | 1 | 1 |
+</pre></div></div><p>Finding <code>86909f3da1ac91bd99d23aca1217a882b693880b35275d352f709efdc7befc32</code></p></section>
+<section class="alert medium"><h3>23. Medium: Two passages disagree</h3><p>outbound retries production: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>report-composer/README.md:20</code></div><div>Section: @quillhaven/report-composer &gt; Environment variables</div><div>Value: <code>4</code></div><pre>| Variable | Production | Staging |
+|---|---|---|
+| `REPORT_BUILD_TIMEOUT_MS` | 90000 | 150000 |
+| `OUTBOUND_RETRIES` | 4 | 4 |
+</pre></div><div><strong>Other side</strong><div><code>practice-web/README.md:20</code></div><div>Section: @quillhaven/practice-portal &gt; Environment variables</div><div>Value: <code>1</code></div><pre>| Variable | Production | Staging |
+|---|---|---|
+| `PORTAL_PAGE_TIMEOUT_MS` | 14000 | 36000 |
+| `OUTBOUND_RETRIES` | 1 | 1 |
+</pre></div></div><p>Finding <code>c25ecd7950d5ba29621851fd015e5758178b4f08fddfc69eeff9d53f697fc18a</code></p></section>
+<section class="alert medium"><h3>24. Medium: Differs from its probable source</h3><p>port: 6110 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>clinical/src/ReferenceRanges/README.md:9</code></div><div>Section: reference-ranges &gt; Contract</div><div>Value: <code>5261</code></div><pre>The gRPC contract is in `proto/`. The same calls are open to HTTP clients, on port <mark>5261</mark>:
+</pre></div></div><p>Finding <code>2a421d2378cf5a2a6de96fe5e060c0320128c8fc811ed8f467f886d49bcb2a8e</code></p></section>
+<section class="alert medium"><h3>25. Medium: Differs from its probable source</h3><p>port: 6110 here; 7710 in probable source back-office/packages/test-billing/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/test-billing/README.md:9</code></div><div>Section: test-billing &gt; Interface</div><div>Value: <code>7710</code></div><pre>test-billing listens on port <mark>7710</mark>. New entries arrive with `POST /v2/account-lines`, and `GET /v2/account-lines/{lineId}` gives one back. The largest request body it takes is 3 MiB.
+</pre></div></div><p>Finding <code>3bc8bd73350f5758b47fe0425b887b1f966b77d0eeb94dffbb696b9f41f49f6e</code></p></section>
+<section class="alert medium"><h3>26. Medium: Differs from its probable source</h3><p>port: 6110 here; 7726 in probable source back-office/packages/courier-booking/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/courier-booking/README.md:9</code></div><div>Section: courier-booking &gt; Interface</div><div>Value: <code>7726</code></div><pre>courier-booking listens on port <mark>7726</mark>. New entries arrive with `POST /v3/pickup-requests`, and `GET /v3/pickups/{pickupId}` gives one back. An entry is called off with `DELETE /v3/pickups/{pickupId}`. The largest request body it takes is 2 MiB. The rate limit is 150 req/min.
+</pre></div></div><p>Finding <code>50430a992746dd14cfce6e02bbb0efa2d5cb5bd9cf31ad211cc45dbef6f21cd4</code></p></section>
+<section class="alert medium"><h3>27. Medium: Differs from its probable source</h3><p>port: 6110 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/practice-portal/values.yaml:10</code></div><div>Section: service</div><div>Value: <code>4300</code></div><pre>service:
+  type: ClusterIP
+  port: <mark>4300</mark>
+</pre></div></div><p>Finding <code>9f541957cff8416df762849064ffc1dda3c9793e4c713ec3ef8e7a11dd5f23e2</code></p></section>
+<section class="alert medium"><h3>28. Medium: Differs from its probable source</h3><p>port: 6110 here; 5210 in probable source clinical/src/ResultStore/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>clinical/src/ResultStore/README.md:9</code></div><div>Section: result-store &gt; Contract</div><div>Value: <code>5210</code></div><pre>The gRPC contract is in `proto/`. The same calls are open to HTTP clients, on port <mark>5210</mark>:
+</pre></div></div><p>Finding <code>c5e715e6f9a8c0b0f8746b147005da5c308245f4676ea38e1fe0a1399eb95084</code></p></section>
+<section class="alert medium"><h3>29. Medium: Differs from its probable source</h3><p>port: 6110 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:48</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I undo a sample registration?</div><div>Value: <code>6110</code></div><pre>Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port <mark>6110</mark>. It works only until the first test has begun. There is no `DELETE`.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/README.md:9</code></div><div>Section: reagent-stock &gt; Interface</div><div>Value: <code>7741</code></div><pre>reagent-stock listens on port <mark>7741</mark>. New entries arrive with `POST /v1/reagent-batches`, and `GET /v1/reagent-batches/{batchId}` gives one back. The rate limit is 540 req/min.
+</pre></div></div><p>Finding <code>c7c14042f05e8e5f9adf578c74d4c8974b3ae4f4924f7030951fd2dd0a7107e3</code></p></section>
+<section class="alert medium"><h3>30. Medium: Differs from its probable source</h3><p>port: 5238 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>clinical/src/ReferenceRanges/README.md:9</code></div><div>Section: reference-ranges &gt; Contract</div><div>Value: <code>5261</code></div><pre>The gRPC contract is in `proto/`. The same calls are open to HTTP clients, on port <mark>5261</mark>:
+</pre></div></div><p>Finding <code>01f9f6532b3dc949beef886e342cbbc87554d663f1088c7079ff7c1265627e06</code></p></section>
+<section class="alert medium"><h3>31. Medium: Differs from its probable source</h3><p>port: 5238 here; 5210 in probable source clinical/src/ResultStore/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>clinical/src/ResultStore/README.md:9</code></div><div>Section: result-store &gt; Contract</div><div>Value: <code>5210</code></div><pre>The gRPC contract is in `proto/`. The same calls are open to HTTP clients, on port <mark>5210</mark>:
+</pre></div></div><p>Finding <code>22793e1d74caf22a9b594ab184b0d3fa7f41118f18d8778dfa1b5ea0a84ec3aa</code></p></section>
+<section class="alert medium"><h3>32. Medium: Differs from its probable source</h3><p>port: 5238 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/practice-portal/values.yaml:10</code></div><div>Section: service</div><div>Value: <code>4300</code></div><pre>service:
+  type: ClusterIP
+  port: <mark>4300</mark>
+</pre></div></div><p>Finding <code>349f7edd6ba44869ee8b9a24ee65b62bbd0f470ac12bd5e278d4625f9d5aa39a</code></p></section>
+<section class="alert medium"><h3>33. Medium: Differs from its probable source</h3><p>port: 5238 here; 7726 in probable source back-office/packages/courier-booking/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/courier-booking/README.md:9</code></div><div>Section: courier-booking &gt; Interface</div><div>Value: <code>7726</code></div><pre>courier-booking listens on port <mark>7726</mark>. New entries arrive with `POST /v3/pickup-requests`, and `GET /v3/pickups/{pickupId}` gives one back. An entry is called off with `DELETE /v3/pickups/{pickupId}`. The largest request body it takes is 2 MiB. The rate limit is 150 req/min.
+</pre></div></div><p>Finding <code>58ff769051e4ec8aab06fd44b9d6f35e1f8fb4249360fe410eee8ab180677fd9</code></p></section>
+<section class="alert medium"><h3>34. Medium: Differs from its probable source</h3><p>port: 5238 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/README.md:9</code></div><div>Section: reagent-stock &gt; Interface</div><div>Value: <code>7741</code></div><pre>reagent-stock listens on port <mark>7741</mark>. New entries arrive with `POST /v1/reagent-batches`, and `GET /v1/reagent-batches/{batchId}` gives one back. The rate limit is 540 req/min.
+</pre></div></div><p>Finding <code>5c6c958d71b75e5708c990f245256df9c78d7afe0fc857d3d1cb150ea7071a77</code></p></section>
+<section class="alert medium"><h3>35. Medium: Differs from its probable source</h3><p>port: 5238 here; 7710 in probable source back-office/packages/test-billing/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/faq.md:56</code></div><div>Section: Frequently asked questions &gt; Calling services &gt; How do I call review-queue or tube-tracker?</div><div>Value: <code>5238</code></div><pre>You do not. Both are workers without an API. Port <mark>5238</mark> of review-queue serves only its health check.
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/test-billing/README.md:9</code></div><div>Section: test-billing &gt; Interface</div><div>Value: <code>7710</code></div><pre>test-billing listens on port <mark>7710</mark>. New entries arrive with `POST /v2/account-lines`, and `GET /v2/account-lines/{lineId}` gives one back. The largest request body it takes is 3 MiB.
+</pre></div></div><p>Finding <code>6c9a940b0f819abcc68b1bdb909c4d469907ff2a9729ee8b8b1f4069725d949c</code></p></section>
+<section class="alert medium"><h3>36. Medium: Differs from its probable source</h3><p>sample registration staging: 24 s here; 15 s in probable source engineering-docs/docs/timeouts-and-quotas.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:51</code></div><div>Section: Limits and timeouts &gt; Timeouts and retries</div><div>Value: <code>24 s</code></div><pre>| Service | Production | Staging | Retries on outgoing calls |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 8 s | <mark>24 s</mark> | 2 |
+| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |
+| [analyser-bridge](services/analyser-bridge.md) | 120 s | 180 s | none |
+| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |
+| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |
+| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |
+| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |
+| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |
+| [test-billing](services/test-billing.md) | 22 s | 45 s | none |
+| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |
+| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:9</code></div><div>Section: Timeouts and quotas &gt; Request timeouts</div><div>Value: <code>15 s</code></div><pre>| Service | Timeout in production | Timeout in staging | Variable |
+|---|---|---|---|
+| sample-registration | 8 s | <mark>15 s</mark> | `REGISTRATION_TIME_LIMIT` |
+| tube-tracker | 50 s | not deployed | `RACK_SCAN_TIME_LIMIT` |
+| analyser-bridge | 200 s | 180 s | `INSTRUMENT_RUN_TIME_LIMIT` |
+| result-store | 1500 ms | 4000 ms | `RESULT_QUERY_TIMEOUT_MS` |
+| reference-ranges | 600 ms | 1800 ms | `RANGE_LOOKUP_TIMEOUT_MS` |
+| review-queue | 75 s | not deployed | `REVIEW_CASE_TIMEOUT_MS` |
+| practice-portal | 14 s | 36 s | `PORTAL_PAGE_TIMEOUT_MS` |
+| report-composer | 90 s | 150 s | `REPORT_BUILD_TIMEOUT_MS` |
+| test-billing | 22 s | 45 s | `ACCOUNT_POSTING_TIMEOUT_MS` |
+| courier-booking | 18 s | 80 s | `PICKUP_CONFIRM_TIMEOUT_MS` |
+| reagent-stock | 11 s | 33 s | `SHELF_COUNT_TIMEOUT_MS` |
+</pre></div></div><p>Finding <code>e4112d41d4a81780541050b57bd2a5520cb01c789368690745685cce8e4e60b5</code></p></section>
+<section class="alert medium"><h3>37. Medium: Differs from its probable source</h3><p>analyser bridge production: 120 s here; 200 s in probable source engineering-docs/docs/timeouts-and-quotas.md:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:53</code></div><div>Section: Limits and timeouts &gt; Timeouts and retries</div><div>Value: <code>120 s</code></div><pre>| Service | Production | Staging | Retries on outgoing calls |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |
+| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |
+| [analyser-bridge](services/analyser-bridge.md) | <mark>120 s</mark> | 180 s | none |
+| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |
+| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |
+| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |
+| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |
+| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |
+| [test-billing](services/test-billing.md) | 22 s | 45 s | none |
+| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |
+| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:11</code></div><div>Section: Timeouts and quotas &gt; Request timeouts</div><div>Value: <code>200 s</code></div><pre>| Service | Timeout in production | Timeout in staging | Variable |
+|---|---|---|---|
+| sample-registration | 8 s | 15 s | `REGISTRATION_TIME_LIMIT` |
+| tube-tracker | 50 s | not deployed | `RACK_SCAN_TIME_LIMIT` |
+| analyser-bridge | <mark>200 s</mark> | 180 s | `INSTRUMENT_RUN_TIME_LIMIT` |
+| result-store | 1500 ms | 4000 ms | `RESULT_QUERY_TIMEOUT_MS` |
+| reference-ranges | 600 ms | 1800 ms | `RANGE_LOOKUP_TIMEOUT_MS` |
+| review-queue | 75 s | not deployed | `REVIEW_CASE_TIMEOUT_MS` |
+| practice-portal | 14 s | 36 s | `PORTAL_PAGE_TIMEOUT_MS` |
+| report-composer | 90 s | 150 s | `REPORT_BUILD_TIMEOUT_MS` |
+| test-billing | 22 s | 45 s | `ACCOUNT_POSTING_TIMEOUT_MS` |
+| courier-booking | 18 s | 80 s | `PICKUP_CONFIRM_TIMEOUT_MS` |
+| reagent-stock | 11 s | 33 s | `SHELF_COUNT_TIMEOUT_MS` |
+</pre></div></div><p>Finding <code>27dd4fc34b33f3836c2fc47eddafb8bf8ac680ca942d6d75b36af457afdabf21</code></p></section>
+<section class="alert medium"><h3>38. Medium: Differs from its probable source</h3><p>report composer production: 65 s here; 90 s in probable source engineering-docs/docs/timeouts-and-quotas.md:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:58</code></div><div>Section: Limits and timeouts &gt; Timeouts and retries</div><div>Value: <code>65 s</code></div><pre>| Service | Production | Staging | Retries on outgoing calls |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |
+| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |
+| [analyser-bridge](services/analyser-bridge.md) | 120 s | 180 s | none |
+| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |
+| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |
+| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |
+| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |
+| [report-composer](services/report-composer.md) | <mark>65 s</mark> | 150 s | 4 |
+| [test-billing](services/test-billing.md) | 22 s | 45 s | none |
+| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |
+| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:16</code></div><div>Section: Timeouts and quotas &gt; Request timeouts</div><div>Value: <code>90 s</code></div><pre>| Service | Timeout in production | Timeout in staging | Variable |
+|---|---|---|---|
+| sample-registration | 8 s | 15 s | `REGISTRATION_TIME_LIMIT` |
+| tube-tracker | 50 s | not deployed | `RACK_SCAN_TIME_LIMIT` |
+| analyser-bridge | 200 s | 180 s | `INSTRUMENT_RUN_TIME_LIMIT` |
+| result-store | 1500 ms | 4000 ms | `RESULT_QUERY_TIMEOUT_MS` |
+| reference-ranges | 600 ms | 1800 ms | `RANGE_LOOKUP_TIMEOUT_MS` |
+| review-queue | 75 s | not deployed | `REVIEW_CASE_TIMEOUT_MS` |
+| practice-portal | 14 s | 36 s | `PORTAL_PAGE_TIMEOUT_MS` |
+| report-composer | <mark>90 s</mark> | 150 s | `REPORT_BUILD_TIMEOUT_MS` |
+| test-billing | 22 s | 45 s | `ACCOUNT_POSTING_TIMEOUT_MS` |
+| courier-booking | 18 s | 80 s | `PICKUP_CONFIRM_TIMEOUT_MS` |
+| reagent-stock | 11 s | 33 s | `SHELF_COUNT_TIMEOUT_MS` |
+</pre></div></div><p>Finding <code>38b002188e6741631c344d1ddeb9613023ee042b08787e5a254d4495bd261ff3</code></p></section>
+<section class="alert medium"><h3>39. Medium: Differs from its probable source</h3><p>courier booking production: 28 s here; 18 s in probable source engineering-docs/docs/timeouts-and-quotas.md:18</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:60</code></div><div>Section: Limits and timeouts &gt; Timeouts and retries</div><div>Value: <code>28 s</code></div><pre>| Service | Production | Staging | Retries on outgoing calls |
+|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |
+| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |
+| [analyser-bridge](services/analyser-bridge.md) | 120 s | 180 s | none |
+| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |
+| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |
+| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |
+| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |
+| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |
+| [test-billing](services/test-billing.md) | 22 s | 45 s | none |
+| [courier-booking](services/courier-booking.md) | <mark>28 s</mark> | 80 s | 6 |
+| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:18</code></div><div>Section: Timeouts and quotas &gt; Request timeouts</div><div>Value: <code>18 s</code></div><pre>| Service | Timeout in production | Timeout in staging | Variable |
+|---|---|---|---|
+| sample-registration | 8 s | 15 s | `REGISTRATION_TIME_LIMIT` |
+| tube-tracker | 50 s | not deployed | `RACK_SCAN_TIME_LIMIT` |
+| analyser-bridge | 200 s | 180 s | `INSTRUMENT_RUN_TIME_LIMIT` |
+| result-store | 1500 ms | 4000 ms | `RESULT_QUERY_TIMEOUT_MS` |
+| reference-ranges | 600 ms | 1800 ms | `RANGE_LOOKUP_TIMEOUT_MS` |
+| review-queue | 75 s | not deployed | `REVIEW_CASE_TIMEOUT_MS` |
+| practice-portal | 14 s | 36 s | `PORTAL_PAGE_TIMEOUT_MS` |
+| report-composer | 90 s | 150 s | `REPORT_BUILD_TIMEOUT_MS` |
+| test-billing | 22 s | 45 s | `ACCOUNT_POSTING_TIMEOUT_MS` |
+| courier-booking | <mark>18 s</mark> | 80 s | `PICKUP_CONFIRM_TIMEOUT_MS` |
+| reagent-stock | 11 s | 33 s | `SHELF_COUNT_TIMEOUT_MS` |
+</pre></div></div><p>Finding <code>b8441dd93243717fb4b3290ce51021b764c62ba8675cdf2172000e7b75586717</code></p></section>
+<section class="alert medium"><h3>40. Medium: Differs from its probable source</h3><p>practice portal requests: 2100 here; 2700 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:29</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:77</code></div><div>Section: Limits and timeouts &gt; Rate limits and body sizes</div><div>Value: <code>2100</code></div><pre>| Service | Requests per minute | Largest request body |
+|---|---|---|
+| sample-registration | 1300 | 12 MiB |
+| analyser-bridge | 3600 | 25 MiB |
+| result-store | 6600 | 9 MiB |
+| reference-ranges | 8400 | 1 MiB |
+| practice-portal | <mark>2100</mark> | 15 MiB |
+| report-composer | 420 | 6 MiB |
+| test-billing | no limit | 3 MiB |
+| courier-booking | 150 | 2 MiB |
+| reagent-stock | 540 | none configured |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:29</code></div><div>Section: Timeouts and quotas &gt; Rate limits per client</div><div>Value: <code>2700 req/min</code></div><pre>- sample-registration: 1300 req/min
+- analyser-bridge: 3600 req/min
+- result-store: 6600 req/min
+- reference-ranges: 8400 req/min
+- practice-portal: <mark>2700 req/min</mark>
+- report-composer: 300 req/min
+- test-billing: no quota
+- courier-booking: 150 req/min
+- reagent-stock: 540 req/min
+</pre></div></div><p>Finding <code>22b5b77263f37481c0db647d105cbde4afa9b95193e3ced9b12c18ea0005f9e1</code></p></section>
+<section class="alert medium"><h3>41. Medium: Differs from its probable source</h3><p>report composer requests: 420 here; 300 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:30</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:78</code></div><div>Section: Limits and timeouts &gt; Rate limits and body sizes</div><div>Value: <code>420</code></div><pre>| Service | Requests per minute | Largest request body |
+|---|---|---|
+| sample-registration | 1300 | 12 MiB |
+| analyser-bridge | 3600 | 25 MiB |
+| result-store | 6600 | 9 MiB |
+| reference-ranges | 8400 | 1 MiB |
+| practice-portal | 2100 | 15 MiB |
+| report-composer | <mark>420</mark> | 6 MiB |
+| test-billing | no limit | 3 MiB |
+| courier-booking | 150 | 2 MiB |
+| reagent-stock | 540 | none configured |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/timeouts-and-quotas.md:30</code></div><div>Section: Timeouts and quotas &gt; Rate limits per client</div><div>Value: <code>300 req/min</code></div><pre>- sample-registration: 1300 req/min
+- analyser-bridge: 3600 req/min
+- result-store: 6600 req/min
+- reference-ranges: 8400 req/min
+- practice-portal: 2700 req/min
+- report-composer: 300 req/min
+- test-billing: no quota
+- courier-booking: 150 req/min
+- reagent-stock: 540 req/min
+</pre></div></div><p>Finding <code>ed39ad9bdaab12ded816aaf8e5b60096cefeadcbd919b791118c425be925e00e</code></p></section>
+<section class="alert medium"><h3>42. Medium: Differs from its probable source</h3><p>analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/on-call-cheat-sheet.md:55</code></div><div>Section: On-call cheat sheet &gt; The service was too slow</div><div>Value: <code>Specimen Desk</code></div><pre>| Code | Service | Limit in production | Look first at | Team |
+|---|---|---|---|---|
+| `REGISTRATION_TIMED_OUT` | [sample-registration](services/sample-registration.md) | 8 s | result-store, test-billing | Specimen Desk |
+| `RACK_SCAN_TIMED_OUT` | [tube-tracker](services/tube-tracker.md) | 50 s | sample-registration | Specimen Desk |
+| `INSTRUMENT_RUN_TIMED_OUT` | [analyser-bridge](services/analyser-bridge.md) | 2 min | result-store, reagent-stock | Specimen Desk |
+| `RESULT_QUERY_TIMED_OUT` | [result-store](services/result-store.md) | 1500 ms | its database, the university export | Clinical Data |
+| `RANGE_LOOKUP_TIMED_OUT` | [reference-ranges](services/reference-ranges.md) | 600 ms | its database | Clinical Data |
+| `REVIEW_STEP_TIMED_OUT` | [review-queue](services/review-queue.md) | 75 s | result-store, reference-ranges | Clinical Data |
+| `PORTAL_PAGE_TIMED_OUT` | [practice-portal](services/practice-portal.md) | 14 s | sample-registration, report-composer, courier-booking | Practice Experience |
+| `REPORT_BUILD_TIMED_OUT` | [report-composer](services/report-composer.md) | 65 s | result-store, reference-ranges | Practice Experience |
+| `ACCOUNT_POSTING_TIMED_OUT` | [test-billing](services/test-billing.md) | 22 s | report-composer | Finance Systems |
+| `PICKUP_CONFIRM_TIMED_OUT` | [courier-booking](services/courier-booking.md) | 28 s | sample-registration | Site Logistics |
+| `SHELF_COUNT_TIMED_OUT` | [reagent-stock](services/reagent-stock.md) | 11 s | test-billing | Site Logistics |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/analyser-bridge/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>clinical-data</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>clinical-data</mark>
+  system: specimen-services
+</pre></div></div><p>Finding <code>02207f40e1ecb06a28e528e0deeb493be35b00257b1bdf19deb5fd11b5f6d2a6</code></p></section>
+<section class="alert medium"><h3>43. Medium: Differs from its probable source</h3><p>reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/on-call-cheat-sheet.md:63</code></div><div>Section: On-call cheat sheet &gt; The service was too slow</div><div>Value: <code>Site Logistics</code></div><pre>| Code | Service | Limit in production | Look first at | Team |
+|---|---|---|---|---|
+| `REGISTRATION_TIMED_OUT` | [sample-registration](services/sample-registration.md) | 8 s | result-store, test-billing | Specimen Desk |
+| `RACK_SCAN_TIMED_OUT` | [tube-tracker](services/tube-tracker.md) | 50 s | sample-registration | Specimen Desk |
+| `INSTRUMENT_RUN_TIMED_OUT` | [analyser-bridge](services/analyser-bridge.md) | 2 min | result-store, reagent-stock | Specimen Desk |
+| `RESULT_QUERY_TIMED_OUT` | [result-store](services/result-store.md) | 1500 ms | its database, the university export | Clinical Data |
+| `RANGE_LOOKUP_TIMED_OUT` | [reference-ranges](services/reference-ranges.md) | 600 ms | its database | Clinical Data |
+| `REVIEW_STEP_TIMED_OUT` | [review-queue](services/review-queue.md) | 75 s | result-store, reference-ranges | Clinical Data |
+| `PORTAL_PAGE_TIMED_OUT` | [practice-portal](services/practice-portal.md) | 14 s | sample-registration, report-composer, courier-booking | Practice Experience |
+| `REPORT_BUILD_TIMED_OUT` | [report-composer](services/report-composer.md) | 65 s | result-store, reference-ranges | Practice Experience |
+| `ACCOUNT_POSTING_TIMED_OUT` | [test-billing](services/test-billing.md) | 22 s | report-composer | Finance Systems |
+| `PICKUP_CONFIRM_TIMED_OUT` | [courier-booking](services/courier-booking.md) | 28 s | sample-registration | Site Logistics |
+| `SHELF_COUNT_TIMED_OUT` | [reagent-stock](services/reagent-stock.md) | 11 s | test-billing | Site Logistics |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>finance-systems</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>finance-systems</mark>
+  system: back-office
+</pre></div></div><p>Finding <code>161b2ebd1453b051190eab169c3047bf941b06365f62e51125c1c7869371f08f</code></p></section>
+<section class="alert medium"><h3>44. Medium: Differs from its probable source</h3><p>owner: Specimen Desk for analyser-bridge here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/ownership-and-contacts.md:18</code></div><div>Section: Ownership and contacts</div><div>Value: <code>Specimen Desk for analyser-bridge</code></div><pre>| Team | Group | Field | Services |
+|---|---|---|---|
+| Specimen Desk | `specimen-desk` | A sample&#x27;s way from the practice to the instrument | [sample-registration](services/sample-registration.md), [tube-tracker](services/tube-tracker.md), [analyser-bridge](services/analyser-bridge.md) |
+| Clinical Data | `clinical-data` | Measured values and the vets&#x27; judgement | [result-store](services/result-store.md), [reference-ranges](services/reference-ranges.md), [review-queue](services/review-queue.md) |
+| Practice Experience | `practice-experience` | Everything a practice sees | [practice-portal](services/practice-portal.md), [report-composer](services/report-composer.md) |
+| Finance Systems | `finance-systems` | Prices, accounts and purchasing | [test-billing](services/test-billing.md) |
+| Site Logistics | `site-logistics` | Vans, cool boxes and shelves | [courier-booking](services/courier-booking.md), [reagent-stock](services/reagent-stock.md) |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/analyser-bridge/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>clinical-data</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>clinical-data</mark>
+  system: specimen-services
+</pre></div></div><p>Finding <code>c8e6ce209a7401c0dd3806f2f0ac00b5ce9d75675804992e3ccb1c140527cc0b</code></p></section>
+<section class="alert medium"><h3>45. Medium: Differs from its probable source</h3><p>owner: Site Logistics for reagent-stock here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/ownership-and-contacts.md:22</code></div><div>Section: Ownership and contacts</div><div>Value: <code>Site Logistics for reagent-stock</code></div><pre>| Team | Group | Field | Services |
+|---|---|---|---|
+| Specimen Desk | `specimen-desk` | A sample&#x27;s way from the practice to the instrument | [sample-registration](services/sample-registration.md), [tube-tracker](services/tube-tracker.md), [analyser-bridge](services/analyser-bridge.md) |
+| Clinical Data | `clinical-data` | Measured values and the vets&#x27; judgement | [result-store](services/result-store.md), [reference-ranges](services/reference-ranges.md), [review-queue](services/review-queue.md) |
+| Practice Experience | `practice-experience` | Everything a practice sees | [practice-portal](services/practice-portal.md), [report-composer](services/report-composer.md) |
+| Finance Systems | `finance-systems` | Prices, accounts and purchasing | [test-billing](services/test-billing.md) |
+| Site Logistics | `site-logistics` | Vans, cool boxes and shelves | [courier-booking](services/courier-booking.md), [reagent-stock](services/reagent-stock.md) |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>finance-systems</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>finance-systems</mark>
+  system: back-office
+</pre></div></div><p>Finding <code>6fedec2fbfea374f74a08f0258deddf67b3416084b775292c980eaad64b2475e</code></p></section>
+<section class="alert medium"><h3>46. Medium: Differs from its probable source</h3><p>analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/platform-overview.md:38</code></div><div>Section: Platform overview &gt; The services</div><div>Value: <code>Specimen Desk</code></div><pre>| Service | Port | Team | Repository | Platform |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | Specimen Desk | `specimen-services` | Kubernetes |
+| [tube-tracker](services/tube-tracker.md) (worker) | 6125 | Specimen Desk | `specimen-services` | Kubernetes |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | Specimen Desk | `specimen-services` | Kubernetes |
+| [result-store](services/result-store.md) | 5210 | Clinical Data | `clinical` | Kubernetes |
+| [reference-ranges](services/reference-ranges.md) | 5224 | Clinical Data | `clinical` | Kubernetes |
+| [review-queue](services/review-queue.md) (worker) | 5238 | Clinical Data | `clinical` | Kubernetes |
+| [practice-portal](services/practice-portal.md) | 4300 | Practice Experience | `practice-web` | Kubernetes |
+| [report-composer](services/report-composer.md) | 4415 | Practice Experience | `report-composer` | Kubernetes |
+| [test-billing](services/test-billing.md) | 7710 | Finance Systems | `back-office` | Amazon ECS |
+| [courier-booking](services/courier-booking.md) | 7726 | Site Logistics | `back-office` | Amazon ECS |
+| [reagent-stock](services/reagent-stock.md) | 7741 | Site Logistics | `back-office` | Amazon ECS |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/analyser-bridge/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>clinical-data</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>clinical-data</mark>
+  system: specimen-services
+</pre></div></div><p>Finding <code>f30c3b706edfd95d182f32342527475246eb3592e8e6bacf246e2c48283dcbc0</code></p></section>
+<section class="alert medium"><h3>47. Medium: Differs from its probable source</h3><p>reference ranges port: 5224 here; 5261 in probable source engineering-docs/docs/service-catalogue.md:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/platform-overview.md:40</code></div><div>Section: Platform overview &gt; The services</div><div>Value: <code>5224</code></div><pre>| Service | Port | Team | Repository | Platform |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | Specimen Desk | `specimen-services` | Kubernetes |
+| [tube-tracker](services/tube-tracker.md) (worker) | 6125 | Specimen Desk | `specimen-services` | Kubernetes |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | Specimen Desk | `specimen-services` | Kubernetes |
+| [result-store](services/result-store.md) | 5210 | Clinical Data | `clinical` | Kubernetes |
+| [reference-ranges](services/reference-ranges.md) | <mark>5224</mark> | Clinical Data | `clinical` | Kubernetes |
+| [review-queue](services/review-queue.md) (worker) | 5238 | Clinical Data | `clinical` | Kubernetes |
+| [practice-portal](services/practice-portal.md) | 4300 | Practice Experience | `practice-web` | Kubernetes |
+| [report-composer](services/report-composer.md) | 4415 | Practice Experience | `report-composer` | Kubernetes |
+| [test-billing](services/test-billing.md) | 7710 | Finance Systems | `back-office` | Amazon ECS |
+| [courier-booking](services/courier-booking.md) | 7726 | Site Logistics | `back-office` | Amazon ECS |
+| [reagent-stock](services/reagent-stock.md) | 7741 | Site Logistics | `back-office` | Amazon ECS |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/service-catalogue.md:11</code></div><div>Section: Service catalogue</div><div>Value: <code>5261</code></div><pre>| Service | Port | Version | Repository |
+|---|---|---|---|
+| analyser-bridge | 6140 | 5.4.3 | specimen-services |
+| courier-booking | 7726 | 2026.9.4 | back-office |
+| practice-portal | 4300 | 12.6.0 | practice-web |
+| reagent-stock | 7741 | 2026.10.2 | back-office |
+| reference-ranges | <mark>5261</mark> | 1.28.2 | clinical |
+| report-composer | 4415 | 4.0.9 | report-composer |
+| result-store | 5210 | 9.1.0 | clinical |
+| review-queue | 5238 | 0.17.5 | clinical |
+| sample-registration | 6110 | 7.4.0 | specimen-services |
+| test-billing | 7710 | 2026.12.0 | back-office |
+| tube-tracker | 6125 | 2.16.0 | specimen-services |
+</pre></div></div><p>Finding <code>9a10ecb31bce176c8d397bdad62586c13ed14b71e4626e6678fb593884102233</code></p></section>
+<section class="alert medium"><h3>48. Medium: Differs from its probable source</h3><p>reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12</p><div class="sides"><div><strong>Here</strong><div><code>wiki/platform-overview.md:46</code></div><div>Section: Platform overview &gt; The services</div><div>Value: <code>Site Logistics</code></div><pre>| Service | Port | Team | Repository | Platform |
+|---|---|---|---|---|
+| [sample-registration](services/sample-registration.md) | 6110 | Specimen Desk | `specimen-services` | Kubernetes |
+| [tube-tracker](services/tube-tracker.md) (worker) | 6125 | Specimen Desk | `specimen-services` | Kubernetes |
+| [analyser-bridge](services/analyser-bridge.md) | 6140 | Specimen Desk | `specimen-services` | Kubernetes |
+| [result-store](services/result-store.md) | 5210 | Clinical Data | `clinical` | Kubernetes |
+| [reference-ranges](services/reference-ranges.md) | 5224 | Clinical Data | `clinical` | Kubernetes |
+| [review-queue](services/review-queue.md) (worker) | 5238 | Clinical Data | `clinical` | Kubernetes |
+| [practice-portal](services/practice-portal.md) | 4300 | Practice Experience | `practice-web` | Kubernetes |
+| [report-composer](services/report-composer.md) | 4415 | Practice Experience | `report-composer` | Kubernetes |
+| [test-billing](services/test-billing.md) | 7710 | Finance Systems | `back-office` | Amazon ECS |
+| [courier-booking](services/courier-booking.md) | 7726 | Site Logistics | `back-office` | Amazon ECS |
+| [reagent-stock](services/reagent-stock.md) | 7741 | Site Logistics | `back-office` | Amazon ECS |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/reagent-stock/catalog-info.yaml:12</code></div><div>Section: spec</div><div>Value: <code>finance-systems</code></div><pre>spec:
+  type: service
+  lifecycle: production
+  owner: group:<mark>finance-systems</mark>
+  system: back-office
+</pre></div></div><p>Finding <code>7646737ad76b51f33730740fd822648b01f2b7995119add6ed874f2729aa4271</code></p></section>
+<section class="alert medium"><h3>49. Medium: Differs from its probable source</h3><p>sample registration version: 7.3.1 here; 7.4.0 in probable source engineering-docs/docs/service-catalogue.md:15</p><div class="sides"><div><strong>Here</strong><div><code>wiki/releases.md:46</code></div><div>Section: Releases &gt; Current versions</div><div>Value: <code>7.3.1</code></div><pre>| Service | Version | Repository |
+|---|---|---|
+| [sample-registration](services/sample-registration.md) | <mark>7.3.1</mark> | `specimen-services` |
+| [tube-tracker](services/tube-tracker.md) | 2.16.0 | `specimen-services` |
+| [analyser-bridge](services/analyser-bridge.md) | 5.4.3 | `specimen-services` |
+| [result-store](services/result-store.md) | 9.1.0 | `clinical` |
+| [reference-ranges](services/reference-ranges.md) | 1.28.2 | `clinical` |
+| [review-queue](services/review-queue.md) | 0.17.5 | `clinical` |
+| [practice-portal](services/practice-portal.md) | 12.6.0 | `practice-web` |
+| [report-composer](services/report-composer.md) | 4.0.9 | `report-composer` |
+| [test-billing](services/test-billing.md) | 2026.11.1 | `back-office` |
+| [courier-booking](services/courier-booking.md) | 2026.9.4 | `back-office` |
+| [reagent-stock](services/reagent-stock.md) | 2026.10.2 | `back-office` |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/service-catalogue.md:15</code></div><div>Section: Service catalogue</div><div>Value: <code>7.4.0</code></div><pre>| Service | Port | Version | Repository |
+|---|---|---|---|
+| analyser-bridge | 6140 | 5.4.3 | specimen-services |
+| courier-booking | 7726 | 2026.9.4 | back-office |
+| practice-portal | 4300 | 12.6.0 | practice-web |
+| reagent-stock | 7741 | 2026.10.2 | back-office |
+| reference-ranges | 5261 | 1.28.2 | clinical |
+| report-composer | 4415 | 4.0.9 | report-composer |
+| result-store | 5210 | 9.1.0 | clinical |
+| review-queue | 5238 | 0.17.5 | clinical |
+| sample-registration | 6110 | <mark>7.4.0</mark> | specimen-services |
+| test-billing | 7710 | 2026.12.0 | back-office |
+| tube-tracker | 6125 | 2.16.0 | specimen-services |
+</pre></div></div><p>Finding <code>c4e320b0f8e671d2fb91ab6ecdc823590212b3740fcc38f6177d8083d7aae0c1</code></p></section>
+<section class="alert medium"><h3>50. Medium: Differs from its probable source</h3><p>test billing version: 2026.11.1 here; 2026.12.0 in probable source engineering-docs/docs/service-catalogue.md:16</p><div class="sides"><div><strong>Here</strong><div><code>wiki/releases.md:54</code></div><div>Section: Releases &gt; Current versions</div><div>Value: <code>2026.11.1</code></div><pre>| Service | Version | Repository |
+|---|---|---|
+| [sample-registration](services/sample-registration.md) | 7.3.1 | `specimen-services` |
+| [tube-tracker](services/tube-tracker.md) | 2.16.0 | `specimen-services` |
+| [analyser-bridge](services/analyser-bridge.md) | 5.4.3 | `specimen-services` |
+| [result-store](services/result-store.md) | 9.1.0 | `clinical` |
+| [reference-ranges](services/reference-ranges.md) | 1.28.2 | `clinical` |
+| [review-queue](services/review-queue.md) | 0.17.5 | `clinical` |
+| [practice-portal](services/practice-portal.md) | 12.6.0 | `practice-web` |
+| [report-composer](services/report-composer.md) | 4.0.9 | `report-composer` |
+| [test-billing](services/test-billing.md) | <mark>2026.11.1</mark> | `back-office` |
+| [courier-booking](services/courier-booking.md) | 2026.9.4 | `back-office` |
+| [reagent-stock](services/reagent-stock.md) | 2026.10.2 | `back-office` |
+</pre></div><div><strong>Other side</strong><div><code>engineering-docs/docs/service-catalogue.md:16</code></div><div>Section: Service catalogue</div><div>Value: <code>2026.12.0</code></div><pre>| Service | Port | Version | Repository |
+|---|---|---|---|
+| analyser-bridge | 6140 | 5.4.3 | specimen-services |
+| courier-booking | 7726 | 2026.9.4 | back-office |
+| practice-portal | 4300 | 12.6.0 | practice-web |
+| reagent-stock | 7741 | 2026.10.2 | back-office |
+| reference-ranges | 5261 | 1.28.2 | clinical |
+| report-composer | 4415 | 4.0.9 | report-composer |
+| result-store | 5210 | 9.1.0 | clinical |
+| review-queue | 5238 | 0.17.5 | clinical |
+| sample-registration | 6110 | 7.4.0 | specimen-services |
+| test-billing | 7710 | <mark>2026.12.0</mark> | back-office |
+| tube-tracker | 6125 | 2.16.0 | specimen-services |
+</pre></div></div><p>Finding <code>850916243a0ec8df4013fba92d243710ebae4474ed06b19dc92e0245f48b61f7</code></p></section>
+<section class="alert medium"><h3>51. Medium: Differs from its probable source</h3><p>tube-tracker, dependencies: no analyser-bridge here; analyser-bridge in probable source delivery/apps/tube-tracker/values-production.yaml:7</p><div class="sides"><div><strong>Here</strong><div><code>wiki/service-dependencies.md:19</code></div><div>Section: Service dependencies &gt; Who calls whom</div><div>Value: <code>no analyser-bridge</code></div><pre>| Service | Calls | Is called by |
+|---|---|---|
+| [sample-registration](services/sample-registration.md) | result-store, test-billing | tube-tracker, practice-portal, courier-booking |
+| [tube-tracker](services/tube-tracker.md) | sample-registration | – |
+| [analyser-bridge](services/analyser-bridge.md) | result-store, reagent-stock | instruments |
+| [result-store](services/result-store.md) | – | sample-registration, analyser-bridge, review-queue, report-composer |
+| [reference-ranges](services/reference-ranges.md) | – | review-queue, report-composer |
+| [review-queue](services/review-queue.md) | result-store, reference-ranges | – |
+| [practice-portal](services/practice-portal.md) | sample-registration, report-composer, courier-booking | practices |
+| [report-composer](services/report-composer.md) | result-store, reference-ranges | practice-portal, test-billing |
+| [test-billing](services/test-billing.md) | report-composer | sample-registration, reagent-stock |
+| [courier-booking](services/courier-booking.md) | sample-registration | practice-portal |
+| [reagent-stock](services/reagent-stock.md) | test-billing | analyser-bridge |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/tube-tracker/values-production.yaml:7</code></div><div>Section: env</div><div>Value: <code>analyser-bridge</code></div><pre>env:
+  RACK_SCAN_TIME_LIMIT: 50s
+  OUTBOUND_RETRIES: &quot;5&quot;
+  SAMPLE_REGISTRATION_URL: http://sample-registration.specimen-services.svc:6110
+  ANALYSER_BRIDGE_URL: http://<mark>analyser-bridge</mark>.specimen-services.svc:6140
+  LOG_LEVEL: info
+</pre></div></div><p>Finding <code>99f10a5083897f6b025744e99979dddbd072da5380d7af502595876989958ebc</code></p></section>
+<section class="alert medium"><h3>52. Medium: Differs from its probable source</h3><p>practice-portal, dependencies: courier-booking here; no courier-booking in probable source practice-web/catalog-info.yaml</p><div class="sides"><div><strong>Here</strong><div><code>wiki/service-dependencies.md:24</code></div><div>Section: Service dependencies &gt; Who calls whom</div><div>Value: <code>courier-booking</code></div><pre>| Service | Calls | Is called by |
+|---|---|---|
+| [sample-registration](services/sample-registration.md) | result-store, test-billing | tube-tracker, practice-portal, courier-booking |
+| [tube-tracker](services/tube-tracker.md) | sample-registration | – |
+| [analyser-bridge](services/analyser-bridge.md) | result-store, reagent-stock | instruments |
+| [result-store](services/result-store.md) | – | sample-registration, analyser-bridge, review-queue, report-composer |
+| [reference-ranges](services/reference-ranges.md) | – | review-queue, report-composer |
+| [review-queue](services/review-queue.md) | result-store, reference-ranges | – |
+| [practice-portal](services/practice-portal.md) | sample-registration, report-composer, courier-booking | practices |
+| [report-composer](services/report-composer.md) | result-store, reference-ranges | practice-portal, test-billing |
+| [test-billing](services/test-billing.md) | report-composer | sample-registration, reagent-stock |
+| [courier-booking](services/courier-booking.md) | sample-registration | practice-portal |
+| [reagent-stock](services/reagent-stock.md) | test-billing | analyser-bridge |
+</pre></div><div><strong>Other side</strong><div><code>practice-web/catalog-info.yaml</code></div><div>Value: <code>no courier-booking</code></div><pre>apiVersion: backstage.io/v1alpha1
+kind: Component
+</pre></div></div><p>Finding <code>e97a3798bb4893832f5a388faa1ce85a04bceea501fbd8ec5a2a59ec70c89a92</code></p></section>
+<section class="alert medium"><h3>53. Medium: Differs from its probable source</h3><p>test-billing, dependencies: no result-store here; result-store in probable source back-office/packages/test-billing/catalog-info.yaml:18</p><div class="sides"><div><strong>Here</strong><div><code>wiki/service-dependencies.md:26</code></div><div>Section: Service dependencies &gt; Who calls whom</div><div>Value: <code>no result-store</code></div><pre>| Service | Calls | Is called by |
+|---|---|---|
+| [sample-registration](services/sample-registration.md) | result-store, test-billing | tube-tracker, practice-portal, courier-booking |
+| [tube-tracker](services/tube-tracker.md) | sample-registration | – |
+| [analyser-bridge](services/analyser-bridge.md) | result-store, reagent-stock | instruments |
+| [result-store](services/result-store.md) | – | sample-registration, analyser-bridge, review-queue, report-composer |
+| [reference-ranges](services/reference-ranges.md) | – | review-queue, report-composer |
+| [review-queue](services/review-queue.md) | result-store, reference-ranges | – |
+| [practice-portal](services/practice-portal.md) | sample-registration, report-composer, courier-booking | practices |
+| [report-composer](services/report-composer.md) | result-store, reference-ranges | practice-portal, test-billing |
+| [test-billing](services/test-billing.md) | report-composer | sample-registration, reagent-stock |
+| [courier-booking](services/courier-booking.md) | sample-registration | practice-portal |
+| [reagent-stock](services/reagent-stock.md) | test-billing | analyser-bridge |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/test-billing/catalog-info.yaml:18</code></div><div>Section: spec &gt; dependsOn</div><div>Value: <code>result-store</code></div><pre>  dependsOn:
+    - component:report-composer
+    - component:<mark>result-store</mark>
+</pre></div></div><p>Finding <code>e81701c00a32d5778a4f955a04ef74ef987191f6142657e483b2bc32fb7dbd2e</code></p></section>
+<section class="alert medium"><h3>54. Medium: Two passages disagree</h3><p>port: 6140 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/analyser-bridge.md:27</code></div><div>Section: Analyser bridge</div><div>Value: <code>6140</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `analyser-bridge` (Java 21, Spring Boot) |
+| Port | <mark>6140</mark> |
+| Version | 5.4.3 |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/tube-tracker.md:24</code></div><div>Section: Tube tracker</div><div>Value: <code>6125</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `tube-tracker` (Java 21, Spring Boot) |
+| Port | <mark>6125</mark> |
+| Version | 2.16.0 |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div></div><p>Finding <code>2f4a62469949247eb9bd3b881167a227b3c2bea119f56acf0a294f5e233af21a</code></p></section>
+<section class="alert medium"><h3>55. Medium: Two passages disagree</h3><p>version: 5.4.3 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/analyser-bridge.md:28</code></div><div>Section: Analyser bridge</div><div>Value: <code>5.4.3</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `analyser-bridge` (Java 21, Spring Boot) |
+| Port | 6140 |
+| Version | <mark>5.4.3</mark> |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/tube-tracker.md:25</code></div><div>Section: Tube tracker</div><div>Value: <code>2.16.0</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `tube-tracker` (Java 21, Spring Boot) |
+| Port | 6125 |
+| Version | <mark>2.16.0</mark> |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div></div><p>Finding <code>e476ff5e1d8db85769278e7c10da868760fc93faba9a62a943540f5436276256</code></p></section>
+<section class="alert medium"><h3>56. Medium: Two passages disagree</h3><p>port: 7741 here; 7726 in wiki/services/courier-booking.md:24; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/reagent-stock.md:24</code></div><div>Section: Reagent stock</div><div>Value: <code>7741</code></div><pre>| | |
+|---|---|
+| Owner | Site Logistics (`site-logistics`) |
+| Code | `back-office`, folder `packages/reagent-stock` (TypeScript) |
+| Port | <mark>7741</mark> |
+| Version | 2026.10.2 |
+| Runs on | Amazon ECS, 3 tasks in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/courier-booking.md:24</code></div><div>Section: Courier booking</div><div>Value: <code>7726</code></div><pre>| | |
+|---|---|
+| Owner | Site Logistics (`site-logistics`) |
+| Code | `back-office`, folder `packages/courier-booking` (TypeScript) |
+| Port | <mark>7726</mark> |
+| Version | 2026.9.4 |
+| Runs on | Amazon ECS, 2 tasks in production, 1 in staging |
+</pre></div></div><p>Finding <code>d09a16418bbcaa24901159bd20e2658c3e8637b2e15d2d85a6e801c2b8c6bc03</code></p></section>
+<section class="alert medium"><h3>57. Medium: Two passages disagree</h3><p>version: 2026.10.2 here; 2026.9.4 in wiki/services/courier-booking.md:25; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/reagent-stock.md:25</code></div><div>Section: Reagent stock</div><div>Value: <code>2026.10.2</code></div><pre>| | |
+|---|---|
+| Owner | Site Logistics (`site-logistics`) |
+| Code | `back-office`, folder `packages/reagent-stock` (TypeScript) |
+| Port | 7741 |
+| Version | <mark>2026.10.2</mark> |
+| Runs on | Amazon ECS, 3 tasks in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/courier-booking.md:25</code></div><div>Section: Courier booking</div><div>Value: <code>2026.9.4</code></div><pre>| | |
+|---|---|
+| Owner | Site Logistics (`site-logistics`) |
+| Code | `back-office`, folder `packages/courier-booking` (TypeScript) |
+| Port | 7726 |
+| Version | <mark>2026.9.4</mark> |
+| Runs on | Amazon ECS, 2 tasks in production, 1 in staging |
+</pre></div></div><p>Finding <code>c6b66dbc22cd219026bdd2208782a4e004aa80ca2f5311a6ba67dbcf1f08e6ec</code></p></section>
+<section class="alert medium"><h3>58. Medium: Differs from its probable source</h3><p>port: 5224 here; 5261 in probable source delivery/apps/reference-ranges/values.yaml:10</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/reference-ranges.md:27</code></div><div>Section: Reference ranges</div><div>Value: <code>5224</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReferenceRanges` (.NET 8) |
+| Port | <mark>5224</mark> |
+| Version | 1.28.2 |
+| Runs on | Kubernetes, 4 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>delivery/apps/reference-ranges/values.yaml:10</code></div><div>Section: service</div><div>Value: <code>5261</code></div><pre>service:
+  type: ClusterIP
+  port: <mark>5261</mark>
+</pre></div></div><p>Finding <code>10f36040fba74da3379e41073cb4cff01d36b300ae40529d61559a400cd9993e</code></p></section>
+<section class="alert medium"><h3>59. Medium: Two passages disagree</h3><p>port: 4415 here; 4300 in wiki/services/practice-portal.md:27; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/report-composer.md:27</code></div><div>Section: Report composer</div><div>Value: <code>4415</code></div><pre>| | |
+|---|---|
+| Owner | Practice Experience (`practice-experience`) |
+| Code | `report-composer` (TypeScript) |
+| Port | <mark>4415</mark> |
+| Version | 4.0.9 |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/practice-portal.md:27</code></div><div>Section: Practice portal</div><div>Value: <code>4300</code></div><pre>| | |
+|---|---|
+| Owner | Practice Experience (`practice-experience`) |
+| Code | `practice-web` (TypeScript) |
+| Port | <mark>4300</mark> |
+| Version | 12.6.0 |
+| Runs on | Kubernetes, 8 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>ed2cb5ccc4dba4b446b9983438e71497c7b12a4d071470d661eaf27588587ef1</code></p></section>
+<section class="alert medium"><h3>60. Medium: Two passages disagree</h3><p>version: 4.0.9 here; 12.6.0 in wiki/services/practice-portal.md:28; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/report-composer.md:28</code></div><div>Section: Report composer</div><div>Value: <code>4.0.9</code></div><pre>| | |
+|---|---|
+| Owner | Practice Experience (`practice-experience`) |
+| Code | `report-composer` (TypeScript) |
+| Port | 4415 |
+| Version | <mark>4.0.9</mark> |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/practice-portal.md:28</code></div><div>Section: Practice portal</div><div>Value: <code>12.6.0</code></div><pre>| | |
+|---|---|
+| Owner | Practice Experience (`practice-experience`) |
+| Code | `practice-web` (TypeScript) |
+| Port | 4300 |
+| Version | <mark>12.6.0</mark> |
+| Runs on | Kubernetes, 8 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>63ed896ee4f53604deb8686d41055696a7f7fc36319f9afb6fb65fefeb67a557</code></p></section>
+<section class="alert medium"><h3>61. Medium: Two passages disagree</h3><p>port: 5210 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/result-store.md:28</code></div><div>Section: Result store</div><div>Value: <code>5210</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ResultStore` (.NET 8) |
+| Port | <mark>5210</mark> |
+| Version | 9.1.0 |
+| Runs on | Kubernetes, 5 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/reference-ranges.md:27</code></div><div>Section: Reference ranges</div><div>Value: <code>5224</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReferenceRanges` (.NET 8) |
+| Port | <mark>5224</mark> |
+| Version | 1.28.2 |
+| Runs on | Kubernetes, 4 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>abd9079eb6f888a9b2502086303dacb4933c9cc99711b8cb4d98443b8f23827b</code></p></section>
+<section class="alert medium"><h3>62. Medium: Two passages disagree</h3><p>version: 9.1.0 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/result-store.md:29</code></div><div>Section: Result store</div><div>Value: <code>9.1.0</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ResultStore` (.NET 8) |
+| Port | 5210 |
+| Version | <mark>9.1.0</mark> |
+| Runs on | Kubernetes, 5 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/reference-ranges.md:28</code></div><div>Section: Reference ranges</div><div>Value: <code>1.28.2</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReferenceRanges` (.NET 8) |
+| Port | 5224 |
+| Version | <mark>1.28.2</mark> |
+| Runs on | Kubernetes, 4 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>a97deafab4d53da93992e0324be1c2f90ca31853c741bb583cb3da182fc3613d</code></p></section>
+<section class="alert medium"><h3>63. Medium: Differs from its probable source</h3><p>contract rpc: clinical/proto/result_store.proto here; proto/ in probable source clinical/src/ResultStore/README.md:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/result-store.md:34</code></div><div>Section: Result store &gt; Calling it</div><div>Value: <code>clinical/proto/result_store.proto</code></div><pre>The contract is gRPC (`<mark>clinical/proto/result_store.proto</mark>`, package `quillhaven.clinical.resultstore.v3`). The same calls are available over HTTP.
+</pre></div><div><strong>Other side</strong><div><code>clinical/src/ResultStore/README.md:9</code></div><div>Section: result-store &gt; Contract</div><div>Value: <code>proto/</code></div><pre>The gRPC contract is in `<mark>proto/</mark>`. The same calls are open to HTTP clients, on port 5210:
+</pre></div></div><p>Finding <code>fc54dd5e12f822bf9066d6073c0d19bac23205be2462c40c6b8449fdefe0606b</code></p></section>
+<section class="alert medium"><h3>64. Medium: Two passages disagree</h3><p>port: 5238 here; 5210 in wiki/services/result-store.md:28; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/review-queue.md:24</code></div><div>Section: Review queue</div><div>Value: <code>5238</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReviewQueue` (.NET 8) |
+| Port | <mark>5238</mark>, health check only |
+| Version | 0.17.5 |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/result-store.md:28</code></div><div>Section: Result store</div><div>Value: <code>5210</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ResultStore` (.NET 8) |
+| Port | <mark>5210</mark> |
+| Version | 9.1.0 |
+| Runs on | Kubernetes, 5 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>32f53060bdf6a8ccba1f76afc79089a308a6558dc1617cc10b81d865fdf9f32e</code></p></section>
+<section class="alert medium"><h3>65. Medium: Two passages disagree</h3><p>port: 5238 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/review-queue.md:24</code></div><div>Section: Review queue</div><div>Value: <code>5238</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReviewQueue` (.NET 8) |
+| Port | <mark>5238</mark>, health check only |
+| Version | 0.17.5 |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/reference-ranges.md:27</code></div><div>Section: Reference ranges</div><div>Value: <code>5224</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReferenceRanges` (.NET 8) |
+| Port | <mark>5224</mark> |
+| Version | 1.28.2 |
+| Runs on | Kubernetes, 4 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>d38fdce94ade09ddc6320ed4b1a560c9068e8789e1211fa8f55a160283eb9e78</code></p></section>
+<section class="alert medium"><h3>66. Medium: Two passages disagree</h3><p>version: 0.17.5 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/review-queue.md:25</code></div><div>Section: Review queue</div><div>Value: <code>0.17.5</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReviewQueue` (.NET 8) |
+| Port | 5238, health check only |
+| Version | <mark>0.17.5</mark> |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/reference-ranges.md:28</code></div><div>Section: Reference ranges</div><div>Value: <code>1.28.2</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReferenceRanges` (.NET 8) |
+| Port | 5224 |
+| Version | <mark>1.28.2</mark> |
+| Runs on | Kubernetes, 4 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>8ae61a849560b9513737aaba5c70632bfbecd6d086b76f38bd9b42bcedd178e5</code></p></section>
+<section class="alert medium"><h3>67. Medium: Two passages disagree</h3><p>version: 0.17.5 here; 9.1.0 in wiki/services/result-store.md:29; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/review-queue.md:25</code></div><div>Section: Review queue</div><div>Value: <code>0.17.5</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ReviewQueue` (.NET 8) |
+| Port | 5238, health check only |
+| Version | <mark>0.17.5</mark> |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/result-store.md:29</code></div><div>Section: Result store</div><div>Value: <code>9.1.0</code></div><pre>| | |
+|---|---|
+| Owner | Clinical Data (`clinical-data`) |
+| Code | `clinical`, folder `src/ResultStore` (.NET 8) |
+| Port | 5210 |
+| Version | <mark>9.1.0</mark> |
+| Runs on | Kubernetes, 5 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>a9d37261197c011a8d5915725c65629d2757b4a17f504645c4e7220403ddaf0a</code></p></section>
+<section class="alert medium"><h3>68. Medium: Two passages disagree</h3><p>port: 6110 here; 6140 in wiki/services/analyser-bridge.md:27; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:28</code></div><div>Section: Sample registration</div><div>Value: <code>6110</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | <mark>6110</mark> |
+| Version | 7.3.1 |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/analyser-bridge.md:27</code></div><div>Section: Analyser bridge</div><div>Value: <code>6140</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `analyser-bridge` (Java 21, Spring Boot) |
+| Port | <mark>6140</mark> |
+| Version | 5.4.3 |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>97120a94f75cb8ed9c471fee8ae9573ec25f951277f3aadbf4bc6ba71668547f</code></p></section>
+<section class="alert medium"><h3>69. Medium: Two passages disagree</h3><p>port: 6110 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:28</code></div><div>Section: Sample registration</div><div>Value: <code>6110</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | <mark>6110</mark> |
+| Version | 7.3.1 |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/tube-tracker.md:24</code></div><div>Section: Tube tracker</div><div>Value: <code>6125</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `tube-tracker` (Java 21, Spring Boot) |
+| Port | <mark>6125</mark> |
+| Version | 2.16.0 |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div></div><p>Finding <code>a471b6bc8aacfd523731ebfa71d6e63366dd801018449426441afd8f1b935dea</code></p></section>
+<section class="alert medium"><h3>70. Medium: Two passages disagree</h3><p>version: 7.3.1 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:29</code></div><div>Section: Sample registration</div><div>Value: <code>7.3.1</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | 6110 |
+| Version | <mark>7.3.1</mark> |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/tube-tracker.md:25</code></div><div>Section: Tube tracker</div><div>Value: <code>2.16.0</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `tube-tracker` (Java 21, Spring Boot) |
+| Port | 6125 |
+| Version | <mark>2.16.0</mark> |
+| Runs on | Kubernetes, 2 replicas in production, not deployed to staging |
+</pre></div></div><p>Finding <code>21b147214cd225c9760c436eabf840b28aa54349c9e782fe77db95416a457261</code></p></section>
+<section class="alert medium"><h3>71. Medium: Differs from its probable source</h3><p>version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/README.md:6</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:29</code></div><div>Section: Sample registration</div><div>Value: <code>7.3.1</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | 6110 |
+| Version | <mark>7.3.1</mark> |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/sample-registration/README.md:6</code></div><div>Section: sample-registration</div><div>Value: <code>7.4.0</code></div><pre>- **Owner:** Specimen Desk
+- **Version:** <mark>7.4.0</mark>
+- **Port:** 6110
+- **Runbook:** `engineering-docs/runbooks/sample-registration.md`
+</pre></div></div><p>Finding <code>343297df0bcbb9edb303b5ea63e174a01a72058e71bd9d4fdc065e88f3f1fb81</code></p></section>
+<section class="alert medium"><h3>72. Medium: Differs from its probable source</h3><p>version: 7.3.1 here; 7.4.0 in probable source specimen-services/contracts/sample-registration.openapi.yaml:5</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:29</code></div><div>Section: Sample registration</div><div>Value: <code>7.3.1</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | 6110 |
+| Version | <mark>7.3.1</mark> |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/contracts/sample-registration.openapi.yaml:5</code></div><div>Section: info</div><div>Value: <code>7.4.0</code></div><pre>info:
+  title: Sample registration service API
+  description: Gives every tube that arrives a laboratory number and ties it to an animal, an owner and the tests that were ordered.
+  version: &quot;<mark>7.4.0</mark>&quot;
+</pre></div></div><p>Finding <code>7e1df2cab2a0046a58645ab5db0fa26801b50278812374ec6483a398496ca0db</code></p></section>
+<section class="alert medium"><h3>73. Medium: Two passages disagree</h3><p>version: 7.3.1 here; 5.4.3 in wiki/services/analyser-bridge.md:28; possible conflict, scope not established</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:29</code></div><div>Section: Sample registration</div><div>Value: <code>7.3.1</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | 6110 |
+| Version | <mark>7.3.1</mark> |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>wiki/services/analyser-bridge.md:28</code></div><div>Section: Analyser bridge</div><div>Value: <code>5.4.3</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `analyser-bridge` (Java 21, Spring Boot) |
+| Port | 6140 |
+| Version | <mark>5.4.3</mark> |
+| Runs on | Kubernetes, 3 replicas in production, 1 in staging |
+</pre></div></div><p>Finding <code>86a2622f09f9eb77555bf4d809a989f89642862e57efe3a5b31fad5bfc35145b</code></p></section>
+<section class="alert medium"><h3>74. Medium: Differs from its probable source</h3><p>version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/gradle.properties:2</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/sample-registration.md:29</code></div><div>Section: Sample registration</div><div>Value: <code>7.3.1</code></div><pre>| | |
+|---|---|
+| Owner | Specimen Desk (`specimen-desk`) |
+| Code | `specimen-services`, folder `sample-registration` (Java 21, Spring Boot) |
+| Port | 6110 |
+| Version | <mark>7.3.1</mark> |
+| Runs on | Kubernetes, 6 replicas in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>specimen-services/sample-registration/gradle.properties:2</code></div><div>Value: <code>7.4.0</code></div><pre>group=example.quillhaven
+version=<mark>7.4.0</mark>
+javaVersion=21
+</pre></div></div><p>Finding <code>b96cf529012240a76284ce3b21d007e5107a453e65601456b0d564133115a5fd</code></p></section>
+<section class="alert medium"><h3>75. Medium: Differs from its probable source</h3><p>version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/openapi.yaml:5</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/test-billing.md:26</code></div><div>Section: Test billing</div><div>Value: <code>2026.11.1</code></div><pre>| | |
+|---|---|
+| Owner | Finance Systems (`finance-systems`) |
+| Code | `back-office`, folder `packages/test-billing` (TypeScript) |
+| Port | 7710 |
+| Version | <mark>2026.11.1</mark> |
+| Runs on | Amazon ECS, 2 tasks in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/test-billing/openapi.yaml:5</code></div><div>Section: info</div><div>Value: <code>2026.12.0</code></div><pre>info:
+  title: Test billing service API
+  description: Writes a line on the practice&#x27;s account for every test and sends the monthly statement.
+  version: &quot;<mark>2026.12.0</mark>&quot;
+</pre></div></div><p>Finding <code>438a40262b0c7df7013b6c259012b1b8efcd807cef9a0771fe5d4b71b4bcbf44</code></p></section>
+<section class="alert medium"><h3>76. Medium: Differs from its probable source</h3><p>version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/README.md:19; the only version in both passages</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/test-billing.md:26</code></div><div>Section: Test billing</div><div>Value: <code>2026.11.1</code></div><pre>| | |
+|---|---|
+| Owner | Finance Systems (`finance-systems`) |
+| Code | `back-office`, folder `packages/test-billing` (TypeScript) |
+| Port | 7710 |
+| Version | <mark>2026.11.1</mark> |
+| Runs on | Amazon ECS, 2 tasks in production, 1 in staging |
+</pre></div><div><strong>Other side</strong><div><code>back-office/packages/test-billing/README.md:19</code></div><div>Section: test-billing &gt; Contacts</div><div>Value: <code>2026.12.0</code></div><pre>Finance Systems maintains test-billing. Release <mark>2026.12.0</mark> is live.
+</pre></div></div><p>Finding <code>9d654ed1042c57f6dfa53d7e63954d3f731019a64f52fecb1de18a767a0ce565</code></p></section>
+</body></html>

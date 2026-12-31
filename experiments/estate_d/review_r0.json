@@ -1,0 +1,738 @@
+[
+  {
+    "id": "timetable-api.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "3 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 24,
+        "outcome": "undecided",
+        "found": "40 s; 3 s",
+        "why": "several services in one sentence",
+        "text": "3. [berth-planner](services/berth-planner.md) may take 40 s in production, but [timetable-api](services/timetable-api.md) gives up after 3 s."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 52,
+        "outcome": "correct",
+        "found": "3 s",
+        "why": "one value for this service and key",
+        "text": "| timetable-api | 3 s | 9 s | 2 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 72,
+        "outcome": "undecided",
+        "found": "3 s",
+        "why": "environment not clear",
+        "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 72,
+        "outcome": "undecided",
+        "found": "40 s",
+        "why": "environment not clear",
+        "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+      },
+      {
+        "page": "services/timetable-api.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "3 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 3 s in production, 9 s in staging, set by `SAILING_LOOKUP_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "timetable-api.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "9 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 52,
+        "outcome": "correct",
+        "found": "9 s",
+        "why": "one value for this service and key",
+        "text": "| timetable-api | 3 s | 9 s | 2 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 72,
+        "outcome": "undecided",
+        "found": "3 s",
+        "why": "environment not clear",
+        "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 72,
+        "outcome": "undecided",
+        "found": "40 s",
+        "why": "environment not clear",
+        "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+      },
+      {
+        "page": "services/timetable-api.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "9 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 3 s in production, 9 s in staging, set by `SAILING_LOOKUP_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "timetable-api.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 52,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| timetable-api | 3 s | 9 s | 2 |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "one",
+        "why": "several services in one sentence",
+        "text": "It calls [reservation-api](reservation-api.md), [timetable-api](timetable-api.md) and [fare-api](fare-api.md), with one immediate retry."
+      },
+      {
+        "page": "services/lane-allocator.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "2",
+        "why": "several services in one sentence",
+        "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+      },
+      {
+        "page": "services/position-listener.md",
+        "line": 37,
+        "outcome": "undecided",
+        "found": "4",
+        "why": "several services in one sentence",
+        "text": "It calls [berth-planner](berth-planner.md) and [timetable-api](timetable-api.md), with up to 4 retries and a growing pause."
+      },
+      {
+        "page": "services/reservation-api.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "3",
+        "why": "several services in one sentence",
+        "text": "It calls [fare-api](fare-api.md) and [timetable-api](timetable-api.md), with up to 3 retries and a growing pause."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "berth-planner.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "2 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/berth-planner.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "2026",
+        "why": "another value in running text",
+        "text": "Also ask whether something is requesting plans over and over: in July 2026 changing fog forecasts kept both replicas busy with plans nobody was waiting for any more."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "reservation-api.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "3 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 55,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "| reservation-api | 12 s | 30 s | 3 |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "one",
+        "why": "several services in one sentence",
+        "text": "It calls [reservation-api](reservation-api.md), [timetable-api](timetable-api.md) and [fare-api](fare-api.md), with one immediate retry."
+      },
+      {
+        "page": "services/checkin-api.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "5",
+        "why": "several services in one sentence",
+        "text": "It calls [reservation-api](reservation-api.md) and [lane-allocator](lane-allocator.md), with up to 5 retries and a growing pause."
+      },
+      {
+        "page": "services/notice-sender.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "4",
+        "why": "another value in running text",
+        "text": "It calls [reservation-api](reservation-api.md), with up to 4 retries and a growing pause."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "fare-api.port",
+    "key": "port",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "10255",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "api-reference.md",
+        "line": 55,
+        "outcome": "correct",
+        "found": "10255",
+        "why": "one value for this service and key",
+        "text": "| fare-api | `http://fare-api.booking:10255` |"
+      },
+      {
+        "page": "services/fare-api.md",
+        "line": 26,
+        "outcome": "correct",
+        "found": "10255",
+        "why": "one value for this service and key",
+        "text": "| Port | 10255 |"
+      },
+      {
+        "page": "services/fare-api.md",
+        "line": 40,
+        "outcome": "undecided",
+        "found": "5400",
+        "why": "another value in running text",
+        "text": "- 5400 requests per minute per client address, the highest allowance on the platform."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "booking-site.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "9 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 57,
+        "outcome": "correct",
+        "found": "9 s",
+        "why": "one value for this service and key",
+        "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 73,
+        "outcome": "undecided",
+        "found": "9 s",
+        "why": "environment not clear",
+        "text": "| booking-site | 9 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 73,
+        "outcome": "undecided",
+        "found": "12 s",
+        "why": "environment not clear",
+        "text": "| booking-site | 9 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 48,
+        "outcome": "correct",
+        "found": "9 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 9 s in production, 20 s in staging, set by `SITE_BACKEND_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "booking-site.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "20 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 57,
+        "outcome": "correct",
+        "found": "20 s",
+        "why": "one value for this service and key",
+        "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 73,
+        "outcome": "undecided",
+        "found": "9 s",
+        "why": "environment not clear",
+        "text": "| booking-site | 9 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 73,
+        "outcome": "undecided",
+        "found": "12 s",
+        "why": "environment not clear",
+        "text": "| booking-site | 9 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 48,
+        "outcome": "correct",
+        "found": "20 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 9 s in production, 20 s in staging, set by `SITE_BACKEND_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "booking-site.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "1 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 71,
+        "outcome": "correct",
+        "found": "once",
+        "why": "one value for this service and key",
+        "text": "`booking-site` retries once, immediately."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 57,
+        "outcome": "correct",
+        "found": "1",
+        "why": "one value for this service and key",
+        "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+      },
+      {
+        "page": "services/lane-allocator.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "2",
+        "why": "several services in one sentence",
+        "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "booking-site.port",
+    "key": "port",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "3420",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "api-reference.md",
+        "line": 56,
+        "outcome": "correct",
+        "found": "3420",
+        "why": "one value for this service and key",
+        "text": "| booking-site | `http://booking-site.booking-site:3420` |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 27,
+        "outcome": "correct",
+        "found": "3420",
+        "why": "one value for this service and key",
+        "text": "| Port | 3420 |"
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 32,
+        "outcome": "correct",
+        "found": "3420",
+        "why": "one value for this service and key",
+        "text": "To run it locally, use `composer serve`; it listens on port 3420."
+      },
+      {
+        "page": "services/booking-site.md",
+        "line": 46,
+        "outcome": "undecided",
+        "found": "3100",
+        "why": "another value in running text",
+        "text": "- 3100 requests per minute per client address."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "checkin-api.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "6 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 58,
+        "outcome": "correct",
+        "found": "6 s",
+        "why": "one value for this service and key",
+        "text": "| checkin-api | 6 s | 16 s | 5 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 74,
+        "outcome": "undecided",
+        "found": "6 s",
+        "why": "environment not clear",
+        "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 74,
+        "outcome": "undecided",
+        "found": "12 s",
+        "why": "environment not clear",
+        "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 75,
+        "outcome": "undecided",
+        "found": "6 s",
+        "why": "environment not clear",
+        "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 75,
+        "outcome": "undecided",
+        "found": "25 s",
+        "why": "environment not clear",
+        "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+      },
+      {
+        "page": "services/checkin-api.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "6 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 6 s in production, 16 s in staging, set by `GATE_SCAN_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "lane-allocator.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 59,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| lane-allocator | 25 s | 60 s | 2 |"
+      },
+      {
+        "page": "services/checkin-api.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "5",
+        "why": "several services in one sentence",
+        "text": "It calls [reservation-api](reservation-api.md) and [lane-allocator](lane-allocator.md), with up to 5 retries and a growing pause."
+      },
+      {
+        "page": "services/weighbridge-reader.md",
+        "line": 38,
+        "outcome": "undecided",
+        "found": "6",
+        "why": "another value in running text",
+        "text": "It calls only [lane-allocator](lane-allocator.md), with up to 6 retries and a growing pause, the most of any service."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "lane-allocator.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "booking-site",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/booking-site.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "berth-planner; berth-planner",
+        "why": "another value in running text",
+        "text": "It may not call [berth-planner](berth-planner.md) or [lane-allocator](lane-allocator.md)."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "weighbridge-reader.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "6 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 60,
+        "outcome": "correct",
+        "found": "6",
+        "why": "one value for this service and key",
+        "text": "| weighbridge-reader | 35 s | not installed | 6 |"
+      },
+      {
+        "page": "services/lane-allocator.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "2",
+        "why": "several services in one sentence",
+        "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "weighbridge-reader.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "releases.md",
+        "line": 65,
+        "outcome": "undecided",
+        "found": "2; two",
+        "why": "several services in one sentence",
+        "text": "`lane-allocator` and `weighbridge-reader` have 2 instances each, and Ansible starts those in the two northern cabins."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "notice-sender.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "10 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 62,
+        "outcome": "correct",
+        "found": "10 s",
+        "why": "one value for this service and key",
+        "text": "| notice-sender | 10 s | 24 s | 4 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 76,
+        "outcome": "undecided",
+        "found": "10 s",
+        "why": "environment not clear",
+        "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 76,
+        "outcome": "undecided",
+        "found": "12 s",
+        "why": "environment not clear",
+        "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "services/notice-sender.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "10 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 10 s in production, 24 s in staging, set by `NOTICE_DELIVERY_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "notice-sender.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "24 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 62,
+        "outcome": "correct",
+        "found": "24 s",
+        "why": "one value for this service and key",
+        "text": "| notice-sender | 10 s | 24 s | 4 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 76,
+        "outcome": "undecided",
+        "found": "10 s",
+        "why": "environment not clear",
+        "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 76,
+        "outcome": "undecided",
+        "found": "12 s",
+        "why": "environment not clear",
+        "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+      },
+      {
+        "page": "services/notice-sender.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "24 s",
+        "why": "one value for this service and key",
+        "text": "- Time limit: 10 s in production, 24 s in staging, set by `NOTICE_DELIVERY_TIMEOUT_SECONDS`."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

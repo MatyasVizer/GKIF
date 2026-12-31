@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Yard board API
+  version: 2.13.1
+  contact:
+    name: Depot Engineering
+servers:
+  - url: http://yard-board.service.consul:4716
+paths:
+  /v3/yard-slots:
+    post:
+      summary: Create a yard slot
+      operationId: createYardSlot
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is slot_update_timed_out
+  /v3/yard-slots/{slotId}:
+    parameters:
+      - in: path
+        name: slotId
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a yard slot
+      operationId: fetchYardSlot
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is slot_update_timed_out
+    delete:
+      summary: End a yard slot
+      operationId: endYardSlot
+      responses:
+        "202":
+          description: OK
+        "504":
+          description: Gave up, the problem type is slot_update_timed_out

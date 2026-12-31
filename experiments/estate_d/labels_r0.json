@@ -1,0 +1,4583 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 111,
+    "outdated": 21,
+    "wrong": 3,
+    "lost": 11,
+    "unclear": 17
+  },
+  "questions": {
+    "affected": [
+      "Q05",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q13",
+      "Q17",
+      "Q19",
+      "Q21",
+      "Q22",
+      "Q23",
+      "Q27",
+      "Q35",
+      "Q40",
+      "Q42",
+      "Q44",
+      "Q46",
+      "Q47",
+      "Q49",
+      "Q50",
+      "Q54",
+      "Q55",
+      "Q56",
+      "Q58",
+      "Q59",
+      "Q60"
+    ],
+    "unaffected": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q12",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q20",
+      "Q25",
+      "Q26",
+      "Q28",
+      "Q29",
+      "Q30",
+      "Q31",
+      "Q32",
+      "Q33",
+      "Q34",
+      "Q36",
+      "Q37",
+      "Q39",
+      "Q41",
+      "Q43",
+      "Q45",
+      "Q48",
+      "Q51",
+      "Q52",
+      "Q57"
+    ],
+    "undecided": [
+      "Q24",
+      "Q38",
+      "Q53"
+    ]
+  },
+  "to_confirm": [
+    "timetable-api.replicas.production",
+    "berth-planner.forbidden_caller",
+    "position-listener.replicas.production",
+    "reservation-api.replicas.production",
+    "reservation-api.forbidden_caller",
+    "fare-api.replicas.production",
+    "booking-site.replicas.production",
+    "booking-site.dependencies",
+    "checkin-api.replicas.production",
+    "checkin-api.dependencies",
+    "weighbridge-reader.dependencies",
+    "crew-roster.replicas.production",
+    "crew-roster.forbidden_caller",
+    "notice-sender.replicas.production"
+  ],
+  "facts": [
+    {
+      "id": "timetable-api.timeout.production",
+      "service": "timetable-api",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "40 s; 3 s",
+          "why": "several services in one sentence",
+          "text": "3. [berth-planner](services/berth-planner.md) may take 40 s in production, but [timetable-api](services/timetable-api.md) gives up after 3 s."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "3 s",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | 3 s | 9 s | 2 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "undecided",
+          "found": "3 s",
+          "why": "environment not clear",
+          "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "undecided",
+          "found": "40 s",
+          "why": "environment not clear",
+          "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "3 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 3 s in production, 9 s in staging, set by `SAILING_LOOKUP_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.timeout.staging",
+      "service": "timetable-api",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | 3 s | 9 s | 2 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "undecided",
+          "found": "3 s",
+          "why": "environment not clear",
+          "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "undecided",
+          "found": "40 s",
+          "why": "environment not clear",
+          "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 3 s in production, 9 s in staging, set by `SAILING_LOOKUP_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.retries",
+      "service": "timetable-api",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | 3 s | 9 s | 2 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "one",
+          "why": "several services in one sentence",
+          "text": "It calls [reservation-api](reservation-api.md), [timetable-api](timetable-api.md) and [fare-api](fare-api.md), with one immediate retry."
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 37,
+          "outcome": "undecided",
+          "found": "4",
+          "why": "several services in one sentence",
+          "text": "It calls [berth-planner](berth-planner.md) and [timetable-api](timetable-api.md), with up to 4 retries and a growing pause."
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "3",
+          "why": "several services in one sentence",
+          "text": "It calls [fare-api](fare-api.md) and [timetable-api](timetable-api.md), with up to 3 retries and a growing pause."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.port",
+      "service": "timetable-api",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "10110",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | `http://timetable-api.sailing-platform:10110` |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "10110",
+          "why": "one value for this service and key",
+          "text": "| Port | 10110 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "4800",
+          "why": "another value in running text",
+          "text": "- 4800 requests per minute per client address; beyond that you get 429."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.replicas.production",
+      "service": "timetable-api",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "timetable-api.memory_limit",
+      "service": "timetable-api",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "768 MiB",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | 5 | 768 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.payload_limit",
+      "service": "timetable-api",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| [timetable-api](services/timetable-api.md) | 4800 | 2 MiB |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 2 MiB; larger ones get 413."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.rate_limit",
+      "service": "timetable-api",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "4800",
+          "why": "one value for this service and key",
+          "text": "| [timetable-api](services/timetable-api.md) | 4800 | 2 MiB |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "4800 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 4800 requests per minute per client address; beyond that you get 429."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.version",
+      "service": "timetable-api",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "3.12.0",
+          "why": "one value for this service and key",
+          "text": "| timetable-api | 3.12.0 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "3.12.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 3.12.0 |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.create",
+      "service": "timetable-api",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "POST /v3/sailings",
+          "why": "exact and unique",
+          "text": "| [timetable-api](services/timetable-api.md) | `POST /v3/sailings` | Add a sailing | 201 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v3/sailings",
+          "why": "exact and unique",
+          "text": "| `POST /v3/sailings` | Add a sailing | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.read",
+      "service": "timetable-api",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "GET /v3/sailings/{sailingCode}",
+          "why": "exact and unique",
+          "text": "| | `GET /v3/sailings/{sailingCode}` | Show a sailing | 200 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v3/sailings/{sailingCode}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/sailings/{sailingCode}` | Show a sailing | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.cancel",
+      "service": "timetable-api",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "DELETE /v3/sailings/{sailingCode}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v3/sailings/{sailingCode}` | Give up a sailing | 204 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "DELETE /v3/sailings/{sailingCode}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v3/sailings/{sailingCode}` | Give up a sailing | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.owner",
+      "service": "timetable-api",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| [timetable-api](services/timetable-api.md) | Departures and delays | Wheelhouse | `sailing-platform` |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Wheelhouse; wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wheelhouse, `#wheelhouse` |"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.error_code",
+      "service": "timetable-api",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_SAILING_LOOKUP_TIMEOUT` | [timetable-api](services/timetable-api.md) | 3 s | berth-planner | `#wheelhouse` |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "why": "exact and unique",
+          "text": "When it runs out, callers get 503 with `ERR_SAILING_LOOKUP_TIMEOUT`."
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_SAILING_LOOKUP_TIMEOUT`**: check berth-planner first."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.config_key",
+      "service": "timetable-api",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [timetable-api](services/timetable-api.md) | `SAILING_LOOKUP_TIMEOUT_SECONDS` | 3 | 9 |"
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 3 s in production, 9 s in staging, set by `SAILING_LOOKUP_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.dependencies",
+      "service": "timetable-api",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "berth-planner",
+          "why": "set of called services",
+          "text": "| timetable-api | 3 s | berth-planner | 40 s |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "berth-planner",
+          "why": "set of called services",
+          "text": "| [timetable-api](services/timetable-api.md) | berth-planner | reservation-api, booking-site, lane-allocator, crew-roster, position-listener |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.timeout.production",
+      "service": "berth-planner",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "40 s; 3 s",
+          "why": "several services in one sentence",
+          "text": "3. [berth-planner](services/berth-planner.md) may take 40 s in production, but [timetable-api](services/timetable-api.md) gives up after 3 s."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "40 s",
+          "why": "one value for this service and key",
+          "text": "| berth-planner | 40 s | 100 s | calls nobody |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "40 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 40 s in production, 100 s in staging, set by `BERTH_PLAN_TIMEOUT_SECONDS`."
+        },
+        {
+          "page": "services/timetable-api.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "40 s; 3 s",
+          "why": "several values",
+          "text": "The berth planner is allowed 40 s in production, far longer than the 3 s here."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.timeout.staging",
+      "service": "berth-planner",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "100 s",
+          "why": "one value for this service and key",
+          "text": "| berth-planner | 40 s | 100 s | calls nobody |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "100 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 40 s in production, 100 s in staging, set by `BERTH_PLAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.port",
+      "service": "berth-planner",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "10125",
+          "why": "one value for this service and key",
+          "text": "| berth-planner | `http://berth-planner.sailing-platform:10125` |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "10125",
+          "why": "one value for this service and key",
+          "text": "| Port | 10125 |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.replicas.production",
+      "service": "berth-planner",
+      "key": "replicas",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/berth-planner.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "2026",
+          "why": "another value in running text",
+          "text": "Also ask whether something is requesting plans over and over: in July 2026 changing fog forecasts kept both replicas busy with plans nobody was waiting for any more."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.memory_limit",
+      "service": "berth-planner",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "1152 MiB",
+          "why": "one value for this service and key",
+          "text": "| berth-planner | 2 | 1152 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.payload_limit",
+      "service": "berth-planner",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| [berth-planner](services/berth-planner.md) | 260 | 4 MiB |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 4 MiB (413 beyond that)."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.rate_limit",
+      "service": "berth-planner",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "260",
+          "why": "one value for this service and key",
+          "text": "| [berth-planner](services/berth-planner.md) | 260 | 4 MiB |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "260 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 260 requests per minute per client address (429 beyond that)."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.version",
+      "service": "berth-planner",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "1.7.4",
+          "why": "one value for this service and key",
+          "text": "| berth-planner | 1.7.4 |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "1.7.4",
+          "why": "one value for this service and key",
+          "text": "| Version | 1.7.4 |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.endpoint.create",
+      "service": "berth-planner",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "POST /v1/berth-plans",
+          "why": "exact and unique",
+          "text": "| [berth-planner](services/berth-planner.md) | `POST /v1/berth-plans` | Add a berth plan | 201 |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v1/berth-plans",
+          "why": "exact and unique",
+          "text": "| `POST /v1/berth-plans` | Add a berth plan | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.endpoint.read",
+      "service": "berth-planner",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "GET /v1/berth-plans/{planId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/berth-plans/{planId}` | Show a berth plan | 200 |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v1/berth-plans/{planId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/berth-plans/{planId}` | Show a berth plan | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.owner",
+      "service": "berth-planner",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "Wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| [berth-planner](services/berth-planner.md) | Which ship moors where | Wheelhouse | `sailing-platform` |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "Wheelhouse; wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wheelhouse, `#wheelhouse` |"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.error_code",
+      "service": "berth-planner",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "ERR_BERTH_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Both berth-planner replicas were busy with plans whose requesters had already left, and `ERR_BERTH_PLAN_TIMEOUT` filled the logs."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "ERR_BERTH_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_BERTH_PLAN_TIMEOUT` | [berth-planner](services/berth-planner.md) | 40 s | database | `#wheelhouse` |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "ERR_BERTH_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Expiry gives 503 with `ERR_BERTH_PLAN_TIMEOUT`."
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "ERR_BERTH_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_BERTH_PLAN_TIMEOUT`**: with no services behind it, look at the database."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.config_key",
+      "service": "berth-planner",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [berth-planner](services/berth-planner.md) | `BERTH_PLAN_TIMEOUT_SECONDS` | 40 | 100 |"
+        },
+        {
+          "page": "services/berth-planner.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 40 s in production, 100 s in staging, set by `BERTH_PLAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.forbidden_caller",
+      "service": "berth-planner",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "position-listener.timeout.production",
+      "service": "position-listener",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "90 s",
+          "why": "one value for this service and key",
+          "text": "| position-listener | 90 s | not installed | 4 |"
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "90 s",
+          "why": "one value for this service and key",
+          "text": "The limit is 90 s in production, set by `POSITION_FEED_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "position-listener.retries",
+      "service": "position-listener",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| position-listener | 90 s | not installed | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.port",
+      "service": "position-listener",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "10138",
+          "why": "one value for this service and key",
+          "text": "Port 10138 answers a health check only."
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "10138",
+          "why": "one value for this service and key",
+          "text": "| Port | 10138, health check only (`GET /healthz`) |"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.replicas.production",
+      "service": "position-listener",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "position-listener.memory_limit",
+      "service": "position-listener",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "416 MiB",
+          "why": "one value for this service and key",
+          "text": "| position-listener | 2 | 416 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.version",
+      "service": "position-listener",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "0.31.2",
+          "why": "one value for this service and key",
+          "text": "| position-listener | 0.31.2 |"
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "0.31.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.31.2 |"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.owner",
+      "service": "position-listener",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "Wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| [position-listener](services/position-listener.md) | Ship beacons and arrival times | Wheelhouse | `sailing-platform` |"
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "Wheelhouse; wheelhouse",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wheelhouse, `#wheelhouse` |"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.error_code",
+      "service": "position-listener",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "ERR_POSITION_FEED_SILENT",
+          "why": "exact and unique",
+          "text": "| `ERR_POSITION_FEED_SILENT` | [position-listener](services/position-listener.md) | 90 s | one ship or the whole fleet? | `#wheelhouse` |"
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "ERR_POSITION_FEED_SILENT",
+          "why": "exact and unique",
+          "text": "When a ship has not been heard for that long, the log says `ERR_POSITION_FEED_SILENT`, with the ship and where it was last seen."
+        }
+      ]
+    },
+    {
+      "id": "position-listener.config_key",
+      "service": "position-listener",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "POSITION_FEED_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [position-listener](services/position-listener.md) | `POSITION_FEED_TIMEOUT_SECONDS` | 90 | not installed |"
+        },
+        {
+          "page": "services/position-listener.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POSITION_FEED_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "The limit is 90 s in production, set by `POSITION_FEED_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "position-listener.dependencies",
+      "service": "position-listener",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "berth-planner, timetable-api",
+          "why": "set of called services",
+          "text": "| [position-listener](services/position-listener.md) | berth-planner, timetable-api | nobody |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.timeout.production",
+      "service": "reservation-api",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "outdated",
+          "found": "12 s",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | 12 s | 30 s | 3 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "12 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 12 s in production, 30 s in staging, set by `RESERVATION_HOLD_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.timeout.staging",
+      "service": "reservation-api",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "30 s",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | 12 s | 30 s | 3 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "30 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 12 s in production, 30 s in staging, set by `RESERVATION_HOLD_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.retries",
+      "service": "reservation-api",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | 12 s | 30 s | 3 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "one",
+          "why": "several services in one sentence",
+          "text": "It calls [reservation-api](reservation-api.md), [timetable-api](timetable-api.md) and [fare-api](fare-api.md), with one immediate retry."
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "5",
+          "why": "several services in one sentence",
+          "text": "It calls [reservation-api](reservation-api.md) and [lane-allocator](lane-allocator.md), with up to 5 retries and a growing pause."
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "4",
+          "why": "another value in running text",
+          "text": "It calls [reservation-api](reservation-api.md), with up to 4 retries and a growing pause."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.port",
+      "service": "reservation-api",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "10240",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | `http://reservation-api.booking:10240` |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "10240",
+          "why": "one value for this service and key",
+          "text": "| Port | 10240 |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.replicas.production",
+      "service": "reservation-api",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "reservation-api.memory_limit",
+      "service": "reservation-api",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 77,
+          "outcome": "outdated",
+          "found": "1536 MiB",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | 6 | 1536 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.payload_limit",
+      "service": "reservation-api",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| [reservation-api](services/reservation-api.md) | 1900 | 3 MiB |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 3 MiB."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.rate_limit",
+      "service": "reservation-api",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "1900",
+          "why": "one value for this service and key",
+          "text": "| [reservation-api](services/reservation-api.md) | 1900 | 3 MiB |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "1900 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 1900 requests per minute per client address."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.version",
+      "service": "reservation-api",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "8.2.1",
+          "why": "one value for this service and key",
+          "text": "| reservation-api | 8.2.1 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "8.2.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 8.2.1 |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.create",
+      "service": "reservation-api",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "POST /v4/reservations",
+          "why": "exact and unique",
+          "text": "| [reservation-api](services/reservation-api.md) | `POST /v4/reservations` | Add a reservation | 201 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v4/reservations",
+          "why": "exact and unique",
+          "text": "| `POST /v4/reservations` | Add a reservation | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.read",
+      "service": "reservation-api",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "GET /v4/reservations/{bookingRef}",
+          "why": "exact and unique",
+          "text": "| | `GET /v4/reservations/{bookingRef}` | Show a reservation | 200 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v4/reservations/{bookingRef}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/reservations/{bookingRef}` | Show a reservation | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.cancel",
+      "service": "reservation-api",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "POST /v4/reservations/{bookingRef}/cancellation",
+          "why": "exact and unique",
+          "text": "| | `POST /v4/reservations/{bookingRef}/cancellation` | Give up a reservation | 204 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "POST /v4/reservations/{bookingRef}/cancellation",
+          "why": "exact and unique",
+          "text": "Send `POST /v4/reservations/{bookingRef}/cancellation`."
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v4/reservations/{bookingRef}/cancellation",
+          "why": "exact and unique",
+          "text": "| `POST /v4/reservations/{bookingRef}/cancellation` | Give up a reservation | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.owner",
+      "service": "reservation-api",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "Purser",
+          "why": "one value for this service and key",
+          "text": "| [reservation-api](services/reservation-api.md) | Places on each departure | Purser | `booking` |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Purser; purser",
+          "why": "one value for this service and key",
+          "text": "| Owner | Purser, `#purser` |"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.error_code",
+      "service": "reservation-api",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_RESERVATION_HOLD_TIMEOUT` | [reservation-api](services/reservation-api.md) | 12 s | fare-api, timetable-api | `#purser` |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "why": "exact and unique",
+          "text": "On expiry the hold is released and the caller gets 503 with `ERR_RESERVATION_HOLD_TIMEOUT`."
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_RESERVATION_HOLD_TIMEOUT`**: look at fare-api and timetable-api first."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.config_key",
+      "service": "reservation-api",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [reservation-api](services/reservation-api.md) | `RESERVATION_HOLD_TIMEOUT_SECONDS` | 12 | 30 |"
+        },
+        {
+          "page": "services/reservation-api.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 12 s in production, 30 s in staging, set by `RESERVATION_HOLD_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.dependencies",
+      "service": "reservation-api",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "fare-api, timetable-api",
+          "why": "set of called services",
+          "text": "| [reservation-api](services/reservation-api.md) | fare-api, timetable-api | booking-site, checkin-api, notice-sender |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "fare-api, timetable-api",
+          "why": "set of called services",
+          "text": "It calls [reservation-api](reservation-api.md), [timetable-api](timetable-api.md) and [fare-api](fare-api.md), with one immediate retry."
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.forbidden_caller",
+      "service": "reservation-api",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "fare-api.timeout.production",
+      "service": "fare-api",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "800 ms",
+          "why": "one value for this service and key",
+          "text": "| fare-api | 800 ms | 2200 ms | calls nobody |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "800 ms",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 800 ms in production, 2200 ms in staging."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.timeout.staging",
+      "service": "fare-api",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "2200 ms",
+          "why": "one value for this service and key",
+          "text": "| fare-api | 800 ms | 2200 ms | calls nobody |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "2200 ms",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 800 ms in production, 2200 ms in staging."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.port",
+      "service": "fare-api",
+      "key": "port",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "10255",
+          "why": "one value for this service and key",
+          "text": "| fare-api | `http://fare-api.booking:10255` |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "10255",
+          "why": "one value for this service and key",
+          "text": "| Port | 10255 |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 40,
+          "outcome": "undecided",
+          "found": "5400",
+          "why": "another value in running text",
+          "text": "- 5400 requests per minute per client address, the highest allowance on the platform."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.replicas.production",
+      "service": "fare-api",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "fare-api.memory_limit",
+      "service": "fare-api",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "576 MiB",
+          "why": "one value for this service and key",
+          "text": "| fare-api | 4 | 576 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.payload_limit",
+      "service": "fare-api",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| [fare-api](services/fare-api.md) | 5400 | 1 MiB |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 1 MiB."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.rate_limit",
+      "service": "fare-api",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "5400",
+          "why": "one value for this service and key",
+          "text": "| [fare-api](services/fare-api.md) | 5400 | 1 MiB |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "5400 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 5400 requests per minute per client address, the highest allowance on the platform."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.version",
+      "service": "fare-api",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "5.1.3",
+          "why": "one value for this service and key",
+          "text": "| fare-api | 5.1.3 |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "5.1.3",
+          "why": "one value for this service and key",
+          "text": "| Version | 5.1.3 |"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.endpoint.create",
+      "service": "fare-api",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "POST /v2/fare-quotes",
+          "why": "exact and unique",
+          "text": "| [fare-api](services/fare-api.md) | `POST /v2/fare-quotes` | Add a fare quote | 201 |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "POST /v2/fare-quotes",
+          "why": "exact and unique",
+          "text": "| `POST /v2/fare-quotes` | Add a fare quote | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.endpoint.read",
+      "service": "fare-api",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "GET /v2/fare-quotes/{quoteRef}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/fare-quotes/{quoteRef}` | Show a fare quote | 200 |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v2/fare-quotes/{quoteRef}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/fare-quotes/{quoteRef}` | Show a fare quote | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.owner",
+      "service": "fare-api",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "Purser",
+          "why": "one value for this service and key",
+          "text": "| [fare-api](services/fare-api.md) | Prices | Purser | `booking` |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Purser; purser",
+          "why": "one value for this service and key",
+          "text": "| Owner | Purser, `#purser` |"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.error_code",
+      "service": "fare-api",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "ERR_FARE_QUOTE_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_FARE_QUOTE_TIMEOUT` | [fare-api](services/fare-api.md) | 800 ms | database | `#purser` |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ERR_FARE_QUOTE_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Expiry gives 503 with `ERR_FARE_QUOTE_TIMEOUT`."
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "ERR_FARE_QUOTE_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_FARE_QUOTE_TIMEOUT`**: look at the database, as there is no service behind this one."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.config_key",
+      "service": "fare-api",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "FARE_QUOTE_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [fare-api](services/fare-api.md) | `FARE_QUOTE_TIMEOUT_MS` | 800 | 2200 |"
+        },
+        {
+          "page": "services/fare-api.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "FARE_QUOTE_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "The setting is `FARE_QUOTE_TIMEOUT_MS`, the only time limit we configure in **milliseconds**."
+        }
+      ]
+    },
+    {
+      "id": "fare-api.forbidden_caller",
+      "service": "fare-api",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "checkin-api; checkin-api",
+          "why": "one value for this service and key",
+          "text": "Since then, [checkin-api](services/checkin-api.md) may not call [fare-api](services/fare-api.md) and reads the price from the reservation."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.timeout.production",
+      "service": "booking-site",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "undecided",
+          "found": "9 s",
+          "why": "environment not clear",
+          "text": "| booking-site | 9 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| booking-site | 9 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 9 s in production, 20 s in staging, set by `SITE_BACKEND_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.timeout.staging",
+      "service": "booking-site",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "20 s",
+          "why": "one value for this service and key",
+          "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "undecided",
+          "found": "9 s",
+          "why": "environment not clear",
+          "text": "| booking-site | 9 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| booking-site | 9 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "20 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 9 s in production, 20 s in staging, set by `SITE_BACKEND_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.retries",
+      "service": "booking-site",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "once",
+          "why": "one value for this service and key",
+          "text": "`booking-site` retries once, immediately."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "1",
+          "why": "one value for this service and key",
+          "text": "| booking-site | 9 s | 20 s | 1, immediately |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.port",
+      "service": "booking-site",
+      "key": "port",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "3420",
+          "why": "one value for this service and key",
+          "text": "| booking-site | `http://booking-site.booking-site:3420` |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "3420",
+          "why": "one value for this service and key",
+          "text": "| Port | 3420 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "3420",
+          "why": "one value for this service and key",
+          "text": "To run it locally, use `composer serve`; it listens on port 3420."
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "3100",
+          "why": "another value in running text",
+          "text": "- 3100 requests per minute per client address."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.replicas.production",
+      "service": "booking-site",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "booking-site.memory_limit",
+      "service": "booking-site",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "640 MiB",
+          "why": "one value for this service and key",
+          "text": "| booking-site | 7 (more in July) | 640 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.payload_limit",
+      "service": "booking-site",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| [booking-site](services/booking-site.md) | 3100 | 5 MiB |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 5 MiB."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.rate_limit",
+      "service": "booking-site",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "3100",
+          "why": "one value for this service and key",
+          "text": "| [booking-site](services/booking-site.md) | 3100 | 5 MiB |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "3100 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 3100 requests per minute per client address."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.version",
+      "service": "booking-site",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "14.3.0",
+          "why": "one value for this service and key",
+          "text": "| booking-site | 14.3.0 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "14.3.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 14.3.0 |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.create",
+      "service": "booking-site",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v1/trip-baskets",
+          "why": "exact and unique",
+          "text": "| [booking-site](services/booking-site.md) | `POST /v1/trip-baskets` | Add a trip basket | 201 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "POST /v1/trip-baskets",
+          "why": "exact and unique",
+          "text": "| `POST /v1/trip-baskets` | Add a trip basket | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.read",
+      "service": "booking-site",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v1/trip-baskets/{basketId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/trip-baskets/{basketId}` | Show a trip basket | 200 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "GET /v1/trip-baskets/{basketId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/trip-baskets/{basketId}` | Show a trip basket | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.cancel",
+      "service": "booking-site",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "DELETE /v1/trip-baskets/{basketId}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v1/trip-baskets/{basketId}` | Give up a trip basket | 204 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "DELETE /v1/trip-baskets/{basketId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/trip-baskets/{basketId}` | Give up a trip basket | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.owner",
+      "service": "booking-site",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "Promenade",
+          "why": "one value for this service and key",
+          "text": "| [booking-site](services/booking-site.md) | Public website | Promenade | `booking-site` |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Promenade; promenade",
+          "why": "one value for this service and key",
+          "text": "| Owner | Promenade, `#promenade` (the office ashore writes the texts) |"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.error_code",
+      "service": "booking-site",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "ERR_SITE_BACKEND_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_SITE_BACKEND_TIMEOUT` | [booking-site](services/booking-site.md) | 9 s | reservation-api, timetable-api, fare-api | `#promenade` |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "ERR_SITE_BACKEND_TIMEOUT",
+          "why": "exact and unique",
+          "text": "If a backend has not answered by then, the page is shown without its data and `ERR_SITE_BACKEND_TIMEOUT` is logged."
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "ERR_SITE_BACKEND_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_SITE_BACKEND_TIMEOUT`**: check the three backends before the site."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.config_key",
+      "service": "booking-site",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [booking-site](services/booking-site.md) | `SITE_BACKEND_TIMEOUT_SECONDS` | 9 | 20 |"
+        },
+        {
+          "page": "services/booking-site.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 9 s in production, 20 s in staging, set by `SITE_BACKEND_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "booking-site.dependencies",
+      "service": "booking-site",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "wrong",
+          "found": "reservation-api",
+          "why": "set of called services",
+          "text": "| booking-site | 9 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 16,
+          "outcome": "undecided",
+          "found": "berth-planner, checkin-api, crew-roster, fare-api, lane-allocator, notice-sender, position-listener, reservation-api, timetable-api, weighbridge-reader",
+          "why": "set of called services",
+          "text": "flowchart LR booking-site --> reservation-api booking-site --> timetable-api booking-site --> fare-api notice-sender --> reservation-api checkin-api --> reservation-api checkin-api --> lane-allocator weighbridge-reader --> lane-allocator lane-allocator --> timetable-api crew-roster --> timetable-api reservation-api --> fare-api reservation-api --> timetable-api position-listener --> timetable-api position-listener --> berth-planner timetable-api --> berth-planner"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "fare-api, reservation-api, timetable-api",
+          "why": "set of called services",
+          "text": "| [booking-site](services/booking-site.md) | reservation-api, timetable-api, fare-api | nobody |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 68,
+          "outcome": "wrong",
+          "found": "berth-planner",
+          "why": "set of called services",
+          "text": "| booking-site | berth-planner | No reason recorded |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 69,
+          "outcome": "wrong",
+          "found": "lane-allocator",
+          "why": "set of called services",
+          "text": "| booking-site | lane-allocator | No reason recorded |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.timeout.production",
+      "service": "checkin-api",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "6 s",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | 6 s | 16 s | 5 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "undecided",
+          "found": "6 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "undecided",
+          "found": "6 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "undecided",
+          "found": "25 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "6 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 6 s in production, 16 s in staging, set by `GATE_SCAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.timeout.staging",
+      "service": "checkin-api",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "16 s",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | 6 s | 16 s | 5 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "undecided",
+          "found": "6 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "undecided",
+          "found": "6 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "undecided",
+          "found": "25 s",
+          "why": "environment not clear",
+          "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 43,
+          "outcome": "outdated",
+          "found": "16 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 6 s in production, 16 s in staging, set by `GATE_SCAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.retries",
+      "service": "checkin-api",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | 6 s | 16 s | 5 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.port",
+      "service": "checkin-api",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "15410",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | `http://checkin-api.quay.tolvanes.example:15410` |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "15410",
+          "why": "one value for this service and key",
+          "text": "| Port | 15410 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "15410",
+          "why": "one value for this service and key",
+          "text": "| Address | `checkin-api.quay.tolvanes.example` (nginx on 443, program on 15410) |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.replicas.production",
+      "service": "checkin-api",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "checkin-api.memory_limit",
+      "service": "checkin-api",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "352 MiB",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | 3 | 352 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.payload_limit",
+      "service": "checkin-api",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| [checkin-api](services/checkin-api.md) | 900 | 2 MiB |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 2 MiB."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.rate_limit",
+      "service": "checkin-api",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "900",
+          "why": "one value for this service and key",
+          "text": "| [checkin-api](services/checkin-api.md) | 900 | 2 MiB |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "900 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 900 requests per minute per client address, with a burst of 20."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.version",
+      "service": "checkin-api",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "2.20.1",
+          "why": "one value for this service and key",
+          "text": "| checkin-api | 2.20.1 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2.20.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.20.1 |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.endpoint.create",
+      "service": "checkin-api",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v5/boarding-passes",
+          "why": "exact and unique",
+          "text": "| [checkin-api](services/checkin-api.md) | `POST /v5/boarding-passes` | Add a boarding pass | 201 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v5/boarding-passes",
+          "why": "exact and unique",
+          "text": "| `POST /v5/boarding-passes` | Add a boarding pass | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.endpoint.read",
+      "service": "checkin-api",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v5/boarding-passes/{passNo}",
+          "why": "exact and unique",
+          "text": "| | `GET /v5/boarding-passes/{passNo}` | Show a boarding pass | 200 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v5/boarding-passes/{passNo}",
+          "why": "exact and unique",
+          "text": "| `GET /v5/boarding-passes/{passNo}` | Show a boarding pass | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.owner",
+      "service": "checkin-api",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "Quayside",
+          "why": "one value for this service and key",
+          "text": "| [checkin-api](services/checkin-api.md) | Gates and boarding passes | Quayside | `quay-systems` |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Quayside; quayside",
+          "why": "one value for this service and key",
+          "text": "| Owner | Quayside, `#quayside` |"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.error_code",
+      "service": "checkin-api",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "ERR_GATE_SCAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_GATE_SCAN_TIMEOUT` | [checkin-api](services/checkin-api.md) | 6 s | reservation-api, lane-allocator | `#quayside` |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "ERR_GATE_SCAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Expiry gives 503 with `ERR_GATE_SCAN_TIMEOUT`."
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "ERR_GATE_SCAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_GATE_SCAN_TIMEOUT`**: check reservation-api and lane-allocator before this service."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.config_key",
+      "service": "checkin-api",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "GATE_SCAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [checkin-api](services/checkin-api.md) | `GATE_SCAN_TIMEOUT_SECONDS` | 6 | 16 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "GATE_SCAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 6 s in production, 16 s in staging, set by `GATE_SCAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.dependencies",
+      "service": "checkin-api",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "wrong",
+          "found": "reservation-api",
+          "why": "set of called services",
+          "text": "| checkin-api | 6 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "wrong",
+          "found": "lane-allocator",
+          "why": "set of called services",
+          "text": "| checkin-api | 6 s | lane-allocator | 25 s |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "lane-allocator, reservation-api",
+          "why": "set of called services",
+          "text": "| [checkin-api](services/checkin-api.md) | reservation-api, lane-allocator | nobody |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 65,
+          "outcome": "wrong",
+          "found": "fare-api",
+          "why": "set of called services",
+          "text": "| checkin-api | fare-api | The price is fixed at reservation. The gate once charged a lorry the day's price instead |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 66,
+          "outcome": "wrong",
+          "found": "crew-roster",
+          "why": "set of called services",
+          "text": "| checkin-api | crew-roster | Cabins are open to anyone; rosters hold names, numbers and sick leave |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.timeout.production",
+      "service": "lane-allocator",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "outdated",
+          "found": "25 s",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | 25 s | 60 s | 2 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "25 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 25 s in production, 60 s in staging, set by `LANE_PLAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.timeout.staging",
+      "service": "lane-allocator",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "60 s",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | 25 s | 60 s | 2 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "60 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 25 s in production, 60 s in staging, set by `LANE_PLAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.retries",
+      "service": "lane-allocator",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | 25 s | 60 s | 2 |"
+        },
+        {
+          "page": "services/checkin-api.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "5",
+          "why": "several services in one sentence",
+          "text": "It calls [reservation-api](reservation-api.md) and [lane-allocator](lane-allocator.md), with up to 5 retries and a growing pause."
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 38,
+          "outcome": "undecided",
+          "found": "6",
+          "why": "another value in running text",
+          "text": "It calls only [lane-allocator](lane-allocator.md), with up to 6 retries and a growing pause, the most of any service."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.port",
+      "service": "lane-allocator",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "15425",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | `http://lane-allocator.quay.tolvanes.example:15425` |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "15425",
+          "why": "one value for this service and key",
+          "text": "| Port | 15425 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "15425",
+          "why": "one value for this service and key",
+          "text": "| Address | `lane-allocator.quay.tolvanes.example` (nginx on 443, program on 15425) |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.replicas.production",
+      "service": "lane-allocator",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 65,
+          "outcome": "undecided",
+          "found": "2; two",
+          "why": "several services in one sentence",
+          "text": "`lane-allocator` and `weighbridge-reader` have 2 instances each, and Ansible starts those in the two northern cabins."
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "two",
+          "why": "one value for this service and key",
+          "text": "Ansible starts instances in the first cabins of the inventory, which puts these two in `cabin-north-1` and `cabin-north-2`."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.memory_limit",
+      "service": "lane-allocator",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "896 MiB",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | 2 | 896 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.payload_limit",
+      "service": "lane-allocator",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| [lane-allocator](services/lane-allocator.md) | 320 | 6 MiB |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 6 MiB."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.rate_limit",
+      "service": "lane-allocator",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "320",
+          "why": "one value for this service and key",
+          "text": "| [lane-allocator](services/lane-allocator.md) | 320 | 6 MiB |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "320 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 320 requests per minute per client address, with a burst of 20."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.version",
+      "service": "lane-allocator",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "1.15.6",
+          "why": "one value for this service and key",
+          "text": "| lane-allocator | 1.15.6 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "1.15.6",
+          "why": "one value for this service and key",
+          "text": "| Version | 1.15.6 |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.endpoint.create",
+      "service": "lane-allocator",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v2/lane-assignments",
+          "why": "exact and unique",
+          "text": "| [lane-allocator](services/lane-allocator.md) | `POST /v2/lane-assignments` | Add a lane assignment | 201 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v2/lane-assignments",
+          "why": "exact and unique",
+          "text": "| `POST /v2/lane-assignments` | Add a lane assignment | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.endpoint.read",
+      "service": "lane-allocator",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "GET /v2/lane-assignments/{vehicleId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/lane-assignments/{vehicleId}` | Show a lane assignment | 200 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "GET /v2/lane-assignments/{vehicleId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/lane-assignments/{vehicleId}` | Show a lane assignment | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.owner",
+      "service": "lane-allocator",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "Quayside",
+          "why": "one value for this service and key",
+          "text": "| [lane-allocator](services/lane-allocator.md) | Lanes for vehicles | Quayside | `quay-systems` |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Quayside; quayside",
+          "why": "one value for this service and key",
+          "text": "| Owner | Quayside, `#quayside` |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.error_code",
+      "service": "lane-allocator",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ERR_LANE_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_LANE_PLAN_TIMEOUT` | [lane-allocator](services/lane-allocator.md) | 25 s | timetable-api | `#quayside` |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "ERR_LANE_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Expiry gives 503 with `ERR_LANE_PLAN_TIMEOUT`."
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "ERR_LANE_PLAN_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_LANE_PLAN_TIMEOUT`**: check timetable-api first."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.config_key",
+      "service": "lane-allocator",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "LANE_PLAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [lane-allocator](services/lane-allocator.md) | `LANE_PLAN_TIMEOUT_SECONDS` | 25 | 60 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "LANE_PLAN_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 25 s in production, 60 s in staging, set by `LANE_PLAN_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.dependencies",
+      "service": "lane-allocator",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "timetable-api",
+          "why": "set of called services",
+          "text": "| [lane-allocator](services/lane-allocator.md) | timetable-api | checkin-api, weighbridge-reader |"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.forbidden_caller",
+      "service": "lane-allocator",
+      "key": "forbidden caller",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/booking-site.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "berth-planner; berth-planner",
+          "why": "another value in running text",
+          "text": "It may not call [berth-planner](berth-planner.md) or [lane-allocator](lane-allocator.md)."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.timeout.production",
+      "service": "weighbridge-reader",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "35 s",
+          "why": "one value for this service and key",
+          "text": "| weighbridge-reader | 35 s | not installed | 6 |"
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 34,
+          "outcome": "undecided",
+          "found": "35 s",
+          "why": "environment not clear",
+          "text": "A scale has 35 s to settle, set by `SCALE_READ_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.retries",
+      "service": "weighbridge-reader",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| weighbridge-reader | 35 s | not installed | 6 |"
+        },
+        {
+          "page": "services/lane-allocator.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "It calls [timetable-api](timetable-api.md), with up to 2 retries and a growing pause. [checkin-api](checkin-api.md) and [weighbridge-reader](weighbridge-reader.md) call it; [booking-site](booking-site.md) may not."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.port",
+      "service": "weighbridge-reader",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "15440",
+          "why": "one value for this service and key",
+          "text": "| Port | 15440, health check only (`GET /healthz`) |"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.replicas.production",
+      "service": "weighbridge-reader",
+      "key": "replicas",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 65,
+          "outcome": "undecided",
+          "found": "2; two",
+          "why": "several services in one sentence",
+          "text": "`lane-allocator` and `weighbridge-reader` have 2 instances each, and Ansible starts those in the two northern cabins."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.memory_limit",
+      "service": "weighbridge-reader",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 82,
+          "outcome": "outdated",
+          "found": "192 MiB",
+          "why": "one value for this service and key",
+          "text": "| weighbridge-reader | 2 | 192 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.version",
+      "service": "weighbridge-reader",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "0.9.8",
+          "why": "one value for this service and key",
+          "text": "| weighbridge-reader | 0.9.8 |"
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "0.9.8",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.9.8 |"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.owner",
+      "service": "weighbridge-reader",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "Quayside",
+          "why": "one value for this service and key",
+          "text": "| [weighbridge-reader](services/weighbridge-reader.md) | Lorry scales | Quayside | `quay-systems` |"
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "Quayside; quayside",
+          "why": "one value for this service and key",
+          "text": "| Owner | Quayside, `#quayside` |"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.error_code",
+      "service": "weighbridge-reader",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "ERR_SCALE_READ_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_SCALE_READ_TIMEOUT` | [weighbridge-reader](services/weighbridge-reader.md) | 35 s | the scale plate, lane-allocator | `#quayside` |"
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "ERR_SCALE_READ_TIMEOUT",
+          "why": "exact and unique",
+          "text": "After that the log says `ERR_SCALE_READ_TIMEOUT` and names the scale."
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "ERR_SCALE_READ_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_SCALE_READ_TIMEOUT` without an obvious cause at the scale**: check lane-allocator before the reader."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.config_key",
+      "service": "weighbridge-reader",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "SCALE_READ_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [weighbridge-reader](services/weighbridge-reader.md) | `SCALE_READ_TIMEOUT_SECONDS` | 35 | not installed |"
+        },
+        {
+          "page": "services/weighbridge-reader.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "SCALE_READ_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "A scale has 35 s to settle, set by `SCALE_READ_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.dependencies",
+      "service": "weighbridge-reader",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "lane-allocator",
+          "why": "set of called services",
+          "text": "| [weighbridge-reader](services/weighbridge-reader.md) | lane-allocator | nobody |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 67,
+          "outcome": "wrong",
+          "found": "reservation-api",
+          "why": "set of called services",
+          "text": "| weighbridge-reader | reservation-api | A weight is only true when taken, and would be mistaken for a promise |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.timeout.production",
+      "service": "crew-roster",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "20 s",
+          "why": "one value for this service and key",
+          "text": "| crew-roster | 20 s | 55 s | none |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "20 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 20 s in production, 55 s in staging, set by `ROSTER_CHECK_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.timeout.staging",
+      "service": "crew-roster",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "55 s",
+          "why": "one value for this service and key",
+          "text": "| crew-roster | 20 s | 55 s | none |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "55 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 20 s in production, 55 s in staging, set by `ROSTER_CHECK_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.retries",
+      "service": "crew-roster",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 71,
+          "outcome": "outdated",
+          "found": "never retries",
+          "why": "one value for this service and key",
+          "text": "`crew-roster` never retries, because a planner can press the button again."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.port",
+      "service": "crew-roster",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "10370",
+          "why": "one value for this service and key",
+          "text": "| crew-roster | `http://crew-roster.shoreside:10370` |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "10370",
+          "why": "one value for this service and key",
+          "text": "| Port | 10370 |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.replicas.production",
+      "service": "crew-roster",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "crew-roster.memory_limit",
+      "service": "crew-roster",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "448 MiB",
+          "why": "one value for this service and key",
+          "text": "| crew-roster | 2 | 448 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.payload_limit",
+      "service": "crew-roster",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "| [crew-roster](services/crew-roster.md) | 180 | 8 MiB |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 8 MiB, the largest on the platform, because the office uploads a whole season at once."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.rate_limit",
+      "service": "crew-roster",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "180",
+          "why": "one value for this service and key",
+          "text": "| [crew-roster](services/crew-roster.md) | 180 | 8 MiB |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "180 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 180 requests per minute per client address, the lowest allowance on the platform."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.version",
+      "service": "crew-roster",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "6.4.2",
+          "why": "one value for this service and key",
+          "text": "| crew-roster | 6.4.2 |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 25,
+          "outcome": "outdated",
+          "found": "6.4.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 6.4.2 |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.endpoint.create",
+      "service": "crew-roster",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v1/duty-rosters",
+          "why": "exact and unique",
+          "text": "| [crew-roster](services/crew-roster.md) | `POST /v1/duty-rosters` | Add a duty roster | 201 |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v1/duty-rosters",
+          "why": "exact and unique",
+          "text": "| `POST /v1/duty-rosters` | Add a duty roster | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.endpoint.read",
+      "service": "crew-roster",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /v1/duty-rosters/{rosterWeek}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/duty-rosters/{rosterWeek}` | Show a week's roster | 200 |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v1/duty-rosters/{rosterWeek}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/duty-rosters/{rosterWeek}` | Show the roster for a week | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.owner",
+      "service": "crew-roster",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "Promenade; Bosun",
+          "why": "several services in one sentence",
+          "text": "`shoreside` is shared: `crew-roster` is Bosun's and `notice-sender` is Promenade's."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "Bosun",
+          "why": "one value for this service and key",
+          "text": "| [crew-roster](services/crew-roster.md) | Crew planning and rest rules | Bosun | `shoreside` |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Bosun; bosun",
+          "why": "one value for this service and key",
+          "text": "| Owner | Bosun, `#bosun` |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 30,
+          "outcome": "undecided",
+          "found": "Promenade; Bosun",
+          "why": "several values",
+          "text": "The code shares the `shoreside` repository with Bosun's [crew-roster](crew-roster.md), but this service belongs to Promenade."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.error_code",
+      "service": "crew-roster",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "ERR_ROSTER_CHECK_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_ROSTER_CHECK_TIMEOUT` | [crew-roster](services/crew-roster.md) | 20 s | timetable-api | `#bosun` |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ERR_ROSTER_CHECK_TIMEOUT",
+          "why": "exact and unique",
+          "text": "Expiry gives 503 with `ERR_ROSTER_CHECK_TIMEOUT`."
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "ERR_ROSTER_CHECK_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_ROSTER_CHECK_TIMEOUT`**: check timetable-api first."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.config_key",
+      "service": "crew-roster",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [crew-roster](services/crew-roster.md) | `ROSTER_CHECK_TIMEOUT_SECONDS` | 20 | 55 |"
+        },
+        {
+          "page": "services/crew-roster.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 20 s in production, 55 s in staging, set by `ROSTER_CHECK_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.dependencies",
+      "service": "crew-roster",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "timetable-api",
+          "why": "set of called services",
+          "text": "| [crew-roster](services/crew-roster.md) | timetable-api | nobody |"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.forbidden_caller",
+      "service": "crew-roster",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "notice-sender.timeout.production",
+      "service": "notice-sender",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "10 s",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | 10 s | 24 s | 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "10 s",
+          "why": "environment not clear",
+          "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "10 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 10 s in production, 24 s in staging, set by `NOTICE_DELIVERY_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.timeout.staging",
+      "service": "notice-sender",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "24 s",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | 10 s | 24 s | 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "10 s",
+          "why": "environment not clear",
+          "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "12 s",
+          "why": "environment not clear",
+          "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "24 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 10 s in production, 24 s in staging, set by `NOTICE_DELIVERY_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.retries",
+      "service": "notice-sender",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | 10 s | 24 s | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.port",
+      "service": "notice-sender",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "10385",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | `http://notice-sender.shoreside:10385` |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "10385",
+          "why": "one value for this service and key",
+          "text": "| Port | 10385 |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.replicas.production",
+      "service": "notice-sender",
+      "key": "replicas",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "notice-sender.memory_limit",
+      "service": "notice-sender",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "288 MiB",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | 3 | 288 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.payload_limit",
+      "service": "notice-sender",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| [notice-sender](services/notice-sender.md) | 700 | 1 MiB |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "- Bodies up to 1 MiB."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.rate_limit",
+      "service": "notice-sender",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "700",
+          "why": "one value for this service and key",
+          "text": "| [notice-sender](services/notice-sender.md) | 700 | 1 MiB |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "700 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- 700 requests per minute per client address."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.version",
+      "service": "notice-sender",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "3.6.5",
+          "why": "one value for this service and key",
+          "text": "| notice-sender | 3.6.5 |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "3.6.5",
+          "why": "one value for this service and key",
+          "text": "| Version | 3.6.5 |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.endpoint.create",
+      "service": "notice-sender",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "POST /v2/passenger-notices",
+          "why": "exact and unique",
+          "text": "| [notice-sender](services/notice-sender.md) | `POST /v2/passenger-notices` | Add a passenger notice | 201 |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v2/passenger-notices",
+          "why": "exact and unique",
+          "text": "| `POST /v2/passenger-notices` | Add a passenger notice | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.endpoint.read",
+      "service": "notice-sender",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "GET /v2/passenger-notices/{noticeId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/passenger-notices/{noticeId}` | Show a passenger notice | 200 |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v2/passenger-notices/{noticeId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/passenger-notices/{noticeId}` | Show a passenger notice | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.owner",
+      "service": "notice-sender",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "Promenade; Bosun",
+          "why": "several services in one sentence",
+          "text": "`shoreside` is shared: `crew-roster` is Bosun's and `notice-sender` is Promenade's."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "Promenade",
+          "why": "one value for this service and key",
+          "text": "| [notice-sender](services/notice-sender.md) | Texts and mails to passengers | Promenade | `shoreside` |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "Promenade; promenade",
+          "why": "one value for this service and key",
+          "text": "| Owner | Promenade, `#promenade` |"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.error_code",
+      "service": "notice-sender",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| `ERR_NOTICE_DELIVERY_TIMEOUT` | [notice-sender](services/notice-sender.md) | 10 s | reservation-api | `#promenade` |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "why": "exact and unique",
+          "text": "If the message provider has not accepted the notice by then, you get 503 with `ERR_NOTICE_DELIVERY_TIMEOUT`."
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "why": "exact and unique",
+          "text": "**`ERR_NOTICE_DELIVERY_TIMEOUT`**: check reservation-api first."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.config_key",
+      "service": "notice-sender",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "| [notice-sender](services/notice-sender.md) | `NOTICE_DELIVERY_TIMEOUT_SECONDS` | 10 | 24 |"
+        },
+        {
+          "page": "services/notice-sender.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "why": "exact and unique",
+          "text": "- Time limit: 10 s in production, 24 s in staging, set by `NOTICE_DELIVERY_TIMEOUT_SECONDS`."
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.dependencies",
+      "service": "notice-sender",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "outdated",
+          "found": "reservation-api",
+          "why": "set of called services",
+          "text": "| notice-sender | 10 s | reservation-api | 12 s |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 47,
+          "outcome": "outdated",
+          "found": "reservation-api",
+          "why": "set of called services",
+          "text": "| [notice-sender](services/notice-sender.md) | reservation-api | nobody |"
+        }
+      ]
+    },
+    {
+      "id": "platform.status_update",
+      "service": "platform",
+      "key": "status page update interval",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "20 minutes",
+          "why": "one value for this service and key",
+          "text": "**What made it worse.** The status page is meant to be updated every 20 minutes."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "20 minutes",
+          "why": "one value for this service and key",
+          "text": "- Update the status page every 20 minutes, even with no news."
+        }
+      ]
+    },
+    {
+      "id": "platform.access_grant",
+      "service": "platform",
+      "key": "production access grant",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "4 hours",
+          "why": "one value for this service and key",
+          "text": "Access lapses after 4 hours, and nobody has it permanently."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "4 hours",
+          "why": "one value for this service and key",
+          "text": "The grant lasts 4 hours."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "4 hours",
+          "why": "one value for this service and key",
+          "text": "Access is requested in chat and expires after 4 hours; nobody has it permanently."
+        }
+      ]
+    },
+    {
+      "id": "platform.position_retention",
+      "service": "platform",
+      "key": "ship position retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/position-listener.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "90 days",
+          "why": "one value for this service and key",
+          "text": "- Ship positions are deleted after 90 days."
+        }
+      ]
+    },
+    {
+      "id": "platform.canary_period",
+      "service": "platform",
+      "key": "canary period",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "6 hours",
+          "why": "one value for this service and key",
+          "text": "**Canary for 6 hours**, at the southern terminal or with a tenth of the visitors."
+        }
+      ]
+    }
+  ]
+}

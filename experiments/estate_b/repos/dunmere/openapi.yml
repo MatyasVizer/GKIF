@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: Customer portal
+  version: 6.8.4
+  contact:
+    name: crew-cobalt
+paths:
+  /api/v6/portal-logins:
+    post:
+      summary: Create
+      tags:
+        - dunmere
+      responses:
+        "201":
+          description: Created.
+        "503":
+          description: Time limit exceeded (DUN-E05).
+  /api/v6/portal-logins/{login_id}:
+    get:
+      summary: Fetch one
+      tags:
+        - dunmere
+      responses:
+        "200":
+          description: Found.
+        "503":
+          description: Time limit exceeded (DUN-E05).
+    delete:
+      summary: Withdraw
+      tags:
+        - dunmere
+      responses:
+        "204":
+          description: Gone.
+        "503":
+          description: Time limit exceeded (DUN-E05).

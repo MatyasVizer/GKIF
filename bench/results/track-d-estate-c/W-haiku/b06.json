@@ -1,0 +1,54 @@
+[
+  {
+    "id": "T01",
+    "answer": "Environment is staging, from the [staging] tag. Check in this order: (1) result-store (Clinical Data, port 5210), the service that stayed silent: open its dashboards and database first, and check whether the university export is running (it now runs on Sundays; stop the export, not the store). (2) sample-registration (Specimen Desk, port 6110), the caller, whose log line shows REGISTRATION_TIMED_OUT for sample s-4401972, not saved. (3) Only then consider anything else. Do not raise any limit during the incident. The timeout that applies is sample-registration's request timeout: 24 s in staging, set by REGISTRATION_TIME_LIMIT (production is 8 s). Result-store's own query limit in staging is 4000 ms (RESULT_QUERY_TIMEOUT_MS). Caveat: the logged silence of 39 s is longer than the 24 s limit; the wiki does not explain this (possibly the retries), so check the staging deployment file.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/sample-registration.md",
+      "wiki/services/result-store.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/configuration.md",
+      "wiki/on-call-cheat-sheet.md"
+    ]
+  },
+  {
+    "id": "T02",
+    "answer": "analyser-bridge (Specimen Desk, port 6140, POST /v5/instrument-runs) must check the reagent batch before it accepts a run. It should call reagent-stock (Site Logistics, port 7741), GET /v1/reagent-batches/{batchId}, read the batch's date, and hold the run back when the batch has expired. reagent-stock already blocks expired batches itself (SHELF_BATCH_EXPIRED), and analyser-bridge already depends on it, so the link exists; the change is in analyser-bridge's handling of the run. The batch data belongs to Site Logistics. The reagent-stock address is set in the analyser-bridge production config, delivery/apps/analyser-bridge/values-production.yaml. Production time limit within which the run must be accepted: 120 s (INSTRUMENT_RUN_TIME_LIMIT, 2 min). analyser-bridge makes no retries; instruments resend a run until it is accepted. Caveat: the wiki does not say how analyser-bridge uses reagent-stock today or what an instrument sees when a run is held back, so confirm this with Specimen Desk and Site Logistics.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/analyser-bridge.md",
+      "wiki/services/reagent-stock.md",
+      "wiki/service-dependencies.md",
+      "wiki/api-reference.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/configuration.md",
+      "wiki/ownership-and-contacts.md"
+    ]
+  },
+  {
+    "id": "T03",
+    "answer": "Check in this order: (1) sample-registration (Specimen Desk, port 6110), the service lowest in the chain, which the cheat sheet says to look at first for this code. (2) courier-booking (Site Logistics, port 7726): the log names pickup pk-5590 and carrier coldline; check its dashboards. (3) The carrier coldline: whether the carrier is answering at all. Do not raise the limit during the incident. The timeout that applies is 28 s in production (PICKUP_CONFIRM_TIMEOUT_MS, set in infra/production/courier-booking.tf; staging is 80 s). Retries: 6 on outgoing calls, after which the error is only logged. Team to call in: Site Logistics. Caveat: the logged 47 s is longer than the 28 s limit; the wiki does not explain this, so check the production deployment file.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/courier-booking.md",
+      "wiki/services/sample-registration.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/configuration.md",
+      "wiki/on-call-cheat-sheet.md",
+      "wiki/ownership-and-contacts.md"
+    ]
+  },
+  {
+    "id": "T04",
+    "answer": "Services: practice-portal (the website, Practice Experience, port 4300; body limit 15 MiB; its ingress limit is in delivery/apps/practice-portal/values.yaml) and sample-registration (Specimen Desk; body limit 12 MiB, set as the ingress proxy-body-size in delivery/apps/sample-registration/values.yaml). The existing registration call is POST /v2/samples on sample-registration, port 6110, which the portal already calls. A raw 10 MiB photo fits both limits, but if it is sent inside a JSON body as base64 it grows to about 13.3 MiB, which is over sample-registration's 12 MiB. So the sample-registration body limit must be raised to at least about 14 MiB (16 MiB gives headroom) in its deployment file, in a pull request that explains why (RFC 13). The portal's 15 MiB covers the base64 case with little headroom, so check its ingress too. Upload time may also matter: the portal's timeout is 14 s and sample-registration's is 8 s in production. Caveat: the wiki does not give the request format of the photo, and the contract file is not in this folder.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/practice-portal.md",
+      "wiki/services/sample-registration.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/configuration.md",
+      "wiki/api-reference.md",
+      "wiki/service-dependencies.md"
+    ]
+  }
+]

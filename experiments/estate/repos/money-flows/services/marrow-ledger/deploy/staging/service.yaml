@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: marrow-ledger
+  namespace: staging
+spec:
+  selector:
+    app: marrow-ledger
+  ports:
+    - name: http
+      port: 7491
+      targetPort: 7491

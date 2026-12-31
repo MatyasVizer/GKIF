@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "DELETE /v2/cues/{cue_id}", "confidence": "high", "files": ["wiki/services/chinook.md", "airchain/cmd/chinook/main.go"]},
+  {"id": "Q02", "answer": "kilo", "confidence": "medium", "files": ["wiki/services/bora.md", "signal-infra/rota/services.tf"]},
+  {"id": "Q03", "answer": "tango", "confidence": "medium", "files": ["wiki/services/harmattan.md", "signal-infra/rota/services.tf"]},
+  {"id": "Q04", "answer": "24480", "confidence": "medium", "files": ["wiki/services/zephyr.md", "listeners/zephyr/src/main/resources/application.yaml", "signal-infra/cluster/production.tfvars"]},
+  {"id": "Q05", "answer": "PROGRAMME_SAVE_MAX_WAIT", "confidence": "high", "files": ["wiki/services/sirocco.md", "editorial/sirocco/src/sirocco/settings/production.py"]},
+  {"id": "Q06", "answer": "levanter", "confidence": "medium", "files": ["wiki/services/zephyr.md"]},
+  {"id": "Q07", "answer": "2.4.7", "confidence": "high", "files": ["wiki/services/pampero.md", "commercial/pampero/package.json"]},
+  {"id": "Q08", "answer": "11 s", "confidence": "medium", "files": ["wiki/services/tramontana.md", "editorial/tramontana/src/tramontana/settings/production.py"]},
+  {"id": "Q09", "answer": "21110", "confidence": "high", "files": ["wiki/services/chinook.md", "airchain/cmd/chinook/main.go"]},
+  {"id": "Q10", "answer": "150 s", "confidence": "medium", "files": ["wiki/services/ostro.md", "editorial/ostro/src/ostro/settings/production.py"]},
+  {"id": "Q11", "answer": "8.1.0", "confidence": "high", "files": ["wiki/services/zephyr.md", "listeners/zephyr/build.gradle.kts", "listeners/zephyr/README.md"]},
+  {"id": "Q12", "answer": "TXT2402", "confidence": "medium", "files": ["wiki/services/harmattan.md"]}
+]

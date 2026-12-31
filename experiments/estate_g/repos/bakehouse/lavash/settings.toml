@@ -1,0 +1,11 @@
+[default]
+port = 17220
+max-body-bytes = 12582912
+
+[production]
+recipe-read-timeout = 3  # seconds
+log-level = "info"
+
+[staging]
+recipe-read-timeout = 8  # seconds
+log-level = "debug"

@@ -1,0 +1,16 @@
+# tube-tracker: settings that are the same everywhere.
+nameOverride: tube-tracker
+
+image:
+  repository: containers.quillhaven.example/tube-tracker
+  tag: "2.16.0"
+
+service:
+  type: ClusterIP
+  port: 6125
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 640Mi

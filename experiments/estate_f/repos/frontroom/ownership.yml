@@ -1,0 +1,8 @@
+# Read by the pager and by the monthly cost report
+repository: frontroom
+components:
+  - name: frontroom
+    owner: madder
+    kind: api
+    chat: "#madder-help"
+    purpose: The website, where people leaf through the catalogue, watch a sale and bid from home.

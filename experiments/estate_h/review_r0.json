@@ -1,0 +1,186 @@
+[
+  {
+    "id": "khamsin.owner",
+    "key": "owning team",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "romeo",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "ownership-and-contacts.md",
+        "line": 31,
+        "outcome": "correct",
+        "found": "Romeo",
+        "why": "one value for this service and key",
+        "text": "- khamsin is in `airchain` but belongs to Romeo;"
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 27,
+        "outcome": "correct",
+        "found": "Romeo",
+        "why": "one value for this service and key",
+        "text": "| [khamsin](services/khamsin.md) | wire reader | Romeo | 21130 | rack room | 2 |"
+      },
+      {
+        "page": "services/khamsin.md",
+        "line": 22,
+        "outcome": "correct",
+        "found": "Romeo",
+        "why": "one value for this service and key",
+        "text": "| Owner | Romeo |"
+      },
+      {
+        "page": "services/khamsin.md",
+        "line": 29,
+        "outcome": "undecided",
+        "found": "Foxtrot",
+        "why": "another value in running text",
+        "text": "Khamsin is the one rack-room service that does not belong to Foxtrot."
+      }
+    ],
+    "decision": "correct",
+    "found": "romeo",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "pampero.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "2 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 91,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| pampero | 5120 MiB | 2 |"
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 33,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| [pampero](services/pampero.md) | royalty clerk | Tango | 23320 | cluster | 2 |"
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 37,
+        "outcome": "undecided",
+        "found": "one",
+        "why": "environment not clear",
+        "text": "Staging has one copy of each, except pampero, which runs in production only."
+      }
+    ],
+    "decision": "correct",
+    "found": "2 replicas",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "platform.silence_alarm",
+    "key": "silence before the alarm goes off",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "20 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 16,
+        "outcome": "undecided",
+        "found": "Four minutes",
+        "why": "another value in running text",
+        "text": "Four minutes of silence, 8 August 2026"
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 22,
+        "outcome": "correct",
+        "found": "20 seconds",
+        "why": "one value for this service and key",
+        "text": "**Why the safety net failed.** The emergency reel should start after 20 seconds of silence."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 99,
+        "outcome": "correct",
+        "found": "20 seconds",
+        "why": "one value for this service and key",
+        "text": "- Silence alarm and emergency reel: after 20 seconds, see the [on-call cheat sheet](on-call-cheat-sheet.md)."
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 17,
+        "outcome": "correct",
+        "found": "20 seconds",
+        "why": "one value for this service and key",
+        "text": "After 20 seconds of silence the alarm sounds and the emergency reel starts by itself."
+      },
+      {
+        "page": "services/chinook.md",
+        "line": 74,
+        "outcome": "correct",
+        "found": "20 seconds",
+        "why": "one value for this service and key",
+        "text": "After 20 seconds of silence the alarm sounds and the emergency reel should start by itself."
+      }
+    ],
+    "decision": "correct",
+    "found": "20 s",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "platform.studio_answer",
+    "key": "time to answer a call from a studio",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "6 min",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 114,
+        "outcome": "correct",
+        "found": "6 minutes",
+        "why": "one value for this service and key",
+        "text": "**How quickly must I answer a studio?** Within 6 minutes."
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 20,
+        "outcome": "undecided",
+        "found": "450 ms",
+        "why": "another value in running text",
+        "text": "**What happened.** The disk in the studio machine was dying and answered slowly. [Chinook](services/chinook.md) gives up on an item after 450 ms in production, and nothing was ready in that time."
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 23,
+        "outcome": "correct",
+        "found": "6 minutes",
+        "why": "one value for this service and key",
+        "text": "Answer a calling studio within 6 minutes."
+      }
+    ],
+    "decision": "correct",
+    "found": "6 min",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  }
+]

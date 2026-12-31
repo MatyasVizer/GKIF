@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: price-list
+team: money-eng
+application: hire-core
+description: Holds the day, week and month prices of all machines, and the special terms of large customers.
+type: web
+languages:
+  - ruby
+contacts:
+  - type: email
+    contact: money-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/price-lookup-timed-out

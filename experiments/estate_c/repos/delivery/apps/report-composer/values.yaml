@@ -1,0 +1,22 @@
+# report-composer: settings that are the same everywhere.
+nameOverride: report-composer
+
+image:
+  repository: containers.quillhaven.example/report-composer
+  tag: "4.0.9"
+
+service:
+  type: ClusterIP
+  port: 4415
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 3072Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 6m
+    nginx.ingress.kubernetes.io/limit-rpm: "300"

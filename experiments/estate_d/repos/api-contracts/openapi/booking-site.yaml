@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: booking-site
+  version: "14.4.0"
+  summary: The public website on which people look up departures and buy a crossing.
+servers:
+  - url: http://booking-site.booking-site:3420
+paths:
+  /v1/trip-baskets:
+    post:
+      operationId: addTripBasket
+      tags:
+        - booking-site
+      summary: Add a trip basket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripBasket"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripBasket"
+        "503":
+          description: Out of time, with ERR_SITE_BACKEND_TIMEOUT in the field code
+  /v1/trip-baskets/{basketId}:
+    get:
+      operationId: showTripBasket
+      tags:
+        - booking-site
+      summary: Show one trip basket
+      parameters:
+        - name: basketId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripBasket"
+        "503":
+          description: Out of time, with ERR_SITE_BACKEND_TIMEOUT in the field code
+components:
+  schemas:
+    TripBasket:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

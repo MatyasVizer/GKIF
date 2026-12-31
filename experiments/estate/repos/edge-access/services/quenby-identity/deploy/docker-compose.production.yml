@@ -1,0 +1,15 @@
+services:
+  quenby-identity:
+    image: registry.tarnwick.example/quenby-identity:3.2.0
+    ports:
+      - "7408:7408"
+    environment:
+      QBY_LOOKUP_DEADLINE_MS: "4000"
+      QBY_MAX_RETRIES: "2"
+      QBY_LOG_LEVEL: "info"
+      OSPRY_NOTIFY_URL: http://ospry-notify:7478
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          memory: 384M

@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "lavash", "confidence": "high", "files": ["wiki/services/challah.md", "wiki/service-dependencies.md"]},
+  {"id": "Q38", "answer": "Wye (sq-wye)", "confidence": "high", "files": ["wiki/services/focaccia.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q39", "answer": "6 MiB", "confidence": "high", "files": ["wiki/services/farinata.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q40", "answer": "11 s", "confidence": "high", "files": ["wiki/services/stollen.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q41", "answer": "2", "confidence": "high", "files": ["wiki/services/ciabatta.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q42", "answer": "OVEN-504", "confidence": "high", "files": ["wiki/services/pretzel.md"]},
+  {"id": "Q43", "answer": "bannock, challah, panettone", "confidence": "high", "files": ["wiki/services/chapati.md", "wiki/service-dependencies.md"]},
+  {"id": "Q44", "answer": "bannock", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/bannock.md", "wiki/services/farinata.md"]},
+  {"id": "Q45", "answer": "GET /v2/statements/{statement_no}", "confidence": "high", "files": ["wiki/services/panettone.md", "wiki/api-reference.md"]},
+  {"id": "Q46", "answer": "2048 MiB", "confidence": "high", "files": ["wiki/services/bannock.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q47", "answer": "17420", "confidence": "high", "files": ["wiki/services/farinata.md", "wiki/api-reference.md"]},
+  {"id": "Q48", "answer": "4", "confidence": "high", "files": ["wiki/services/challah.md", "wiki/limits-and-timeouts.md"]}
+]

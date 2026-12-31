@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "POST /v2/cue-requests", "confidence": "medium", "files": ["wiki/services/chinook.md", "airchain/cmd/chinook/main.go"]},
+  {"id": "Q26", "answer": "GET /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["wiki/services/levanter.md", "commercial/levanter/swagger.json"]},
+  {"id": "Q27", "answer": "DELETE /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["wiki/services/levanter.md", "commercial/levanter/swagger.json"]},
+  {"id": "Q28", "answer": "sirocco, chinook", "confidence": "medium", "files": ["wiki/services/levanter.md", "wiki/service-dependencies.md", "commercial/levanter/config/default.json5"]},
+  {"id": "Q29", "answer": "12500 requests per minute", "confidence": "medium", "files": ["wiki/services/bora.md", "signal-infra/edge/haproxy.cfg", "studio-manual/docs/lists/edge.md"]},
+  {"id": "Q30", "answer": "sirocco", "confidence": "high", "files": ["wiki/services/khamsin.md", "wiki/service-dependencies.md", "airchain/deploy/units/khamsin.container"]},
+  {"id": "Q31", "answer": "3 MiB", "confidence": "high", "files": ["wiki/services/sirocco.md", "signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q32", "answer": "signInMaxWait", "confidence": "high", "files": ["wiki/services/zephyr.md", "listeners/zephyr/src/main/resources/application-production.yaml"]},
+  {"id": "Q33", "answer": "2", "confidence": "medium", "files": ["wiki/services/chinook.md", "airchain/deploy/units/chinook.container"]},
+  {"id": "Q34", "answer": "0.11.6", "confidence": "high", "files": ["wiki/services/harmattan.md", "editorial/harmattan/pyproject.toml"]},
+  {"id": "Q35", "answer": "384 MiB", "confidence": "high", "files": ["wiki/services/khamsin.md", "airchain/deploy/units/khamsin.container"]},
+  {"id": "Q36", "answer": "POST /v3/recordings", "confidence": "high", "files": ["wiki/services/tramontana.md", "editorial/tramontana/schema.yaml"]}
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "casselyn-refunds.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "lindrop-dispatch",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 58,
+        "outcome": "undecided",
+        "found": "returns service",
+        "why": "another value in running text",
+        "text": "**ADR 11: for claims, only casselyn-refunds asks the ledger to book money.** The returns service and the refund service once each booked a payment for the same parcel."
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 25,
+        "outcome": "correct",
+        "found": "lindrop-dispatch; lindrop-dispatch",
+        "why": "one value for this service and key",
+        "text": "| Must not be called by | [lindrop-dispatch](lindrop-dispatch.md) |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "marrow-ledger.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several values",
+    "current_value": "wexel-returns",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/marrow-ledger.md",
+        "line": 25,
+        "outcome": "undecided",
+        "found": "wexel-returns; wexel-returns; refund service",
+        "why": "several values",
+        "text": "| Must not be called by | [wexel-returns](wexel-returns.md), which opens a claim with the refund service instead ([ADR 11](../dependencies.md#calls-that-are-not-allowed)) |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "ospry-notify.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "thrushgate",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 54,
+        "outcome": "undecided",
+        "found": "pellin-catalog",
+        "why": "another value in running text",
+        "text": "| ospry-notify | pellin-catalog | None recorded |"
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 26,
+        "outcome": "correct",
+        "found": "thrushgate; thrushgate",
+        "why": "one value for this service and key",
+        "text": "| Must not be called by | [thrushgate](thrushgate.md) ([ADR 14](../dependencies.md#calls-that-are-not-allowed)) |"
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "pellin-catalog; pellin-catalog",
+        "why": "another value in running text",
+        "text": "| Must not call | [pellin-catalog](pellin-catalog.md) |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "platform.escalation_time",
+    "key": "escalation time",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "25 min",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 49,
+        "outcome": "correct",
+        "found": "25 minutes",
+        "why": "one value for this service and key",
+        "text": "After 25 minutes it goes to the owning team's lead."
+      },
+      {
+        "page": "incident-lessons.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "10 minutes",
+        "why": "another value in running text",
+        "text": "Nobody acknowledged the page within the agreed 10 minutes."
+      },
+      {
+        "page": "on-call.md",
+        "line": 48,
+        "outcome": "undecided",
+        "found": "10 minutes; 25 minutes",
+        "why": "several values",
+        "text": "**Acknowledge within 10 minutes.** After 25 minutes without an acknowledgement, the page goes to the owning team's lead."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

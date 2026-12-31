@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: courier-booking
+  title: Courier booking service
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/courier-booking.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:site-logistics
+  system: back-office
+  providesApis:
+    - courier-booking-api
+  dependsOn:
+    - component:sample-registration

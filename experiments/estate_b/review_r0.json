@@ -1,0 +1,898 @@
+[
+  {
+    "id": "tambrel.memory_limit",
+    "key": "memory limit",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "640 MiB",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 91,
+        "outcome": "undecided",
+        "found": "20 MiB; 10 MiB",
+        "why": "several services in one sentence",
+        "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 97,
+        "outcome": "correct",
+        "found": "640Mi",
+        "why": "one value for this service and key",
+        "text": "| tambrel | 9 | 1 | 640Mi |"
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 97,
+        "outcome": "correct",
+        "found": "640Mi",
+        "why": "one value for this service and key",
+        "text": "| tambrel | 9 | 640Mi |"
+      },
+      {
+        "page": "services/tambrel.md",
+        "line": 32,
+        "outcome": "correct",
+        "found": "640Mi",
+        "why": "one value for this service and key",
+        "text": "| Memory limit | 640Mi per copy |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "skerrow.owner",
+    "key": "owning team",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "crew-lantern",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "api-reference.md",
+        "line": 56,
+        "outcome": "undecided",
+        "found": "gannet",
+        "why": "another value in running text",
+        "text": "mossop is called by skerrow and lathby all the same; ask crew-gannet about its interface."
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 31,
+        "outcome": "correct",
+        "found": "lantern",
+        "why": "one value for this service and key",
+        "text": "| [skerrow](services/skerrow.md) | Checks readings for the impossible | lantern | `telemetry` | 8124 |"
+      },
+      {
+        "page": "services/skerrow.md",
+        "line": 20,
+        "outcome": "correct",
+        "found": "lantern",
+        "why": "one value for this service and key",
+        "text": "| Owner | crew-lantern |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "ostwick.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "6 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 58,
+        "outcome": "correct",
+        "found": "6s",
+        "why": "one value for this service and key",
+        "text": "| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 54,
+        "outcome": "correct",
+        "found": "6s",
+        "why": "one value for this service and key",
+        "text": "| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 68,
+        "outcome": "undecided",
+        "found": "2s",
+        "why": "environment not clear",
+        "text": "- **ostwick's 2s** makes a greedy query hurt only its sender (decision 9)."
+      },
+      {
+        "page": "services/ostwick.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "2s; 6s",
+        "why": "environment not clear",
+        "text": "| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "corvane.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "25 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 60,
+        "outcome": "correct",
+        "found": "25s",
+        "why": "one value for this service and key",
+        "text": "| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 56,
+        "outcome": "correct",
+        "found": "25s",
+        "why": "one value for this service and key",
+        "text": "| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 117,
+        "outcome": "undecided",
+        "found": "25s",
+        "why": "environment not clear",
+        "text": "| corvane | fenwright | 25s | 35s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 117,
+        "outcome": "undecided",
+        "found": "35s",
+        "why": "environment not clear",
+        "text": "| corvane | fenwright | 25s | 35s |"
+      },
+      {
+        "page": "services/corvane.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "25s; 75s",
+        "why": "environment not clear",
+        "text": "| Time limit (`INVOICE_RUN_DEADLINE`) | 25s production, 75s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "wendle.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "3 retries",
+    "old_value": "0 retries",
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 76,
+        "outcome": "undecided",
+        "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+        "why": "several services in one sentence",
+        "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "dunmere.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "28 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 62,
+        "outcome": "correct",
+        "found": "28s",
+        "why": "one value for this service and key",
+        "text": "| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 58,
+        "outcome": "correct",
+        "found": "28s",
+        "why": "one value for this service and key",
+        "text": "| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 118,
+        "outcome": "undecided",
+        "found": "10s",
+        "why": "environment not clear",
+        "text": "| dunmere | corvane | 10s | 25s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 118,
+        "outcome": "undecided",
+        "found": "25s",
+        "why": "environment not clear",
+        "text": "| dunmere | corvane | 10s | 25s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 119,
+        "outcome": "undecided",
+        "found": "10s",
+        "why": "environment not clear",
+        "text": "| dunmere | tambrel | 10s | 30s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 119,
+        "outcome": "undecided",
+        "found": "30s",
+        "why": "environment not clear",
+        "text": "| dunmere | tambrel | 10s | 30s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 120,
+        "outcome": "undecided",
+        "found": "10s",
+        "why": "environment not clear",
+        "text": "| dunmere | yarrick | 10s | 18s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 120,
+        "outcome": "undecided",
+        "found": "18s",
+        "why": "environment not clear",
+        "text": "| dunmere | yarrick | 10s | 18s |"
+      },
+      {
+        "page": "services/dunmere.md",
+        "line": 26,
+        "outcome": "undecided",
+        "found": "10s; 28s",
+        "why": "environment not clear",
+        "text": "| Time limit (`PORTAL_UPSTREAM_DEADLINE`) | 10s production, 28s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "dunmere.port",
+    "key": "port",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "3070",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "api-reference.md",
+        "line": 45,
+        "outcome": "correct",
+        "found": "3070",
+        "why": "one value for this service and key",
+        "text": "| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |"
+      },
+      {
+        "page": "configuration.md",
+        "line": 96,
+        "outcome": "undecided",
+        "found": "8131; 8242",
+        "why": "several services in one sentence",
+        "text": "Inside the cluster an address looks like `http://ostwick.telemetry.svc.cluster.local:8131`. dunmere uses names such as `http://corvane.billing.internal:8242`."
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 36,
+        "outcome": "correct",
+        "found": "3070",
+        "why": "one value for this service and key",
+        "text": "| [dunmere](services/dunmere.md) | Customer portal | cobalt | `dunmere` | 3070 |"
+      },
+      {
+        "page": "services/dunmere.md",
+        "line": 24,
+        "outcome": "correct",
+        "found": "3070",
+        "why": "one value for this service and key",
+        "text": "| Port | 3070 |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "dunmere.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "7 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 51,
+        "outcome": "undecided",
+        "found": "twice",
+        "why": "several services in one sentence",
+        "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 103,
+        "outcome": "correct",
+        "found": "7",
+        "why": "one value for this service and key",
+        "text": "| dunmere | 7 | 1 | 576Mi |"
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 103,
+        "outcome": "correct",
+        "found": "7",
+        "why": "one value for this service and key",
+        "text": "| dunmere | 7 | 576Mi |"
+      },
+      {
+        "page": "services/dunmere.md",
+        "line": 30,
+        "outcome": "undecided",
+        "found": "7; 1",
+        "why": "environment not clear",
+        "text": "| Copies | 7 production, 1 staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "yarrick.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "18 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 63,
+        "outcome": "correct",
+        "found": "18s",
+        "why": "one value for this service and key",
+        "text": "| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 59,
+        "outcome": "correct",
+        "found": "18s",
+        "why": "one value for this service and key",
+        "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 116,
+        "outcome": "undecided",
+        "found": "18s",
+        "why": "environment not clear",
+        "text": "| yarrick | fenwright | 18s | 35s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 116,
+        "outcome": "undecided",
+        "found": "35s",
+        "why": "environment not clear",
+        "text": "| yarrick | fenwright | 18s | 35s |"
+      },
+      {
+        "page": "services/yarrick.md",
+        "line": 24,
+        "outcome": "undecided",
+        "found": "18s; 55s",
+        "why": "environment not clear",
+        "text": "| Time limit (`VISIT_PLAN_DEADLINE`) | 18s production, 55s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "yarrick.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "55 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 63,
+        "outcome": "correct",
+        "found": "55s",
+        "why": "one value for this service and key",
+        "text": "| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 59,
+        "outcome": "correct",
+        "found": "55s",
+        "why": "one value for this service and key",
+        "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 116,
+        "outcome": "undecided",
+        "found": "18s",
+        "why": "environment not clear",
+        "text": "| yarrick | fenwright | 18s | 35s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 116,
+        "outcome": "undecided",
+        "found": "35s",
+        "why": "environment not clear",
+        "text": "| yarrick | fenwright | 18s | 35s |"
+      },
+      {
+        "page": "services/yarrick.md",
+        "line": 24,
+        "outcome": "undecided",
+        "found": "18s; 55s",
+        "why": "environment not clear",
+        "text": "| Time limit (`VISIT_PLAN_DEADLINE`) | 18s production, 55s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "lathby.owner",
+    "key": "owning team",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "crew-thimble",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "api-reference.md",
+        "line": 56,
+        "outcome": "undecided",
+        "found": "gannet",
+        "why": "another value in running text",
+        "text": "mossop is called by skerrow and lathby all the same; ask crew-gannet about its interface."
+      },
+      {
+        "page": "ownership-and-contacts.md",
+        "line": 33,
+        "outcome": "undecided",
+        "found": "thimble; gannet",
+        "why": "several services in one sentence",
+        "text": "**The usual trap:** mossop is in the `field-work` repository next to yarrick and lathby, but it belongs to crew-gannet, not crew-thimble."
+      },
+      {
+        "page": "platform-overview.md",
+        "line": 38,
+        "outcome": "correct",
+        "found": "thimble",
+        "why": "one value for this service and key",
+        "text": "| [lathby](services/lathby.md) | Opens and closes street valves | thimble | `field-work` | 9322 |"
+      },
+      {
+        "page": "services/lathby.md",
+        "line": 25,
+        "outcome": "correct",
+        "found": "thimble",
+        "why": "one value for this service and key",
+        "text": "| Owner | crew-thimble |"
+      },
+      {
+        "page": "services/lathby.md",
+        "line": 62,
+        "outcome": "correct",
+        "found": "thimble",
+        "why": "one value for this service and key",
+        "text": "If you are stuck, wake crew-thimble."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "mossop.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "5 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 65,
+        "outcome": "correct",
+        "found": "5s",
+        "why": "one value for this service and key",
+        "text": "| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |"
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "35 seconds",
+        "why": "environment not clear",
+        "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "5 seconds",
+        "why": "environment not clear",
+        "text": "mossop waits 5 seconds per call and tries again up to eight times, and it did this for every household in the street before picking up the telephone."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 61,
+        "outcome": "correct",
+        "found": "5s",
+        "why": "one value for this service and key",
+        "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 115,
+        "outcome": "undecided",
+        "found": "5s",
+        "why": "environment not clear",
+        "text": "| mossop | fenwright | 5s | 35s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 115,
+        "outcome": "undecided",
+        "found": "35s",
+        "why": "environment not clear",
+        "text": "| mossop | fenwright | 5s | 35s |"
+      },
+      {
+        "page": "services/mossop.md",
+        "line": 24,
+        "outcome": "undecided",
+        "found": "5s; 12s",
+        "why": "environment not clear",
+        "text": "| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "mossop.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "12 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 65,
+        "outcome": "correct",
+        "found": "12s",
+        "why": "one value for this service and key",
+        "text": "| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |"
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "35 seconds",
+        "why": "environment not clear",
+        "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "5 seconds",
+        "why": "environment not clear",
+        "text": "mossop waits 5 seconds per call and tries again up to eight times, and it did this for every household in the street before picking up the telephone."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 61,
+        "outcome": "correct",
+        "found": "12s",
+        "why": "one value for this service and key",
+        "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 115,
+        "outcome": "undecided",
+        "found": "5s",
+        "why": "environment not clear",
+        "text": "| mossop | fenwright | 5s | 35s |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 115,
+        "outcome": "undecided",
+        "found": "35s",
+        "why": "environment not clear",
+        "text": "| mossop | fenwright | 5s | 35s |"
+      },
+      {
+        "page": "services/mossop.md",
+        "line": 24,
+        "outcome": "undecided",
+        "found": "5s; 12s",
+        "why": "environment not clear",
+        "text": "| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "mossop.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "5 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "2",
+        "why": "several services in one sentence",
+        "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 106,
+        "outcome": "correct",
+        "found": "5",
+        "why": "one value for this service and key",
+        "text": "| mossop | 5 | 1 | 448Mi |"
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 106,
+        "outcome": "correct",
+        "found": "5",
+        "why": "one value for this service and key",
+        "text": "| mossop | 5 | 448Mi |"
+      },
+      {
+        "page": "services/mossop.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "5; 1",
+        "why": "environment not clear",
+        "text": "| Copies | 5 production, 1 staging |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "mossop.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several values",
+    "current_value": "tambrel",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 68,
+        "outcome": "undecided",
+        "found": "dunmere; ostwick; dunmere; lathby; yarrick; corvane; tambrel",
+        "why": "several values",
+        "text": "Four calls are [forbidden](service-dependencies.md#forbidden-calls): dunmere → ostwick, dunmere → lathby, yarrick → corvane and tambrel → mossop."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "fenwright.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "120 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 66,
+        "outcome": "correct",
+        "found": "120s",
+        "why": "one value for this service and key",
+        "text": "| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |"
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 18,
+        "outcome": "undecided",
+        "found": "35 seconds",
+        "why": "environment not clear",
+        "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 62,
+        "outcome": "correct",
+        "found": "120s",
+        "why": "one value for this service and key",
+        "text": "| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |"
+      },
+      {
+        "page": "services/fenwright.md",
+        "line": 29,
+        "outcome": "undecided",
+        "found": "35s; 120s",
+        "why": "environment not clear",
+        "text": "| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |"
+      },
+      {
+        "page": "services/fenwright.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "25s; 18s; 5s; 35s",
+        "why": "environment not clear",
+        "text": "All three callers wait for less time than fenwright may take (25s, 18s and 5s against 35s), so they can give up while a letter is still being made."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "fenwright.memory_limit",
+    "key": "memory limit",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several services in one sentence",
+    "current_value": "2304 MiB",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 51,
+        "outcome": "undecided",
+        "found": "576Mi; 2304Mi",
+        "why": "several services in one sentence",
+        "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 91,
+        "outcome": "undecided",
+        "found": "20 MiB; 10 MiB",
+        "why": "several services in one sentence",
+        "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 107,
+        "outcome": "correct",
+        "found": "2304Mi",
+        "why": "one value for this service and key",
+        "text": "| fenwright | 2 | 1 | 2304Mi |"
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 107,
+        "outcome": "correct",
+        "found": "2304Mi",
+        "why": "one value for this service and key",
+        "text": "| fenwright | 2 | 2304Mi |"
+      },
+      {
+        "page": "services/fenwright.md",
+        "line": 34,
+        "outcome": "correct",
+        "found": "2304Mi",
+        "why": "one value for this service and key",
+        "text": "| Memory limit | 2304Mi per copy |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

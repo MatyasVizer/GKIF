@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: lotbook
+  servlet:
+    multipart:
+      max-file-size: 24MB
+      max-request-size: 24MB
+server:
+  port: 9050
+upstreams:
+  guideprice: http://guideprice.apps.everscombe.example:9051
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+lotbook:
+  lotQueryTimeoutSeconds: 4
+logging:
+  level:
+    root: info
+---
+spring:
+  config:
+    activate:
+      on-profile: staging
+lotbook:
+  lotQueryTimeoutSeconds: 11
+logging:
+  level:
+    root: debug

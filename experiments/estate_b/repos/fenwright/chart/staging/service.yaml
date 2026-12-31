@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fenwright
+  namespace: fenwright-staging
+spec:
+  selector:
+    app.kubernetes.io/name: fenwright
+  ports:
+    - name: http
+      port: 8460
+      targetPort: http

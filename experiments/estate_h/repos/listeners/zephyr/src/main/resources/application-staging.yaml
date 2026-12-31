@@ -1,0 +1,4 @@
+ktor:
+  development: true
+zephyr:
+  signInMaxWait: 3200ms

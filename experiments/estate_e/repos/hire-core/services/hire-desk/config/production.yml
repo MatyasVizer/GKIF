@@ -1,0 +1,9 @@
+# hire-desk, production
+port: 4610
+contract_save_timeout_sec: 9
+retries: 3
+log_level: info
+services:
+  price_list: http://price-list.service.consul:4630
+  machine_register: http://machine-register.service.consul:4620
+  deposit_box: http://deposit-box.service.consul:4820

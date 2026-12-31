@@ -1,0 +1,14 @@
+services:
+  ospry-notify:
+    image: registry.tarnwick.example/ospry-notify:2.2.5
+    ports:
+      - "7478:7478"
+    environment:
+      OSP_DELIVERY_DEADLINE_MS: "14000"
+      OSP_MAX_RETRIES: "0"
+      OSP_LOG_LEVEL: "debug"
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 320M

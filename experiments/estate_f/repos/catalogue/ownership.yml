@@ -1,0 +1,18 @@
+# Read by the pager and by the monthly cost report
+repository: catalogue
+components:
+  - name: lotbook
+    owner: indigo
+    kind: api
+    chat: "#indigo-help"
+    purpose: Holds the description, the photographs and the condition report of everything we sell or have sold.
+  - name: guideprice
+    owner: indigo
+    kind: api
+    chat: "#indigo-help"
+    purpose: Suggests a low and a high estimate from what similar things have fetched before.
+  - name: provena
+    owner: indigo
+    kind: worker
+    chat: "#indigo-help"
+    purpose: Searches the registers of stolen and lost art for every object that is brought to us.

@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Brindle Orders
+  version: 2.7.3
+  x-owner: team-osier
+servers:
+  - url: http://brindle-orders:7415
+x-rate-limit-per-minute: 1500
+x-max-request-bytes: 2097152
+paths:
+  /v2/order-drafts:
+    post:
+      operationId: createBrindleRecord
+      summary: Create or replace a record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error BRD-2071.
+  /v2/order-drafts/{draftId}:
+    get:
+      operationId: readBrindleRecord
+      summary: Read one record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error BRD-2071.

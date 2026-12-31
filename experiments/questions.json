@@ -1,0 +1,1261 @@
+{
+  "seed": 20261222,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "Which team owns the dispatch service (lindrop-dispatch)?",
+      "ledger_id": "lindrop-dispatch.owner",
+      "service": "lindrop-dispatch",
+      "type": "owner",
+      "accepted": "team-rook",
+      "unit": null,
+      "outdated": "team-sable",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "Which version of the edge gateway (thrushgate) is the current release?",
+      "ledger_id": "thrushgate.version",
+      "service": "thrushgate",
+      "type": "version",
+      "accepted": "4.2.0",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "How many replicas of the ledger service (marrow-ledger) run in production?",
+      "ledger_id": "marrow-ledger.replicas.production",
+      "service": "marrow-ledger",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "Which error code does the refund service (casselyn-refunds) log when a request runs out of time?",
+      "ledger_id": "casselyn-refunds.error_code",
+      "service": "casselyn-refunds",
+      "type": "identifier",
+      "accepted": "CSR-4107",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "What is the memory limit of one replica of the dispatch service (lindrop-dispatch)?",
+      "ledger_id": "lindrop-dispatch.memory_limit",
+      "service": "lindrop-dispatch",
+      "type": "size",
+      "accepted": 1280,
+      "unit": "MiB",
+      "outdated": 896,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "Which configuration key sets the request timeout of the catalogue service (pellin-catalog)?",
+      "ledger_id": "pellin-catalog.config_key",
+      "service": "pellin-catalog",
+      "type": "identifier",
+      "accepted": "PLN_READ_DEADLINE_MS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "Which version of the catalogue service (pellin-catalog) is the current release?",
+      "ledger_id": "pellin-catalog.version",
+      "service": "pellin-catalog",
+      "type": "version",
+      "accepted": "1.9.4",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "What is the memory limit of one replica of the identity service (quenby-identity)?",
+      "ledger_id": "quenby-identity.memory_limit",
+      "service": "quenby-identity",
+      "type": "size",
+      "accepted": 384,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "What is the memory limit of one replica of the pricing service (varnholt-pricing)?",
+      "ledger_id": "varnholt-pricing.memory_limit",
+      "service": "varnholt-pricing",
+      "type": "size",
+      "accepted": 640,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "Which of our other services does the identity service (quenby-identity) call at run time? List all of them and no others.",
+      "ledger_id": "quenby-identity.dependencies",
+      "service": "quenby-identity",
+      "type": "service_list",
+      "accepted": [
+        "ospry-notify"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "How many replicas of the order service (brindle-orders) run in production?",
+      "ledger_id": "brindle-orders.replicas.production",
+      "service": "brindle-orders",
+      "type": "count",
+      "accepted": 5,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "What is the largest request body the notification service (ospry-notify) accepts?",
+      "ledger_id": "ospry-notify.payload_limit",
+      "service": "ospry-notify",
+      "type": "size",
+      "accepted": 7,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "How many requests per minute may a caller send to the ledger service (marrow-ledger)?",
+      "ledger_id": "marrow-ledger.rate_limit",
+      "service": "marrow-ledger",
+      "type": "rate",
+      "accepted": 900,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the notification service (ospry-notify) returns one existing record?",
+      "ledger_id": "ospry-notify.endpoint.read",
+      "service": "ospry-notify",
+      "type": "endpoint",
+      "accepted": "GET /v2/notices/{noticeId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the order service (brindle-orders) returns one existing record?",
+      "ledger_id": "brindle-orders.endpoint.read",
+      "service": "brindle-orders",
+      "type": "endpoint",
+      "accepted": "GET /v2/order-drafts/{draftId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "Which configuration key sets the request timeout of the pricing service (varnholt-pricing)?",
+      "ledger_id": "varnholt-pricing.config_key",
+      "service": "varnholt-pricing",
+      "type": "identifier",
+      "accepted": "VRN_QUOTE_DEADLINE_MS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the returns service (wexel-returns) returns one existing record?",
+      "ledger_id": "wexel-returns.endpoint.read",
+      "service": "wexel-returns",
+      "type": "endpoint",
+      "accepted": "GET /v1/return-slips/{slipId}/status",
+      "unit": null,
+      "outdated": "GET /v1/return-slips/{slipId}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "Which configuration key sets the request timeout of the ledger service (marrow-ledger)?",
+      "ledger_id": "marrow-ledger.config_key",
+      "service": "marrow-ledger",
+      "type": "identifier",
+      "accepted": "MRW_BOOKING_DEADLINE_MS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "Which of our other services does the returns service (wexel-returns) call at run time? List all of them and no others.",
+      "ledger_id": "wexel-returns.dependencies",
+      "service": "wexel-returns",
+      "type": "service_list",
+      "accepted": [
+        "casselyn-refunds"
+      ],
+      "unit": null,
+      "outdated": [
+        "casselyn-refunds",
+        "lindrop-dispatch"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "What is the request timeout of the order service (brindle-orders) in production?",
+      "ledger_id": "brindle-orders.timeout.production",
+      "service": "brindle-orders",
+      "type": "duration",
+      "accepted": 11,
+      "unit": "s",
+      "outdated": 8,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "How many replicas of the edge gateway (thrushgate) run in production?",
+      "ledger_id": "thrushgate.replicas.production",
+      "service": "thrushgate",
+      "type": "count",
+      "accepted": 8,
+      "unit": "replicas",
+      "outdated": 6,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "How many times does the notification service (ospry-notify) retry a failed call to another service? Answer 0 if it does not retry.",
+      "ledger_id": "ospry-notify.retries",
+      "service": "ospry-notify",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "Which port does the ledger service (marrow-ledger) listen on?",
+      "ledger_id": "marrow-ledger.port",
+      "service": "marrow-ledger",
+      "type": "port",
+      "accepted": 7491,
+      "unit": null,
+      "outdated": 7443,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "What is the request timeout of the returns service (wexel-returns) in staging?",
+      "ledger_id": "wexel-returns.timeout.staging",
+      "service": "wexel-returns",
+      "type": "duration",
+      "accepted": 35,
+      "unit": "s",
+      "outdated": 22,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "What is the largest request body the identity service (quenby-identity) accepts?",
+      "ledger_id": "quenby-identity.payload_limit",
+      "service": "quenby-identity",
+      "type": "size",
+      "accepted": 1,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the refund service (casselyn-refunds) takes a new record?",
+      "ledger_id": "casselyn-refunds.endpoint.create",
+      "service": "casselyn-refunds",
+      "type": "endpoint",
+      "accepted": "POST /v2/refund-requests",
+      "unit": null,
+      "outdated": "POST /v2/refund-claims",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "How many times does the pricing service (varnholt-pricing) retry a failed call to another service? Answer 0 if it does not retry.",
+      "ledger_id": "varnholt-pricing.retries",
+      "service": "varnholt-pricing",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "How long is a new release watched before the next one may start?",
+      "ledger_id": "platform.soak_time",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 45,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "Which error code does the identity service (quenby-identity) log when a request runs out of time?",
+      "ledger_id": "quenby-identity.error_code",
+      "service": "quenby-identity",
+      "type": "identifier",
+      "accepted": "QBY-3012",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "What is the request timeout of the dispatch service (lindrop-dispatch) in staging?",
+      "ledger_id": "lindrop-dispatch.timeout.staging",
+      "service": "lindrop-dispatch",
+      "type": "duration",
+      "accepted": 50,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "How long are logs kept?",
+      "ledger_id": "platform.log_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 21,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "Which version of the pricing service (varnholt-pricing) is the current release?",
+      "ledger_id": "varnholt-pricing.version",
+      "service": "varnholt-pricing",
+      "type": "version",
+      "accepted": "5.0.2",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "Within what time must a page be acknowledged by the person on call?",
+      "ledger_id": "platform.acknowledge_time",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 10,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "Which of our other services does the refund service (casselyn-refunds) call at run time? List all of them and no others.",
+      "ledger_id": "casselyn-refunds.dependencies",
+      "service": "casselyn-refunds",
+      "type": "service_list",
+      "accepted": [
+        "marrow-ledger",
+        "brindle-orders",
+        "ospry-notify"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "How many times does the returns service (wexel-returns) retry a failed call to another service? Answer 0 if it does not retry.",
+      "ledger_id": "wexel-returns.retries",
+      "service": "wexel-returns",
+      "type": "count",
+      "accepted": 4,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "How many requests per minute may a caller send to the dispatch service (lindrop-dispatch)?",
+      "ledger_id": "lindrop-dispatch.rate_limit",
+      "service": "lindrop-dispatch",
+      "type": "rate",
+      "accepted": 450,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "What is the request timeout of the pricing service (varnholt-pricing) in staging?",
+      "ledger_id": "varnholt-pricing.timeout.staging",
+      "service": "varnholt-pricing",
+      "type": "duration",
+      "accepted": 7,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "Which team owns the order service (brindle-orders)?",
+      "ledger_id": "brindle-orders.owner",
+      "service": "brindle-orders",
+      "type": "owner",
+      "accepted": "team-osier",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "How many times does the edge gateway (thrushgate) retry a failed call to another service? Answer 0 if it does not retry.",
+      "ledger_id": "thrushgate.retries",
+      "service": "thrushgate",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the order service (brindle-orders) takes a new record?",
+      "ledger_id": "brindle-orders.endpoint.create",
+      "service": "brindle-orders",
+      "type": "endpoint",
+      "accepted": "POST /v2/order-drafts",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Which service must not call the catalogue service (pellin-catalog)?",
+      "ledger_id": "pellin-catalog.forbidden_caller",
+      "service": "pellin-catalog",
+      "type": "service",
+      "accepted": "ospry-notify",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "Which version of the identity service (quenby-identity) is the current release?",
+      "ledger_id": "quenby-identity.version",
+      "service": "quenby-identity",
+      "type": "version",
+      "accepted": "3.2.0",
+      "unit": null,
+      "outdated": "3.1.0",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "After what time without acknowledgement does a page go to the owning team's lead?",
+      "ledger_id": "platform.escalation_time",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 25,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "How many requests per minute may a caller send to the edge gateway (thrushgate)?",
+      "ledger_id": "thrushgate.rate_limit",
+      "service": "thrushgate",
+      "type": "rate",
+      "accepted": 3000,
+      "unit": "requests per minute",
+      "outdated": 2400,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "Which port does the identity service (quenby-identity) listen on?",
+      "ledger_id": "quenby-identity.port",
+      "service": "quenby-identity",
+      "type": "port",
+      "accepted": 7408,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "Which port does the notification service (ospry-notify) listen on?",
+      "ledger_id": "ospry-notify.port",
+      "service": "ospry-notify",
+      "type": "port",
+      "accepted": 7478,
+      "unit": null,
+      "outdated": 7464,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "Which port does the catalogue service (pellin-catalog) listen on?",
+      "ledger_id": "pellin-catalog.port",
+      "service": "pellin-catalog",
+      "type": "port",
+      "accepted": 7429,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "What is the memory limit of one replica of the notification service (ospry-notify)?",
+      "ledger_id": "ospry-notify.memory_limit",
+      "service": "ospry-notify",
+      "type": "size",
+      "accepted": 320,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "What is the largest request body the ledger service (marrow-ledger) accepts?",
+      "ledger_id": "marrow-ledger.payload_limit",
+      "service": "marrow-ledger",
+      "type": "size",
+      "accepted": 3,
+      "unit": "MiB",
+      "outdated": 1,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "What is the request timeout of the refund service (casselyn-refunds) in production?",
+      "ledger_id": "casselyn-refunds.timeout.production",
+      "service": "casselyn-refunds",
+      "type": "duration",
+      "accepted": 20,
+      "unit": "s",
+      "outdated": 12,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "Which service must not call the refund service (casselyn-refunds)?",
+      "ledger_id": "casselyn-refunds.forbidden_caller",
+      "service": "casselyn-refunds",
+      "type": "service",
+      "accepted": "lindrop-dispatch",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "Which team owns the catalogue service (pellin-catalog)?",
+      "ledger_id": "pellin-catalog.owner",
+      "service": "pellin-catalog",
+      "type": "owner",
+      "accepted": "team-sable",
+      "unit": null,
+      "outdated": "team-osier",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "What is the request timeout of the returns service (wexel-returns) in production?",
+      "ledger_id": "wexel-returns.timeout.production",
+      "service": "wexel-returns",
+      "type": "duration",
+      "accepted": 10,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "Which team owns the pricing service (varnholt-pricing)?",
+      "ledger_id": "varnholt-pricing.owner",
+      "service": "varnholt-pricing",
+      "type": "owner",
+      "accepted": "team-osier",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "How many requests per minute may a caller send to the catalogue service (pellin-catalog)?",
+      "ledger_id": "pellin-catalog.rate_limit",
+      "service": "pellin-catalog",
+      "type": "rate",
+      "accepted": 4000,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "Which of our other services does the order service (brindle-orders) call at run time? List all of them and no others.",
+      "ledger_id": "brindle-orders.dependencies",
+      "service": "brindle-orders",
+      "type": "service_list",
+      "accepted": [
+        "varnholt-pricing",
+        "marrow-ledger"
+      ],
+      "unit": null,
+      "outdated": [
+        "varnholt-pricing",
+        "pellin-catalog",
+        "marrow-ledger"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "How many replicas of the dispatch service (lindrop-dispatch) run in production?",
+      "ledger_id": "lindrop-dispatch.replicas.production",
+      "service": "lindrop-dispatch",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "Which endpoint (method and path) of the edge gateway (thrushgate) takes a new record?",
+      "ledger_id": "thrushgate.endpoint.create",
+      "service": "thrushgate",
+      "type": "endpoint",
+      "accepted": "POST /v4/passes",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "Which service must not call the notification service (ospry-notify)?",
+      "ledger_id": "ospry-notify.forbidden_caller",
+      "service": "ospry-notify",
+      "type": "service",
+      "accepted": "thrushgate",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "Which error code does the dispatch service (lindrop-dispatch) log when a request runs out of time?",
+      "ledger_id": "lindrop-dispatch.error_code",
+      "service": "lindrop-dispatch",
+      "type": "identifier",
+      "accepted": "LDP-7204",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_add",
+      "question": "The order service should show a picture and the handling class of each article in a draft. What must change, and where? Say which service holds the data, its read endpoint and port, whether the order service calls it today, and which team owns it.",
+      "rubric": {
+        "services": [
+          "brindle-orders",
+          "pellin-catalog"
+        ],
+        "facts": [
+          {
+            "ledger_id": "pellin-catalog.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/articles/{articleId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "pellin-catalog.port",
+            "type": "port",
+            "value": 7429,
+            "unit": null
+          },
+          {
+            "ledger_id": "pellin-catalog.owner",
+            "type": "owner",
+            "value": "team-sable",
+            "unit": null
+          },
+          {
+            "ledger_id": "brindle-orders.dependencies",
+            "type": "service_list",
+            "value": [
+              "varnholt-pricing",
+              "marrow-ledger"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "pellin-catalog.owner",
+            "type": "owner",
+            "value": "team-osier",
+            "unit": null
+          },
+          {
+            "ledger_id": "brindle-orders.dependencies",
+            "type": "service_list",
+            "value": [
+              "varnholt-pricing",
+              "pellin-catalog",
+              "marrow-ledger"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "We want to show shipping prices on the public site before login. What must change, and where? Say which service has the prices, whether the gateway may call it, which service prices should go through, and the rate limit at the gateway that this traffic will count against.",
+      "rubric": {
+        "services": [
+          "varnholt-pricing",
+          "thrushgate",
+          "brindle-orders"
+        ],
+        "facts": [
+          {
+            "ledger_id": "varnholt-pricing.forbidden_caller",
+            "type": "service",
+            "value": "thrushgate",
+            "unit": null
+          },
+          {
+            "ledger_id": "thrushgate.rate_limit",
+            "type": "rate",
+            "value": 3000,
+            "unit": "requests per minute"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "thrushgate.rate_limit",
+            "type": "rate",
+            "value": 2400,
+            "unit": "requests per minute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] ospry-notify OSP-1502: notice n-66120 not accepted by relay mail-2 after 9120 ms\n\nWhat should be checked, and in what order? Include the configured time limit, whether the call is repeated, and the team to involve.",
+      "rubric": {
+        "services": [
+          "ospry-notify"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ospry-notify.timeout.production",
+            "type": "duration",
+            "value": 5,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "ospry-notify.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "ospry-notify.owner",
+            "type": "owner",
+            "value": "team-rook",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ospry-notify.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] marrow-ledger MRW-8042: booking b-120044 refused, dated before day-close 2026-12-01\n\nWhat should be checked, and in what order? Include which of our services can have sent the request, whether the ledger repeats it, and the team to involve.",
+      "rubric": {
+        "services": [
+          "marrow-ledger",
+          "casselyn-refunds",
+          "brindle-orders"
+        ],
+        "facts": [
+          {
+            "ledger_id": "marrow-ledger.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "marrow-ledger.owner",
+            "type": "owner",
+            "value": "team-heron",
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] lindrop-dispatch LDP-7204: carrier northline did not confirm slot p-7781 in 28450 ms\n\nWhat should be checked, and in what order? Include the configured time limit, how often the call is repeated, and the team to involve.",
+      "rubric": {
+        "services": [
+          "lindrop-dispatch"
+        ],
+        "facts": [
+          {
+            "ledger_id": "lindrop-dispatch.timeout.production",
+            "type": "duration",
+            "value": 25,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "lindrop-dispatch.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "lindrop-dispatch.owner",
+            "type": "owner",
+            "value": "team-rook",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "lindrop-dispatch.owner",
+            "type": "owner",
+            "value": "team-sable",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "We want merchants to send bookings with scanned receipts of about 2 MiB to the ledger service. What must change, and where? Say whether the present request size limit allows it, which service must not make this call, and what the caller has to know about repeated attempts.",
+      "rubric": {
+        "services": [
+          "marrow-ledger",
+          "wexel-returns"
+        ],
+        "facts": [
+          {
+            "ledger_id": "marrow-ledger.payload_limit",
+            "type": "size",
+            "value": 3,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "marrow-ledger.forbidden_caller",
+            "type": "service",
+            "value": "wexel-returns",
+            "unit": null
+          },
+          {
+            "ledger_id": "marrow-ledger.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "marrow-ledger.payload_limit",
+            "type": "size",
+            "value": 1,
+            "unit": "MiB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_add",
+      "question": "We want to add a \"cancel a refund claim\" call to the refund service. It has to book a counter-entry in the ledger and tell the merchant. What must change, and where? Name the services and files involved, the existing endpoint it sits beside, the addresses (service and port) it will call, and the time limit it has to respect in production.",
+      "rubric": {
+        "services": [
+          "casselyn-refunds",
+          "marrow-ledger",
+          "ospry-notify"
+        ],
+        "facts": [
+          {
+            "ledger_id": "casselyn-refunds.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/refund-requests",
+            "unit": null
+          },
+          {
+            "ledger_id": "casselyn-refunds.timeout.production",
+            "type": "duration",
+            "value": 20,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "marrow-ledger.port",
+            "type": "port",
+            "value": 7491,
+            "unit": null
+          },
+          {
+            "ledger_id": "ospry-notify.port",
+            "type": "port",
+            "value": 7478,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "casselyn-refunds.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/refund-claims",
+            "unit": null
+          },
+          {
+            "ledger_id": "casselyn-refunds.timeout.production",
+            "type": "duration",
+            "value": 12,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "marrow-ledger.port",
+            "type": "port",
+            "value": 7443,
+            "unit": null
+          },
+          {
+            "ledger_id": "ospry-notify.port",
+            "type": "port",
+            "value": 7464,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "We want to add a text message when a pickup slot is moved. What must change, and where? Name the services, the endpoint and port to call, what happens if the message fails to go out, and the team to talk to about the service that moves the slot.",
+      "rubric": {
+        "services": [
+          "lindrop-dispatch",
+          "ospry-notify"
+        ],
+        "facts": [
+          {
+            "ledger_id": "ospry-notify.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/notices",
+            "unit": null
+          },
+          {
+            "ledger_id": "ospry-notify.port",
+            "type": "port",
+            "value": 7478,
+            "unit": null
+          },
+          {
+            "ledger_id": "ospry-notify.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "lindrop-dispatch.owner",
+            "type": "owner",
+            "value": "team-rook",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "ospry-notify.port",
+            "type": "port",
+            "value": 7464,
+            "unit": null
+          },
+          {
+            "ledger_id": "ospry-notify.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "lindrop-dispatch.owner",
+            "type": "owner",
+            "value": "team-sable",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] wexel-returns WXL-9018: slip s-3307 graded but claim not opened, waited 41220 ms\n\nWhat should be checked, and in what order? Include the configured time limit and the key that sets it, and the port of the service it was waiting for.",
+      "rubric": {
+        "services": [
+          "wexel-returns",
+          "casselyn-refunds"
+        ],
+        "facts": [
+          {
+            "ledger_id": "wexel-returns.timeout.staging",
+            "type": "duration",
+            "value": 35,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "wexel-returns.config_key",
+            "type": "identifier",
+            "value": "WXL_INTAKE_DEADLINE_MS",
+            "unit": null
+          },
+          {
+            "ledger_id": "casselyn-refunds.port",
+            "type": "port",
+            "value": 7436,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "wexel-returns.timeout.staging",
+            "type": "duration",
+            "value": 22,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] brindle-orders BRD-2071: draft d-90117 not confirmed, varnholt-pricing silent for 17840 ms\n\nWhat should be checked, and in what order? Include the configured time limit and the key that sets it, and the port of the service it was waiting for.",
+      "rubric": {
+        "services": [
+          "brindle-orders",
+          "varnholt-pricing"
+        ],
+        "facts": [
+          {
+            "ledger_id": "brindle-orders.timeout.production",
+            "type": "duration",
+            "value": 11,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "brindle-orders.config_key",
+            "type": "identifier",
+            "value": "BRD_REQUEST_DEADLINE_MS",
+            "unit": null
+          },
+          {
+            "ledger_id": "varnholt-pricing.port",
+            "type": "port",
+            "value": 7422,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "brindle-orders.timeout.production",
+            "type": "duration",
+            "value": 8,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] casselyn-refunds CSR-4107: settlement of claim c-48213 not acknowledged after 26310 ms\n\nWhat should be checked, and in what order? Include the configured time limit and the key that sets it, and the address of the service it was waiting for.",
+      "rubric": {
+        "services": [
+          "casselyn-refunds",
+          "marrow-ledger"
+        ],
+        "facts": [
+          {
+            "ledger_id": "casselyn-refunds.timeout.production",
+            "type": "duration",
+            "value": 20,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "casselyn-refunds.config_key",
+            "type": "identifier",
+            "value": "CSR_SETTLEMENT_DEADLINE_MS",
+            "unit": null
+          },
+          {
+            "ledger_id": "marrow-ledger.port",
+            "type": "port",
+            "value": 7491,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "casselyn-refunds.timeout.production",
+            "type": "duration",
+            "value": 12,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "marrow-ledger.port",
+            "type": "port",
+            "value": 7443,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "Merchants should see the state of a return on the public site. What must change, and where, to let this through the gateway? Name the services involved, the existing endpoint to use, the port it is served on, and the team that has to agree.",
+      "rubric": {
+        "services": [
+          "thrushgate",
+          "wexel-returns"
+        ],
+        "facts": [
+          {
+            "ledger_id": "wexel-returns.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/return-slips/{slipId}/status",
+            "unit": null
+          },
+          {
+            "ledger_id": "wexel-returns.port",
+            "type": "port",
+            "value": 7457,
+            "unit": null
+          },
+          {
+            "ledger_id": "wexel-returns.owner",
+            "type": "owner",
+            "value": "team-sable",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "wexel-returns.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/return-slips/{slipId}",
+            "unit": null
+          }
+        ]
+      }
+    }
+  ]
+}

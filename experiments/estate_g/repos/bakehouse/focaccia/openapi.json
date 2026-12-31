@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "focaccia",
+    "summary": "Decides which dough goes into which oven at what hour of the night.",
+    "version": "3.8.0"
+  },
+  "servers": [
+    {
+      "url": "http://focaccia.wrenbury.internal:17210",
+      "description": "inside our network"
+    }
+  ],
+  "paths": {
+    "/v3/bake-plans": {
+      "post": {
+        "operationId": "create_plan",
+        "summary": "Create a plan",
+        "responses": {
+          "201": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "PLAN-504, the time limit was reached"
+          }
+        }
+      }
+    },
+    "/v3/bake-plans/{plan_no}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "plan_no",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "read_plan",
+        "summary": "Read a plan",
+        "responses": {
+          "200": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "PLAN-504, the time limit was reached"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "7.4.0", "confidence": "medium", "files": ["wiki/services/sample-registration.md", "wiki/releases.md", "repos/specimen-services/sample-registration/README.md", "repos/specimen-services/sample-registration/gradle.properties", "repos/specimen-services/contracts/sample-registration.openapi.yaml"]},
+  {"id": "Q14", "answer": "Practice Experience (practice-experience)", "confidence": "high", "files": ["wiki/services/report-composer.md"]},
+  {"id": "Q15", "answer": "420 requests per minute", "confidence": "high", "files": ["wiki/services/report-composer.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q16", "answer": "Clinical Data (clinical-data)", "confidence": "medium", "files": ["wiki/services/analyser-bridge.md", "repos/specimen-services/analyser-bridge/catalog-info.yaml"]},
+  {"id": "Q17", "answer": "90 s (90000 ms)", "confidence": "medium", "files": ["wiki/services/report-composer.md", "repos/delivery/apps/report-composer/values-production.yaml"]},
+  {"id": "Q18", "answer": "75 s", "confidence": "high", "files": ["wiki/services/review-queue.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q19", "answer": "DELETE /v1/practice-sessions/{sessionId}", "confidence": "medium", "files": ["wiki/services/practice-portal.md"]},
+  {"id": "Q20", "answer": "GET /v1/normal-ranges/{range_id}", "confidence": "high", "files": ["wiki/services/reference-ranges.md"]},
+  {"id": "Q21", "answer": "200 s", "confidence": "medium", "files": ["wiki/services/analyser-bridge.md", "repos/delivery/apps/analyser-bridge/values-production.yaml"]},
+  {"id": "Q22", "answer": "8 minutes", "confidence": "high", "files": ["wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q23", "answer": "RESULT_QUERY_TIMED_OUT", "confidence": "high", "files": ["wiki/services/result-store.md", "wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q24", "answer": "0", "confidence": "high", "files": ["wiki/services/test-billing.md", "wiki/limits-and-timeouts.md"]}
+]

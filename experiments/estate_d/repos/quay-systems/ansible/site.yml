@@ -1,0 +1,17 @@
+- name: Programs in the terminal cabins
+  hosts: cabins
+  become: true
+  roles:
+    - role: quay_program
+      vars:
+        program: checkin-api
+        settings: "{{ checkin_api }}"
+    - role: quay_program
+      vars:
+        program: lane-allocator
+        settings: "{{ lane_allocator }}"
+    - role: quay_program
+      vars:
+        program: weighbridge-reader
+        settings: "{{ weighbridge_reader }}"
+      when: weighbridge_reader is defined

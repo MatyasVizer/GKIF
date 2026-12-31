@@ -1,0 +1,409 @@
+[
+  {
+    "id": "reports-row-24",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 24,
+      "quote": "[00-codebase-audit.md](00-codebase-audit.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/00-codebase-audit.md"
+    }
+  },
+  {
+    "id": "reports-row-25",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 25,
+      "quote": "[01-kg-ontology-prior-art.md](01-kg-ontology-prior-art.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/01-kg-ontology-prior-art.md"
+    }
+  },
+  {
+    "id": "reports-row-26",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 26,
+      "quote": "[02-verification-and-drift.md](02-verification-and-drift.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/02-verification-and-drift.md"
+    }
+  },
+  {
+    "id": "reports-row-27",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 27,
+      "quote": "[03-agent-integration-and-tracing.md](03-agent-integration-and-tracing.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/03-agent-integration-and-tracing.md"
+    }
+  },
+  {
+    "id": "reports-row-28",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 28,
+      "quote": "[04-market-and-product.md](04-market-and-product.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    }
+  },
+  {
+    "id": "reports-row-29",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 29,
+      "quote": "[05-formal-methods.md](05-formal-methods.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/05-formal-methods.md"
+    }
+  },
+  {
+    "id": "reports-row-30",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 30,
+      "quote": "[06-dev-harnesses-and-doc-tracking.md](06-dev-harnesses-and-doc-tracking.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/06-dev-harnesses-and-doc-tracking.md"
+    }
+  },
+  {
+    "id": "reports-row-31",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 31,
+      "quote": "[07-ingestion-and-coverage.md](07-ingestion-and-coverage.md)"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/07-ingestion-and-coverage.md"
+    }
+  },
+  {
+    "id": "cross-check-row-74",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 74,
+      "quote": "K-AI sells contradiction and duplicate detection with MCP delivery"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    }
+  },
+  {
+    "id": "cross-check-row-75",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 75,
+      "quote": "Anchoris (Happeo) sells a scan-and-fix product"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    }
+  },
+  {
+    "id": "cross-check-row-76",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 76,
+      "quote": "Google Open Knowledge Format v0.3 trust-tier rule"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    },
+    "also_sources": [
+      {
+        "path": "docs/research/2026-12-22/07-ingestion-and-coverage.md"
+      }
+    ]
+  },
+  {
+    "id": "cross-check-row-77",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 77,
+      "quote": "ETH Zurich study: generated context files lower success and raise cost"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    }
+  },
+  {
+    "id": "cross-check-row-78",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 78,
+      "quote": "DELEGATE-52: about 25% content loss over 20 delegated edits"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/01-kg-ontology-prior-art.md"
+    },
+    "also_sources": [
+      {
+        "path": "docs/research/2026-12-22/02-verification-and-drift.md"
+      }
+    ]
+  },
+  {
+    "id": "cross-check-row-79",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 79,
+      "quote": "Synthadoc is AGPL-3.0 with citations, audit, review queue and MCP"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/01-kg-ontology-prior-art.md"
+    }
+  },
+  {
+    "id": "cross-check-row-80",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 80,
+      "quote": "Microsoft GraphRAG is in maintenance mode"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/01-kg-ontology-prior-art.md"
+    }
+  },
+  {
+    "id": "cross-check-row-81",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 81,
+      "quote": "CERN study: no consistent gain from graph interfaces over grep"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/01-kg-ontology-prior-art.md"
+    }
+  },
+  {
+    "id": "cross-check-row-82",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 82,
+      "quote": "AutoOntologyBench: agent-built ontologies added 6.1 points of task success"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/13-red-team.md"
+    }
+  },
+  {
+    "id": "cross-check-row-83",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 83,
+      "quote": "MCP revision 2026-07-28 removed the `initialize` handshake"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/03-agent-integration-and-tracing.md"
+    }
+  },
+  {
+    "id": "cross-check-row-84",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 84,
+      "quote": "Cursor was renamed Grok Build on 30 November 2026"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/03-agent-integration-and-tracing.md"
+    }
+  },
+  {
+    "id": "cross-check-row-85",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 85,
+      "quote": "Copilot CLI pre-tool hooks can deny a call; config is shared with Claude Code"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/03-agent-integration-and-tracing.md"
+    }
+  },
+  {
+    "id": "cross-check-row-86",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 86,
+      "quote": "Rattle is an Anthropic research language with machine-checked proofs"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/05-formal-methods.md"
+    }
+  },
+  {
+    "id": "cross-check-row-87",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 87,
+      "quote": "Agents adopted corrupted tool results over a third of the time"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/02-verification-and-drift.md"
+    }
+  },
+  {
+    "id": "cross-check-row-88",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 88,
+      "quote": "OverclaimBench: 67.9% of runs left a file unread; 80.4% of those were misleading"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/02-verification-and-drift.md"
+    },
+    "also_sources": [
+      {
+        "path": "docs/research/2026-12-22/07-ingestion-and-coverage.md"
+      }
+    ]
+  },
+  {
+    "id": "cross-check-row-89",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 89,
+      "quote": "The prototype silently drops unsupported and hidden files"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/07-ingestion-and-coverage.md"
+    }
+  },
+  {
+    "id": "cross-check-row-90",
+    "derived": {
+      "path": "docs/research/2026-12-22/README.md",
+      "line": 90,
+      "quote": "A direct database write can forge an accepted claim that passes the audit and is published"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/05-formal-methods.md"
+    }
+  },
+  {
+    "id": "front-matter-10-architecture",
+    "derived": {
+      "path": "docs/planning/2026-12-22/10-architecture.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/README.md"
+    }
+  },
+  {
+    "id": "front-matter-10-architecture",
+    "derived": {
+      "path": "docs/planning/2026-12-22/10-architecture.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/00-codebase-audit.md"
+    }
+  },
+  {
+    "id": "front-matter-11-evaluation-plan",
+    "derived": {
+      "path": "docs/planning/2026-12-22/11-evaluation-plan.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/README.md"
+    }
+  },
+  {
+    "id": "front-matter-12-product-and-roadmap",
+    "derived": {
+      "path": "docs/planning/2026-12-22/12-product-and-roadmap.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/README.md"
+    }
+  },
+  {
+    "id": "front-matter-12-product-and-roadmap",
+    "derived": {
+      "path": "docs/planning/2026-12-22/12-product-and-roadmap.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/04-market-and-product.md"
+    }
+  },
+  {
+    "id": "front-matter-13-red-team",
+    "derived": {
+      "path": "docs/planning/2026-12-22/13-red-team.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/10-architecture.md"
+    }
+  },
+  {
+    "id": "front-matter-13-red-team",
+    "derived": {
+      "path": "docs/planning/2026-12-22/13-red-team.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/11-evaluation-plan.md"
+    }
+  },
+  {
+    "id": "front-matter-13-red-team",
+    "derived": {
+      "path": "docs/planning/2026-12-22/13-red-team.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/12-product-and-roadmap.md"
+    }
+  },
+  {
+    "id": "front-matter-README",
+    "derived": {
+      "path": "docs/planning/2026-12-22/README.md"
+    },
+    "source": {
+      "path": "docs/research/2026-12-22/README.md"
+    }
+  },
+  {
+    "id": "front-matter-README",
+    "derived": {
+      "path": "docs/planning/2026-12-22/README.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/10-architecture.md"
+    }
+  },
+  {
+    "id": "front-matter-README",
+    "derived": {
+      "path": "docs/planning/2026-12-22/README.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/11-evaluation-plan.md"
+    }
+  },
+  {
+    "id": "front-matter-README",
+    "derived": {
+      "path": "docs/planning/2026-12-22/README.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/12-product-and-roadmap.md"
+    }
+  },
+  {
+    "id": "front-matter-README",
+    "derived": {
+      "path": "docs/planning/2026-12-22/README.md"
+    },
+    "source": {
+      "path": "docs/planning/2026-12-22/13-red-team.md"
+    }
+  }
+]

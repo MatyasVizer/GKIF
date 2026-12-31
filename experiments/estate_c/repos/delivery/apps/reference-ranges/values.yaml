@@ -1,0 +1,22 @@
+# reference-ranges: settings that are the same everywhere.
+nameOverride: reference-ranges
+
+image:
+  repository: containers.quillhaven.example/reference-ranges
+  tag: "1.28.2"
+
+service:
+  type: ClusterIP
+  port: 5261
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 352Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 1m
+    nginx.ingress.kubernetes.io/limit-rpm: "8400"

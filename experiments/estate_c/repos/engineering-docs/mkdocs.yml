@@ -1,0 +1,12 @@
+site_name: Quillhaven engineering
+docs_dir: .
+theme:
+  name: material
+nav:
+  - Home: README.md
+  - Service catalogue: docs/service-catalogue.md
+  - Teams: docs/teams.md
+  - Timeouts and quotas: docs/timeouts-and-quotas.md
+  - Service map: docs/service-map.md
+  - Support rota: docs/support-rota.md
+  - Shipping a release: docs/shipping-a-release.md

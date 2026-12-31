@@ -1,0 +1,70 @@
+[
+ {
+  "id": "T01",
+  "answer": "Data: pellin-catalog (catalogue service) holds the picture and handling class. Read endpoint: GET /v1/articles/{articleId}, port 7429 (http://pellin-catalog:7429). Owner: team-sable.\n\nCalled today? No. brindle-orders (order service, team-osier) calls only varnholt-pricing and marrow-ledger; neither of its deployment files has a catalogue URL. The wiki is wrong on both points: it lists this call as existing and names team-osier as catalogue owner. No rule forbids the new call.\n\nChanges, mainly in repos/order-core/services/brindle-orders:\n1. deploy/production/deployment.yaml and deploy/staging/deployment.yaml: add PELLIN_CATALOG_URL = http://pellin-catalog:7429 (the name varnholt-pricing uses).\n2. src/: add a catalogue read per article, using call_with_repeats in calls.py, and add picture and handling class to the draft response. Decide what a draft shows if the catalogue is slow; it should still open.\n3. openapi.yaml: describe the new fields of GET /v2/order-drafts/{draftId}.\n4. README.md and platform-docs/service-directory.md: add the new call. Correct the wiki.\n\npellin-catalog should need no change if its read already returns both fields; its API description has no response schema, so confirm with team-sable.\n\nLoad: agree it with team-sable. The catalogue allows 4000 requests per minute and has a 900 ms production timeout (2500 ms staging). One read per line item multiplies traffic, and brindle-orders repeats failed calls up to three times.",
+  "confidence": "high",
+  "files": [
+   "repos/order-core/services/pellin-catalog/README.md",
+   "repos/order-core/services/pellin-catalog/openapi.yaml",
+   "repos/order-core/services/pellin-catalog/deploy/production/deployment.yaml",
+   "repos/order-core/services/brindle-orders/README.md",
+   "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+   "repos/order-core/services/brindle-orders/deploy/staging/deployment.yaml",
+   "repos/order-core/services/brindle-orders/src/calls.py",
+   "repos/order-core/services/brindle-orders/openapi.yaml",
+   "repos/order-core/CODEOWNERS",
+   "repos/platform-docs/service-directory.md"
+  ]
+ },
+ {
+  "id": "T02",
+  "answer": "Prices: varnholt-pricing (port 7422, POST /v5/quotes, team-osier). The gateway, thrushgate, must not call it (ADR 14). Prices must go through the order service, brindle-orders (port 7415, team-osier), which already calls pricing and is already called by the gateway.\n\nChanges:\n1. brindle-orders (repos/order-core): add a merchant-facing price endpoint in src/ and openapi.yaml that gets a quote from varnholt-pricing. Today it offers only order drafts. No new service URL is needed.\n2. thrushgate (repos/edge-access, team-marl): add a public route to that endpoint in src/ and openapi.yaml. The gateway checks a pass and attaches a merchant number, so it needs a deliberate exception for callers without login, limited to this route. Do not add a pricing URL to its deployment.\n3. varnholt-pricing: probably no interface change, but merchant discounts live there, so agree with team-osier what an anonymous visitor sees (list prices only).\n4. The public site's code is not in these repositories; its owner must add the call.\n\nRate limit at the gateway: 3000 requests per minute per caller (x-rate-limit-per-minute). Decide how anonymous visitors are counted, so that they cannot use up one shared allowance.\n\nLimits behind it: brindle-orders 1500 per minute, lower than the gateway's, and varnholt-pricing 3200. Public traffic could crowd out real orders, so consider a stricter limit on this route or caching. The gateway does not retry.",
+  "confidence": "high",
+  "files": [
+   "repos/platform-docs/adr/0014-what-the-gateway-may-call.md",
+   "repos/edge-access/services/thrushgate/README.md",
+   "repos/edge-access/services/thrushgate/openapi.yaml",
+   "repos/edge-access/services/thrushgate/deploy/production/deployment.yaml",
+   "repos/order-core/services/varnholt-pricing/README.md",
+   "repos/order-core/services/varnholt-pricing/openapi.json",
+   "repos/order-core/services/brindle-orders/README.md",
+   "repos/order-core/services/brindle-orders/openapi.yaml",
+   "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+   "repos/order-core/CODEOWNERS",
+   "repos/edge-access/CODEOWNERS"
+  ]
+ },
+ {
+  "id": "T03",
+  "answer": "Meaning: ospry-notify in production ran out of time waiting for the outside mail relay mail-2 to accept notice n-66120. The relay is the first suspect, not ospry-notify.\n\nTime limit: 5 s in production (OSP_DELIVERY_DEADLINE_MS = 5000; staging 14 s).\nRepeated? Not by ospry-notify (OSP_MAX_RETRIES = 0). The relay repeats failed deliveries itself, and repeating in the service once sent messages twice.\nTeam: team-rook.\n\nCheck in this order:\n1. Relay mail-2: is it healthy, and does its own page show a block on our sender? Are other notices or relays affected, and do text messages still arrive? ospry-notify calls no other service of ours. Restarting it does not lift a block.\n2. The timeout: is the running production value still 5000? The line reports 9120 ms, well over 5 s, so compare the running setting with the deployment file. The code logs the actual elapsed time, so a figure above the limit does not by itself prove a changed setting.\n3. Was anything deployed in the last hour before 09:31 UTC on 14 December?\n4. The notice: read GET /v2/notices/n-66120 (port 7478) and check with the relay whether it was delivered before anyone sends it again. The caller could be quenby-identity, casselyn-refunds or lindrop-dispatch; these have retries of their own, so look for duplicates.\n\nDo not raise the timeout to silence the error. Copy the logs into the incident record today; they are kept for 21 days.",
+  "confidence": "high",
+  "files": [
+   "repos/fulfilment/services/ospry-notify/src/handler.ts",
+   "repos/fulfilment/services/ospry-notify/docs/runbook.md",
+   "repos/fulfilment/services/ospry-notify/README.md",
+   "repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml",
+   "repos/fulfilment/CODEOWNERS",
+   "repos/platform-docs/service-directory.md",
+   "repos/platform-docs/on-call-guide.md"
+  ]
+ },
+ {
+  "id": "T04",
+  "answer": "Meaning: marrow-ledger refused booking b-120044 because its date is before the day-close marker, 2026-12-01. This is a refusal, not a fault or a timeout. Do not restart the ledger.\n\nPossible senders: brindle-orders (order service, team-osier) or casselyn-refunds (refund service, team-heron). Only these two are configured to call the ledger. wexel-returns must not call it (ADR 11).\nRepeated? Not by the ledger (MRW_MAX_RETRIES = 0). The caller decides whether to repeat; sending the same date again will be refused again.\nTeam: team-heron owns the ledger. Add team-osier if the sender is brindle-orders.\n\nCheck in this order:\n1. One refusal or many? Search for other MRW-8042 lines.\n2. The day-close marker: is 2026-12-01 the correct value?\n3. The sender: find b-120044 in the logs of brindle-orders and casselyn-refunds. The line does not name the caller.\n4. The booking's date and the sender's clock. A slow clock is the known cause, but the line was written on 14 December, so the clock would have to be about two weeks behind. An old or wrongly dated booking is therefore more likely for a single line.\n5. The effect: a stalled order confirmation (the draft is safe) or a claim reserved but not released (do not release it by hand).\n\nThen the sender's team corrects the date and submits the booking again, after agreeing the right date with team-heron. Copy the logs today; they are kept for 21 days.",
+  "confidence": "high",
+  "files": [
+   "repos/money-flows/services/marrow-ledger/src/handler.py",
+   "repos/money-flows/services/marrow-ledger/docs/runbook.md",
+   "repos/money-flows/services/marrow-ledger/README.md",
+   "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml",
+   "repos/order-core/services/brindle-orders/deploy/production/deployment.yaml",
+   "repos/order-core/services/brindle-orders/docs/runbook.md",
+   "repos/money-flows/services/casselyn-refunds/deploy/docker-compose.production.yml",
+   "repos/money-flows/services/casselyn-refunds/docs/runbook.md",
+   "repos/platform-docs/adr/0011-who-may-write-to-the-ledger.md",
+   "repos/platform-docs/service-directory.md",
+   "repos/platform-docs/on-call-guide.md",
+   "repos/money-flows/CODEOWNERS"
+  ]
+ }
+]

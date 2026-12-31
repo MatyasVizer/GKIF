@@ -1,0 +1,7 @@
+replicaCount: 8
+
+# The variables are in the repository practice-web, folder config.
+envFromConfigMap: practice-portal-env
+
+podDisruptionBudget:
+  maxUnavailable: 1

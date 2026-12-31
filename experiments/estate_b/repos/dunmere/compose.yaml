@@ -1,0 +1,20 @@
+name: dunmere
+
+services:
+  web:
+    image: images.orlebeck.example/dunmere/dunmere:6.8.4
+    environment:
+      - APP_ENV=production
+      - PORTAL_UPSTREAM_DEADLINE=6s
+      - RETRY_LIMIT=2
+      - MAX_BODY_SIZE=3Mi
+      - RATE_LIMIT_PER_MINUTE=1700
+      - LOG_LEVEL=warn
+      - CORVANE_ADDR=http://corvane.billing.internal:8242
+      - YARRICK_ADDR=http://yarrick.field-work.internal:9310
+    ports:
+      - "3070:3070"
+    deploy:
+      replicas: 7
+    mem_limit: 576m
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: machine-register
+team: fleet-eng
+application: hire-core
+description: Lists every machine the firm has ever bought, with its papers, its inspections and its present state.
+type: web
+languages:
+  - ruby
+contacts:
+  - type: email
+    contact: fleet-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/register-lookup-timed-out

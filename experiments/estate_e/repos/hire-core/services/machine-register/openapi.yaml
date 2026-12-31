@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Machine register API
+  version: 3.7.0
+  contact:
+    name: Fleet Engineering
+servers:
+  - url: http://machine-register.service.consul:4620
+paths:
+  /v1/machines:
+    post:
+      summary: Create a machine
+      operationId: createMachine
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is register_lookup_timed_out
+  /v1/machines/{fleetNo}:
+    parameters:
+      - in: path
+        name: fleetNo
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a machine
+      operationId: fetchMachine
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is register_lookup_timed_out

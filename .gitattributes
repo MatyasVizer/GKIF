@@ -1,0 +1,6 @@
+# bench/PREREGISTRATION.md quotes SHA-256 digests over the bytes of files in these folders, and the
+# test estates cite lines. Git must not change their line endings on any system.
+/bench/** -text
+/experiments/** -text
+/kblayer/** -text
+/tests_kblayer/** -text

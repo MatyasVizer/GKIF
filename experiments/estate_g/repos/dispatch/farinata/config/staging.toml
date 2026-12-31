@@ -1,0 +1,3 @@
+listen = "0.0.0.0:17460"
+crate-scan-timeout = "23s"
+body-limit = "6 MiB"

@@ -1,0 +1,11 @@
+parameters:
+  max-retries: 2
+  services:
+    bannock: http://bannock.wrenbury.internal:17110
+    panettone: http://panettone.wrenbury.internal:17120
+when@prod:
+  parameters:
+    page-part-timeout: 12
+when@staging:
+  parameters:
+    page-part-timeout: 31

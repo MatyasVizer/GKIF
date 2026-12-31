@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking-site
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: booking-site
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: booking-site
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/booking-site
+          ports:
+            - name: http
+              containerPort: 3420
+          envFrom:
+            - configMapRef:
+                name: booking-site-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 640Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking-site
+spec:
+  selector:
+    app.kubernetes.io/name: booking-site
+  ports:
+    - name: http
+      port: 3420
+      targetPort: http

@@ -1,0 +1,8 @@
+listen = "0.0.0.0:17410"
+round-plan-timeout = "75s"
+body-limit = "4 MiB"
+max-retries = 3
+
+[services]
+bannock = "http://bannock.wrenbury.internal:17110"
+farinata = "http://farinata.wrenbury.internal:17460"

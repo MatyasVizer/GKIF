@@ -1,0 +1,4338 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 131,
+    "outdated": 21,
+    "wrong": 4,
+    "lost": 4,
+    "unclear": 1
+  },
+  "questions": {
+    "affected": [
+      "Q01",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q17",
+      "Q18",
+      "Q21",
+      "Q22",
+      "Q25",
+      "Q29",
+      "Q32",
+      "Q33",
+      "Q35",
+      "Q36",
+      "Q37",
+      "Q41",
+      "Q45",
+      "Q49",
+      "Q51",
+      "Q52",
+      "Q54",
+      "Q57",
+      "Q58"
+    ],
+    "unaffected": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q19",
+      "Q20",
+      "Q23",
+      "Q24",
+      "Q26",
+      "Q27",
+      "Q28",
+      "Q30",
+      "Q31",
+      "Q34",
+      "Q38",
+      "Q39",
+      "Q40",
+      "Q43",
+      "Q44",
+      "Q46",
+      "Q47",
+      "Q48",
+      "Q50",
+      "Q53",
+      "Q55",
+      "Q56",
+      "Q59",
+      "Q60"
+    ],
+    "undecided": [
+      "Q42"
+    ]
+  },
+  "to_confirm": [
+    "hire-desk.forbidden_caller",
+    "machine-register.forbidden_caller",
+    "yard-board.dependencies",
+    "workshop-queue.dependencies",
+    "machine-pulse.dependencies",
+    "invoice-press.forbidden_caller",
+    "deposit-box.forbidden_caller",
+    "web-counter.dependencies"
+  ],
+  "facts": [
+    {
+      "id": "hire-desk.timeout.production",
+      "service": "hire-desk",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "15 s",
+          "why": "one value for this service and key",
+          "text": "| [hire-desk](services/hire-desk.md) | 15 s | 40 s | 3 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 44,
+          "outcome": "outdated",
+          "found": "15 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 15 s in production, 40 s in staging (`contract_save_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.timeout.staging",
+      "service": "hire-desk",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "40 s",
+          "why": "one value for this service and key",
+          "text": "| [hire-desk](services/hire-desk.md) | 15 s | 40 s | 3 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "40 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 15 s in production, 40 s in staging (`contract_save_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.retries",
+      "service": "hire-desk",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [hire-desk](services/hire-desk.md) | 15 s | 40 s | 3 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 3 times."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.port",
+      "service": "hire-desk",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "4610",
+          "why": "one value for this service and key",
+          "text": "| [hire-desk](services/hire-desk.md) | 4610 | `rental-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4610",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://hire-desk.service.consul:4610` |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.replicas.production",
+      "service": "hire-desk",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| hire-desk | 6 | 1280 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.memory_limit",
+      "service": "hire-desk",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "1280",
+          "why": "one value for this service and key",
+          "text": "| hire-desk | 6 | 1280 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.payload_limit",
+      "service": "hire-desk",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "7 MiB",
+          "why": "one value for this service and key",
+          "text": "| hire-desk | 1600 | 7 MiB |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "7 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 1600 requests per minute per client, bodies up to 7 MiB."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.rate_limit",
+      "service": "hire-desk",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "1600",
+          "why": "one value for this service and key",
+          "text": "| hire-desk | 1600 | 7 MiB |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "1600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 1600 requests per minute per client, bodies up to 7 MiB."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.version",
+      "service": "hire-desk",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "10.4.2",
+          "why": "one value for this service and key",
+          "text": "| hire-desk | 10.4.2 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "10.4.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 10.4.2 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.endpoint.create",
+      "service": "hire-desk",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v2/hire-contracts",
+          "why": "exact and unique",
+          "text": "| [hire-desk](services/hire-desk.md) 4610 | `POST /v2/hire-contracts` | 201 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v2/hire-contracts",
+          "why": "exact and unique",
+          "text": "| `POST /v2/hire-contracts` | Create a contract | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.endpoint.read",
+      "service": "hire-desk",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v2/hire-contracts/{contractNo}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/hire-contracts/{contractNo}` | 200 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v2/hire-contracts/{contractNo}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/hire-contracts/{contractNo}` | Fetch a contract | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.endpoint.cancel",
+      "service": "hire-desk",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v2/hire-contracts/{contractNo}/off-hire",
+          "why": "exact and unique",
+          "text": "| | `POST /v2/hire-contracts/{contractNo}/off-hire` | 202 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "POST /v2/hire-contracts/{contractNo}/off-hire",
+          "why": "exact and unique",
+          "text": "**How do I end a hire?** Send `POST /v2/hire-contracts/{contractNo}/off-hire` to [hire-desk](services/hire-desk.md)."
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v2/hire-contracts/{contractNo}/off-hire",
+          "why": "exact and unique",
+          "text": "| `POST /v2/hire-contracts/{contractNo}/off-hire` | End the hire | 202 |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.owner",
+      "service": "hire-desk",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "rental-eng",
+          "why": "one value for this service and key",
+          "text": "| [hire-desk](services/hire-desk.md) | 4610 | `rental-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Rental Engineering; rental-eng; rental-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Rental Engineering (`rental-eng`, rental-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.error_code",
+      "service": "hire-desk",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "contract_save_timed_out",
+          "why": "exact and unique",
+          "text": "| `contract_save_timed_out` | [hire-desk](services/hire-desk.md) | price-list, machine-register, deposit-box | Very large contract; split it by building phase | `rental-eng` |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "contract_save_timed_out",
+          "why": "exact and unique",
+          "text": "Any of these can return 504 with problem type `contract_save_timed_out`."
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "contract_save_timed_out",
+          "why": "exact and unique",
+          "text": "**`contract_save_timed_out`** means a contract was not saved in time."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.config_key",
+      "service": "hire-desk",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "contract_save_timeout_sec",
+          "why": "exact and unique",
+          "text": "| hire-desk | `contract_save_timeout_sec` | seconds | 15 |"
+        },
+        {
+          "page": "services/hire-desk.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "contract_save_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 15 s in production, 40 s in staging (`contract_save_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.dependencies",
+      "service": "hire-desk",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "deposit-box, machine-register, price-list",
+          "why": "set of called services",
+          "text": "| [hire-desk](services/hire-desk.md) | price-list, machine-register, deposit-box | haulage-planner, invoice-press, credit-watch, web-counter |"
+        }
+      ]
+    },
+    {
+      "id": "hire-desk.forbidden_caller",
+      "service": "hire-desk",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "machine-register.timeout.production",
+      "service": "machine-register",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "5 s",
+          "why": "one value for this service and key",
+          "text": "| [machine-register](services/machine-register.md) | 5 s | 14 s | makes no calls |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "5 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 5 s in production, 14 s in staging (`register_lookup_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.timeout.staging",
+      "service": "machine-register",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| [machine-register](services/machine-register.md) | 5 s | 14 s | makes no calls |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 5 s in production, 14 s in staging (`register_lookup_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.port",
+      "service": "machine-register",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "4620",
+          "why": "one value for this service and key",
+          "text": "| [machine-register](services/machine-register.md) | 4620 | `fleet-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "4620",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://machine-register.service.consul:4620` |"
+        }
+      ]
+    },
+    {
+      "id": "machine-register.replicas.production",
+      "service": "machine-register",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 21,
+          "outcome": "undecided",
+          "found": "four; one; one",
+          "why": "several values",
+          "text": "All four production instances of machine-register use the same database, so that one report slowed every one of them."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| machine-register | 4 | 2048 |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "four; one; one",
+          "why": "several values",
+          "text": "All four instances share one database, so one heavy query slows them all."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.memory_limit",
+      "service": "machine-register",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "outdated",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| machine-register | 4 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-register.payload_limit",
+      "service": "machine-register",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| machine-register | 3800 | 12 MiB |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 3800 requests per minute per client, bodies up to 12 MiB."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.rate_limit",
+      "service": "machine-register",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "3800",
+          "why": "one value for this service and key",
+          "text": "| machine-register | 3800 | 12 MiB |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "3800 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 3800 requests per minute per client, bodies up to 12 MiB."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.version",
+      "service": "machine-register",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "3.7.0",
+          "why": "one value for this service and key",
+          "text": "| machine-register | 3.7.0 |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "3.7.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 3.7.0 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-register.endpoint.create",
+      "service": "machine-register",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v1/machines",
+          "why": "exact and unique",
+          "text": "| [machine-register](services/machine-register.md) 4620 | `POST /v1/machines` | 201 |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v1/machines",
+          "why": "exact and unique",
+          "text": "| `POST /v1/machines` | Add a machine | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-register.endpoint.read",
+      "service": "machine-register",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "GET /v1/machines/{fleetNo}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/machines/{fleetNo}` | 200 |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v1/machines/{fleetNo}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/machines/{fleetNo}` | Fetch a machine by fleet number | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-register.owner",
+      "service": "machine-register",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "Fleet Engineering",
+          "why": "one value for this service and key",
+          "text": "- machine-register is in `hire-core`, but belongs to **Fleet Engineering**."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "fleet-eng",
+          "why": "one value for this service and key",
+          "text": "| [machine-register](services/machine-register.md) | 4620 | `fleet-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Fleet Engineering; fleet-eng; fleet-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Fleet Engineering (`fleet-eng`, fleet-eng@wraxholme.example) |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "Rental Engineering; Fleet Engineering",
+          "why": "several values",
+          "text": "The code sits in the `hire-core` repository beside two Rental Engineering services, but the owner is Fleet Engineering."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.error_code",
+      "service": "machine-register",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 19,
+          "outcome": "correct",
+          "found": "register_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "**What we saw.** The log filled with `register_lookup_timed_out` from [machine-register](services/machine-register.md)."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "register_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "| `register_lookup_timed_out` | [machine-register](services/machine-register.md) | Nothing, it is the source | Fleet-wide report left open; find who in the view `fleet_reports` and close it | `fleet-eng` |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "register_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "Either can return 504 with problem type `register_lookup_timed_out`."
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "register_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "**`register_lookup_timed_out`** means a lookup ran out of time."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.config_key",
+      "service": "machine-register",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "register_lookup_timeout_sec",
+          "why": "exact and unique",
+          "text": "| machine-register | `register_lookup_timeout_sec` | seconds | 5 |"
+        },
+        {
+          "page": "services/machine-register.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "register_lookup_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 5 s in production, 14 s in staging (`register_lookup_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "machine-register.forbidden_caller",
+      "service": "machine-register",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "price-list.timeout.production",
+      "service": "price-list",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "650 ms",
+          "why": "one value for this service and key",
+          "text": "| [price-list](services/price-list.md) | 650 ms | 1900 ms | makes no calls |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "650 ms",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 650 ms in production, 1900 ms in staging."
+        }
+      ]
+    },
+    {
+      "id": "price-list.timeout.staging",
+      "service": "price-list",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "1900 ms",
+          "why": "one value for this service and key",
+          "text": "| [price-list](services/price-list.md) | 650 ms | 1900 ms | makes no calls |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "1900 ms",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 650 ms in production, 1900 ms in staging."
+        }
+      ]
+    },
+    {
+      "id": "price-list.port",
+      "service": "price-list",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "4630",
+          "why": "one value for this service and key",
+          "text": "| [price-list](services/price-list.md) | 4630 | `rental-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "4630",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://price-list.service.consul:4630` |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.replicas.production",
+      "service": "price-list",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| price-list | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.memory_limit",
+      "service": "price-list",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "512",
+          "why": "one value for this service and key",
+          "text": "| price-list | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.payload_limit",
+      "service": "price-list",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| price-list | 5600 | 2 MiB |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 5600 requests per minute per client, bodies up to 2 MiB."
+        }
+      ]
+    },
+    {
+      "id": "price-list.rate_limit",
+      "service": "price-list",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "5600",
+          "why": "one value for this service and key",
+          "text": "| price-list | 5600 | 2 MiB |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "5600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 5600 requests per minute per client, bodies up to 2 MiB."
+        }
+      ]
+    },
+    {
+      "id": "price-list.version",
+      "service": "price-list",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "6.0.9",
+          "why": "one value for this service and key",
+          "text": "| price-list | 6.0.9 |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "6.0.9",
+          "why": "one value for this service and key",
+          "text": "| Version | 6.0.9 |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.endpoint.create",
+      "service": "price-list",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v6/hire-prices",
+          "why": "exact and unique",
+          "text": "| [price-list](services/price-list.md) 4630 | `POST /v6/hire-prices` | 201 |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POST /v6/hire-prices",
+          "why": "exact and unique",
+          "text": "| `POST /v6/hire-prices` | Create a price | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.endpoint.read",
+      "service": "price-list",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /v6/hire-prices/{priceCode}",
+          "why": "exact and unique",
+          "text": "| | `GET /v6/hire-prices/{priceCode}` | 200 |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "GET /v6/hire-prices/{priceCode}",
+          "why": "exact and unique",
+          "text": "| `GET /v6/hire-prices/{priceCode}` | Fetch a price | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.owner",
+      "service": "price-list",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "rental-eng",
+          "why": "one value for this service and key",
+          "text": "| [price-list](services/price-list.md) | 4630 | `rental-eng` | `hire-core` |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "Rental Engineering; rental-eng; rental-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Rental Engineering (`rental-eng`, rental-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "price-list.error_code",
+      "service": "price-list",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "price_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "| `price_lookup_timed_out` | [price-list](services/price-list.md) | Nothing, it is the source | Sales office import; wait, or stop it if depots queue | `rental-eng` |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "price_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "Either can return 504 with problem type `price_lookup_timed_out`."
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "price_lookup_timed_out",
+          "why": "exact and unique",
+          "text": "**`price_lookup_timed_out`** means a price was not worked out in time."
+        }
+      ]
+    },
+    {
+      "id": "price-list.config_key",
+      "service": "price-list",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "price_lookup_timeout_ms",
+          "why": "exact and unique",
+          "text": "| price-list | `price_lookup_timeout_ms` | **milliseconds** | 650 |"
+        },
+        {
+          "page": "services/price-list.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "price_lookup_timeout_ms",
+          "why": "exact and unique",
+          "text": "The setting is `price_lookup_timeout_ms`, in **milliseconds**; the other services configure theirs in seconds."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.timeout.production",
+      "service": "yard-board",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| [yard-board](services/yard-board.md) | 8 s | 22 s | 2 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 8 s in production, 22 s in staging (`slot_update_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.timeout.staging",
+      "service": "yard-board",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "22 s",
+          "why": "one value for this service and key",
+          "text": "| [yard-board](services/yard-board.md) | 8 s | 22 s | 2 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "22 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 8 s in production, 22 s in staging (`slot_update_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.retries",
+      "service": "yard-board",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [yard-board](services/yard-board.md) | 8 s | 22 s | 2 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 2 times."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.port",
+      "service": "yard-board",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "outdated",
+          "found": "4710",
+          "why": "one value for this service and key",
+          "text": "| [yard-board](services/yard-board.md) | 4710 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "4710",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://yard-board.service.consul:4710` |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.replicas.production",
+      "service": "yard-board",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| yard-board | 3 | 448 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.memory_limit",
+      "service": "yard-board",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "448",
+          "why": "one value for this service and key",
+          "text": "| yard-board | 3 | 448 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.payload_limit",
+      "service": "yard-board",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| yard-board | 2600 | 1 MiB |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 2600 requests per minute per client, bodies up to 1 MiB, the smallest allowance of any service."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.rate_limit",
+      "service": "yard-board",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "outdated",
+          "found": "2600",
+          "why": "one value for this service and key",
+          "text": "| yard-board | 2600 | 1 MiB |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "2600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 2600 requests per minute per client, bodies up to 1 MiB, the smallest allowance of any service."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.version",
+      "service": "yard-board",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "2.13.1",
+          "why": "one value for this service and key",
+          "text": "| yard-board | 2.13.1 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "2.13.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.13.1 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.endpoint.create",
+      "service": "yard-board",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "POST /v3/yard-slots",
+          "why": "exact and unique",
+          "text": "| [yard-board](services/yard-board.md) 4710 | `POST /v3/yard-slots` | 201 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v3/yard-slots",
+          "why": "exact and unique",
+          "text": "| `POST /v3/yard-slots` | Create a yard slot | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.endpoint.read",
+      "service": "yard-board",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "GET /v3/yard-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v3/yard-slots/{slotId}` | 200 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v3/yard-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/yard-slots/{slotId}` | Fetch a slot | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.endpoint.cancel",
+      "service": "yard-board",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "DELETE /v3/yard-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v3/yard-slots/{slotId}` | 202 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "DELETE /v3/yard-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v3/yard-slots/{slotId}` | End a slot | 202 |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.owner",
+      "service": "yard-board",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "depot-eng",
+          "why": "one value for this service and key",
+          "text": "| [yard-board](services/yard-board.md) | 4710 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Depot Engineering; depot-eng; depot-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Depot Engineering (`depot-eng`, depot-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "yard-board.error_code",
+      "service": "yard-board",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "slot_update_timed_out",
+          "why": "exact and unique",
+          "text": "| 504 | The service ran out of time. The problem type names the alert, for example `slot_update_timed_out` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "slot_update_timed_out",
+          "why": "exact and unique",
+          "text": "| `slot_update_timed_out` | [yard-board](services/yard-board.md) | machine-register | Wrong in one depot only: its line is down and entries will catch up | `depot-eng` |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "slot_update_timed_out",
+          "why": "exact and unique",
+          "text": "Any of these can return 504 with problem type `slot_update_timed_out`."
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "slot_update_timed_out",
+          "why": "exact and unique",
+          "text": "**`slot_update_timed_out`** means a slot was not updated in time."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.config_key",
+      "service": "yard-board",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "slot_update_timeout",
+          "why": "exact and unique",
+          "text": "| yard-board | `slot_update_timeout` | `:timer.seconds(n)` | 8 |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "slot_update_timeout",
+          "why": "exact and unique",
+          "text": "- Time limit: 8 s in production, 22 s in staging (`slot_update_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "yard-board.dependencies",
+      "service": "yard-board",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "machine-register",
+          "why": "set of called services",
+          "text": "| [yard-board](services/yard-board.md) | machine-register | workshop-queue, haulage-planner, web-counter |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 49,
+          "outcome": "wrong",
+          "found": "invoice-press",
+          "why": "set of called services",
+          "text": "| yard-board | invoice-press | Not recorded |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.timeout.production",
+      "service": "workshop-queue",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "30 s",
+          "why": "one value for this service and key",
+          "text": "| [workshop-queue](services/workshop-queue.md) | 30 s | 75 s | 4 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "30 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 30 s in production, 75 s in staging (`job_booking_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.timeout.staging",
+      "service": "workshop-queue",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "75 s",
+          "why": "one value for this service and key",
+          "text": "| [workshop-queue](services/workshop-queue.md) | 30 s | 75 s | 4 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "75 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 30 s in production, 75 s in staging (`job_booking_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.retries",
+      "service": "workshop-queue",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [workshop-queue](services/workshop-queue.md) | 30 s | 75 s | 4 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 47,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 4 times."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.port",
+      "service": "workshop-queue",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "4720",
+          "why": "one value for this service and key",
+          "text": "| [workshop-queue](services/workshop-queue.md) | 4720 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4720",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://workshop-queue.service.consul:4720` |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.replicas.production",
+      "service": "workshop-queue",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| workshop-queue | 2 | 704 |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.memory_limit",
+      "service": "workshop-queue",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "704",
+          "why": "one value for this service and key",
+          "text": "| workshop-queue | 2 | 704 |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.payload_limit",
+      "service": "workshop-queue",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "18 MiB",
+          "why": "one value for this service and key",
+          "text": "**How large can a photo upload to the workshop queue be?** The whole request may be up to 18 MiB."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "18 MiB",
+          "why": "one value for this service and key",
+          "text": "| workshop-queue | 340 | 18 MiB |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "18 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 340 requests per minute per client, bodies up to 18 MiB, the largest allowance of any service."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.rate_limit",
+      "service": "workshop-queue",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "outdated",
+          "found": "340",
+          "why": "one value for this service and key",
+          "text": "| workshop-queue | 340 | 18 MiB |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "340 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 340 requests per minute per client, bodies up to 18 MiB, the largest allowance of any service."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.version",
+      "service": "workshop-queue",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "1.9.11",
+          "why": "one value for this service and key",
+          "text": "| workshop-queue | 1.9.11 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "1.9.11",
+          "why": "one value for this service and key",
+          "text": "| Version | 1.9.11 |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.endpoint.create",
+      "service": "workshop-queue",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "POST /v1/repair-jobs",
+          "why": "exact and unique",
+          "text": "| [workshop-queue](services/workshop-queue.md) 4720 | `POST /v1/repair-jobs` | 201 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v1/repair-jobs",
+          "why": "exact and unique",
+          "text": "| `POST /v1/repair-jobs` | Create a repair job | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.endpoint.read",
+      "service": "workshop-queue",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "outdated",
+          "found": "GET /v1/repair-jobs/{jobNo}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/repair-jobs/{jobNo}` | 200 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "GET /v1/repair-jobs/{jobNo}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/repair-jobs/{jobNo}` | Fetch a job | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.owner",
+      "service": "workshop-queue",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "depot-eng",
+          "why": "one value for this service and key",
+          "text": "| [workshop-queue](services/workshop-queue.md) | 4720 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Depot Engineering; depot-eng; depot-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Depot Engineering (`depot-eng`, depot-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.error_code",
+      "service": "workshop-queue",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "job_booking_timed_out",
+          "why": "exact and unique",
+          "text": "| `job_booking_timed_out` | [workshop-queue](services/workshop-queue.md) | machine-register, yard-board | Video uploaded instead of a photo; book without it | `depot-eng` |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "job_booking_timed_out",
+          "why": "exact and unique",
+          "text": "Either can return 504 with problem type `job_booking_timed_out`."
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "job_booking_timed_out",
+          "why": "exact and unique",
+          "text": "**`job_booking_timed_out`** means a job was not booked in time."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.config_key",
+      "service": "workshop-queue",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "job_booking_timeout",
+          "why": "exact and unique",
+          "text": "| workshop-queue | `job_booking_timeout` | `:timer.seconds(n)` | 30 |"
+        },
+        {
+          "page": "services/workshop-queue.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "job_booking_timeout",
+          "why": "exact and unique",
+          "text": "- Time limit: 30 s in production, 75 s in staging (`job_booking_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "workshop-queue.dependencies",
+      "service": "workshop-queue",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "machine-register, yard-board",
+          "why": "set of called services",
+          "text": "| [workshop-queue](services/workshop-queue.md) | machine-register, yard-board | machine-pulse |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 47,
+          "outcome": "wrong",
+          "found": "deposit-box",
+          "why": "set of called services",
+          "text": "| workshop-queue | deposit-box | Repair costs are settled through the depot and the contract, not taken straight from the deposit |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.timeout.production",
+      "service": "haulage-planner",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "55 s",
+          "why": "one value for this service and key",
+          "text": "| [haulage-planner](services/haulage-planner.md) | 55 s | 130 s | 3 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "55 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 55 s in production, 130 s in staging (`trip_plan_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.timeout.staging",
+      "service": "haulage-planner",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "130 s",
+          "why": "one value for this service and key",
+          "text": "| [haulage-planner](services/haulage-planner.md) | 55 s | 130 s | 3 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "130 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 55 s in production, 130 s in staging (`trip_plan_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.retries",
+      "service": "haulage-planner",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [haulage-planner](services/haulage-planner.md) | 55 s | 130 s | 3 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 3 times."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.port",
+      "service": "haulage-planner",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "4730",
+          "why": "one value for this service and key",
+          "text": "| [haulage-planner](services/haulage-planner.md) | 4730 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4730",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://haulage-planner.service.consul:4730` |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.replicas.production",
+      "service": "haulage-planner",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| haulage-planner | 2 | 1664 |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.memory_limit",
+      "service": "haulage-planner",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "1664",
+          "why": "one value for this service and key",
+          "text": "| haulage-planner | 2 | 1664 |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.payload_limit",
+      "service": "haulage-planner",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| haulage-planner | 210 | 3 MiB |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 210 requests per minute per client, the tightest rate limit we have, and bodies up to 3 MiB."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.rate_limit",
+      "service": "haulage-planner",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "210",
+          "why": "one value for this service and key",
+          "text": "| haulage-planner | 210 | 3 MiB |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "210 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 210 requests per minute per client, the tightest rate limit we have, and bodies up to 3 MiB."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.version",
+      "service": "haulage-planner",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "4.5.0",
+          "why": "one value for this service and key",
+          "text": "| haulage-planner | 4.5.0 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "4.5.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 4.5.0 |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.endpoint.create",
+      "service": "haulage-planner",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "POST /v2/haulage-trips",
+          "why": "exact and unique",
+          "text": "| [haulage-planner](services/haulage-planner.md) 4730 | `POST /v2/haulage-trips` | 201 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v2/haulage-trips",
+          "why": "exact and unique",
+          "text": "| `POST /v2/haulage-trips` | Create a trip | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.endpoint.read",
+      "service": "haulage-planner",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "GET /v2/haulage-trips/{tripId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/haulage-trips/{tripId}` | 200 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v2/haulage-trips/{tripId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/haulage-trips/{tripId}` | Fetch a trip | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.owner",
+      "service": "haulage-planner",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "depot-eng",
+          "why": "one value for this service and key",
+          "text": "| [haulage-planner](services/haulage-planner.md) | 4730 | `depot-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "Depot Engineering; depot-eng; depot-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Depot Engineering (`depot-eng`, depot-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.error_code",
+      "service": "haulage-planner",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "trip_plan_timed_out",
+          "why": "exact and unique",
+          "text": "| `trip_plan_timed_out` | [haulage-planner](services/haulage-planner.md) | hire-desk, yard-board | A load that fits no lorry; remove the widest machine and rerun | `depot-eng` |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "trip_plan_timed_out",
+          "why": "exact and unique",
+          "text": "Either can return 504 with problem type `trip_plan_timed_out`."
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "trip_plan_timed_out",
+          "why": "exact and unique",
+          "text": "**`trip_plan_timed_out`** means no route was found in time."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.config_key",
+      "service": "haulage-planner",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "trip_plan_timeout",
+          "why": "exact and unique",
+          "text": "| haulage-planner | `trip_plan_timeout` | `:timer.seconds(n)` | 55 |"
+        },
+        {
+          "page": "services/haulage-planner.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "trip_plan_timeout",
+          "why": "exact and unique",
+          "text": "- Time limit: 55 s in production, 130 s in staging (`trip_plan_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.dependencies",
+      "service": "haulage-planner",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "hire-desk, yard-board",
+          "why": "set of called services",
+          "text": "| [haulage-planner](services/haulage-planner.md) | hire-desk, yard-board | none |"
+        }
+      ]
+    },
+    {
+      "id": "haulage-planner.forbidden_caller",
+      "service": "haulage-planner",
+      "key": "forbidden caller",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/hire-desk.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "invoice-press; invoice-press; credit-watch; credit-watch; web-counter; web-counter; machine-pulse; machine-pulse",
+          "why": "several values",
+          "text": "It is called by [haulage-planner](haulage-planner.md), [invoice-press](invoice-press.md), [credit-watch](credit-watch.md) and [web-counter](web-counter.md). [machine-pulse](machine-pulse.md) must never call it; see [service dependencies](../service-dependencies.md)."
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "machine-register; machine-register",
+          "why": "another value in running text",
+          "text": "It must never call [machine-register](machine-register.md), which holds purchase prices and defects, or [haulage-planner](haulage-planner.md), which holds other customers' addresses."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.timeout.production",
+      "service": "machine-pulse",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "outdated",
+          "found": "80 s",
+          "why": "one value for this service and key",
+          "text": "| [machine-pulse](services/machine-pulse.md) | 80 s | not deployed | 5 |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "80 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 80 s per batch in production (`pulse_batch_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.retries",
+      "service": "machine-pulse",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| [machine-pulse](services/machine-pulse.md) | 80 s | not deployed | 5 |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 5 times, more than any other service."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.port",
+      "service": "machine-pulse",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "4740",
+          "why": "one value for this service and key",
+          "text": "| [machine-pulse](services/machine-pulse.md) (worker) | 4740 | `fleet-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "4740",
+          "why": "one value for this service and key",
+          "text": "| Port | 4740, for the Nomad health check only |"
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.replicas.production",
+      "service": "machine-pulse",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| machine-pulse | 2 | 320 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.memory_limit",
+      "service": "machine-pulse",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "320",
+          "why": "one value for this service and key",
+          "text": "| machine-pulse | 2 | 320 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.version",
+      "service": "machine-pulse",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 66,
+          "outcome": "outdated",
+          "found": "0.42.3",
+          "why": "one value for this service and key",
+          "text": "| machine-pulse | 0.42.3 |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "0.42.3",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.42.3 |"
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.owner",
+      "service": "machine-pulse",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "Fleet Engineering",
+          "why": "one value for this service and key",
+          "text": "- machine-pulse is in `depot-ops`, but belongs to **Fleet Engineering**."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "fleet-eng",
+          "why": "one value for this service and key",
+          "text": "| [machine-pulse](services/machine-pulse.md) (worker) | 4740 | `fleet-eng` | `depot-ops` |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Fleet Engineering; fleet-eng; fleet-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Fleet Engineering (`fleet-eng`, fleet-eng@wraxholme.example) |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 29,
+          "outcome": "undecided",
+          "found": "Fleet Engineering; Depot Engineering",
+          "why": "several values",
+          "text": "The code is in the `depot-ops` repository, but the owner is Fleet Engineering, not Depot Engineering."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.error_code",
+      "service": "machine-pulse",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "pulse_batch_timed_out",
+          "why": "exact and unique",
+          "text": "| `pulse_batch_timed_out` | [machine-pulse](services/machine-pulse.md) | machine-register, workshop-queue | Machine back in reception with a backlog; skip the backlog | `fleet-eng` |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "pulse_batch_timed_out",
+          "why": "exact and unique",
+          "text": "**`pulse_batch_timed_out`** means a batch was only partly read."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.config_key",
+      "service": "machine-pulse",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "pulse_batch_timeout",
+          "why": "exact and unique",
+          "text": "| machine-pulse | `pulse_batch_timeout` | `:timer.seconds(n)` | 80 |"
+        },
+        {
+          "page": "services/machine-pulse.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "pulse_batch_timeout",
+          "why": "exact and unique",
+          "text": "- Time limit: 80 s per batch in production (`pulse_batch_timeout`)."
+        }
+      ]
+    },
+    {
+      "id": "machine-pulse.dependencies",
+      "service": "machine-pulse",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "machine-register, workshop-queue",
+          "why": "set of called services",
+          "text": "| [machine-pulse](services/machine-pulse.md) | machine-register, workshop-queue | none |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 48,
+          "outcome": "wrong",
+          "found": "hire-desk",
+          "why": "set of called services",
+          "text": "| machine-pulse | hire-desk | Not recorded |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.timeout.production",
+      "service": "invoice-press",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "35 s",
+          "why": "one value for this service and key",
+          "text": "| [invoice-press](services/invoice-press.md) | 35 s | 95 s | 0 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "35 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 35 s in production, 95 s in staging (`invoice_post_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.timeout.staging",
+      "service": "invoice-press",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "95 s",
+          "why": "one value for this service and key",
+          "text": "| [invoice-press](services/invoice-press.md) | 35 s | 95 s | 0 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "95 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 35 s in production, 95 s in staging (`invoice_post_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.retries",
+      "service": "invoice-press",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 86,
+          "outcome": "outdated",
+          "found": "never retries",
+          "why": "one value for this service and key",
+          "text": "That is why [invoice-press](services/invoice-press.md) never retries and leaves the decision to a person."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "| [invoice-press](services/invoice-press.md) | 35 s | 95 s | 0 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "never retries",
+          "why": "one value for this service and key",
+          "text": "invoice-press never retries, because the bookkeeping package would record each repeat as a new invoice."
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "No retries; one",
+          "why": "several values",
+          "text": "- **No retries.** The bookkeeping package treats every post as a new invoice, so repeating one risks a duplicate."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.port",
+      "service": "invoice-press",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "4810",
+          "why": "one value for this service and key",
+          "text": "| [invoice-press](services/invoice-press.md) | 4810 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4810",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://invoice-press.service.consul:4810` |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.replicas.production",
+      "service": "invoice-press",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| invoice-press | 2 | 960 |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.memory_limit",
+      "service": "invoice-press",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "960",
+          "why": "one value for this service and key",
+          "text": "| invoice-press | 2 | 960 |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.payload_limit",
+      "service": "invoice-press",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "9 MiB",
+          "why": "one value for this service and key",
+          "text": "| invoice-press | no limit | 9 MiB |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "9 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: no rate limit, bodies up to 9 MiB."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.version",
+      "service": "invoice-press",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "2.21.6",
+          "why": "one value for this service and key",
+          "text": "| invoice-press | 2.21.6 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "2.21.6",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.21.6 |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.endpoint.create",
+      "service": "invoice-press",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "POST /v1/hire-invoices",
+          "why": "exact and unique",
+          "text": "| [invoice-press](services/invoice-press.md) 4810 | `POST /v1/hire-invoices` | 201 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v1/hire-invoices",
+          "why": "exact and unique",
+          "text": "| `POST /v1/hire-invoices` | Create an invoice | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.endpoint.read",
+      "service": "invoice-press",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "GET /v1/hire-invoices/{invoiceNo}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/hire-invoices/{invoiceNo}` | 200 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v1/hire-invoices/{invoiceNo}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/hire-invoices/{invoiceNo}` | Fetch an invoice | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.owner",
+      "service": "invoice-press",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "money-eng",
+          "why": "one value for this service and key",
+          "text": "| [invoice-press](services/invoice-press.md) | 4810 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Money Engineering; money-eng; money-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Money Engineering (`money-eng`, money-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.error_code",
+      "service": "invoice-press",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "invoice_post_timed_out",
+          "why": "exact and unique",
+          "text": "| `invoice_post_timed_out` | [invoice-press](services/invoice-press.md) | The bookkeeping package, then hire-desk, price-list | Package closed for its month end; wait for it to reopen | `money-eng` |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "invoice_post_timed_out",
+          "why": "exact and unique",
+          "text": "Either can return 504 with problem type `invoice_post_timed_out`."
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "invoice_post_timed_out",
+          "why": "exact and unique",
+          "text": "**`invoice_post_timed_out`** means an invoice was not posted in time."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.config_key",
+      "service": "invoice-press",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "invoice_post_timeout_sec",
+          "why": "exact and unique",
+          "text": "| invoice-press | `invoice_post_timeout_sec` | seconds | 35 |"
+        },
+        {
+          "page": "services/invoice-press.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "invoice_post_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 35 s in production, 95 s in staging (`invoice_post_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.dependencies",
+      "service": "invoice-press",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "hire-desk, price-list",
+          "why": "set of called services",
+          "text": "| [invoice-press](services/invoice-press.md) | hire-desk, price-list | none |"
+        }
+      ]
+    },
+    {
+      "id": "invoice-press.forbidden_caller",
+      "service": "invoice-press",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "deposit-box.timeout.production",
+      "service": "deposit-box",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "18 s",
+          "why": "one value for this service and key",
+          "text": "| [deposit-box](services/deposit-box.md) | 18 s | 45 s | no calls to our services |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "18 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 18 s in production, 45 s in staging (`card_hold_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.timeout.staging",
+      "service": "deposit-box",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "45 s",
+          "why": "one value for this service and key",
+          "text": "| [deposit-box](services/deposit-box.md) | 18 s | 45 s | no calls to our services |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "45 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 18 s in production, 45 s in staging (`card_hold_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.port",
+      "service": "deposit-box",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "4820",
+          "why": "one value for this service and key",
+          "text": "| [deposit-box](services/deposit-box.md) | 4820 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4820",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://deposit-box.service.consul:4820` |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.replicas.production",
+      "service": "deposit-box",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| deposit-box | 3 | 384 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.memory_limit",
+      "service": "deposit-box",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "384",
+          "why": "one value for this service and key",
+          "text": "| deposit-box | 3 | 384 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.payload_limit",
+      "service": "deposit-box",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| deposit-box | 750 | 4 MiB |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 750 requests per minute per client, bodies up to 4 MiB."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.rate_limit",
+      "service": "deposit-box",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "750",
+          "why": "one value for this service and key",
+          "text": "| deposit-box | 750 | 4 MiB |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "750 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 750 requests per minute per client, bodies up to 4 MiB."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.version",
+      "service": "deposit-box",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "5.6.1",
+          "why": "one value for this service and key",
+          "text": "| deposit-box | 5.6.1 |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "5.6.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 5.6.1 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.endpoint.create",
+      "service": "deposit-box",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "POST /v4/deposit-holds",
+          "why": "exact and unique",
+          "text": "| [deposit-box](services/deposit-box.md) 4820 | `POST /v4/deposit-holds` | 201 |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 34,
+          "outcome": "outdated",
+          "found": "POST /v4/deposit-holds",
+          "why": "exact and unique",
+          "text": "| `POST /v4/deposit-holds` | Create a hold | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.endpoint.read",
+      "service": "deposit-box",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "GET /v4/deposit-holds/{holdRef}",
+          "why": "exact and unique",
+          "text": "| | `GET /v4/deposit-holds/{holdRef}` | 200 |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v4/deposit-holds/{holdRef}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/deposit-holds/{holdRef}` | Fetch a hold | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.endpoint.cancel",
+      "service": "deposit-box",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "DELETE /v4/deposit-holds/{holdRef}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v4/deposit-holds/{holdRef}` | 202 |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "DELETE /v4/deposit-holds/{holdRef}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v4/deposit-holds/{holdRef}` | End a hold | 202 |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.owner",
+      "service": "deposit-box",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "money-eng",
+          "why": "one value for this service and key",
+          "text": "| [deposit-box](services/deposit-box.md) | 4820 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Money Engineering; money-eng; money-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Money Engineering (`money-eng`, money-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.error_code",
+      "service": "deposit-box",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "card_hold_timed_out",
+          "why": "exact and unique",
+          "text": "| `card_hold_timed_out` | [deposit-box](services/deposit-box.md) | Nothing of ours | Telephone the card bank; depots may take cash, using the form | `money-eng` |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "card_hold_timed_out",
+          "why": "exact and unique",
+          "text": "Any of these can return 504 with problem type `card_hold_timed_out`."
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "card_hold_timed_out",
+          "why": "exact and unique",
+          "text": "**`card_hold_timed_out`** means the hold was not confirmed in time."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.config_key",
+      "service": "deposit-box",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "card_hold_timeout_sec",
+          "why": "exact and unique",
+          "text": "| deposit-box | `card_hold_timeout_sec` | seconds | 18 |"
+        },
+        {
+          "page": "services/deposit-box.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "card_hold_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 18 s in production, 45 s in staging (`card_hold_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "deposit-box.forbidden_caller",
+      "service": "deposit-box",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "credit-watch.timeout.production",
+      "service": "credit-watch",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/credit-watch.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "100 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 100 s in production (`score_fetch_timeout_sec`), the longest of all services."
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.retries",
+      "service": "credit-watch",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [credit-watch](services/credit-watch.md) | 100 s | not deployed | 2 |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "- Failed calls are retried up to 2 times."
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.port",
+      "service": "credit-watch",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "4830",
+          "why": "one value for this service and key",
+          "text": "| [credit-watch](services/credit-watch.md) (worker) | 4830 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "4830",
+          "why": "one value for this service and key",
+          "text": "| Port | 4830, checked by Nomad over TCP |"
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.replicas.production",
+      "service": "credit-watch",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| credit-watch | 2 | 256 |"
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.memory_limit",
+      "service": "credit-watch",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "outdated",
+          "found": "256",
+          "why": "one value for this service and key",
+          "text": "| credit-watch | 2 | 256 |"
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.version",
+      "service": "credit-watch",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "0.16.4",
+          "why": "one value for this service and key",
+          "text": "| credit-watch | 0.16.4 |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "0.16.4",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.16.4 |"
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.owner",
+      "service": "credit-watch",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "money-eng",
+          "why": "one value for this service and key",
+          "text": "| [credit-watch](services/credit-watch.md) (worker) | 4830 | `money-eng` | `accounts` |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Money Engineering; money-eng; money-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Money Engineering (`money-eng`, money-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.error_code",
+      "service": "credit-watch",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "score_fetch_timed_out",
+          "why": "exact and unique",
+          "text": "| `score_fetch_timed_out` | [credit-watch](services/credit-watch.md) | hire-desk | Agency maintenance at night; leave until morning | `money-eng` |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "score_fetch_timed_out",
+          "why": "exact and unique",
+          "text": "**`score_fetch_timed_out`** means a score did not arrive in time."
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.config_key",
+      "service": "credit-watch",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "score_fetch_timeout_sec",
+          "why": "exact and unique",
+          "text": "| credit-watch | `score_fetch_timeout_sec` | seconds | 100 |"
+        },
+        {
+          "page": "services/credit-watch.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "score_fetch_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 100 s in production (`score_fetch_timeout_sec`), the longest of all services."
+        }
+      ]
+    },
+    {
+      "id": "credit-watch.dependencies",
+      "service": "credit-watch",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "hire-desk",
+          "why": "set of called services",
+          "text": "| [credit-watch](services/credit-watch.md) | hire-desk | none |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.timeout.production",
+      "service": "web-counter",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "| [web-counter](services/web-counter.md) | 11 s | 26 s | 2 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 11 s in production, 26 s in staging (`backend_reply_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.timeout.staging",
+      "service": "web-counter",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "26 s",
+          "why": "one value for this service and key",
+          "text": "| [web-counter](services/web-counter.md) | 11 s | 26 s | 2 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "26 s",
+          "why": "one value for this service and key",
+          "text": "- Time limit: 11 s in production, 26 s in staging (`backend_reply_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.retries",
+      "service": "web-counter",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [web-counter](services/web-counter.md) | 11 s | 26 s | 2 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "- Failed calls to other services are retried up to 2 times."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.port",
+      "service": "web-counter",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "3905",
+          "why": "one value for this service and key",
+          "text": "| [web-counter](services/web-counter.md) | 3905 | `web-eng` | `web-counter` |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "3905",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://web-counter.service.consul:3905` |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "3905",
+          "why": "one value for this service and key",
+          "text": "To run it locally: `npm install`, then `NODE_ENV=staging npm start`, and open port 3905."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.replicas.production",
+      "service": "web-counter",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "| web-counter | 8 | 832 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.memory_limit",
+      "service": "web-counter",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "832",
+          "why": "one value for this service and key",
+          "text": "| web-counter | 8 | 832 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.payload_limit",
+      "service": "web-counter",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| web-counter | 2900 | 6 MiB |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 2900 requests per minute per client, bodies up to 6 MiB."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.rate_limit",
+      "service": "web-counter",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "2900",
+          "why": "one value for this service and key",
+          "text": "| web-counter | 2900 | 6 MiB |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "2900 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- Through the gateway: 2900 requests per minute per client, bodies up to 6 MiB."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.version",
+      "service": "web-counter",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "17.2.0",
+          "why": "one value for this service and key",
+          "text": "| web-counter | 17.2.0 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "17.2.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 17.2.0 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.endpoint.create",
+      "service": "web-counter",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "POST /v1/hire-enquiries",
+          "why": "exact and unique",
+          "text": "| [web-counter](services/web-counter.md) 3905 | `POST /v1/hire-enquiries` | 201 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v1/hire-enquiries",
+          "why": "exact and unique",
+          "text": "| `POST /v1/hire-enquiries` | The \"I want this one\" form | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.endpoint.read",
+      "service": "web-counter",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "GET /v1/hire-enquiries/{enquiryId}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/hire-enquiries/{enquiryId}` | 200 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v1/hire-enquiries/{enquiryId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/hire-enquiries/{enquiryId}` | The \"My enquiry\" page | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.endpoint.cancel",
+      "service": "web-counter",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 57,
+          "outcome": "outdated",
+          "found": "DELETE /v1/hire-enquiries/{enquiryId}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v1/hire-enquiries/{enquiryId}` | 202 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "DELETE /v1/hire-enquiries/{enquiryId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/hire-enquiries/{enquiryId}` | The \"Never mind\" button | 202 |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.owner",
+      "service": "web-counter",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "web-eng",
+          "why": "one value for this service and key",
+          "text": "| [web-counter](services/web-counter.md) | 3905 | `web-eng` | `web-counter` |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Web Engineering; web-eng; web-eng",
+          "why": "one value for this service and key",
+          "text": "| Owner | Web Engineering (`web-eng`, web-eng@wraxholme.example) |"
+        }
+      ]
+    },
+    {
+      "id": "web-counter.error_code",
+      "service": "web-counter",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "backend_reply_timed_out",
+          "why": "exact and unique",
+          "text": "| `backend_reply_timed_out` | [web-counter](services/web-counter.md) | hire-desk, price-list, yard-board | Switch on the page with depot telephone numbers (start page of the editor) | `web-eng` |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "backend_reply_timed_out",
+          "why": "exact and unique",
+          "text": "Any of these can return 504 with problem type `backend_reply_timed_out`."
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "backend_reply_timed_out",
+          "why": "exact and unique",
+          "text": "**`backend_reply_timed_out`** means a page went out without its data."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.config_key",
+      "service": "web-counter",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "backend_reply_timeout_sec",
+          "why": "exact and unique",
+          "text": "| web-counter | `backend.backend_reply_timeout_sec` | seconds | 11 |"
+        },
+        {
+          "page": "services/web-counter.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "backend_reply_timeout_sec",
+          "why": "exact and unique",
+          "text": "- Time limit: 11 s in production, 26 s in staging (`backend_reply_timeout_sec`)."
+        }
+      ]
+    },
+    {
+      "id": "web-counter.dependencies",
+      "service": "web-counter",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "hire-desk, price-list, yard-board",
+          "why": "set of called services",
+          "text": "| [web-counter](services/web-counter.md) | hire-desk, price-list, yard-board | none |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 45,
+          "outcome": "wrong",
+          "found": "machine-register",
+          "why": "set of called services",
+          "text": "| web-counter | machine-register | It knows what we paid for each machine and what is wrong with it |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 46,
+          "outcome": "wrong",
+          "found": "haulage-planner",
+          "why": "set of called services",
+          "text": "| web-counter | haulage-planner | Trips contain other customers' addresses |"
+        }
+      ]
+    },
+    {
+      "id": "platform.tablet_session",
+      "service": "platform",
+      "key": "depot tablet session length",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 122,
+          "outcome": "correct",
+          "found": "10 hours",
+          "why": "one value for this service and key",
+          "text": "**Why does a depot tablet ask for a sign-in every morning?** Sessions last 10 hours."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "10 hours",
+          "why": "one value for this service and key",
+          "text": "| Depot tablet session | 10 hours |"
+        },
+        {
+          "page": "services/yard-board.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "10 hours",
+          "why": "one value for this service and key",
+          "text": "- A tablet session lasts 10 hours, after which someone must sign in again with the depot's account."
+        }
+      ]
+    },
+    {
+      "id": "platform.backup_retention",
+      "service": "platform",
+      "key": "database backup retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "45 days",
+          "why": "one value for this service and key",
+          "text": "| Database backups kept | 45 days |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "45 days",
+          "why": "one value for this service and key",
+          "text": "- **A database must be restored.** Backups go back 45 days."
+        }
+      ]
+    },
+    {
+      "id": "platform.rollback_window",
+      "service": "platform",
+      "key": "rollback window",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 96,
+          "outcome": "correct",
+          "found": "90 minutes",
+          "why": "one value for this service and key",
+          "text": "**Can I roll back someone else's release?** Yes, within 90 minutes."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "90 minutes",
+          "why": "one value for this service and key",
+          "text": "| Rollback without asking the team | within 90 minutes of a release |"
+        }
+      ]
+    },
+    {
+      "id": "platform.handover_overlap",
+      "service": "platform",
+      "key": "on-call handover overlap",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "30 minutes",
+          "why": "one value for this service and key",
+          "text": "At handover, both people overlap for 30 minutes and go through the open alerts together."
+        }
+      ]
+    }
+  ]
+}

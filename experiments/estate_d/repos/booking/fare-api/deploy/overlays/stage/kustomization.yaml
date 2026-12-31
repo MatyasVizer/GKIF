@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: booking
+resources:
+  - ../../base
+images:
+  - name: cr.tolvanes.example/fare-api
+    newTag: "5.1.3"
+replicas:
+  - name: fare-api
+    count: 1
+configMapGenerator:
+  - name: fare-api-settings
+    literals:
+      - FARE_REPLY_TIMEOUT_MS=2200
+      - LOG_LEVEL=debug

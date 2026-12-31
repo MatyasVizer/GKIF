@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: chapati
+  summary: The web pages where shopkeepers place their orders and read their statements.
+  version: 18.3.0
+servers:
+  - url: http://chapati.wrenbury.internal:17510
+    description: inside our network
+paths:
+  /v1/standing-orders:
+    post:
+      operationId: create_standing_order
+      summary: Create a standing order
+      responses:
+        "201":
+          description: As asked
+        "504":
+          description: PAGE-504, the time limit was reached
+  /v1/standing-orders/{standing_order_no}:
+    parameters:
+      - in: path
+        name: standing_order_no
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: read_standing_order
+      summary: Read a standing order
+      responses:
+        "200":
+          description: As asked
+        "504":
+          description: PAGE-504, the time limit was reached
+    delete:
+      operationId: cancel_standing_order
+      summary: Cancel a standing order
+      responses:
+        "204":
+          description: As asked
+        "504":
+          description: PAGE-504, the time limit was reached

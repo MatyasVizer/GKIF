@@ -1,0 +1,410 @@
+{
+  "statements": {
+    "bad": 45,
+    "correct": 315,
+    "other": 96
+  },
+  "recall": {
+    "caught": 16,
+    "of": 45
+  },
+  "shown_findings": 23,
+  "true_alarms": 17,
+  "false_alarms": 4,
+  "unlabelled": 2,
+  "missed_examples": [
+    {
+      "fact_id": "tambrel.version",
+      "page": "releases.md",
+      "line": 68,
+      "outcome": "outdated",
+      "found": "1.14.2"
+    },
+    {
+      "fact_id": "ostwick.memory_limit",
+      "page": "limits-and-timeouts.md",
+      "line": 99,
+      "outcome": "outdated",
+      "found": "4096Mi"
+    },
+    {
+      "fact_id": "ostwick.memory_limit",
+      "page": "on-call-cheat-sheet.md",
+      "line": 99,
+      "outcome": "outdated",
+      "found": "4096Mi"
+    },
+    {
+      "fact_id": "ostwick.memory_limit",
+      "page": "services/ostwick.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "4096Mi"
+    },
+    {
+      "fact_id": "ostwick.owner",
+      "page": "limits-and-timeouts.md",
+      "line": 91,
+      "outcome": "outdated",
+      "found": "lantern"
+    },
+    {
+      "fact_id": "ostwick.owner",
+      "page": "platform-overview.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "lantern"
+    },
+    {
+      "fact_id": "ostwick.owner",
+      "page": "services/ostwick.md",
+      "line": 24,
+      "outcome": "outdated",
+      "found": "lantern"
+    },
+    {
+      "fact_id": "brackle.config_key",
+      "page": "configuration.md",
+      "line": 59,
+      "outcome": "outdated",
+      "found": "TARIFF_LOOKUP_TIMEOUT"
+    },
+    {
+      "fact_id": "brackle.config_key",
+      "page": "services/brackle.md",
+      "line": 26,
+      "outcome": "outdated",
+      "found": "TARIFF_LOOKUP_TIMEOUT"
+    },
+    {
+      "fact_id": "corvane.endpoint.create",
+      "page": "api-reference.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "POST /api/v4/invoices"
+    },
+    {
+      "fact_id": "corvane.endpoint.create",
+      "page": "services/corvane.md",
+      "line": 38,
+      "outcome": "outdated",
+      "found": "POST /api/v4/invoices"
+    },
+    {
+      "fact_id": "corvane.endpoint.cancel",
+      "page": "api-reference.md",
+      "line": 44,
+      "outcome": "outdated",
+      "found": "DELETE /api/v4/invoices/{invoice_no}/draft"
+    },
+    {
+      "fact_id": "corvane.endpoint.cancel",
+      "page": "faq.md",
+      "line": 85,
+      "outcome": "outdated",
+      "found": "DELETE /api/v4/invoices/{invoice_no}/draft"
+    },
+    {
+      "fact_id": "corvane.endpoint.cancel",
+      "page": "services/corvane.md",
+      "line": 40,
+      "outcome": "outdated",
+      "found": "DELETE /api/v4/invoices/{invoice_no}/draft"
+    },
+    {
+      "fact_id": "wendle.dependencies",
+      "page": "service-dependencies.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "corvane"
+    },
+    {
+      "fact_id": "dunmere.timeout.production",
+      "page": "configuration.md",
+      "line": 62,
+      "outcome": "outdated",
+      "found": "10s"
+    },
+    {
+      "fact_id": "dunmere.rate_limit",
+      "page": "limits-and-timeouts.md",
+      "line": 83,
+      "outcome": "outdated",
+      "found": "1100"
+    },
+    {
+      "fact_id": "dunmere.rate_limit",
+      "page": "services/dunmere.md",
+      "line": 29,
+      "outcome": "outdated",
+      "found": "1100 requests a minute"
+    },
+    {
+      "fact_id": "dunmere.dependencies",
+      "page": "service-dependencies.md",
+      "line": 33,
+      "outcome": "outdated",
+      "found": "corvane, tambrel, yarrick"
+    },
+    {
+      "fact_id": "yarrick.rate_limit",
+      "page": "limits-and-timeouts.md",
+      "line": 84,
+      "outcome": "outdated",
+      "found": "480"
+    },
+    {
+      "fact_id": "yarrick.rate_limit",
+      "page": "services/yarrick.md",
+      "line": 27,
+      "outcome": "outdated",
+      "found": "480 requests a minute"
+    },
+    {
+      "fact_id": "yarrick.endpoint.read",
+      "page": "api-reference.md",
+      "line": 49,
+      "outcome": "outdated",
+      "found": "GET /api/v2/field-visits/{visit_id}"
+    },
+    {
+      "fact_id": "yarrick.endpoint.read",
+      "page": "services/yarrick.md",
+      "line": 36,
+      "outcome": "outdated",
+      "found": "GET /api/v2/field-visits/{visit_id}"
+    },
+    {
+      "fact_id": "lathby.memory_limit",
+      "page": "limits-and-timeouts.md",
+      "line": 105,
+      "outcome": "outdated",
+      "found": "256Mi"
+    },
+    {
+      "fact_id": "lathby.memory_limit",
+      "page": "on-call-cheat-sheet.md",
+      "line": 105,
+      "outcome": "outdated",
+      "found": "256Mi"
+    },
+    {
+      "fact_id": "mossop.version",
+      "page": "releases.md",
+      "line": 77,
+      "outcome": "outdated",
+      "found": "0.9.12"
+    },
+    {
+      "fact_id": "fenwright.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 62,
+      "outcome": "outdated",
+      "found": "4"
+    },
+    {
+      "fact_id": "fenwright.owner",
+      "page": "platform-overview.md",
+      "line": 40,
+      "outcome": "outdated",
+      "found": "gannet"
+    },
+    {
+      "fact_id": "fenwright.owner",
+      "page": "services/fenwright.md",
+      "line": 26,
+      "outcome": "outdated",
+      "found": "gannet"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:40",
+      "here": "8230 [port]",
+      "there": "8236 [port] at deploy/prod/brackle-service.yaml:11",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:57",
+      "here": "45s [production]",
+      "there": "70s [CHECK_STEP_DEADLINE] at apps/skerrow/k8s/production/configmap.yaml:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:60",
+      "here": "75s [staging]",
+      "there": "50s [INVOICE_RUN_DEADLINE] at deploy/staging/corvane-settings.yaml:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:56",
+      "here": "30s [production]",
+      "there": "40s [INTAKE_REQUEST_DEADLINE] at apps/tambrel/k8s/production/configmap.yaml:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:52",
+      "here": "30s [tambrel production]",
+      "there": "40s [tambrel time limit production] at handbook/patience.md:13",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:53",
+      "here": "45s [skerrow production]",
+      "there": "70s [skerrow time limit production] at handbook/patience.md:14",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:56",
+      "here": "75s [corvane staging]",
+      "there": "50s [corvane time limit staging] at handbook/patience.md:17",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:58",
+      "here": "10s [dunmere production]",
+      "there": "6s [dunmere time limit production] at handbook/patience.md:19",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:33",
+      "here": "8230 [port]",
+      "there": "8236 [port] at deploy/prod/brackle-service.yaml:11",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:34",
+      "here": "no mossop [calls]",
+      "there": "mossop [calls] at services/yarrick/manifests/production.yaml:13",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/brackle.md:24",
+      "here": "8230 [port]",
+      "there": "8236 [port] at brackle/README.md:13",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/fenwright.md:30",
+      "here": "4 [retries]",
+      "there": "0 [retry limit] at chart/staging/settings.yaml:8",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/fenwright.md:30",
+      "here": "4 [retries]",
+      "there": "0 [retry limit] at chart/production/settings.yaml:8",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lathby.md:33",
+      "here": "256Mi [memory limit]",
+      "there": "320 MiB [memory_limit] at services/lathby/manifests/production.yaml:46",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/mossop.md:23",
+      "here": "0.9.12 [release]",
+      "there": "0.10.1 [release] at services/mossop/README.md:8",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/skerrow.md:23",
+      "here": "45s [time limit check step]",
+      "there": "70s [one step take] at apps/skerrow/OPERATIONS.md:5",
+      "aligned_by": "only_value_of_type",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tambrel.md:26",
+      "here": "1.14.2 [release]",
+      "there": "1.15.0 [release] at apps/tambrel/README.md:5",
+      "aligned_by": "label",
+      "basis": "inferred"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "services/ostwick.md:30",
+      "here": "150 [rate limit]",
+      "there": "9000 [rate limit] at apps/ostwick/k8s/production/configmap.yaml:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/ostwick.md:30",
+      "here": "150 [rate limit]",
+      "there": "9000 [rate limit] at apps/ostwick/k8s/staging/configmap.yaml:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tambrel.md:30",
+      "here": "120 [rate limit]",
+      "there": "7200 [rate limit] at apps/tambrel/k8s/staging/configmap.yaml:10",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tambrel.md:30",
+      "here": "120 [rate limit]",
+      "there": "7200 [rate limit] at apps/tambrel/k8s/production/configmap.yaml:10",
+      "aligned_by": "label",
+      "basis": "inferred"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "contested",
+      "where": "releases.md:55",
+      "here": "1. No invoice run in the next 5 days, a working day, before 15:00.\n2. Change []",
+      "there": "A release changes [] at handbook/releases.md:13",
+      "aligned_by": null,
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/yarrick.md:43",
+      "here": "no mossop [calls]",
+      "there": "mossop [calls] at services/yarrick/manifests/production.yaml:13",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

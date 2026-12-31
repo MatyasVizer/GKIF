@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: crew-roster
+  version: "6.5.0"
+  summary: Plans who works on which ship and checks the plan against the rules on rest.
+servers:
+  - url: http://crew-roster.shoreside:10370
+paths:
+  /v1/duty-rosters:
+    post:
+      operationId: addDutyRoster
+      tags:
+        - crew-roster
+      summary: Add a duty roster
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DutyRoster"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DutyRoster"
+        "503":
+          description: Out of time, with ERR_ROSTER_CHECK_TIMEOUT in the field code
+  /v1/duty-rosters/{rosterWeek}:
+    get:
+      operationId: showDutyRoster
+      tags:
+        - crew-roster
+      summary: Show one duty roster
+      parameters:
+        - name: rosterWeek
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DutyRoster"
+        "503":
+          description: Out of time, with ERR_ROSTER_CHECK_TIMEOUT in the field code
+components:
+  schemas:
+    DutyRoster:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

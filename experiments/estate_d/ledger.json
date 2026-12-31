@@ -1,0 +1,6525 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "timetable-api.timeout.production",
+      "service": "timetable-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 3,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 9,
+          "text": "3 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/handbook/reviews/2026-07-02-the-foggy-thursday.md",
+          "line": 9,
+          "text": "3 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 9,
+          "text": "3 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.timeout.staging",
+      "service": "timetable-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 9,
+          "text": "9 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 9,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "9",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.retries",
+      "service": "timetable-api",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 17,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.port",
+      "service": "timetable-api",
+      "key": "port",
+      "type": "port",
+      "value": 10117,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 10110,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 7,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 7,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 9,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 9,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 11,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 25,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "10117",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.replicas.production",
+      "service": "timetable-api",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 7,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 7,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.memory_limit",
+      "service": "timetable-api",
+      "key": "memory limit",
+      "type": "size",
+      "value": 768,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 7,
+          "text": "768 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 7,
+          "text": "768 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/base/app.yaml",
+          "line": 31,
+          "text": "768Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.payload_limit",
+      "service": "timetable-api",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 11,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "2097152",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.rate_limit",
+      "service": "timetable-api",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 6000,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4800,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 7,
+          "text": "6000",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 11,
+          "text": "6,000",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "6000",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.version",
+      "service": "timetable-api",
+      "key": "service version",
+      "type": "version",
+      "value": "3.12.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 4,
+          "text": "3.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 7,
+          "text": "3.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 25,
+          "text": "3.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/build.gradle.kts",
+          "line": 7,
+          "text": "3.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "3.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "3.12.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.create",
+      "service": "timetable-api",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/sailings",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 9,
+          "text": "/v3/sailings",
+          "form": "path"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 7,
+          "text": "POST /v3/sailings",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v3/sailings",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.read",
+      "service": "timetable-api",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/sailings/{sailingCode}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 30,
+          "text": "/v3/sailings/{sailingCode}",
+          "form": "path"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 8,
+          "text": "GET /v3/sailings/{sailingCode}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 28,
+          "text": "/v3/sailings/{sailingCode}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.endpoint.cancel",
+      "service": "timetable-api",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v3/sailings/{sailingCode}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 30,
+          "text": "/v3/sailings/{sailingCode}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 9,
+          "text": "DELETE /v3/sailings/{sailingCode}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 29,
+          "text": "/v3/sailings/{sailingCode}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.owner",
+      "service": "timetable-api",
+      "key": "owning team",
+      "type": "owner",
+      "value": "wheelhouse",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 15,
+          "text": "Wheelhouse",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 9,
+          "text": "Wheelhouse",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 5,
+          "text": "wheelhouse",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 25,
+          "text": "Wheelhouse",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.error_code",
+      "service": "timetable-api",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_SAILING_LOOKUP_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 29,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 50,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/timetable-api.yaml",
+          "line": 66,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 15,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 9,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 19,
+          "text": "ERR_SAILING_LOOKUP_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.config_key",
+      "service": "timetable-api",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 9,
+          "text": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "SAILING_LOOKUP_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "timetable-api.dependencies",
+      "service": "timetable-api",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "berth-planner"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 7,
+          "text": "berth-planner",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 2,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 8,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/README.md",
+          "line": 15,
+          "text": "berth-planner",
+          "form": "list"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "berth-planner",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.timeout.production",
+      "service": "berth-planner",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 40,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 10,
+          "text": "40 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/handbook/reviews/2026-07-02-the-foggy-thursday.md",
+          "line": 9,
+          "text": "40 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "40",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 19,
+          "text": "40 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.timeout.staging",
+      "service": "berth-planner",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 100,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 10,
+          "text": "100 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "100",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 19,
+          "text": "100 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.port",
+      "service": "berth-planner",
+      "key": "port",
+      "type": "port",
+      "value": 10125,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 7,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 8,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 10,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/src/main/kotlin/Main.kt",
+          "line": 24,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/timetable-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "10125",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.replicas.production",
+      "service": "berth-planner",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/reviews/2026-07-02-the-foggy-thursday.md",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.memory_limit",
+      "service": "berth-planner",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1152,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 8,
+          "text": "1152 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/base/app.yaml",
+          "line": 31,
+          "text": "1152Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 17,
+          "text": "1152 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.payload_limit",
+      "service": "berth-planner",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 8,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 10,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "4194304",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.rate_limit",
+      "service": "berth-planner",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 260,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 8,
+          "text": "260",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 10,
+          "text": "260",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "260",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.version",
+      "service": "berth-planner",
+      "key": "service version",
+      "type": "version",
+      "value": "1.7.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 4,
+          "text": "1.7.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 8,
+          "text": "1.7.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 22,
+          "text": "1.7.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/build.gradle.kts",
+          "line": 7,
+          "text": "1.7.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "1.7.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "1.7.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.endpoint.create",
+      "service": "berth-planner",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/berth-plans",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 9,
+          "text": "/v1/berth-plans",
+          "form": "path"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 7,
+          "text": "POST /v1/berth-plans",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/src/main/kotlin/Main.kt",
+          "line": 26,
+          "text": "/v1/berth-plans",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.endpoint.read",
+      "service": "berth-planner",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/berth-plans/{planId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 30,
+          "text": "/v1/berth-plans/{planId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 8,
+          "text": "GET /v1/berth-plans/{planId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v1/berth-plans/{planId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.owner",
+      "service": "berth-planner",
+      "key": "owning team",
+      "type": "owner",
+      "value": "quayside",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "wheelhouse",
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 7,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 30,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 12,
+          "text": "quayside",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 22,
+          "text": "Quayside",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.error_code",
+      "service": "berth-planner",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_BERTH_PLAN_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 29,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/berth-planner.yaml",
+          "line": 50,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 7,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/reviews/2026-07-02-the-foggy-thursday.md",
+          "line": 7,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/src/main/kotlin/Main.kt",
+          "line": 18,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 19,
+          "text": "ERR_BERTH_PLAN_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.config_key",
+      "service": "berth-planner",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "BERTH_PLAN_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 19,
+          "text": "BERTH_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "berth-planner.forbidden_caller",
+      "service": "berth-planner",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "booking-site",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 23,
+          "text": "booking-site",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/berth-planner/README.md",
+          "line": 14,
+          "text": "booking-site",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.timeout.production",
+      "service": "position-listener",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 150,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 90,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 11,
+          "text": "150 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 29,
+          "text": "150 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "150",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.retries",
+      "service": "position-listener",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/sailing-platform/position-listener/README.md",
+          "line": 13,
+          "text": "4 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.port",
+      "service": "position-listener",
+      "key": "port",
+      "type": "port",
+      "value": 10138,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 9,
+          "text": "10138",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/README.md",
+          "line": 7,
+          "text": "10138",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10138",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10138",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/src/main/kotlin/Main.kt",
+          "line": 25,
+          "text": "10138",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.replicas.production",
+      "service": "position-listener",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 27,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.memory_limit",
+      "service": "position-listener",
+      "key": "memory limit",
+      "type": "size",
+      "value": 416,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 9,
+          "text": "416 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 27,
+          "text": "416 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/base/app.yaml",
+          "line": 31,
+          "text": "416Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.version",
+      "service": "position-listener",
+      "key": "service version",
+      "type": "version",
+      "value": "0.31.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 9,
+          "text": "0.31.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/README.md",
+          "line": 21,
+          "text": "0.31.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/build.gradle.kts",
+          "line": 7,
+          "text": "0.31.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "0.31.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.owner",
+      "service": "position-listener",
+      "key": "owning team",
+      "type": "owner",
+      "value": "wheelhouse",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 12,
+          "text": "Wheelhouse",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 10,
+          "text": "Wheelhouse",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 19,
+          "text": "wheelhouse",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/README.md",
+          "line": 21,
+          "text": "Wheelhouse",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.error_code",
+      "service": "position-listener",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_POSITION_FEED_SILENT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 12,
+          "text": "ERR_POSITION_FEED_SILENT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 29,
+          "text": "ERR_POSITION_FEED_SILENT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/src/main/kotlin/Main.kt",
+          "line": 19,
+          "text": "ERR_POSITION_FEED_SILENT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.config_key",
+      "service": "position-listener",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "POSITION_FEED_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/sailing-platform/docs/on-call.md",
+          "line": 29,
+          "text": "POSITION_FEED_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "POSITION_FEED_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "POSITION_FEED_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "position-listener.dependencies",
+      "service": "position-listener",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "berth-planner",
+        "timetable-api"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 9,
+          "text": "berth-planner and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 3,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 4,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 22,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 22,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/README.md",
+          "line": 11,
+          "text": "berth-planner and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "berth-planner",
+          "form": "member"
+        },
+        {
+          "file": "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.timeout.production",
+      "service": "reservation-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 7,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 12,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 9,
+          "text": "7 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 19,
+          "text": "7 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 12,
+          "text": "7 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.timeout.staging",
+      "service": "reservation-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 30,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 9,
+          "text": "30 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 19,
+          "text": "30 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "30",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 12,
+          "text": "30 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.retries",
+      "service": "reservation-api",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 15,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 16,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.port",
+      "service": "reservation-api",
+      "key": "port",
+      "type": "port",
+      "value": 10240,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 7,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/README.md",
+          "line": 8,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 25,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 10,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 9,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 9,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "10240",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.replicas.production",
+      "service": "reservation-api",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 7,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 10,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.memory_limit",
+      "service": "reservation-api",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2304,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 1536,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 12,
+          "text": "2304 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 7,
+          "text": "2304 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/base/app.yaml",
+          "line": 31,
+          "text": "2304Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 10,
+          "text": "2304 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.payload_limit",
+      "service": "reservation-api",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 11,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 9,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.rate_limit",
+      "service": "reservation-api",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1900,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 10,
+          "text": "1900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "1900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 9,
+          "text": "1900",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.version",
+      "service": "reservation-api",
+      "key": "service version",
+      "type": "version",
+      "value": "8.2.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 4,
+          "text": "8.2.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/README.md",
+          "line": 9,
+          "text": "8.2.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/build.gradle.kts",
+          "line": 7,
+          "text": "8.2.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "8.2.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "8.2.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 10,
+          "text": "8.2.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.create",
+      "service": "reservation-api",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/reservations",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 9,
+          "text": "/v4/reservations",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 7,
+          "text": "POST /v4/reservations",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v4/reservations",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.read",
+      "service": "reservation-api",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/reservations/{bookingRef}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 30,
+          "text": "/v4/reservations/{bookingRef}",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 8,
+          "text": "GET /v4/reservations/{bookingRef}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 28,
+          "text": "/v4/reservations/{bookingRef}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.endpoint.cancel",
+      "service": "reservation-api",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/reservations/{bookingRef}/cancellation",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 51,
+          "text": "/v4/reservations/{bookingRef}/cancellation",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 9,
+          "text": "POST /v4/reservations/{bookingRef}/cancellation",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 29,
+          "text": "/v4/reservations/{bookingRef}/cancellation",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.owner",
+      "service": "reservation-api",
+      "key": "owning team",
+      "type": "owner",
+      "value": "purser",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 7,
+          "text": "purser",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 13,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 16,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 26,
+          "text": "purser",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.error_code",
+      "service": "reservation-api",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_RESERVATION_HOLD_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 29,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 50,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/reservation-api.yaml",
+          "line": 67,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 9,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 19,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 13,
+          "text": "ERR_RESERVATION_HOLD_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.config_key",
+      "service": "reservation-api",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 9,
+          "text": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 19,
+          "text": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.dependencies",
+      "service": "reservation-api",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "fare-api",
+        "timetable-api"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 13,
+          "text": "fare-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "fare-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "fare-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 10,
+          "text": "fare-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 5,
+          "text": "fare-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 6,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 29,
+          "text": "fare-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 29,
+          "text": "timetable-api",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "reservation-api.forbidden_caller",
+      "service": "reservation-api",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "weighbridge-reader",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/reservation-api/README.md",
+          "line": 13,
+          "text": "weighbridge-reader",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 24,
+          "text": "weighbridge-reader",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/07-weights-stay-on-the-quay.md",
+          "line": 5,
+          "text": "weighbridge-reader",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.timeout.production",
+      "service": "fare-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 800,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 19,
+          "text": "800 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 16,
+          "text": "800 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "800",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/03-one-place-asks-for-prices.md",
+          "line": 9,
+          "text": "800 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 13,
+          "text": "800 ms",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.timeout.staging",
+      "service": "fare-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2200,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 19,
+          "text": "2200 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 16,
+          "text": "2200 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "2200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 13,
+          "text": "2200 ms",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.port",
+      "service": "fare-api",
+      "key": "port",
+      "type": "port",
+      "value": 10255,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 7,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/README.md",
+          "line": 8,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/src/main/kotlin/Main.kt",
+          "line": 24,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "10255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 11,
+          "text": "10255",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.replicas.production",
+      "service": "fare-api",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 17,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 11,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.memory_limit",
+      "service": "fare-api",
+      "key": "memory limit",
+      "type": "size",
+      "value": 576,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 12,
+          "text": "576 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 17,
+          "text": "576 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/base/app.yaml",
+          "line": 31,
+          "text": "576Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 11,
+          "text": "576 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.payload_limit",
+      "service": "fare-api",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 11,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 10,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.rate_limit",
+      "service": "fare-api",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 5400,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 10,
+          "text": "5400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "5400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 10,
+          "text": "5400",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.version",
+      "service": "fare-api",
+      "key": "service version",
+      "type": "version",
+      "value": "5.1.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 4,
+          "text": "5.1.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/README.md",
+          "line": 9,
+          "text": "5.1.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/build.gradle.kts",
+          "line": 7,
+          "text": "5.1.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "5.1.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "5.1.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 11,
+          "text": "5.1.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.endpoint.create",
+      "service": "fare-api",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/price-quotes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "POST /v2/fare-quotes",
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 9,
+          "text": "/v2/price-quotes",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 7,
+          "text": "POST /v2/price-quotes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/src/main/kotlin/Main.kt",
+          "line": 26,
+          "text": "/v2/price-quotes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.endpoint.read",
+      "service": "fare-api",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/fare-quotes/{quoteRef}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 30,
+          "text": "/v2/fare-quotes/{quoteRef}",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 8,
+          "text": "GET /v2/fare-quotes/{quoteRef}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v2/fare-quotes/{quoteRef}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.owner",
+      "service": "fare-api",
+      "key": "owning team",
+      "type": "owner",
+      "value": "purser",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/README.md",
+          "line": 7,
+          "text": "purser",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 8,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 17,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 33,
+          "text": "purser",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.error_code",
+      "service": "fare-api",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_FARE_QUOTE_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 29,
+          "text": "ERR_FARE_QUOTE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/fare-api.yaml",
+          "line": 50,
+          "text": "ERR_FARE_QUOTE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 19,
+          "text": "ERR_FARE_QUOTE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/src/main/kotlin/Main.kt",
+          "line": 18,
+          "text": "ERR_FARE_QUOTE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 8,
+          "text": "ERR_FARE_QUOTE_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.config_key",
+      "service": "fare-api",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "FARE_REPLY_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "FARE_QUOTE_TIMEOUT_MS",
+      "stated_in": [
+        {
+          "file": "repos/booking/docs/on-call.md",
+          "line": 19,
+          "text": "FARE_REPLY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 16,
+          "text": "FARE_REPLY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "FARE_REPLY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "FARE_REPLY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking/fare-api/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "FARE_REPLY_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fare-api.forbidden_caller",
+      "service": "fare-api",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "checkin-api",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking/fare-api/README.md",
+          "line": 12,
+          "text": "checkin-api",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 25,
+          "text": "checkin-api",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/03-one-place-asks-for-prices.md",
+          "line": 5,
+          "text": "checkin-api",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.timeout.production",
+      "service": "booking-site",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 9,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 11,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 9,
+          "text": "9 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 14,
+          "text": "9 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.timeout.staging",
+      "service": "booking-site",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 11,
+          "text": "20 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "20",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 9,
+          "text": "20 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 14,
+          "text": "20 s",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.retries",
+      "service": "booking-site",
+      "key": "retry count",
+      "type": "count",
+      "value": 1,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 9,
+          "text": "1 retry",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 16,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.port",
+      "service": "booking-site",
+      "key": "port",
+      "type": "port",
+      "value": 3420,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 7,
+          "text": "3420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 5,
+          "text": "3420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/composer.json",
+          "line": 11,
+          "text": "3420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/base/app.yaml",
+          "line": 19,
+          "text": "3420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/base/app.yaml",
+          "line": 42,
+          "text": "3420",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 12,
+          "text": "3420",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.replicas.production",
+      "service": "booking-site",
+      "key": "replicas",
+      "type": "count",
+      "value": 7,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 7,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 12,
+          "text": "7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.memory_limit",
+      "service": "booking-site",
+      "key": "memory limit",
+      "type": "size",
+      "value": 640,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/deploy/base/app.yaml",
+          "line": 31,
+          "text": "640Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 7,
+          "text": "640 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 12,
+          "text": "640 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.payload_limit",
+      "service": "booking-site",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 20,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/booking-site/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "5242880",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 11,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.rate_limit",
+      "service": "booking-site",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3100,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 20,
+          "text": "3100 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/booking-site/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "3100",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 11,
+          "text": "3100",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.version",
+      "service": "booking-site",
+      "key": "service version",
+      "type": "version",
+      "value": "14.4.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "14.3.0",
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 4,
+          "text": "14.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 5,
+          "text": "14.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/composer.json",
+          "line": 4,
+          "text": "14.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "14.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "14.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 12,
+          "text": "14.4.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.create",
+      "service": "booking-site",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/trip-baskets",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 9,
+          "text": "/v1/trip-baskets",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 17,
+          "text": "POST /v1/trip-baskets",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/src/app.php",
+          "line": 25,
+          "text": "/v1/trip-baskets",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.read",
+      "service": "booking-site",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/trip-baskets/{basketId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 30,
+          "text": "/v1/trip-baskets/{basketId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 18,
+          "text": "GET /v1/trip-baskets/{basketId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/src/app.php",
+          "line": 26,
+          "text": "/v1/trip-baskets/{basketId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.endpoint.cancel",
+      "service": "booking-site",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": "DELETE /v1/trip-baskets/{basketId}",
+      "stated_in": []
+    },
+    {
+      "id": "booking-site.owner",
+      "service": "booking-site",
+      "key": "owning team",
+      "type": "owner",
+      "value": "promenade",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 24,
+          "text": "Promenade",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 17,
+          "text": "Promenade",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 24,
+          "text": "Promenade",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 40,
+          "text": "promenade",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.error_code",
+      "service": "booking-site",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_SITE_BACKEND_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 29,
+          "text": "ERR_SITE_BACKEND_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/booking-site.yaml",
+          "line": 50,
+          "text": "ERR_SITE_BACKEND_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 9,
+          "text": "ERR_SITE_BACKEND_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/src/app.php",
+          "line": 14,
+          "text": "ERR_SITE_BACKEND_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 17,
+          "text": "ERR_SITE_BACKEND_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.config_key",
+      "service": "booking-site",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "SITE_BACKEND_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 11,
+          "text": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/docs/on-call.md",
+          "line": 9,
+          "text": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/booking-site/src/app.php",
+          "line": 9,
+          "text": "SITE_BACKEND_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "booking-site.dependencies",
+      "service": "booking-site",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "reservation-api",
+        "timetable-api"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "reservation-api",
+        "timetable-api",
+        "fare-api"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/booking-site/README.md",
+          "line": 9,
+          "text": "reservation-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 12,
+          "text": "reservation-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 7,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 8,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 43,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 43,
+          "text": "timetable-api",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.timeout.production",
+      "service": "checkin-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 15,
+          "text": "6 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 7,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 9,
+          "text": "6 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.timeout.staging",
+      "service": "checkin-api",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 11,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 16,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 15,
+          "text": "11 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 7,
+          "text": "11",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 9,
+          "text": "11 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.retries",
+      "service": "checkin-api",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 5,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 23,
+          "text": "no retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.port",
+      "service": "checkin-api",
+      "key": "port",
+      "type": "port",
+      "value": 15410,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 13,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 3,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 3,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 7,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/src/main.rs",
+          "line": 33,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 7,
+          "text": "15410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/nginx/checkin-api.conf",
+          "line": 12,
+          "text": "15410",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.replicas.production",
+      "service": "checkin-api",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 13,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 4,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.memory_limit",
+      "service": "checkin-api",
+      "key": "memory limit",
+      "type": "size",
+      "value": 352,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 13,
+          "text": "352 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 5,
+          "text": "352M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 5,
+          "text": "352M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 7,
+          "text": "352 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.payload_limit",
+      "service": "checkin-api",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 9,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/nginx/checkin-api.conf",
+          "line": 8,
+          "text": "2m",
+          "form": "small_mebi"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.rate_limit",
+      "service": "checkin-api",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 900,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 12,
+          "text": "900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 8,
+          "text": "900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/nginx/checkin-api.conf",
+          "line": 2,
+          "text": "900",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.version",
+      "service": "checkin-api",
+      "key": "service version",
+      "type": "version",
+      "value": "2.20.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 13,
+          "text": "2.20.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 2,
+          "text": "2.20.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 2,
+          "text": "2.20.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/Cargo.toml",
+          "line": 3,
+          "text": "2.20.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 6,
+          "text": "2.20.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 5,
+          "text": "2.20.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.endpoint.create",
+      "service": "checkin-api",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/boarding-passes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 14,
+          "text": "POST /v5/boarding-passes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/src/main.rs",
+          "line": 30,
+          "text": "/v5/boarding-passes",
+          "form": "path"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 12,
+          "text": "/v5/boarding-passes",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.endpoint.read",
+      "service": "checkin-api",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/boarding-passes/{passNo}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 15,
+          "text": "GET /v5/boarding-passes/{passNo}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/src/main.rs",
+          "line": 31,
+          "text": "/v5/boarding-passes/{passNo}",
+          "form": "path"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 30,
+          "text": "/v5/boarding-passes/{passNo}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.owner",
+      "service": "checkin-api",
+      "key": "owning team",
+      "type": "owner",
+      "value": "quayside",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 9,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 31,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 47,
+          "text": "quayside",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 5,
+          "text": "quayside",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.error_code",
+      "service": "checkin-api",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_GATE_SCAN_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 9,
+          "text": "ERR_GATE_SCAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/src/main.rs",
+          "line": 12,
+          "text": "ERR_GATE_SCAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 25,
+          "text": "ERR_GATE_SCAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/swagger.json",
+          "line": 50,
+          "text": "ERR_GATE_SCAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 9,
+          "text": "ERR_GATE_SCAN_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.config_key",
+      "service": "checkin-api",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "GATE_SCAN_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 7,
+          "text": "GATE_SCAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 7,
+          "text": "GATE_SCAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 10,
+          "text": "GATE_SCAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/src/main.rs",
+          "line": 25,
+          "text": "GATE_SCAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 9,
+          "text": "GATE_SCAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "checkin-api.dependencies",
+      "service": "checkin-api",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "reservation-api",
+        "lane-allocator"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 13,
+          "text": "reservation-api and lane-allocator",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 9,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 10,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 50,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 50,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 9,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 10,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 9,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 10,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/checkin-api/README.md",
+          "line": 21,
+          "text": "reservation-api and lane-allocator",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.timeout.production",
+      "service": "lane-allocator",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 45,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 25,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 16,
+          "text": "45 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 7,
+          "text": "45",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 19,
+          "text": "45 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.timeout.staging",
+      "service": "lane-allocator",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 60,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 16,
+          "text": "60 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 7,
+          "text": "60",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 19,
+          "text": "60 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.retries",
+      "service": "lane-allocator",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 23,
+          "text": "2 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.port",
+      "service": "lane-allocator",
+      "key": "port",
+      "type": "port",
+      "value": 15425,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 14,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+          "line": 10,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 3,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 9,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+          "line": 10,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 3,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 7,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/src/main.rs",
+          "line": 33,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 7,
+          "text": "15425",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/nginx/lane-allocator.conf",
+          "line": 12,
+          "text": "15425",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.replicas.production",
+      "service": "lane-allocator",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 14,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 4,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.memory_limit",
+      "service": "lane-allocator",
+      "key": "memory limit",
+      "type": "size",
+      "value": 896,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 14,
+          "text": "896 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 5,
+          "text": "896M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 5,
+          "text": "896M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 17,
+          "text": "896 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.payload_limit",
+      "service": "lane-allocator",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 6,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 13,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/07-weights-stay-on-the-quay.md",
+          "line": 9,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 9,
+          "text": "6 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/nginx/lane-allocator.conf",
+          "line": 8,
+          "text": "6m",
+          "form": "small_mebi"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.rate_limit",
+      "service": "lane-allocator",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 320,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 13,
+          "text": "320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 8,
+          "text": "320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/nginx/lane-allocator.conf",
+          "line": 2,
+          "text": "320",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.version",
+      "service": "lane-allocator",
+      "key": "service version",
+      "type": "version",
+      "value": "1.15.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 14,
+          "text": "1.15.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 2,
+          "text": "1.15.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 2,
+          "text": "1.15.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/Cargo.toml",
+          "line": 3,
+          "text": "1.15.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 6,
+          "text": "1.15.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 5,
+          "text": "1.15.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.endpoint.create",
+      "service": "lane-allocator",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/lane-assignments",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 14,
+          "text": "POST /v2/lane-assignments",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/src/main.rs",
+          "line": 30,
+          "text": "/v2/lane-assignments",
+          "form": "path"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 12,
+          "text": "/v2/lane-assignments",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.endpoint.read",
+      "service": "lane-allocator",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/lane-assignments/{vehicleId}/current",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "GET /v2/lane-assignments/{vehicleId}",
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 15,
+          "text": "GET /v2/lane-assignments/{vehicleId}/current",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/src/main.rs",
+          "line": 31,
+          "text": "/v2/lane-assignments/{vehicleId}/current",
+          "form": "path"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 30,
+          "text": "/v2/lane-assignments/{vehicleId}/current",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.owner",
+      "service": "lane-allocator",
+      "key": "owning team",
+      "type": "owner",
+      "value": "quayside",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 10,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 32,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 54,
+          "text": "quayside",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 5,
+          "text": "quayside",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.error_code",
+      "service": "lane-allocator",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_LANE_PLAN_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 10,
+          "text": "ERR_LANE_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 19,
+          "text": "ERR_LANE_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/src/main.rs",
+          "line": 12,
+          "text": "ERR_LANE_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 25,
+          "text": "ERR_LANE_PLAN_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/swagger.json",
+          "line": 50,
+          "text": "ERR_LANE_PLAN_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.config_key",
+      "service": "lane-allocator",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "LANE_PLAN_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 7,
+          "text": "LANE_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 7,
+          "text": "LANE_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 19,
+          "text": "LANE_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 10,
+          "text": "LANE_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/src/main.rs",
+          "line": 25,
+          "text": "LANE_PLAN_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.dependencies",
+      "service": "lane-allocator",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "timetable-api"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 14,
+          "text": "timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 11,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 57,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+          "line": 9,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+          "line": 9,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 21,
+          "text": "timetable-api",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "lane-allocator.forbidden_caller",
+      "service": "lane-allocator",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "booking-site",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 26,
+          "text": "booking-site",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/lane-allocator/README.md",
+          "line": 21,
+          "text": "booking-site",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.timeout.production",
+      "service": "weighbridge-reader",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 35,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 17,
+          "text": "35 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 7,
+          "text": "35",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 29,
+          "text": "35 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.retries",
+      "service": "weighbridge-reader",
+      "key": "retry count",
+      "type": "count",
+      "value": 6,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 8,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 14,
+          "text": "6 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.port",
+      "service": "weighbridge-reader",
+      "key": "port",
+      "type": "port",
+      "value": 15440,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 15,
+          "text": "15440",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 3,
+          "text": "15440",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 7,
+          "text": "15440",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/src/main.rs",
+          "line": 31,
+          "text": "15440",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.replicas.production",
+      "service": "weighbridge-reader",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 15,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 4,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 27,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.memory_limit",
+      "service": "weighbridge-reader",
+      "key": "memory limit",
+      "type": "size",
+      "value": 256,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 192,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 15,
+          "text": "256 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 5,
+          "text": "256M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 27,
+          "text": "256 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.version",
+      "service": "weighbridge-reader",
+      "key": "service version",
+      "type": "version",
+      "value": "0.9.8",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 15,
+          "text": "0.9.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 2,
+          "text": "0.9.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/Cargo.toml",
+          "line": 3,
+          "text": "0.9.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 6,
+          "text": "0.9.8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.owner",
+      "service": "weighbridge-reader",
+      "key": "owning team",
+      "type": "owner",
+      "value": "quayside",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 16,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 33,
+          "text": "Quayside",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 61,
+          "text": "quayside",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 5,
+          "text": "quayside",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.error_code",
+      "service": "weighbridge-reader",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_SCALE_READ_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 16,
+          "text": "ERR_SCALE_READ_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 29,
+          "text": "ERR_SCALE_READ_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/src/main.rs",
+          "line": 12,
+          "text": "ERR_SCALE_READ_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.config_key",
+      "service": "weighbridge-reader",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "SCALE_READ_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 7,
+          "text": "SCALE_READ_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/docs/on-call.md",
+          "line": 29,
+          "text": "SCALE_READ_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 8,
+          "text": "SCALE_READ_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/src/main.rs",
+          "line": 25,
+          "text": "SCALE_READ_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "weighbridge-reader.dependencies",
+      "service": "weighbridge-reader",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "lane-allocator"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 15,
+          "text": "lane-allocator",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 12,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 64,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+          "line": 9,
+          "text": "lane-allocator",
+          "form": "member"
+        },
+        {
+          "file": "repos/quay-systems/weighbridge-reader/README.md",
+          "line": 12,
+          "text": "lane-allocator",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.timeout.production",
+      "service": "crew-roster",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 18,
+          "text": "20 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "20",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 9,
+          "text": "20 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.timeout.staging",
+      "service": "crew-roster",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 55,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 18,
+          "text": "55 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "55",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 9,
+          "text": "55 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.retries",
+      "service": "crew-roster",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 18,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.port",
+      "service": "crew-roster",
+      "key": "port",
+      "type": "port",
+      "value": 10370,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 7,
+          "text": "10370",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 16,
+          "text": "10370",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 12,
+          "text": "10370",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10370",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10370",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/src/main/kotlin/Main.kt",
+          "line": 25,
+          "text": "10370",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.replicas.production",
+      "service": "crew-roster",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 16,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.memory_limit",
+      "service": "crew-roster",
+      "key": "memory limit",
+      "type": "size",
+      "value": 448,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 16,
+          "text": "448 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/base/app.yaml",
+          "line": 31,
+          "text": "448Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 7,
+          "text": "448 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.payload_limit",
+      "service": "crew-roster",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 8,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 14,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/12-rosters-are-private.md",
+          "line": 9,
+          "text": "8 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 12,
+          "text": "8 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "8388608",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.rate_limit",
+      "service": "crew-roster",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 180,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 14,
+          "text": "180",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 12,
+          "text": "180 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "180",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.version",
+      "service": "crew-roster",
+      "key": "service version",
+      "type": "version",
+      "value": "6.5.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "6.4.2",
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 4,
+          "text": "6.5.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 16,
+          "text": "6.5.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 5,
+          "text": "6.5.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/build.gradle.kts",
+          "line": 7,
+          "text": "6.5.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "6.5.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "6.5.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.endpoint.create",
+      "service": "crew-roster",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/duty-rosters",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 9,
+          "text": "/v1/duty-rosters",
+          "form": "path"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 9,
+          "text": "POST /v1/duty-rosters",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v1/duty-rosters",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.endpoint.read",
+      "service": "crew-roster",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/duty-rosters/{rosterWeek}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 30,
+          "text": "/v1/duty-rosters/{rosterWeek}",
+          "form": "path"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 10,
+          "text": "GET /v1/duty-rosters/{rosterWeek}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/src/main/kotlin/Main.kt",
+          "line": 28,
+          "text": "/v1/duty-rosters/{rosterWeek}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.owner",
+      "service": "crew-roster",
+      "key": "owning team",
+      "type": "owner",
+      "value": "bosun",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 14,
+          "text": "Bosun",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 39,
+          "text": "Bosun",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 68,
+          "text": "bosun",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 5,
+          "text": "Bosun",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.error_code",
+      "service": "crew-roster",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_ROSTER_CHECK_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 29,
+          "text": "ERR_ROSTER_CHECK_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/crew-roster.yaml",
+          "line": 50,
+          "text": "ERR_ROSTER_CHECK_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 14,
+          "text": "ERR_ROSTER_CHECK_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/src/main/kotlin/Main.kt",
+          "line": 19,
+          "text": "ERR_ROSTER_CHECK_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 9,
+          "text": "ERR_ROSTER_CHECK_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.config_key",
+      "service": "crew-roster",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "ROSTER_CHECK_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 9,
+          "text": "ROSTER_CHECK_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.dependencies",
+      "service": "crew-roster",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "timetable-api",
+        "notice-sender"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "timetable-api"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 16,
+          "text": "timetable-api and notice-sender",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 13,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 14,
+          "text": "notice-sender",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 71,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 71,
+          "text": "notice-sender",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 16,
+          "text": "timetable-api and notice-sender",
+          "form": "list"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "notice-sender",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "notice-sender",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "crew-roster.forbidden_caller",
+      "service": "crew-roster",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "checkin-api",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 27,
+          "text": "checkin-api",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/design-notes/12-rosters-are-private.md",
+          "line": 5,
+          "text": "checkin-api",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/README.md",
+          "line": 16,
+          "text": "checkin-api",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.timeout.production",
+      "service": "notice-sender",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 10,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 19,
+          "text": "10 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 19,
+          "text": "10 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "10",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.timeout.staging",
+      "service": "notice-sender",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 24,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 19,
+          "text": "24 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 19,
+          "text": "24 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "24",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.retries",
+      "service": "notice-sender",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 18,
+          "text": "4 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 16,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 16,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.port",
+      "service": "notice-sender",
+      "key": "port",
+      "type": "port",
+      "value": 10385,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 7,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 17,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 12,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/base/app.yaml",
+          "line": 19,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/base/app.yaml",
+          "line": 42,
+          "text": "10385",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/src/main/kotlin/Main.kt",
+          "line": 25,
+          "text": "10385",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.replicas.production",
+      "service": "notice-sender",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 17,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 17,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 11,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.memory_limit",
+      "service": "notice-sender",
+      "key": "memory limit",
+      "type": "size",
+      "value": 288,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/capacity.md",
+          "line": 17,
+          "text": "288 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 17,
+          "text": "288 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/base/app.yaml",
+          "line": 31,
+          "text": "288Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.payload_limit",
+      "service": "notice-sender",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 15,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 12,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/base/edge.yaml",
+          "line": 16,
+          "text": "1048576",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.rate_limit",
+      "service": "notice-sender",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 450,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 700,
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/limits-at-the-edge.md",
+          "line": 15,
+          "text": "450",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 12,
+          "text": "450 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/base/edge.yaml",
+          "line": 8,
+          "text": "450",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.version",
+      "service": "notice-sender",
+      "key": "service version",
+      "type": "version",
+      "value": "3.6.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 4,
+          "text": "3.6.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 17,
+          "text": "3.6.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 5,
+          "text": "3.6.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/build.gradle.kts",
+          "line": 7,
+          "text": "3.6.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 8,
+          "text": "3.6.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 8,
+          "text": "3.6.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.endpoint.create",
+      "service": "notice-sender",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/passenger-notices",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 9,
+          "text": "/v2/passenger-notices",
+          "form": "path"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 9,
+          "text": "POST /v2/passenger-notices",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/src/main/kotlin/Main.kt",
+          "line": 27,
+          "text": "/v2/passenger-notices",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.endpoint.read",
+      "service": "notice-sender",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/passenger-notices/{noticeId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 30,
+          "text": "/v2/passenger-notices/{noticeId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 10,
+          "text": "GET /v2/passenger-notices/{noticeId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/src/main/kotlin/Main.kt",
+          "line": 28,
+          "text": "/v2/passenger-notices/{noticeId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.owner",
+      "service": "notice-sender",
+      "key": "owning team",
+      "type": "owner",
+      "value": "purser",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "promenade",
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 11,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/people/squads.md",
+          "line": 18,
+          "text": "Purser",
+          "form": "title"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 75,
+          "text": "purser",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 5,
+          "text": "Purser",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.error_code",
+      "service": "notice-sender",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ERR_NOTICE_DELIVERY_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 29,
+          "text": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/api-contracts/openapi/notice-sender.yaml",
+          "line": 50,
+          "text": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/handbook/operations/alarm-index.md",
+          "line": 11,
+          "text": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 19,
+          "text": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/src/main/kotlin/Main.kt",
+          "line": 19,
+          "text": "ERR_NOTICE_DELIVERY_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.config_key",
+      "service": "notice-sender",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/shoreside/docs/on-call.md",
+          "line": 19,
+          "text": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 15,
+          "text": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 15,
+          "text": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/src/main/kotlin/Main.kt",
+          "line": 13,
+          "text": "NOTICE_DELIVERY_TIMEOUT_SECONDS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "notice-sender.dependencies",
+      "service": "notice-sender",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "reservation-api",
+        "timetable-api"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "reservation-api"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/handbook/architecture/how-the-services-fit.md",
+          "line": 17,
+          "text": "reservation-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 15,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/architecture/services.mmd",
+          "line": 16,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 78,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/handbook/registry/services.toml",
+          "line": 78,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/README.md",
+          "line": 16,
+          "text": "reservation-api and timetable-api",
+          "form": "list"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 17,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 17,
+          "text": "reservation-api",
+          "form": "member"
+        },
+        {
+          "file": "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml",
+          "line": 18,
+          "text": "timetable-api",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "platform.status_update",
+      "service": "platform",
+      "key": "status page update interval",
+      "type": "duration",
+      "value": 20,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/severe-outages.md",
+          "line": 6,
+          "text": "20 minutes",
+          "form": "long"
+        },
+        {
+          "file": "repos/handbook/reviews/2026-07-02-the-foggy-thursday.md",
+          "line": 11,
+          "text": "20 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.access_grant",
+      "service": "platform",
+      "key": "production access grant",
+      "type": "duration",
+      "value": 4,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 25,
+          "text": "4 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.position_retention",
+      "service": "platform",
+      "key": "ship position retention",
+      "type": "duration",
+      "value": 90,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/environments.md",
+          "line": 29,
+          "text": "90 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.canary_period",
+      "service": "platform",
+      "key": "canary period",
+      "type": "duration",
+      "value": 6,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/handbook/operations/releasing.md",
+          "line": 5,
+          "text": "6 hours",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

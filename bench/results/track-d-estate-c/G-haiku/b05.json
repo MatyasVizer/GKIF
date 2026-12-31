@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "15 s", "confidence": "medium", "files": ["wiki/services/sample-registration.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q50", "answer": "25 MiB", "confidence": "high", "files": ["wiki/services/analyser-bridge.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q51", "answer": "analyser-bridge", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/sample-registration.md"]},
+  {"id": "Q52", "answer": "2", "confidence": "high", "files": ["wiki/services/reagent-stock.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q53", "answer": "2", "confidence": "high", "files": ["wiki/services/test-billing.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q54", "answer": "sample-registration, report-composer, courier-booking", "confidence": "low", "files": ["wiki/services/practice-portal.md", "wiki/service-dependencies.md"]},
+  {"id": "Q55", "answer": "PICKUP_CONFIRM_TIMED_OUT", "confidence": "high", "files": ["wiki/services/courier-booking.md", "wiki/api-reference.md"]},
+  {"id": "Q56", "answer": "finance-systems (Finance Systems)", "confidence": "low", "files": ["wiki/services/reagent-stock.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q57", "answer": "1 MiB", "confidence": "medium", "files": ["wiki/services/reference-ranges.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q58", "answer": "6125", "confidence": "medium", "files": ["wiki/services/tube-tracker.md", "wiki/platform-overview.md"]},
+  {"id": "Q59", "answer": "5261", "confidence": "medium", "files": ["wiki/services/reference-ranges.md", "wiki/platform-overview.md", "wiki/faq.md"]},
+  {"id": "Q60", "answer": "GET /v3/result-sheets/{sheet_id}", "confidence": "high", "files": ["wiki/services/result-store.md", "wiki/api-reference.md"]}
+]

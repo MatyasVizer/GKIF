@@ -1,0 +1,48 @@
+[
+ {
+  "id": "T09",
+  "answer": "TAM-E17: tambrel (port 8110) did not store the reading within its limit. Production limit in force: 40s, setting INTAKE_REQUEST_DEADLINE in telemetry/apps/tambrel/k8s/production/configmap.yaml (the wiki's 30s is out of date; 58s exceeds both). Check in this order:\n1. ostwick, the only service tambrel calls (port 8131, limit 2s): look for OST-E09, slow or over-wide queries, and its health.\n2. Callers: collector k-204 may be delivering a saved backlog (normal after a power cut); dunmere also calls tambrel.\n3. Copies and memory: tambrel 9 copies at 640Mi; ostwick 4 at 4096Mi. A memory stop looks like a crash.\n4. Do not raise the limit until you know what was slow.\nThe reading should not be lost: tambrel does not retry, but the collector keeps readings until accepted and sends again; confirm r-5520917 arrives. Owner: crew-lantern.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/tambrel.md",
+   "wiki/configuration.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/services/ostwick.md"
+  ]
+ },
+ {
+  "id": "T10",
+  "answer": "Services: yarrick (visit planner, crew-thimble) and dunmere (portal, crew-cobalt).\nExisting call: GET /api/v2/field-visits/{visit_id} on yarrick, port 9310. dunmere already calls yarrick, so no new dependency is needed.\nyarrick accepts 360 requests a minute (production manifest; the wiki's 480 is out of date).\nThe portal gives up after 10s in production (PORTAL_UPSTREAM_DEADLINE, dunmere/compose.yaml), with up to 2 retries. The platform handbook says 6s, which disagrees.\nChanges:\n1. yarrick (field-work/services/yarrick, including doc/api.yaml): make sure the visit response includes the fitter's arrival time. The documentation lists no response fields, so check the code; add it if missing.\n2. dunmere (dunmere/src/server.js, openapi.yml): fetch the visit and show the time to the member entitled to see it.\nAllow for the extra load against 360/min (retries count). The planner never moves announced visits (YAR-E88), so decide whether showing a time counts as announcing it.",
+  "confidence": "medium",
+  "files": [
+   "wiki/services/yarrick.md",
+   "wiki/services/dunmere.md",
+   "wiki/api-reference.md",
+   "wiki/service-dependencies.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "T11",
+  "answer": "FEN-E33: fenwright did not render the letter in time. Production limit: 35s (LETTER_RENDER_DEADLINE, fenwright/chart/production/settings.yaml); 61s exceeds it.\nRetries: fenwright's production RETRY_LIMIT is 0 (the wiki's \"up to 4\" is wrong), and it calls no other service. Its callers do retry: mossop up to 8, corvane up to 5, yarrick up to 3.\nCheck in this order:\n1. Is a large mailing running? (rate limit 240 a minute)\n2. Callers, mossop first (waits 5s): retries can pile up load. Look for MOS-E26, even a single line, and make sure alarms are getting out. Then yarrick (18s) and corvane (25s).\n3. Copies and memory: 2 copies, 2304Mi each. Memory stops were leaks both earlier times.\n4. Template reminder-2 and letter l-90433: size (up to 20 MiB, scanned pages), and whether it was made later. A letter made after the printer's collection goes the next working day.\n5. Do not raise the limit before knowing what was slow.\nCrew: crew-gannet.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/fenwright.md",
+   "wiki/lessons-from-incidents.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "T12",
+  "answer": "Services: wendle (matcher, crew-bramble) and fenwright (letters). wendle does not call fenwright today; it calls only corvane. No forbidden-call rule blocks the new call.\nCall: POST /api/v3/letters on fenwright, port 8460, success 201.\nChanges:\n1. wendle code: when a payment is left unmatched, request a letter, once per payment.\n2. billing/deploy/prod/wendle-settings.yaml: add FENWRIGHT_ADDR (http://fenwright.fenwright.svc.cluster.local:8460; check the namespace).\n3. fenwright: add a template; a missing field gives FEN-E36. Request fields are undocumented, so ask.\n4. Update the dependency documentation.\nOn failure: wendle has RETRY_LIMIT 0, so the call is not repeated. The next batch picks up unfinished payments, not necessarily missed letters, so record unsent letters and resend them. A timeout may still have produced the letter, so avoid duplicates. fenwright's limit is 35s, within wendle's 90s batch limit, but several slow calls could close a batch (WEN-E73).\nAlso consider: dozens of unmatched payments a day are normal, a changed bank format leaves all open (suppress letters then), and fenwright allows 240 requests a minute. billing needs two reviewers.\nCrew for letters: crew-gannet.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/wendle.md",
+   "wiki/services/fenwright.md",
+   "wiki/service-dependencies.md",
+   "wiki/configuration.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ }
+]

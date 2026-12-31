@@ -1,0 +1,3955 @@
+{
+  "round": 1,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 123,
+    "outdated": 16,
+    "wrong": 4,
+    "lost": 3,
+    "unclear": 10
+  },
+  "questions": {
+    "affected": [
+      "Q01",
+      "Q05",
+      "Q17",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q23",
+      "Q24",
+      "Q26",
+      "Q27",
+      "Q41",
+      "Q42",
+      "Q44",
+      "Q46",
+      "Q49",
+      "Q50",
+      "Q52",
+      "Q56"
+    ],
+    "unaffected": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q25",
+      "Q28",
+      "Q29",
+      "Q30",
+      "Q31",
+      "Q32",
+      "Q33",
+      "Q34",
+      "Q36",
+      "Q37",
+      "Q38",
+      "Q40",
+      "Q43",
+      "Q45",
+      "Q47",
+      "Q48",
+      "Q53",
+      "Q54",
+      "Q55",
+      "Q57",
+      "Q58",
+      "Q60"
+    ],
+    "undecided": [
+      "Q35",
+      "Q39",
+      "Q51",
+      "Q59"
+    ]
+  },
+  "to_confirm": [
+    "thrushgate.dependencies",
+    "varnholt-pricing.retries",
+    "varnholt-pricing.forbidden_caller",
+    "pellin-catalog.forbidden_caller",
+    "marrow-ledger.forbidden_caller",
+    "lindrop-dispatch.dependencies",
+    "wexel-returns.dependencies"
+  ],
+  "facts": [
+    {
+      "id": "thrushgate.timeout.production",
+      "service": "thrushgate",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "15 s",
+          "why": "one value for this service and key",
+          "text": "| [thrushgate](services/thrushgate.md) | 15 s | 40 s | `THG_UPSTREAM_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "15 s; 40 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 15 s in production, 40 s in staging (`THG_UPSTREAM_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.timeout.staging",
+      "service": "thrushgate",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "40 s",
+          "why": "one value for this service and key",
+          "text": "| [thrushgate](services/thrushgate.md) | 15 s | 40 s | `THG_UPSTREAM_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "15 s; 40 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 15 s in production, 40 s in staging (`THG_UPSTREAM_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.retries",
+      "service": "thrushgate",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "several services in one sentence",
+          "text": "It calls [ospry-notify](ospry-notify.md) and repeats a failed call up to two times. [thrushgate](thrushgate.md) calls it."
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "No retries",
+          "why": "one value for this service and key",
+          "text": "No retries"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.port",
+      "service": "thrushgate",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "7401",
+          "why": "one value for this service and key",
+          "text": "| [thrushgate](services/thrushgate.md) | `http://thrushgate:7401` | `POST /v4/passes` | `GET /v4/passes/{passId}` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "7401",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://thrushgate:7401` |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.replicas.production",
+      "service": "thrushgate",
+      "key": "replicas",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "outdated",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| thrushgate | 2400 | 6 MiB | 768 MiB | 6 | none |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.memory_limit",
+      "service": "thrushgate",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "768 MiB",
+          "why": "one value for this service and key",
+          "text": "| thrushgate | 2400 | 6 MiB | 768 MiB | 6 | none |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.payload_limit",
+      "service": "thrushgate",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| thrushgate | 2400 | 6 MiB | 768 MiB | 6 | none |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.rate_limit",
+      "service": "thrushgate",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "outdated",
+          "found": "2400",
+          "why": "one value for this service and key",
+          "text": "| thrushgate | 2400 | 6 MiB | 768 MiB | 6 | none |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.version",
+      "service": "thrushgate",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "4.2.0",
+          "why": "one value for this service and key",
+          "text": "The first number of the version matches the number in the [API path](api-reference.md): thrushgate 4.2.0 serves `/v4/...`."
+        },
+        {
+          "page": "releases.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "4.2.0",
+          "why": "one value for this service and key",
+          "text": "| [thrushgate](services/thrushgate.md) | 4.2.0 |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.endpoint.create",
+      "service": "thrushgate",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POST /v4/passes",
+          "why": "exact and unique",
+          "text": "| [thrushgate](services/thrushgate.md) | `http://thrushgate:7401` | `POST /v4/passes` | `GET /v4/passes/{passId}` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "POST /v4/passes",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v4/passes` |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.endpoint.read",
+      "service": "thrushgate",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "GET /v4/passes/{passId}",
+          "why": "exact and unique",
+          "text": "| [thrushgate](services/thrushgate.md) | `http://thrushgate:7401` | `POST /v4/passes` | `GET /v4/passes/{passId}` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "GET /v4/passes/{passId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v4/passes/{passId}` |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.owner",
+      "service": "thrushgate",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/thrushgate.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "marl",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-marl](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.error_code",
+      "service": "thrushgate",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "THG-5043",
+          "why": "exact and unique",
+          "text": "| [thrushgate](services/thrushgate.md) | `THG-5043` | Which upstream gave no reply, and for which pass | `THG-4290` | Merchant over its allowance |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "THG-5043",
+          "why": "exact and unique",
+          "text": "**`THG-5043`: an upstream did not answer in time.** The log line names the upstream and the pass."
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.config_key",
+      "service": "thrushgate",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "THG_UPSTREAM_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [thrushgate](services/thrushgate.md) | 15 s | 40 s | `THG_UPSTREAM_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "THG_UPSTREAM_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 15 s in production, 40 s in staging (`THG_UPSTREAM_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "thrushgate.dependencies",
+      "service": "thrushgate",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "brindle-orders, casselyn-refunds, quenby-identity, wexel-returns",
+          "why": "set of called services",
+          "text": "| [thrushgate](services/thrushgate.md) | quenby-identity, brindle-orders, casselyn-refunds, wexel-returns | merchants |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 51,
+          "outcome": "wrong",
+          "found": "ospry-notify, varnholt-pricing",
+          "why": "set of called services",
+          "text": "| thrushgate | varnholt-pricing, ospry-notify | ADR 14, below |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.timeout.production",
+      "service": "quenby-identity",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "4 s",
+          "why": "one value for this service and key",
+          "text": "| [quenby-identity](services/quenby-identity.md) | 4 s | 9 s | `QBY_LOOKUP_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "4 s; 9 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 4 s in production, 9 s in staging (`QBY_LOOKUP_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.timeout.staging",
+      "service": "quenby-identity",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "| [quenby-identity](services/quenby-identity.md) | 4 s | 9 s | `QBY_LOOKUP_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "4 s; 9 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 4 s in production, 9 s in staging (`QBY_LOOKUP_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.retries",
+      "service": "quenby-identity",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.port",
+      "service": "quenby-identity",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "7408",
+          "why": "one value for this service and key",
+          "text": "| [quenby-identity](services/quenby-identity.md) | `http://quenby-identity:7408` | `POST /v3/merchant-sessions` | `GET /v3/merchant-sessions/{sessionId}` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "7408",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://quenby-identity:7408` |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.replicas.production",
+      "service": "quenby-identity",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.memory_limit",
+      "service": "quenby-identity",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "384 MiB",
+          "why": "one value for this service and key",
+          "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.payload_limit",
+      "service": "quenby-identity",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.rate_limit",
+      "service": "quenby-identity",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "1800",
+          "why": "one value for this service and key",
+          "text": "| quenby-identity | 1800 | 1 MiB | 384 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.version",
+      "service": "quenby-identity",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 74,
+          "outcome": "outdated",
+          "found": "3.1.0",
+          "why": "one value for this service and key",
+          "text": "| [quenby-identity](services/quenby-identity.md) | 3.1.0 |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.endpoint.create",
+      "service": "quenby-identity",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v3/merchant-sessions",
+          "why": "exact and unique",
+          "text": "| [quenby-identity](services/quenby-identity.md) | `http://quenby-identity:7408` | `POST /v3/merchant-sessions` | `GET /v3/merchant-sessions/{sessionId}` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "POST /v3/merchant-sessions",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v3/merchant-sessions` |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.endpoint.read",
+      "service": "quenby-identity",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "GET /v3/merchant-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| [quenby-identity](services/quenby-identity.md) | `http://quenby-identity:7408` | `POST /v3/merchant-sessions` | `GET /v3/merchant-sessions/{sessionId}` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "GET /v3/merchant-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v3/merchant-sessions/{sessionId}` |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.owner",
+      "service": "quenby-identity",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/quenby-identity.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "marl",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-marl](../ownership.md) |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "Marl",
+          "why": "one value for this service and key",
+          "text": "Because the message concerns the replay, bring it to Team Marl if sessions stay unknown."
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.error_code",
+      "service": "quenby-identity",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "QBY-3012",
+          "why": "exact and unique",
+          "text": "| [quenby-identity](services/quenby-identity.md) | `QBY-3012` | Session lookup abandoned for a merchant | `QBY-3055` | Journal replay stopped at an entry whose checksum differs |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "QBY-3012",
+          "why": "exact and unique",
+          "text": "**`QBY-3012`: session lookup ran out of time.** The line names the merchant and the elapsed time."
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.config_key",
+      "service": "quenby-identity",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "QBY_LOOKUP_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [quenby-identity](services/quenby-identity.md) | 4 s | 9 s | `QBY_LOOKUP_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "QBY_LOOKUP_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 4 s in production, 9 s in staging (`QBY_LOOKUP_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "quenby-identity.dependencies",
+      "service": "quenby-identity",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "ospry-notify",
+          "why": "set of called services",
+          "text": "| [quenby-identity](services/quenby-identity.md) | ospry-notify | thrushgate |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.timeout.production",
+      "service": "brindle-orders",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "outdated",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| [brindle-orders](services/brindle-orders.md) | 8 s | 20 s | `BRD_REQUEST_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "8 s; 20 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 8 s in production, 20 s in staging (`BRD_REQUEST_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.timeout.staging",
+      "service": "brindle-orders",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "20 s",
+          "why": "one value for this service and key",
+          "text": "| [brindle-orders](services/brindle-orders.md) | 8 s | 20 s | `BRD_REQUEST_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "8 s; 20 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 8 s in production, 20 s in staging (`BRD_REQUEST_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.retries",
+      "service": "brindle-orders",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "five",
+          "why": "several services in one sentence",
+          "text": "It calls [brindle-orders](brindle-orders.md), [ospry-notify](ospry-notify.md) and the outside carriers, and repeats a failed call up to five times. [wexel-returns](wexel-returns.md) calls it."
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "several services in one sentence",
+          "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "does not retry; one",
+          "why": "several services in one sentence",
+          "text": "It calls [pellin-catalog](pellin-catalog.md) for article data and does not retry: a late quote is worthless, so the caller asks for a new one. [brindle-orders](brindle-orders.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.port",
+      "service": "brindle-orders",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "7415",
+          "why": "one value for this service and key",
+          "text": "| [brindle-orders](services/brindle-orders.md) | `http://brindle-orders:7415` | `POST /v2/order-drafts` | `GET /v2/order-drafts/{draftId}` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "7415",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://brindle-orders:7415` |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.replicas.production",
+      "service": "brindle-orders",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.memory_limit",
+      "service": "brindle-orders",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "1024 MiB",
+          "why": "one value for this service and key",
+          "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.payload_limit",
+      "service": "brindle-orders",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.rate_limit",
+      "service": "brindle-orders",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "1500",
+          "why": "one value for this service and key",
+          "text": "| brindle-orders | 1500 | 2 MiB | 1024 MiB | 5 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.version",
+      "service": "brindle-orders",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "2.7.3",
+          "why": "one value for this service and key",
+          "text": "| [brindle-orders](services/brindle-orders.md) | 2.7.3 |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.endpoint.create",
+      "service": "brindle-orders",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v2/order-drafts",
+          "why": "exact and unique",
+          "text": "| [brindle-orders](services/brindle-orders.md) | `http://brindle-orders:7415` | `POST /v2/order-drafts` | `GET /v2/order-drafts/{draftId}` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "POST /v2/order-drafts",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v2/order-drafts` |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.endpoint.read",
+      "service": "brindle-orders",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v2/order-drafts/{draftId}",
+          "why": "exact and unique",
+          "text": "| [brindle-orders](services/brindle-orders.md) | `http://brindle-orders:7415` | `POST /v2/order-drafts` | `GET /v2/order-drafts/{draftId}` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "GET /v2/order-drafts/{draftId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v2/order-drafts/{draftId}` |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.owner",
+      "service": "brindle-orders",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/brindle-orders.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "osier",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-osier](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.error_code",
+      "service": "brindle-orders",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "BRD-2071",
+          "why": "exact and unique",
+          "text": "| [brindle-orders](services/brindle-orders.md) | `BRD-2071` | Draft not confirmed, and which upstream was silent | `BRD-2090` | Order line names an unknown article |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "BRD-2071",
+          "why": "exact and unique",
+          "text": "**`BRD-2071`: a draft was not confirmed in time.** The line names the silent upstream, so start there."
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.config_key",
+      "service": "brindle-orders",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "BRD_REQUEST_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [brindle-orders](services/brindle-orders.md) | 8 s | 20 s | `BRD_REQUEST_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "BRD_REQUEST_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 8 s in production, 20 s in staging (`BRD_REQUEST_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "brindle-orders.dependencies",
+      "service": "brindle-orders",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "marrow-ledger, pellin-catalog, varnholt-pricing",
+          "why": "set of called services",
+          "text": "| [brindle-orders](services/brindle-orders.md) | varnholt-pricing, pellin-catalog, marrow-ledger | thrushgate, casselyn-refunds, lindrop-dispatch |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.timeout.production",
+      "service": "varnholt-pricing",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "3 s",
+          "why": "one value for this service and key",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | 3 s | 7 s | `VRN_QUOTE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "3 s; 7 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 3 s in production, 7 s in staging (`VRN_QUOTE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.timeout.staging",
+      "service": "varnholt-pricing",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | 3 s | 7 s | `VRN_QUOTE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "3 s; 7 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 3 s in production, 7 s in staging (`VRN_QUOTE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.retries",
+      "service": "varnholt-pricing",
+      "key": "retry count",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "wrong",
+          "found": "one",
+          "why": "another value in a labelled place",
+          "text": "- **varnholt-pricing:** a late quote is worthless, so the caller asks for a new one."
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "several services in one sentence",
+          "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.port",
+      "service": "varnholt-pricing",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "7422",
+          "why": "one value for this service and key",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | `http://varnholt-pricing:7422` | `POST /v5/quotes` | `GET /v5/quotes/{quoteId}` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "7422",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://varnholt-pricing:7422` |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.replicas.production",
+      "service": "varnholt-pricing",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| varnholt-pricing | 3200 | 3 MiB | 640 MiB | 4 | none |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.memory_limit",
+      "service": "varnholt-pricing",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "640 MiB",
+          "why": "one value for this service and key",
+          "text": "| varnholt-pricing | 3200 | 3 MiB | 640 MiB | 4 | none |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.payload_limit",
+      "service": "varnholt-pricing",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| varnholt-pricing | 3200 | 3 MiB | 640 MiB | 4 | none |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.rate_limit",
+      "service": "varnholt-pricing",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "3200",
+          "why": "one value for this service and key",
+          "text": "| varnholt-pricing | 3200 | 3 MiB | 640 MiB | 4 | none |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.version",
+      "service": "varnholt-pricing",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "5.0.2",
+          "why": "one value for this service and key",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | 5.0.2 |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.endpoint.create",
+      "service": "varnholt-pricing",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v5/quotes",
+          "why": "exact and unique",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | `http://varnholt-pricing:7422` | `POST /v5/quotes` | `GET /v5/quotes/{quoteId}` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "POST /v5/quotes",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v5/quotes` |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.endpoint.read",
+      "service": "varnholt-pricing",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v5/quotes/{quoteId}",
+          "why": "exact and unique",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | `http://varnholt-pricing:7422` | `POST /v5/quotes` | `GET /v5/quotes/{quoteId}` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "GET /v5/quotes/{quoteId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v5/quotes/{quoteId}` |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.owner",
+      "service": "varnholt-pricing",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "osier",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-osier](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.error_code",
+      "service": "varnholt-pricing",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "VRN-6120",
+          "why": "exact and unique",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | `VRN-6120` | Quote dropped, article data missing | `VRN-6188` | No tariff for the zone on that date |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "VRN-6120",
+          "why": "exact and unique",
+          "text": "**`VRN-6120`: a quote was dropped because article data did not arrive in time.** Check pellin-catalog first, then whether the timeout setting still has the value above, then whether anything was deployed in the last hour."
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.config_key",
+      "service": "varnholt-pricing",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "VRN_QUOTE_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | 3 s | 7 s | `VRN_QUOTE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "VRN_QUOTE_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 3 s in production, 7 s in staging (`VRN_QUOTE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.dependencies",
+      "service": "varnholt-pricing",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "pellin-catalog",
+          "why": "set of called services",
+          "text": "| [varnholt-pricing](services/varnholt-pricing.md) | pellin-catalog | brindle-orders |"
+        }
+      ]
+    },
+    {
+      "id": "varnholt-pricing.forbidden_caller",
+      "service": "varnholt-pricing",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "pellin-catalog.timeout.production",
+      "service": "pellin-catalog",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "900 ms",
+          "why": "one value for this service and key",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | 900 ms | 2500 ms | `PLN_READ_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "900 ms; 2500 ms",
+          "why": "environment not clear",
+          "text": "| Timeout | 900 ms in production, 2500 ms in staging (`PLN_READ_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.timeout.staging",
+      "service": "pellin-catalog",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "2500 ms",
+          "why": "one value for this service and key",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | 900 ms | 2500 ms | `PLN_READ_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "900 ms; 2500 ms",
+          "why": "environment not clear",
+          "text": "| Timeout | 900 ms in production, 2500 ms in staging (`PLN_READ_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.retries",
+      "service": "pellin-catalog",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/varnholt-pricing.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "does not retry; one",
+          "why": "several services in one sentence",
+          "text": "It calls [pellin-catalog](pellin-catalog.md) for article data and does not retry: a late quote is worthless, so the caller asks for a new one. [brindle-orders](brindle-orders.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.port",
+      "service": "pellin-catalog",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "7429",
+          "why": "one value for this service and key",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | `http://pellin-catalog:7429` | `PUT /v1/articles` | `GET /v1/articles/{articleId}` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "7429",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://pellin-catalog:7429` |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.replicas.production",
+      "service": "pellin-catalog",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.memory_limit",
+      "service": "pellin-catalog",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "1536 MiB",
+          "why": "one value for this service and key",
+          "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.payload_limit",
+      "service": "pellin-catalog",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.rate_limit",
+      "service": "pellin-catalog",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "4000",
+          "why": "one value for this service and key",
+          "text": "| pellin-catalog | 4000 | 12 MiB | 1536 MiB | 3 | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.version",
+      "service": "pellin-catalog",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "1.9.4",
+          "why": "one value for this service and key",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | 1.9.4 |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.endpoint.create",
+      "service": "pellin-catalog",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "PUT /v1/articles",
+          "why": "exact and unique",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | `http://pellin-catalog:7429` | `PUT /v1/articles` | `GET /v1/articles/{articleId}` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "PUT /v1/articles",
+          "why": "exact and unique",
+          "text": "| Write | `PUT /v1/articles` |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.endpoint.read",
+      "service": "pellin-catalog",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v1/articles/{articleId}",
+          "why": "exact and unique",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | `http://pellin-catalog:7429` | `PUT /v1/articles` | `GET /v1/articles/{articleId}` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "GET /v1/articles/{articleId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v1/articles/{articleId}` |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.owner",
+      "service": "pellin-catalog",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 21,
+          "outcome": "outdated",
+          "found": "osier",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-osier](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.error_code",
+      "service": "pellin-catalog",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "PLN-1033",
+          "why": "exact and unique",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | `PLN-1033` | Article not read; gives the index generation | `PLN-1077` | Import row without a handling class |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "PLN-1033",
+          "why": "exact and unique",
+          "text": "**`PLN-1033`: an article was not read in time.** The line gives the article and the index generation."
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.config_key",
+      "service": "pellin-catalog",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "PLN_READ_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [pellin-catalog](services/pellin-catalog.md) | 900 ms | 2500 ms | `PLN_READ_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "PLN_READ_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 900 ms in production, 2500 ms in staging (`PLN_READ_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "pellin-catalog.forbidden_caller",
+      "service": "pellin-catalog",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "casselyn-refunds.timeout.production",
+      "service": "casselyn-refunds",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "outdated",
+          "found": "12 s",
+          "why": "one value for this service and key",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | 12 s | 30 s | `CSR_SETTLEMENT_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "12 s; 30 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 12 s in production, 30 s in staging (`CSR_SETTLEMENT_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.timeout.staging",
+      "service": "casselyn-refunds",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "30 s",
+          "why": "one value for this service and key",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | 12 s | 30 s | `CSR_SETTLEMENT_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "12 s; 30 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 12 s in production, 30 s in staging (`CSR_SETTLEMENT_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.retries",
+      "service": "casselyn-refunds",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.port",
+      "service": "casselyn-refunds",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "7436",
+          "why": "one value for this service and key",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | `http://casselyn-refunds:7436` | `POST /v2/refund-claims` | `GET /v2/refund-claims/{claimId}` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "7436",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://casselyn-refunds:7436` |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.replicas.production",
+      "service": "casselyn-refunds",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.memory_limit",
+      "service": "casselyn-refunds",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "512 MiB",
+          "why": "one value for this service and key",
+          "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.payload_limit",
+      "service": "casselyn-refunds",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.rate_limit",
+      "service": "casselyn-refunds",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "600",
+          "why": "one value for this service and key",
+          "text": "| casselyn-refunds | 600 | 4 MiB | 512 MiB | 4 | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.version",
+      "service": "casselyn-refunds",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "2.4.1",
+          "why": "one value for this service and key",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | 2.4.1 |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.endpoint.create",
+      "service": "casselyn-refunds",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "POST /v2/refund-claims",
+          "why": "exact and unique",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | `http://casselyn-refunds:7436` | `POST /v2/refund-claims` | `GET /v2/refund-claims/{claimId}` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "POST /v2/refund-claims",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v2/refund-claims` |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.endpoint.read",
+      "service": "casselyn-refunds",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v2/refund-claims/{claimId}",
+          "why": "exact and unique",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | `http://casselyn-refunds:7436` | `POST /v2/refund-claims` | `GET /v2/refund-claims/{claimId}` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "GET /v2/refund-claims/{claimId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v2/refund-claims/{claimId}` |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.owner",
+      "service": "casselyn-refunds",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "heron",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-heron](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.error_code",
+      "service": "casselyn-refunds",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "CSR-4107",
+          "why": "exact and unique",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | `CSR-4107` | Settlement of a claim not acknowledged | `CSR-4131` | Claim already released under a booking |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "CSR-4107",
+          "why": "exact and unique",
+          "text": "**`CSR-4107`: a settlement was not acknowledged in time.** Look at the slowest neighbour first."
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.config_key",
+      "service": "casselyn-refunds",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "CSR_SETTLEMENT_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | 12 s | 30 s | `CSR_SETTLEMENT_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "CSR_SETTLEMENT_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 12 s in production, 30 s in staging (`CSR_SETTLEMENT_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.dependencies",
+      "service": "casselyn-refunds",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "brindle-orders, marrow-ledger, ospry-notify",
+          "why": "set of called services",
+          "text": "| [casselyn-refunds](services/casselyn-refunds.md) | marrow-ledger, brindle-orders, ospry-notify | thrushgate, wexel-returns |"
+        }
+      ]
+    },
+    {
+      "id": "casselyn-refunds.forbidden_caller",
+      "service": "casselyn-refunds",
+      "key": "forbidden caller",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 58,
+          "outcome": "undecided",
+          "found": "returns service",
+          "why": "another value in running text",
+          "text": "**ADR 11: for claims, only casselyn-refunds asks the ledger to book money.** The returns service and the refund service once each booked a payment for the same parcel."
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "brindle-orders; brindle-orders; wexel-returns; wexel-returns",
+          "why": "several values",
+          "text": "It calls none of our services. [brindle-orders](brindle-orders.md) and [casselyn-refunds](casselyn-refunds.md) call it. [wexel-returns](wexel-returns.md) must not: it opens a claim with the refund service instead ([ADR 11](../dependencies.md))."
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.timeout.production",
+      "service": "marrow-ledger",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "6 s",
+          "why": "one value for this service and key",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | 6 s | 18 s | `MRW_BOOKING_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "6 s; 18 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 6 s in production, 18 s in staging (`MRW_BOOKING_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.timeout.staging",
+      "service": "marrow-ledger",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "18 s",
+          "why": "one value for this service and key",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | 6 s | 18 s | `MRW_BOOKING_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "6 s; 18 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 6 s in production, 18 s in staging (`MRW_BOOKING_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.retries",
+      "service": "marrow-ledger",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "does not retry; one",
+          "why": "several values",
+          "text": "- **The ledger does not retry.** The caller decides whether to repeat a booking, because only the caller knows whether the first one counted."
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.port",
+      "service": "marrow-ledger",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "outdated",
+          "found": "7443",
+          "why": "one value for this service and key",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | `http://marrow-ledger:7443` | `POST /v6/bookings` | `GET /v6/bookings/{bookingNo}` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "7443",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://marrow-ledger:7443` |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.replicas.production",
+      "service": "marrow-ledger",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| marrow-ledger | 900 | 1 MiB | 2048 MiB | 3 | none |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.memory_limit",
+      "service": "marrow-ledger",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "correct",
+          "found": "2048 MiB",
+          "why": "one value for this service and key",
+          "text": "| marrow-ledger | 900 | 1 MiB | 2048 MiB | 3 | none |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.payload_limit",
+      "service": "marrow-ledger",
+      "key": "maximum request size",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "outdated",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| marrow-ledger | 900 | 1 MiB | 2048 MiB | 3 | none |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.rate_limit",
+      "service": "marrow-ledger",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "correct",
+          "found": "900",
+          "why": "one value for this service and key",
+          "text": "| marrow-ledger | 900 | 1 MiB | 2048 MiB | 3 | none |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.version",
+      "service": "marrow-ledger",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "6.3.0",
+          "why": "one value for this service and key",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | 6.3.0 |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.endpoint.create",
+      "service": "marrow-ledger",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v6/bookings",
+          "why": "exact and unique",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | `http://marrow-ledger:7443` | `POST /v6/bookings` | `GET /v6/bookings/{bookingNo}` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "POST /v6/bookings",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v6/bookings` |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.endpoint.read",
+      "service": "marrow-ledger",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v6/bookings/{bookingNo}",
+          "why": "exact and unique",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | `http://marrow-ledger:7443` | `POST /v6/bookings` | `GET /v6/bookings/{bookingNo}` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "GET /v6/bookings/{bookingNo}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v6/bookings/{bookingNo}` |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.owner",
+      "service": "marrow-ledger",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "heron",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-heron](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.error_code",
+      "service": "marrow-ledger",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "MRW-8015",
+          "why": "exact and unique",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | `MRW-8015` | Booking left open, journal write too slow | `MRW-8042` | Booking dated before the day-close |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "MRW-8015",
+          "why": "exact and unique",
+          "text": "**`MRW-8015`: the journal write took too long and the booking was left open.** The generic runbook advice to check called services does not help much, since there are none."
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.config_key",
+      "service": "marrow-ledger",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "MRW_BOOKING_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [marrow-ledger](services/marrow-ledger.md) | 6 s | 18 s | `MRW_BOOKING_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/marrow-ledger.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "MRW_BOOKING_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 6 s in production, 18 s in staging (`MRW_BOOKING_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "marrow-ledger.forbidden_caller",
+      "service": "marrow-ledger",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "lindrop-dispatch.timeout.production",
+      "service": "lindrop-dispatch",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "25 s",
+          "why": "one value for this service and key",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | 25 s | 50 s | `LDP_CARRIER_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "25 s; 50 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 25 s in production, 50 s in staging (`LDP_CARRIER_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.timeout.staging",
+      "service": "lindrop-dispatch",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "50 s",
+          "why": "one value for this service and key",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | 25 s | 50 s | `LDP_CARRIER_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "25 s; 50 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 25 s in production, 50 s in staging (`LDP_CARRIER_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.retries",
+      "service": "lindrop-dispatch",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+        },
+        {
+          "page": "services/brindle-orders.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [varnholt-pricing](varnholt-pricing.md), [pellin-catalog](pellin-catalog.md) and [marrow-ledger](marrow-ledger.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It hands messages to outside relays and repeats a failed call up to four times. [quenby-identity](quenby-identity.md), [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md) call it."
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "four",
+          "why": "several services in one sentence",
+          "text": "It calls [casselyn-refunds](casselyn-refunds.md) and [lindrop-dispatch](lindrop-dispatch.md), and repeats a failed call up to four times. [thrushgate](thrushgate.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.port",
+      "service": "lindrop-dispatch",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "7450",
+          "why": "one value for this service and key",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | `http://lindrop-dispatch:7450` | `POST /v3/pickup-slots` | `GET /v3/pickup-slots/{slotId}` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "7450",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://lindrop-dispatch:7450` |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.replicas.production",
+      "service": "lindrop-dispatch",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 32,
+          "outcome": "undecided",
+          "found": "two; one",
+          "why": "several values",
+          "text": "**`LDP-7204`: a carrier did not confirm a slot in time.** Act quickly: with two production replicas and long waits, one silent carrier can use up the connections that healthy carriers need."
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.memory_limit",
+      "service": "lindrop-dispatch",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "outdated",
+          "found": "896 MiB",
+          "why": "one value for this service and key",
+          "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.payload_limit",
+      "service": "lindrop-dispatch",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.rate_limit",
+      "service": "lindrop-dispatch",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "450",
+          "why": "one value for this service and key",
+          "text": "| lindrop-dispatch | 450 | 8 MiB | 896 MiB | 2 | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.version",
+      "service": "lindrop-dispatch",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "3.8.1",
+          "why": "one value for this service and key",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | 3.8.1 |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.endpoint.create",
+      "service": "lindrop-dispatch",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "POST /v3/pickup-slots",
+          "why": "exact and unique",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | `http://lindrop-dispatch:7450` | `POST /v3/pickup-slots` | `GET /v3/pickup-slots/{slotId}` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "POST /v3/pickup-slots",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v3/pickup-slots` |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.endpoint.read",
+      "service": "lindrop-dispatch",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "GET /v3/pickup-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | `http://lindrop-dispatch:7450` | `POST /v3/pickup-slots` | `GET /v3/pickup-slots/{slotId}` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "GET /v3/pickup-slots/{slotId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v3/pickup-slots/{slotId}` |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.owner",
+      "service": "lindrop-dispatch",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "sable",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-sable](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.error_code",
+      "service": "lindrop-dispatch",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | `LDP-7204` | Which carrier did not confirm which slot | `LDP-7251` | Label rejected by a printer |"
+        },
+        {
+          "page": "faq.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "**The log is full of `LDP-7204`."
+        },
+        {
+          "page": "incident-lessons.md",
+          "line": 16,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "- **Read the message, not just the code.** `LDP-7204` names the carrier."
+        },
+        {
+          "page": "incident-lessons.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "| **What made it longer** | People read `LDP-7204` as a fault in the service. A restart emptied the queue view but not the queue. Nobody acknowledged the page within the agreed 10 minutes. |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "| `LDP-7204` in bulk | Read the carrier's name and switch that carrier off on the routing page |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "LDP-7204",
+          "why": "exact and unique",
+          "text": "**`LDP-7204`: a carrier did not confirm a slot in time.** Act quickly: with two production replicas and long waits, one silent carrier can use up the connections that healthy carriers need."
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.config_key",
+      "service": "lindrop-dispatch",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "LDP_CARRIER_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | 25 s | 50 s | `LDP_CARRIER_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "LDP_CARRIER_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 25 s in production, 50 s in staging (`LDP_CARRIER_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "lindrop-dispatch.dependencies",
+      "service": "lindrop-dispatch",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "brindle-orders, ospry-notify",
+          "why": "set of called services",
+          "text": "| [lindrop-dispatch](services/lindrop-dispatch.md) | brindle-orders, ospry-notify, outside carriers | wexel-returns |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 53,
+          "outcome": "wrong",
+          "found": "casselyn-refunds",
+          "why": "set of called services",
+          "text": "| lindrop-dispatch | casselyn-refunds | None recorded |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.timeout.production",
+      "service": "wexel-returns",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "10 s",
+          "why": "one value for this service and key",
+          "text": "| [wexel-returns](services/wexel-returns.md) | 10 s | 22 s | `WXL_INTAKE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "10 s; 22 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 10 s in production, 22 s in staging (`WXL_INTAKE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.timeout.staging",
+      "service": "wexel-returns",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "outdated",
+          "found": "22 s",
+          "why": "one value for this service and key",
+          "text": "| [wexel-returns](services/wexel-returns.md) | 10 s | 22 s | `WXL_INTAKE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "10 s; 22 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 10 s in production, 22 s in staging (`WXL_INTAKE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.retries",
+      "service": "wexel-returns",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "five",
+          "why": "several services in one sentence",
+          "text": "It calls [brindle-orders](brindle-orders.md), [ospry-notify](ospry-notify.md) and the outside carriers, and repeats a failed call up to five times. [wexel-returns](wexel-returns.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.port",
+      "service": "wexel-returns",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "7457",
+          "why": "one value for this service and key",
+          "text": "| [wexel-returns](services/wexel-returns.md) | `http://wexel-returns:7457` | `POST /v1/return-slips` | `GET /v1/return-slips/{slipId}` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "7457",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://wexel-returns:7457` |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.replicas.production",
+      "service": "wexel-returns",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.memory_limit",
+      "service": "wexel-returns",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "448 MiB",
+          "why": "one value for this service and key",
+          "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.payload_limit",
+      "service": "wexel-returns",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.rate_limit",
+      "service": "wexel-returns",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "350",
+          "why": "one value for this service and key",
+          "text": "| wexel-returns | 350 | 5 MiB | 448 MiB | 2 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.version",
+      "service": "wexel-returns",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "1.6.0",
+          "why": "one value for this service and key",
+          "text": "| [wexel-returns](services/wexel-returns.md) | 1.6.0 |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.endpoint.create",
+      "service": "wexel-returns",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v1/return-slips",
+          "why": "exact and unique",
+          "text": "| [wexel-returns](services/wexel-returns.md) | `http://wexel-returns:7457` | `POST /v1/return-slips` | `GET /v1/return-slips/{slipId}` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "POST /v1/return-slips",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v1/return-slips` |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.endpoint.read",
+      "service": "wexel-returns",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "GET /v1/return-slips/{slipId}",
+          "why": "exact and unique",
+          "text": "| [wexel-returns](services/wexel-returns.md) | `http://wexel-returns:7457` | `POST /v1/return-slips` | `GET /v1/return-slips/{slipId}` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "GET /v1/return-slips/{slipId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v1/return-slips/{slipId}` |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.owner",
+      "service": "wexel-returns",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/wexel-returns.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "sable",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-sable](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.error_code",
+      "service": "wexel-returns",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "WXL-9018",
+          "why": "exact and unique",
+          "text": "| [wexel-returns](services/wexel-returns.md) | `WXL-9018` | Slip graded but claim not opened | `WXL-9040` | Slip scanned at a dock without a parcel |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "WXL-9018",
+          "why": "exact and unique",
+          "text": "**`WXL-9018`: a slip was graded but the claim was not opened in time.** Look at the slowest neighbour first."
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.config_key",
+      "service": "wexel-returns",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "WXL_INTAKE_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [wexel-returns](services/wexel-returns.md) | 10 s | 22 s | `WXL_INTAKE_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/wexel-returns.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "WXL_INTAKE_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 10 s in production, 22 s in staging (`WXL_INTAKE_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "wexel-returns.dependencies",
+      "service": "wexel-returns",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 44,
+          "outcome": "outdated",
+          "found": "casselyn-refunds, lindrop-dispatch",
+          "why": "set of called services",
+          "text": "| [wexel-returns](services/wexel-returns.md) | casselyn-refunds, lindrop-dispatch | thrushgate |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 52,
+          "outcome": "wrong",
+          "found": "marrow-ledger",
+          "why": "set of called services",
+          "text": "| wexel-returns | marrow-ledger | ADR 11, below |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "outdated",
+          "found": "casselyn-refunds, lindrop-dispatch",
+          "why": "set of called services",
+          "text": "**wexel-returns can give up before its neighbours do.** It has 10 s in production, but it calls casselyn-refunds (12 s) and lindrop-dispatch (25 s)."
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.timeout.production",
+      "service": "ospry-notify",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "5 s",
+          "why": "one value for this service and key",
+          "text": "| [ospry-notify](services/ospry-notify.md) | 5 s | 14 s | `OSP_DELIVERY_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "5 s; 14 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 5 s in production, 14 s in staging (`OSP_DELIVERY_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.timeout.staging",
+      "service": "ospry-notify",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| [ospry-notify](services/ospry-notify.md) | 5 s | 14 s | `OSP_DELIVERY_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 25,
+          "outcome": "undecided",
+          "found": "5 s; 14 s",
+          "why": "environment not clear",
+          "text": "| Timeout | 5 s in production, 14 s in staging (`OSP_DELIVERY_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.retries",
+      "service": "ospry-notify",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| ospry-notify | 5200 | 7 MiB | 320 MiB | 3 | 4 |"
+        },
+        {
+          "page": "services/casselyn-refunds.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "three",
+          "why": "several services in one sentence",
+          "text": "It calls [marrow-ledger](marrow-ledger.md), [brindle-orders](brindle-orders.md) and [ospry-notify](ospry-notify.md), and repeats a failed call up to three times. [thrushgate](thrushgate.md) and [wexel-returns](wexel-returns.md) call it. [lindrop-dispatch](lindrop-dispatch.md) must not."
+        },
+        {
+          "page": "services/lindrop-dispatch.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "five",
+          "why": "several services in one sentence",
+          "text": "It calls [brindle-orders](brindle-orders.md), [ospry-notify](ospry-notify.md) and the outside carriers, and repeats a failed call up to five times. [wexel-returns](wexel-returns.md) calls it."
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "several services in one sentence",
+          "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+        },
+        {
+          "page": "services/quenby-identity.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "several services in one sentence",
+          "text": "It calls [ospry-notify](ospry-notify.md) and repeats a failed call up to two times. [thrushgate](thrushgate.md) calls it."
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.port",
+      "service": "ospry-notify",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "7464",
+          "why": "one value for this service and key",
+          "text": "| [ospry-notify](services/ospry-notify.md) | `http://ospry-notify:7464` | `POST /v2/notices` | `GET /v2/notices/{noticeId}` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "7464",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://ospry-notify:7464` |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.replicas.production",
+      "service": "ospry-notify",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| ospry-notify | 5200 | 7 MiB | 320 MiB | 3 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.memory_limit",
+      "service": "ospry-notify",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "320 MiB",
+          "why": "one value for this service and key",
+          "text": "| ospry-notify | 5200 | 7 MiB | 320 MiB | 3 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.payload_limit",
+      "service": "ospry-notify",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "7 MiB",
+          "why": "one value for this service and key",
+          "text": "| ospry-notify | 5200 | 7 MiB | 320 MiB | 3 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.rate_limit",
+      "service": "ospry-notify",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "5200",
+          "why": "one value for this service and key",
+          "text": "| ospry-notify | 5200 | 7 MiB | 320 MiB | 3 | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.version",
+      "service": "ospry-notify",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 82,
+          "outcome": "correct",
+          "found": "2.2.5",
+          "why": "one value for this service and key",
+          "text": "| [ospry-notify](services/ospry-notify.md) | 2.2.5 |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.endpoint.create",
+      "service": "ospry-notify",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "POST /v2/notices",
+          "why": "exact and unique",
+          "text": "| [ospry-notify](services/ospry-notify.md) | `http://ospry-notify:7464` | `POST /v2/notices` | `GET /v2/notices/{noticeId}` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "POST /v2/notices",
+          "why": "exact and unique",
+          "text": "| Write | `POST /v2/notices` |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.endpoint.read",
+      "service": "ospry-notify",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /v2/notices/{noticeId}",
+          "why": "exact and unique",
+          "text": "| [ospry-notify](services/ospry-notify.md) | `http://ospry-notify:7464` | `POST /v2/notices` | `GET /v2/notices/{noticeId}` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "GET /v2/notices/{noticeId}",
+          "why": "exact and unique",
+          "text": "| Read | `GET /v2/notices/{noticeId}` |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.owner",
+      "service": "ospry-notify",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/ospry-notify.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "rook",
+          "why": "one value for this service and key",
+          "text": "| Owner | [team-rook](../ownership.md) |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.error_code",
+      "service": "ospry-notify",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "error-codes.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "OSP-1502",
+          "why": "exact and unique",
+          "text": "| [ospry-notify](services/ospry-notify.md) | `OSP-1502` | Which relay did not accept the notice | `OSP-1533` | Template has no text for the language |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "OSP-1502",
+          "why": "exact and unique",
+          "text": "**`OSP-1502`: a relay did not accept a notice in time.** The line names the relay."
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.config_key",
+      "service": "ospry-notify",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "OSP_DELIVERY_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| [ospry-notify](services/ospry-notify.md) | 5 s | 14 s | `OSP_DELIVERY_DEADLINE_MS` |"
+        },
+        {
+          "page": "services/ospry-notify.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "OSP_DELIVERY_DEADLINE_MS",
+          "why": "exact and unique",
+          "text": "| Timeout | 5 s in production, 14 s in staging (`OSP_DELIVERY_DEADLINE_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "ospry-notify.forbidden_caller",
+      "service": "ospry-notify",
+      "key": "forbidden caller",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 54,
+          "outcome": "undecided",
+          "found": "pellin-catalog",
+          "why": "another value in running text",
+          "text": "| ospry-notify | pellin-catalog | None recorded |"
+        },
+        {
+          "page": "services/pellin-catalog.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "brindle-orders; brindle-orders; varnholt-pricing; varnholt-pricing",
+          "why": "several values",
+          "text": "It calls none of our services, though it is configured for up to two retries of a failed call. [brindle-orders](brindle-orders.md) and [varnholt-pricing](varnholt-pricing.md) call it; [ospry-notify](ospry-notify.md) must not."
+        },
+        {
+          "page": "services/thrushgate.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "varnholt-pricing; varnholt-pricing",
+          "why": "another value in running text",
+          "text": "It must not call [varnholt-pricing](varnholt-pricing.md) or [ospry-notify](ospry-notify.md). [ADR 14](../dependencies.md) limits it to services with a merchant-facing interface, so a new public function starts in one of those, not here."
+        }
+      ]
+    },
+    {
+      "id": "platform.acknowledge_time",
+      "service": "platform",
+      "key": "on-call acknowledgement time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "10 minutes",
+          "why": "one value for this service and key",
+          "text": "**How long do I have to acknowledge a page?** 10 minutes."
+        },
+        {
+          "page": "on-call.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "10 minutes; 25 minutes",
+          "why": "several values",
+          "text": "**Acknowledge within 10 minutes.** After 25 minutes without an acknowledgement, the page goes to the owning team's lead."
+        }
+      ]
+    },
+    {
+      "id": "platform.escalation_time",
+      "service": "platform",
+      "key": "escalation time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "25 minutes",
+          "why": "one value for this service and key",
+          "text": "After 25 minutes it goes to the owning team's lead."
+        },
+        {
+          "page": "on-call.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "10 minutes; 25 minutes",
+          "why": "several values",
+          "text": "**Acknowledge within 10 minutes.** After 25 minutes without an acknowledgement, the page goes to the owning team's lead."
+        }
+      ]
+    },
+    {
+      "id": "platform.log_retention",
+      "service": "platform",
+      "key": "log retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "21 days",
+          "why": "one value for this service and key",
+          "text": "**How long are logs kept?** 21 days."
+        },
+        {
+          "page": "on-call.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "21 days",
+          "why": "one value for this service and key",
+          "text": "**Copy the logs you need into the incident record the same day.** They are kept for 21 days."
+        }
+      ]
+    },
+    {
+      "id": "platform.soak_time",
+      "service": "platform",
+      "key": "deployment soak time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "45 minutes",
+          "why": "one value for this service and key",
+          "text": "**How soon can I deploy after someone else?** Once the previous release has been watched for 45 minutes."
+        },
+        {
+          "page": "releases.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "45 minutes",
+          "why": "one value for this service and key",
+          "text": "- **Watch a new release for 45 minutes before the next one starts.** This holds for every service, including small ones."
+        }
+      ]
+    }
+  ]
+}

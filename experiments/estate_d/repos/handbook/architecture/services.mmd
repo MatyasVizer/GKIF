@@ -1,0 +1,16 @@
+flowchart LR
+    timetable-api --> berth-planner
+    position-listener --> berth-planner
+    position-listener --> timetable-api
+    reservation-api --> fare-api
+    reservation-api --> timetable-api
+    booking-site --> reservation-api
+    booking-site --> timetable-api
+    checkin-api --> reservation-api
+    checkin-api --> lane-allocator
+    lane-allocator --> timetable-api
+    weighbridge-reader --> lane-allocator
+    crew-roster --> timetable-api
+    crew-roster --> notice-sender
+    notice-sender --> reservation-api
+    notice-sender --> timetable-api

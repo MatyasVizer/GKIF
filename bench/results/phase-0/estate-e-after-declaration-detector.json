@@ -1,0 +1,369 @@
+{
+  "statements": {
+    "bad": 40,
+    "correct": 258,
+    "other": 12
+  },
+  "recall": {
+    "caught": 26,
+    "of": 40
+  },
+  "shown_findings": 31,
+  "true_alarms": 26,
+  "false_alarms": 2,
+  "unlabelled": 3,
+  "missed_examples": [
+    {
+      "fact_id": "price-list.config_key",
+      "page": "configuration.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "price_lookup_timeout_ms"
+    },
+    {
+      "fact_id": "price-list.config_key",
+      "page": "services/price-list.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "price_lookup_timeout_ms"
+    },
+    {
+      "fact_id": "yard-board.rate_limit",
+      "page": "services/yard-board.md",
+      "line": 48,
+      "outcome": "outdated",
+      "found": "2600 requests per minute"
+    },
+    {
+      "fact_id": "workshop-queue.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 32,
+      "outcome": "outdated",
+      "found": "4"
+    },
+    {
+      "fact_id": "workshop-queue.retries",
+      "page": "services/workshop-queue.md",
+      "line": 47,
+      "outcome": "outdated",
+      "found": "4"
+    },
+    {
+      "fact_id": "workshop-queue.rate_limit",
+      "page": "services/workshop-queue.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "340 requests per minute"
+    },
+    {
+      "fact_id": "haulage-planner.timeout.production",
+      "page": "services/haulage-planner.md",
+      "line": 45,
+      "outcome": "outdated",
+      "found": "55 s"
+    },
+    {
+      "fact_id": "machine-pulse.timeout.production",
+      "page": "services/machine-pulse.md",
+      "line": 37,
+      "outcome": "outdated",
+      "found": "80 s"
+    },
+    {
+      "fact_id": "invoice-press.retries",
+      "page": "faq.md",
+      "line": 86,
+      "outcome": "outdated",
+      "found": "never retries"
+    },
+    {
+      "fact_id": "invoice-press.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 35,
+      "outcome": "outdated",
+      "found": "0"
+    },
+    {
+      "fact_id": "invoice-press.retries",
+      "page": "limits-and-timeouts.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "never retries"
+    },
+    {
+      "fact_id": "deposit-box.endpoint.create",
+      "page": "api-reference.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "POST /v4/deposit-holds"
+    },
+    {
+      "fact_id": "deposit-box.endpoint.create",
+      "page": "services/deposit-box.md",
+      "line": 34,
+      "outcome": "outdated",
+      "found": "POST /v4/deposit-holds"
+    },
+    {
+      "fact_id": "web-counter.endpoint.cancel",
+      "page": "services/web-counter.md",
+      "line": 40,
+      "outcome": "outdated",
+      "found": "DELETE /v1/hire-enquiries/{enquiryId}"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:47",
+      "here": "GET /v1/repair-jobs/{jobNo} [endpoint]",
+      "there": "GET /v1/repair-jobs/{jobNo}/progress [endpoint] at apps/workshop_queue/openapi.yaml:26",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:57",
+      "here": "DELETE /v1/hire-enquiries/{enquiryId} [endpoint]",
+      "there": "no DELETE /v1/hire-enquiries/{enquiryId} [endpoint] at openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:28",
+      "here": "15 s [hire desk production]",
+      "there": "9 s [hire desk] at reference/time-limits.md:7",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:33",
+      "here": "55 s [haulage planner production]",
+      "there": "85 s [haulage planner] at reference/time-limits.md:12",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:34",
+      "here": "80 s [machine pulse production]",
+      "there": "140 s [machine pulse] at reference/time-limits.md:13",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:38",
+      "here": "26 s [web counter staging]",
+      "there": "17 s [web counter] at reference/time-limits.md:29",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:55",
+      "here": "2600 [yard board requests]",
+      "there": "3300 [yard board requests] at README.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:56",
+      "here": "340 [workshop queue requests]",
+      "there": "220 [workshop queue requests] at README.md:13",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:69",
+      "here": "2048 [machine register memory mi]",
+      "there": "3072 [machine register memory mi] at reference/sizing.md:8",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:77",
+      "here": "256 [credit watch memory mi]",
+      "there": "384 [credit watch memory mi] at reference/sizing.md:16",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:39",
+      "here": "4710 [yard board port]",
+      "there": "4716 [yard board port] at reference/services-by-port.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:38",
+      "here": "rental-eng [owner]",
+      "there": "money-eng [team] at services/price-list/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:41",
+      "here": "depot-eng [owner]",
+      "there": "rental-eng [team] at apps/haulage_planner/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:60",
+      "here": "10.4.2 [hire desk version]",
+      "there": "10.5.0 [hire desk version] at reference/services-by-port.md:6",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:66",
+      "here": "0.42.3 [machine pulse version]",
+      "there": "0.43.0 [machine pulse version] at reference/services-by-port.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:28",
+      "here": "no deposit-box [calls]",
+      "there": "deposit-box [upstreams] at invoice-press/settings/production.ini:9",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:30",
+      "here": "no invoice-press [calls]",
+      "there": "invoice-press [upstreams] at credit-watch/settings/production.ini:8",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:31",
+      "here": "yard_board [calls]",
+      "there": "no yard_board [hireDesk] at config/production.json:0",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/haulage-planner.md:24",
+      "here": "depot-eng [owner]",
+      "there": "rental-eng [team] at apps/haulage_planner/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/hire-desk.md:26",
+      "here": "10.4.2 [version]",
+      "there": "10.5.0 [image] at services/hire-desk/hire-desk.nomad.hcl:41",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/hire-desk.md:44",
+      "here": "15 s [time limit]",
+      "there": "9 s [contract_save_timeout_sec] at services/hire-desk/config/production.yml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "contested",
+      "where": "services/machine-pulse.md:24",
+      "here": "0.42.3 [version]",
+      "there": "0.43.0 [version] at apps/machine_pulse/README.md:3",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/price-list.md:23",
+      "here": "rental-eng [owner]",
+      "there": "money-eng [team] at services/price-list/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/web-counter.md:48",
+      "here": "26 s [time limit]",
+      "there": "17 s [backend_reply_timeout_sec] at config/staging.json:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/workshop-queue.md:37",
+      "here": "GET /v1/repair-jobs/{jobNo} [endpoint]",
+      "there": "GET /v1/repair-jobs/{jobNo}/progress [endpoint] at apps/workshop_queue/openapi.yaml:26",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/yard-board.md:28",
+      "here": "4710 [port]",
+      "there": "4716 [job.yard-board.group.yard-board.network.port.main.static] at apps/yard_board/yard-board.nomad.hcl:22",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:42",
+      "here": "rental-eng [wake]",
+      "there": "money-eng [team] at services/price-list/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:45",
+      "here": "depot-eng [wake]",
+      "there": "rental-eng [team] at apps/haulage_planner/service.datadog.yaml:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:68",
+      "here": "504 []",
+      "there": "3 [invoice press failed call] at invoice-press/README.md:22",
+      "aligned_by": "only_value_of_type",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/invoice-press.md:43",
+      "here": "no retries [retries]",
+      "there": "3 retries [retries] at invoice-press/settings/production.ini:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/web-counter.md:54",
+      "here": "yard_board [calls]",
+      "there": "no yard_board [hireDesk] at config/production.json:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

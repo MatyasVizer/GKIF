@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "forecast-run-timeout", "confidence": "high", "files": ["repos/night-jobs/ciabatta/settings.toml", "repos/night-jobs/ciabatta/README.md"]},
+  {"id": "Q02", "answer": "18.3.0", "confidence": "high", "files": ["repos/shopfront/manifest.production.yml", "repos/shopfront/composer.json", "repos/shopfront/README.md", "repos/notebook/src/lookup/running.md"]},
+  {"id": "Q03", "answer": "injera (round planner)", "confidence": "high", "files": ["repos/notebook/src/fits/keep-apart.md"]},
+  {"id": "Q04", "answer": "2", "confidence": "high", "files": ["repos/orders-and-accounts/panettone/src/main/resources/application.properties", "repos/orders-and-accounts/panettone/README.md"]},
+  {"id": "Q05", "answer": "shelf-count-timeout", "confidence": "high", "files": ["repos/bakehouse/stollen/settings.toml", "repos/bakehouse/stollen/src/stollen/app.py"]},
+  {"id": "Q06", "answer": "GET /v4/shop-orders/{order_no}", "confidence": "high", "files": ["repos/orders-and-accounts/bannock/src/main/java/example/wrenbury/bannock/BannockResource.java", "repos/orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml"]},
+  {"id": "Q07", "answer": "Tamar squad", "confidence": "high", "files": ["repos/night-jobs/ciabatta/README.md", "repos/night-jobs/ciabatta/cloudformation.yaml", "repos/notebook/register/programs.csv"]},
+  {"id": "Q08", "answer": "31 seconds", "confidence": "high", "files": ["repos/shopfront/config/services.yaml", "repos/shopfront/README.md"]},
+  {"id": "Q09", "answer": "17210", "confidence": "high", "files": ["repos/bakehouse/focaccia/settings.toml", "repos/bakehouse/focaccia/openapi.json"]},
+  {"id": "Q10", "answer": "12 minutes", "confidence": "high", "files": ["repos/notebook/src/night/standby.md"]},
+  {"id": "Q11", "answer": "17310", "confidence": "high", "files": ["repos/night-jobs/pretzel/settings.toml", "repos/night-jobs/pretzel/README.md"]},
+  {"id": "Q12", "answer": "1 MiB (1,048,576 bytes)", "confidence": "high", "files": ["repos/bakehouse/challah/settings.toml", "repos/bakehouse/challah/src/challah/app.py"]}
+]

@@ -1,0 +1,1276 @@
+{
+  "seed": 20270219,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "What is the largest body a client may send to the check-in service (checkin-api)?",
+      "ledger_id": "checkin-api.payload_limit",
+      "service": "checkin-api",
+      "type": "size",
+      "accepted": 2,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "What time limit applies in staging to a single piece of work of the crew roster (crew-roster)?",
+      "ledger_id": "crew-roster.timeout.staging",
+      "service": "crew-roster",
+      "type": "duration",
+      "accepted": 55,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "After what time does a grant of access to production lapse?",
+      "ledger_id": "platform.access_grant",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 4,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "Which request (method and path) looks up one item in the notice sender (notice-sender)?",
+      "ledger_id": "notice-sender.endpoint.read",
+      "service": "notice-sender",
+      "type": "endpoint",
+      "accepted": "GET /v2/passenger-notices/{noticeId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "What time limit applies in production to a single piece of work of the position listener (position-listener)?",
+      "ledger_id": "position-listener.timeout.production",
+      "service": "position-listener",
+      "type": "duration",
+      "accepted": 150,
+      "unit": "s",
+      "outdated": 90,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "If an outgoing call fails, how many more times does the position listener (position-listener) send it? Answer 0 if it does not send it again.",
+      "ledger_id": "position-listener.retries",
+      "service": "position-listener",
+      "type": "count",
+      "accepted": 4,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "If an outgoing call fails, how many more times does the check-in service (checkin-api) send it? Answer 0 if it does not send it again.",
+      "ledger_id": "checkin-api.retries",
+      "service": "checkin-api",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 5,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "Which version of the booking site (booking-site) is in use at present?",
+      "ledger_id": "booking-site.version",
+      "service": "booking-site",
+      "type": "version",
+      "accepted": "14.4.0",
+      "unit": null,
+      "outdated": "14.3.0",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "Which request (method and path) looks up one item in the lane allocator (lane-allocator)?",
+      "ledger_id": "lane-allocator.endpoint.read",
+      "service": "lane-allocator",
+      "type": "endpoint",
+      "accepted": "GET /v2/lane-assignments/{vehicleId}/current",
+      "unit": null,
+      "outdated": "GET /v2/lane-assignments/{vehicleId}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new item to the fare service (fare-api)?",
+      "ledger_id": "fare-api.endpoint.create",
+      "service": "fare-api",
+      "type": "endpoint",
+      "accepted": "POST /v2/price-quotes",
+      "unit": null,
+      "outdated": "POST /v2/fare-quotes",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "Which version of the crew roster (crew-roster) is in use at present?",
+      "ledger_id": "crew-roster.version",
+      "service": "crew-roster",
+      "type": "version",
+      "accepted": "6.5.0",
+      "unit": null,
+      "outdated": "6.4.2",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "Under what name is the time limit of the weighbridge reader (weighbridge-reader) configured?",
+      "ledger_id": "weighbridge-reader.config_key",
+      "service": "weighbridge-reader",
+      "type": "identifier",
+      "accepted": "SCALE_READ_TIMEOUT_SECONDS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "Which of our services may not call the berth planner (berth-planner)?",
+      "ledger_id": "berth-planner.forbidden_caller",
+      "service": "berth-planner",
+      "type": "service",
+      "accepted": "booking-site",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "Under what name is the time limit of the position listener (position-listener) configured?",
+      "ledger_id": "position-listener.config_key",
+      "service": "position-listener",
+      "type": "identifier",
+      "accepted": "POSITION_FEED_TIMEOUT_SECONDS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "Which request (method and path) cancels or removes an item in the reservation service (reservation-api)?",
+      "ledger_id": "reservation-api.endpoint.cancel",
+      "service": "reservation-api",
+      "type": "endpoint",
+      "accepted": "POST /v4/reservations/{bookingRef}/cancellation",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "What is the largest body a client may send to the lane allocator (lane-allocator)?",
+      "ledger_id": "lane-allocator.payload_limit",
+      "service": "lane-allocator",
+      "type": "size",
+      "accepted": 6,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "Which port number belongs to the timetable service (timetable-api)?",
+      "ledger_id": "timetable-api.port",
+      "service": "timetable-api",
+      "type": "port",
+      "accepted": 10117,
+      "unit": null,
+      "outdated": 10110,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "Which port number belongs to the weighbridge reader (weighbridge-reader)?",
+      "ledger_id": "weighbridge-reader.port",
+      "service": "weighbridge-reader",
+      "type": "port",
+      "accepted": 15440,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "What time limit applies in production to a single piece of work of the lane allocator (lane-allocator)?",
+      "ledger_id": "lane-allocator.timeout.production",
+      "service": "lane-allocator",
+      "type": "duration",
+      "accepted": 45,
+      "unit": "s",
+      "outdated": 25,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new item to the berth planner (berth-planner)?",
+      "ledger_id": "berth-planner.endpoint.create",
+      "service": "berth-planner",
+      "type": "endpoint",
+      "accepted": "POST /v1/berth-plans",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "How many replicas or instances of the booking site (booking-site) are there in production?",
+      "ledger_id": "booking-site.replicas.production",
+      "service": "booking-site",
+      "type": "count",
+      "accepted": 7,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "How many replicas or instances of the fare service (fare-api) are there in production?",
+      "ledger_id": "fare-api.replicas.production",
+      "service": "fare-api",
+      "type": "count",
+      "accepted": 4,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "If an outgoing call fails, how many more times does the crew roster (crew-roster) send it? Answer 0 if it does not send it again.",
+      "ledger_id": "crew-roster.retries",
+      "service": "crew-roster",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "Which port number belongs to the fare service (fare-api)?",
+      "ledger_id": "fare-api.port",
+      "service": "fare-api",
+      "type": "port",
+      "accepted": 10255,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "Which error code shows that the position listener (position-listener) has run over its time limit?",
+      "ledger_id": "position-listener.error_code",
+      "service": "position-listener",
+      "type": "identifier",
+      "accepted": "ERR_POSITION_FEED_SILENT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "What is the largest body a client may send to the reservation service (reservation-api)?",
+      "ledger_id": "reservation-api.payload_limit",
+      "service": "reservation-api",
+      "type": "size",
+      "accepted": 3,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "What time limit applies in staging to a single piece of work of the check-in service (checkin-api)?",
+      "ledger_id": "checkin-api.timeout.staging",
+      "service": "checkin-api",
+      "type": "duration",
+      "accepted": 11,
+      "unit": "s",
+      "outdated": 16,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "Which version of the check-in service (checkin-api) is in use at present?",
+      "ledger_id": "checkin-api.version",
+      "service": "checkin-api",
+      "type": "version",
+      "accepted": "2.20.1",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "How much memory is one replica or instance of the position listener (position-listener) limited to?",
+      "ledger_id": "position-listener.memory_limit",
+      "service": "position-listener",
+      "type": "size",
+      "accepted": 416,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "What number of requests per minute is a client of the lane allocator (lane-allocator) allowed?",
+      "ledger_id": "lane-allocator.rate_limit",
+      "service": "lane-allocator",
+      "type": "rate",
+      "accepted": 320,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "Which request (method and path) cancels or removes an item in the timetable service (timetable-api)?",
+      "ledger_id": "timetable-api.endpoint.cancel",
+      "service": "timetable-api",
+      "type": "endpoint",
+      "accepted": "DELETE /v3/sailings/{sailingCode}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "How long does the canary period of a release last?",
+      "ledger_id": "platform.canary_period",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 6,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "Which error code shows that the booking site (booking-site) has run over its time limit?",
+      "ledger_id": "booking-site.error_code",
+      "service": "booking-site",
+      "type": "identifier",
+      "accepted": "ERR_SITE_BACKEND_TIMEOUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "Which port number belongs to the notice sender (notice-sender)?",
+      "ledger_id": "notice-sender.port",
+      "service": "notice-sender",
+      "type": "port",
+      "accepted": 10385,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "Under what name is the time limit of the fare service (fare-api) configured?",
+      "ledger_id": "fare-api.config_key",
+      "service": "fare-api",
+      "type": "identifier",
+      "accepted": "FARE_REPLY_TIMEOUT_MS",
+      "unit": null,
+      "outdated": "FARE_QUOTE_TIMEOUT_MS",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "Which request (method and path) looks up one item in the timetable service (timetable-api)?",
+      "ledger_id": "timetable-api.endpoint.read",
+      "service": "timetable-api",
+      "type": "endpoint",
+      "accepted": "GET /v3/sailings/{sailingCode}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "Which squad looks after the weighbridge reader (weighbridge-reader)?",
+      "ledger_id": "weighbridge-reader.owner",
+      "service": "weighbridge-reader",
+      "type": "owner",
+      "accepted": "quayside",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "How many replicas or instances of the berth planner (berth-planner) are there in production?",
+      "ledger_id": "berth-planner.replicas.production",
+      "service": "berth-planner",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "What time limit applies in staging to a single piece of work of the berth planner (berth-planner)?",
+      "ledger_id": "berth-planner.timeout.staging",
+      "service": "berth-planner",
+      "type": "duration",
+      "accepted": 100,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "What number of requests per minute is a client of the timetable service (timetable-api) allowed?",
+      "ledger_id": "timetable-api.rate_limit",
+      "service": "timetable-api",
+      "type": "rate",
+      "accepted": 6000,
+      "unit": "requests per minute",
+      "outdated": 4800,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "How long are the positions of the ships kept?",
+      "ledger_id": "platform.position_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 90,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "Which squad looks after the berth planner (berth-planner)?",
+      "ledger_id": "berth-planner.owner",
+      "service": "berth-planner",
+      "type": "owner",
+      "accepted": "quayside",
+      "unit": null,
+      "outdated": "wheelhouse",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which error code shows that the lane allocator (lane-allocator) has run over its time limit?",
+      "ledger_id": "lane-allocator.error_code",
+      "service": "lane-allocator",
+      "type": "identifier",
+      "accepted": "ERR_LANE_PLAN_TIMEOUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "Which of our services may not call the reservation service (reservation-api)?",
+      "ledger_id": "reservation-api.forbidden_caller",
+      "service": "reservation-api",
+      "type": "service",
+      "accepted": "weighbridge-reader",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "How often is the status page updated during an outage?",
+      "ledger_id": "platform.status_update",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 20,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "What time limit applies in production to a single piece of work of the reservation service (reservation-api)?",
+      "ledger_id": "reservation-api.timeout.production",
+      "service": "reservation-api",
+      "type": "duration",
+      "accepted": 7,
+      "unit": "s",
+      "outdated": 12,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "How much memory is one replica or instance of the weighbridge reader (weighbridge-reader) limited to?",
+      "ledger_id": "weighbridge-reader.memory_limit",
+      "service": "weighbridge-reader",
+      "type": "size",
+      "accepted": 256,
+      "unit": "MiB",
+      "outdated": 192,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "Which request (method and path) looks up one item in the reservation service (reservation-api)?",
+      "ledger_id": "reservation-api.endpoint.read",
+      "service": "reservation-api",
+      "type": "endpoint",
+      "accepted": "GET /v4/reservations/{bookingRef}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "Which other services of ours does the notice sender (notice-sender) need while it works? Give all of them and no others.",
+      "ledger_id": "notice-sender.dependencies",
+      "service": "notice-sender",
+      "type": "service_list",
+      "accepted": [
+        "reservation-api",
+        "timetable-api"
+      ],
+      "unit": null,
+      "outdated": [
+        "reservation-api"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "How many replicas or instances of the check-in service (checkin-api) are there in production?",
+      "ledger_id": "checkin-api.replicas.production",
+      "service": "checkin-api",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "Which of our services may not call the fare service (fare-api)?",
+      "ledger_id": "fare-api.forbidden_caller",
+      "service": "fare-api",
+      "type": "service",
+      "accepted": "checkin-api",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new item to the crew roster (crew-roster)?",
+      "ledger_id": "crew-roster.endpoint.create",
+      "service": "crew-roster",
+      "type": "endpoint",
+      "accepted": "POST /v1/duty-rosters",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "If an outgoing call fails, how many more times does the timetable service (timetable-api) send it? Answer 0 if it does not send it again.",
+      "ledger_id": "timetable-api.retries",
+      "service": "timetable-api",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "How much memory is one replica or instance of the reservation service (reservation-api) limited to?",
+      "ledger_id": "reservation-api.memory_limit",
+      "service": "reservation-api",
+      "type": "size",
+      "accepted": 2304,
+      "unit": "MiB",
+      "outdated": 1536,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "Which squad looks after the notice sender (notice-sender)?",
+      "ledger_id": "notice-sender.owner",
+      "service": "notice-sender",
+      "type": "owner",
+      "accepted": "purser",
+      "unit": null,
+      "outdated": "promenade",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "What number of requests per minute is a client of the notice sender (notice-sender) allowed?",
+      "ledger_id": "notice-sender.rate_limit",
+      "service": "notice-sender",
+      "type": "rate",
+      "accepted": 450,
+      "unit": "requests per minute",
+      "outdated": 700,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "What number of requests per minute is a client of the booking site (booking-site) allowed?",
+      "ledger_id": "booking-site.rate_limit",
+      "service": "booking-site",
+      "type": "rate",
+      "accepted": 3100,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "Which other services of ours does the crew roster (crew-roster) need while it works? Give all of them and no others.",
+      "ledger_id": "crew-roster.dependencies",
+      "service": "crew-roster",
+      "type": "service_list",
+      "accepted": [
+        "timetable-api",
+        "notice-sender"
+      ],
+      "unit": null,
+      "outdated": [
+        "timetable-api"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "Which other services of ours does the booking site (booking-site) need while it works? Give all of them and no others.",
+      "ledger_id": "booking-site.dependencies",
+      "service": "booking-site",
+      "type": "service_list",
+      "accepted": [
+        "reservation-api",
+        "timetable-api"
+      ],
+      "unit": null,
+      "outdated": [
+        "reservation-api",
+        "timetable-api",
+        "fare-api"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "Which other services of ours does the weighbridge reader (weighbridge-reader) need while it works? Give all of them and no others.",
+      "ledger_id": "weighbridge-reader.dependencies",
+      "service": "weighbridge-reader",
+      "type": "service_list",
+      "accepted": [
+        "lane-allocator"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] lane-allocator ERR_LANE_PLAN_TIMEOUT: lane for vehicle v-20418 not found within 71s\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the port of the service it asks about departures.",
+      "rubric": {
+        "services": [
+          "lane-allocator",
+          "timetable-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "lane-allocator.timeout.production",
+            "type": "duration",
+            "value": 45,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "lane-allocator.config_key",
+            "type": "identifier",
+            "value": "LANE_PLAN_TIMEOUT_SECONDS",
+            "unit": null
+          },
+          {
+            "ledger_id": "timetable-api.port",
+            "type": "port",
+            "value": 10117,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "lane-allocator.timeout.production",
+            "type": "duration",
+            "value": 25,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "timetable-api.port",
+            "type": "port",
+            "value": 10110,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] position-listener ERR_POSITION_FEED_SILENT: ship Astrid not heard for 214s, last seen near Kvitskjer\n\nWhat should be checked, and in what order? Include the time limit in force, how many more times a failed call is sent, and the squad to involve.",
+      "rubric": {
+        "services": [
+          "position-listener"
+        ],
+        "facts": [
+          {
+            "ledger_id": "position-listener.timeout.production",
+            "type": "duration",
+            "value": 150,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "position-listener.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "position-listener.owner",
+            "type": "owner",
+            "value": "wheelhouse",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "position-listener.timeout.production",
+            "type": "duration",
+            "value": 90,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_add",
+      "question": "Passengers should get a text message when their ship moors somewhere else than planned. What must change, and where? Name the services, the call that sends a message and its port, the rate limit this traffic counts against, and the squad that looks after the service which decides on the mooring.",
+      "rubric": {
+        "services": [
+          "berth-planner",
+          "notice-sender"
+        ],
+        "facts": [
+          {
+            "ledger_id": "notice-sender.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/passenger-notices",
+            "unit": null
+          },
+          {
+            "ledger_id": "notice-sender.port",
+            "type": "port",
+            "value": 10385,
+            "unit": null
+          },
+          {
+            "ledger_id": "notice-sender.rate_limit",
+            "type": "rate",
+            "value": 450,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "berth-planner.owner",
+            "type": "owner",
+            "value": "quayside",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "notice-sender.rate_limit",
+            "type": "rate",
+            "value": 700,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "berth-planner.owner",
+            "type": "owner",
+            "value": "wheelhouse",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] fare-api ERR_FARE_QUOTE_TIMEOUT: quote for crossing north-3 not ready after 3100ms\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the squad to involve.",
+      "rubric": {
+        "services": [
+          "fare-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "fare-api.timeout.production",
+            "type": "duration",
+            "value": 800,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "fare-api.config_key",
+            "type": "identifier",
+            "value": "FARE_REPLY_TIMEOUT_MS",
+            "unit": null
+          },
+          {
+            "ledger_id": "fare-api.owner",
+            "type": "owner",
+            "value": "purser",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "fare-api.config_key",
+            "type": "identifier",
+            "value": "FARE_QUOTE_TIMEOUT_MS",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] reservation-api ERR_RESERVATION_HOLD_TIMEOUT: hold h-77310 on sailing NK-0745 released, no price after 19s\n\nWhat should be checked, and in what order? Include the time limit in force and the setting that holds it, and the port of the service that supplies the price.",
+      "rubric": {
+        "services": [
+          "reservation-api",
+          "fare-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "reservation-api.timeout.production",
+            "type": "duration",
+            "value": 7,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "reservation-api.config_key",
+            "type": "identifier",
+            "value": "RESERVATION_HOLD_TIMEOUT_SECONDS",
+            "unit": null
+          },
+          {
+            "ledger_id": "fare-api.port",
+            "type": "port",
+            "value": 10255,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "reservation-api.timeout.production",
+            "type": "duration",
+            "value": 12,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "The measured weight of a lorry should end up in its reservation. What must change, and where? Say which service measures, whether it may write to the reservation itself, the port of the service it passes the weight to today, and how long one measurement may take in production.",
+      "rubric": {
+        "services": [
+          "weighbridge-reader",
+          "lane-allocator",
+          "reservation-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "reservation-api.forbidden_caller",
+            "type": "service",
+            "value": "weighbridge-reader",
+            "unit": null
+          },
+          {
+            "ledger_id": "lane-allocator.port",
+            "type": "port",
+            "value": 15425,
+            "unit": null
+          },
+          {
+            "ledger_id": "weighbridge-reader.timeout.production",
+            "type": "duration",
+            "value": 35,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] notice-sender ERR_NOTICE_NO_CONTACT: booking bk-55027 has neither a telephone number nor a mail address\n\nWhat should be checked, and in what order? Include the call and the port with which the booking can be looked up, and the squad to involve.",
+      "rubric": {
+        "services": [
+          "notice-sender",
+          "reservation-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "notice-sender.owner",
+            "type": "owner",
+            "value": "purser",
+            "unit": null
+          },
+          {
+            "ledger_id": "reservation-api.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/reservations/{bookingRef}",
+            "unit": null
+          },
+          {
+            "ledger_id": "reservation-api.port",
+            "type": "port",
+            "value": 10240,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "notice-sender.owner",
+            "type": "owner",
+            "value": "promenade",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "A sailing without enough crew should be taken out of the timetable automatically. What must change, and where? Name the services, the existing call that removes a sailing and its port, which services the crew planning needs today, and what it does when a call fails.",
+      "rubric": {
+        "services": [
+          "crew-roster",
+          "timetable-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "timetable-api.endpoint.cancel",
+            "type": "endpoint",
+            "value": "DELETE /v3/sailings/{sailingCode}",
+            "unit": null
+          },
+          {
+            "ledger_id": "timetable-api.port",
+            "type": "port",
+            "value": 10117,
+            "unit": null
+          },
+          {
+            "ledger_id": "crew-roster.dependencies",
+            "type": "service_list",
+            "value": [
+              "timetable-api",
+              "notice-sender"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "crew-roster.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "timetable-api.port",
+            "type": "port",
+            "value": 10110,
+            "unit": null
+          },
+          {
+            "ledger_id": "crew-roster.dependencies",
+            "type": "service_list",
+            "value": [
+              "timetable-api"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "crew-roster.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_add",
+      "question": "Passengers with a dog should be able to upload its papers, about 4 MiB, while they book on the website. What must change, and where? Name the services involved, the body limit of each of them, and the existing call that makes a reservation with the port it is served on.",
+      "rubric": {
+        "services": [
+          "booking-site",
+          "reservation-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "booking-site.payload_limit",
+            "type": "size",
+            "value": 5,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "reservation-api.payload_limit",
+            "type": "size",
+            "value": 3,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "reservation-api.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v4/reservations",
+            "unit": null
+          },
+          {
+            "ledger_id": "reservation-api.port",
+            "type": "port",
+            "value": 10240,
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "The website should show the price of a crossing next to each departure, before anything is put in the basket. What must change, and where? Name the services, the call that works out a price and its port, how long that service may take in production, and which services the website needs today.",
+      "rubric": {
+        "services": [
+          "booking-site",
+          "fare-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "fare-api.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/price-quotes",
+            "unit": null
+          },
+          {
+            "ledger_id": "fare-api.port",
+            "type": "port",
+            "value": 10255,
+            "unit": null
+          },
+          {
+            "ledger_id": "fare-api.timeout.production",
+            "type": "duration",
+            "value": 800,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "booking-site.dependencies",
+            "type": "service_list",
+            "value": [
+              "reservation-api",
+              "timetable-api"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "fare-api.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/fare-quotes",
+            "unit": null
+          },
+          {
+            "ledger_id": "booking-site.dependencies",
+            "type": "service_list",
+            "value": [
+              "reservation-api",
+              "timetable-api",
+              "fare-api"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] checkin-api ERR_GATE_SCAN_TIMEOUT: gate west-2 got no answer for ticket t-901166 within 23s\n\nWhat should be checked, and in what order? Include the time limit in force, how many more times a failed call is sent, and the port of the service that knows the reservation.",
+      "rubric": {
+        "services": [
+          "checkin-api",
+          "reservation-api"
+        ],
+        "facts": [
+          {
+            "ledger_id": "checkin-api.timeout.staging",
+            "type": "duration",
+            "value": 11,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "checkin-api.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "reservation-api.port",
+            "type": "port",
+            "value": 10240,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "checkin-api.timeout.staging",
+            "type": "duration",
+            "value": 16,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "checkin-api.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "Drivers want to see on the website which lane they have been given. What must change, and where? Say which service knows the lane, whether the website may call it, the call that returns a lane assignment and its port, and which squad has to agree.",
+      "rubric": {
+        "services": [
+          "booking-site",
+          "lane-allocator"
+        ],
+        "facts": [
+          {
+            "ledger_id": "lane-allocator.forbidden_caller",
+            "type": "service",
+            "value": "booking-site",
+            "unit": null
+          },
+          {
+            "ledger_id": "lane-allocator.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/lane-assignments/{vehicleId}/current",
+            "unit": null
+          },
+          {
+            "ledger_id": "lane-allocator.port",
+            "type": "port",
+            "value": 15425,
+            "unit": null
+          },
+          {
+            "ledger_id": "lane-allocator.owner",
+            "type": "owner",
+            "value": "quayside",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "lane-allocator.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/lane-assignments/{vehicleId}",
+            "unit": null
+          }
+        ]
+      }
+    }
+  ]
+}

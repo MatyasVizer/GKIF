@@ -1,0 +1,34 @@
+[
+  {
+    "id": "haulage-planner.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "web-counter",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/hire-desk.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "invoice-press; invoice-press; credit-watch; credit-watch; web-counter; web-counter; machine-pulse; machine-pulse",
+        "why": "several values",
+        "text": "It is called by [haulage-planner](haulage-planner.md), [invoice-press](invoice-press.md), [credit-watch](credit-watch.md) and [web-counter](web-counter.md). [machine-pulse](machine-pulse.md) must never call it; see [service dependencies](../service-dependencies.md)."
+      },
+      {
+        "page": "services/web-counter.md",
+        "line": 56,
+        "outcome": "undecided",
+        "found": "machine-register; machine-register",
+        "why": "another value in running text",
+        "text": "It must never call [machine-register](machine-register.md), which holds purchase prices and defects, or [haulage-planner](haulage-planner.md), which holds other customers' addresses."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

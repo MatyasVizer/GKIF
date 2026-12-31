@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info:
+  title: Visit planner
+  version: 2.9.3
+  contact:
+    name: crew-thimble
+paths:
+  /api/v2/field-visits:
+    post:
+      summary: Create
+      tags:
+        - yarrick
+      responses:
+        "201":
+          description: Created.
+        "503":
+          description: Time limit exceeded (YAR-E81).
+  /api/v2/field-visits/{visit_id}/plan:
+    get:
+      summary: Fetch one
+      tags:
+        - yarrick
+      responses:
+        "200":
+          description: Found.
+        "503":
+          description: Time limit exceeded (YAR-E81).
+  /api/v2/field-visits/{visit_id}:
+    delete:
+      summary: Withdraw
+      tags:
+        - yarrick
+      responses:
+        "204":
+          description: Gone.
+        "503":
+          description: Time limit exceeded (YAR-E81).

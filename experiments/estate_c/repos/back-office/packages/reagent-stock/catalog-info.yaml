@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: reagent-stock
+  title: Reagent stock service
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/reagent-stock.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:finance-systems
+  system: back-office
+  providesApis:
+    - reagent-stock-api
+  dependsOn:
+    - component:test-billing

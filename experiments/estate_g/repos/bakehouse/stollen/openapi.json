@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "stollen",
+    "summary": "Counts flour, butter, seeds and everything else on the shelves, and says when to buy more.",
+    "version": "4.7.2"
+  },
+  "servers": [
+    {
+      "url": "http://stollen.wrenbury.internal:17230",
+      "description": "inside our network"
+    }
+  ],
+  "paths": {
+    "/v1/goods-in": {
+      "post": {
+        "operationId": "create_delivery",
+        "summary": "Create a delivery",
+        "responses": {
+          "201": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "STOCK-504, the time limit was reached"
+          }
+        }
+      }
+    },
+    "/v1/goods-in/{delivery_no}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "delivery_no",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "read_delivery",
+        "summary": "Read a delivery",
+        "responses": {
+          "200": {
+            "description": "As asked"
+          },
+          "504": {
+            "description": "STOCK-504, the time limit was reached"
+          }
+        }
+      }
+    }
+  }
+}

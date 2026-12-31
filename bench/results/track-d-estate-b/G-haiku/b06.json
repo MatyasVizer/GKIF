@@ -1,0 +1,26 @@
+[
+  {
+    "id": "T01",
+    "answer": "Check in this order. (1) Time limit: wendle's MATCH_BATCH_DEADLINE is 90s in production, so the batch closed at 118s after overrunning it. Retries: none (RETRY_LIMIT is 0), so nothing was repeated; the next batch picks up the 342 open payments. (2) Find what was slow: wendle calls only corvane, and corvane's own calls can be slow or retried (up to 5 times, under its 25s INVOICE_RUN_DEADLINE). Check corvane's log for CRV-E60 and the upstream it names. (3) Confirm the next batch cleared the open payments; if WEN-E73 recurs, keep looking for the slow step. (4) Only if all of the day's payments are open is the bank's file format changed; ask the bank for the old format and do not match by hand. (5) Do not raise the 90s limit before finding what was slow. Crew to involve: crew-bramble (owns wendle, corvane, brackle). The office is only for WEN-E79 (one payment fitting two invoices).",
+    "confidence": "medium",
+    "files": ["wiki/services/wendle.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md", "wiki/on-call-cheat-sheet.md", "wiki/services/corvane.md", "wiki/ownership-and-contacts.md"]
+  },
+  {
+    "id": "T02",
+    "answer": "This is a data problem, not a timeout. OST-E12 means entry e-3310087 is a correction that points to e-3298114, which ostwick cannot find. Check in this order: (1) do not restart the ostwick pods; (2) confirm whether e-3298114 exists by fetching it with GET /api/v3/archive-entries/{entry_id} on ostwick port 8131 (ostwick never changes entries, so a correction is a new entry pointing to the old one); (3) check the writer of the readings, which is tambrel (intake, port 8110, via OSTWICK_ADDR). Tambrel does not retry, so look at what it stored for the earlier reading and whether that write failed; (4) if the original entry is really gone, pass it to the owning crew. Crew to involve: crew-lantern, which owns tambrel and ostwick. The wiki gives no procedure for repairing a missing entry.",
+    "confidence": "medium",
+    "files": ["wiki/services/ostwick.md", "wiki/services/tambrel.md", "wiki/api-reference.md", "wiki/configuration.md", "wiki/on-call-cheat-sheet.md", "wiki/ownership-and-contacts.md", "wiki/service-dependencies.md"]
+  },
+  {
+    "id": "T03",
+    "answer": "What must change: tambrel must be allowed to call mossop and told where it is. Tambrel is the service that notices a bad signature: it checks the collector signature at intake and refuses it with TAM-E31, before the reading reaches the archive. Tambrel may not call mossop today: tambrel to mossop is a forbidden call, with no reason recorded. Removing it needs a written decision in the platform decisions, not just a setting; the address would then go in tambrel's configuration (today only OSTWICK_ADDR is set). Skerrow raises the alarms about readings today, through mossop, but it works only from archive entries, and refused readings never enter the archive, so skerrow would not see a bad-signature reading. Tambrel's time limit in production is 30s according to the wiki, but the production configmap declares INTAKE_REQUEST_DEADLINE as 40s, so the value in force is probably 40s. Mossop's own limit is 5s, and it has no API description, so ask crew-gannet for its interface. Crew: crew-lantern (tambrel) and crew-gannet (mossop).",
+    "confidence": "medium",
+    "files": ["wiki/service-dependencies.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md", "wiki/services/tambrel.md", "wiki/services/skerrow.md", "wiki/services/mossop.md", "wiki/on-call-cheat-sheet.md", "wiki/ownership-and-contacts.md"]
+  },
+  {
+    "id": "T04",
+    "answer": "What must change: corvane (invoices, crew-bramble) needs an entry point that runs invoicing for one household, and the office must be able to call it. The existing call that creates invoices is POST /api/v4/invoices on corvane port 8242. The wiki does not describe a separate call that starts a whole run, so whether this call starts one is unknown. The tariff lookup corvane relies on is brackle, reached through corvane's BRACKLE_ADDR setting; brackle's own limit is TARIFF_LOOKUP_TIMEOUT (750ms in production). Brackle's port is 8230 according to the wiki, but the brackle README and production manifest say 8236, so the port is unresolved. Yarrick must not be the one that triggers it, because yarrick to corvane is a forbidden call. Corvane's invoice numbers have no gaps, and releases are frozen for the 5 days before a run. Crew to involve: crew-bramble.",
+    "confidence": "low",
+    "files": ["wiki/services/corvane.md", "wiki/services/brackle.md", "wiki/api-reference.md", "wiki/service-dependencies.md", "wiki/configuration.md", "wiki/releases.md", "wiki/ownership-and-contacts.md"]
+  }
+]

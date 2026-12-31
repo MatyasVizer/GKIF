@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Quenby Identity",
+    "version": "3.2.0",
+    "x-owner": "team-marl"
+  },
+  "servers": [
+    {
+      "url": "http://quenby-identity:7408"
+    }
+  ],
+  "x-rate-limit-per-minute": 1800,
+  "x-max-request-bytes": 1048576,
+  "paths": {
+    "/v3/merchant-sessions": {
+      "post": {
+        "operationId": "createQuenbyRecord",
+        "summary": "Create or replace a record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error QBY-3012."
+          }
+        }
+      }
+    },
+    "/v3/merchant-sessions/{sessionId}": {
+      "get": {
+        "operationId": "readQuenbyRecord",
+        "summary": "Read one record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error QBY-3012."
+          }
+        }
+      }
+    }
+  }
+}

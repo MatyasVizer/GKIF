@@ -1,0 +1,495 @@
+{
+  "statements": {
+    "bad": 42,
+    "correct": 282,
+    "other": 25
+  },
+  "recall": {
+    "caught": 34,
+    "of": 42
+  },
+  "shown_findings": 52,
+  "true_alarms": 35,
+  "false_alarms": 10,
+  "unlabelled": 7,
+  "missed_examples": [
+    {
+      "fact_id": "consigndesk.config_key",
+      "page": "configuration.md",
+      "line": 49,
+      "outcome": "outdated",
+      "found": "consignmentSaveTimeoutSeconds"
+    },
+    {
+      "fact_id": "consigndesk.config_key",
+      "page": "services/consigndesk.md",
+      "line": 61,
+      "outcome": "outdated",
+      "found": "consignmentSaveTimeoutSeconds"
+    },
+    {
+      "fact_id": "cratework.retries",
+      "page": "configuration.md",
+      "line": 50,
+      "outcome": "outdated",
+      "found": "3"
+    },
+    {
+      "fact_id": "cratework.dependencies",
+      "page": "services/cratework.md",
+      "line": 53,
+      "outcome": "outdated",
+      "found": "consigndesk, hammerbill"
+    },
+    {
+      "fact_id": "sellerpay.retries",
+      "page": "configuration.md",
+      "line": 52,
+      "outcome": "outdated",
+      "found": "0; 0"
+    },
+    {
+      "fact_id": "sellerpay.retries",
+      "page": "faq.md",
+      "line": 42,
+      "outcome": "outdated",
+      "found": "never retries"
+    },
+    {
+      "fact_id": "sellerpay.retries",
+      "page": "incidents.md",
+      "line": 43,
+      "outcome": "outdated",
+      "found": "never retries"
+    },
+    {
+      "fact_id": "sellerpay.dependencies",
+      "page": "services/sellerpay.md",
+      "line": 53,
+      "outcome": "outdated",
+      "found": "consigndesk, hammerbill"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:36",
+      "here": "DELETE /v3/sales/{saleId}/bids/{bidId} [endpoint]",
+      "there": "no DELETE /v3/sales/{saleId}/bids/{bidId} [endpoint] at openapi/gavel.json:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:37",
+      "here": "9041 [port]",
+      "there": "9047 [paddleroll.apps.everscombe.example] at openapi/paddleroll.json:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:48",
+      "here": "POST /v4/buyer-invoices [endpoint]",
+      "there": "POST /v4/hammer-invoices [endpoint] at openapi/hammerbill.json:15",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:40",
+      "here": "GET /v5/lots/{lotId} [endpoint]",
+      "there": "GET /v5/lots/{lotId}/full-entry [endpoint] at lotbook/api.yml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "dependencies.md:28",
+      "here": "no lotbook [calls]",
+      "there": "lotbook [calls] at docs/map/workspace.dsl:29",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "dependencies.md:31",
+      "here": "Paddleroll [calls]",
+      "there": "no Paddleroll [calls] at docs/map/workspace.dsl:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "dependencies.md:30",
+      "here": "no Paddleroll [calls]",
+      "there": "Paddleroll [calls] at docs/map/workspace.dsl:34",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:31",
+      "here": "24 s [guideprice production]",
+      "there": "38 s [guideprice budget production] at docs/numbers/time-budgets.md:11",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:32",
+      "here": "95 s [provena production]",
+      "there": "160 s [provena budget production] at docs/numbers/time-budgets.md:15",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:33",
+      "here": "16 s [consigndesk production]",
+      "there": "9 s [consigndesk budget production] at docs/numbers/time-budgets.md:7",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:33",
+      "here": "consignmentSaveTimeoutSeconds [consigndesk]",
+      "there": "consignmentIntakeTimeoutSeconds [consigndesk] at docs/numbers/time-budgets.md:7",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:35",
+      "here": "34 s [hammerbill staging]",
+      "there": "21 s [hammerbill budget staging] at docs/numbers/time-budgets.md:12",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:50",
+      "here": "3 retries [retries after a failed call]",
+      "there": "no retries [maxRetries] at cratework/src/main/resources/production.conf:8",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:63",
+      "here": "2.5 GiB [lotbook memory replica]",
+      "there": "4 GiB [lotbook memory replica] at docs/numbers/capacity.md:13",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:61",
+      "here": "0.5 GiB [memory per replica]",
+      "there": "1024 MiB [memory] at infra/paddleroll.production.bicepparam:9",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:81",
+      "here": "4,400 [lotbook requests]",
+      "there": "6,200 [lotbook requests] at README.md:16",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:85",
+      "here": "420 [guideprice requests]",
+      "there": "280 [guideprice requests] at README.md:17",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:60",
+      "here": "11.2.4 [gavel version]",
+      "there": "11.3.0 [gavel version] at docs/numbers/ports-and-versions.md:8",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:60",
+      "here": "4.9.1 [version]",
+      "there": "11.3.0 [image] at infra/gavel.production.bicepparam:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/consigndesk.md:46",
+      "here": "16 s [timeout]",
+      "there": "9 s [consignmentIntakeTimeoutSeconds] at consigndesk/src/main/resources/production.conf:7",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/cratework.md:27",
+      "here": "Umber [owner]",
+      "there": "viridian [owner] at ownership.yml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/cratework.md:49",
+      "here": "3 retries [retries]",
+      "there": "no retries [maxRetries] at cratework/src/main/resources/production.conf:8",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/gavel.md:28",
+      "here": "11.2.4 (.NET 9) [version]",
+      "there": "11.3.0 [image] at infra/gavel.production.bicepparam:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/gavel.md:40",
+      "here": "DELETE /v3/sales/{saleId}/bids/{bidId} [endpoint]",
+      "there": "no DELETE /v3/sales/{saleId}/bids/{bidId} [endpoint] at openapi/gavel.json:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/guideprice.md:45",
+      "here": "420 requests per minute [requests_per_minute]",
+      "there": "280 requests per minute [calls] at apim/guideprice/policy.xml:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/guideprice.md:43",
+      "here": "24 s [timeout]",
+      "there": "38 s [comparisonTimeoutSeconds] at guideprice/src/main/resources/application.yml:16",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/hammerbill.md:37",
+      "here": "POST /v4/buyer-invoices [endpoint]",
+      "there": "POST /v4/hammer-invoices [endpoint] at openapi/hammerbill.json:15",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/hammerbill.md:45",
+      "here": "34 s [timeout]",
+      "there": "21 s [InvoiceIssueTimeoutSeconds] at src/Hammerbill/appsettings.Staging.json:18",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lotbook.md:36",
+      "here": "GET /v5/lots/{lotId} [endpoint]",
+      "there": "GET /v5/lots/{lotId}/full-entry [endpoint] at lotbook/api.yml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lotbook.md:42",
+      "here": "4400 requests per minute [requests_per_minute]",
+      "there": "6200 requests per minute [calls] at apim/lotbook/policy.xml:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/paddleroll.md:28",
+      "here": "9041 [port]",
+      "there": "9047 [targetPort] at infra/paddleroll.production.bicepparam:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sellerpay.md:27",
+      "here": "2.9.7 (.NET 9) [version]",
+      "there": "2.10.0 [everscombe.azurecr.example/sellerpay] at infra/sellerpay.production.bicepparam:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sellerpay.md:49",
+      "here": "0 [max retries]",
+      "there": "2 [max retries] at src/Sellerpay/appsettings.Production.json:19",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sellerpay.md:49",
+      "here": "0 [max retries]",
+      "there": "2 [max retries] at src/Sellerpay/appsettings.Staging.json:19",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/wantlist.md:22",
+      "here": "Ochre [owner]",
+      "there": "madder [owner] at ownership.yml:15",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:52",
+      "here": "no retries [retries after a failed call]",
+      "there": "2 retries [Sellerpay.MaxRetries] at src/Sellerpay/appsettings.Production.json:19",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call.md:46",
+      "here": "24 s [timeout]",
+      "there": "38 s [comparisonTimeoutSeconds] at guideprice/src/main/resources/application.yml:16",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call.md:45",
+      "here": "95 s [timeout]",
+      "there": "160 s [registerSearchTimeoutSeconds] at provena/src/main/resources/application.yml:17",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call.md:44",
+      "here": "16 s [timeout]",
+      "there": "9 s [consignmentIntakeTimeoutSeconds] at consigndesk/src/main/resources/production.conf:7",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:61",
+      "here": "2.6.4 [version]",
+      "there": "5.3.2 [image] at infra/paddleroll.production.bicepparam:5",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:64",
+      "here": "21.4.3 [version]",
+      "there": "3.15.1 [version] at guideprice/pom.xml:11",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:63",
+      "here": "2.9.7 [version]",
+      "there": "7.0.5 [version] at lotbook/pom.xml:11",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:62",
+      "here": "8.1.0 [version]",
+      "there": "0.8.6 [image] at infra/wantlist.production.bicepparam:5",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "contested",
+      "where": "services/frontroom.md:27",
+      "here": "21.4.3 [version]",
+      "there": "v4 [version] at configuration.md:72",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/provena.md:35",
+      "here": "95 s [timeout]",
+      "there": "160 s [registerSearchTimeoutSeconds] at provena/src/main/resources/application.yml:17",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "overview.md:35",
+      "here": "Ochre [team]",
+      "there": "madder [owner] at ownership.yml:15",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "overview.md:39",
+      "here": "Umber [team]",
+      "there": "viridian [owner] at ownership.yml:10",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "overview.md:34",
+      "here": "9041 [port]",
+      "there": "9047 [targetPort] at infra/paddleroll.production.bicepparam:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership.md:30",
+      "here": "Umber for cratework [team]",
+      "there": "viridian [owner] at ownership.yml:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership.md:28",
+      "here": "Ochre for Wantlist [team]",
+      "there": "madder [owner] at ownership.yml:15",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/lotbook.md:28",
+      "here": "2.5 GiB [memory limit]",
+      "there": "4096 MiB [memory] at lotbook/infra/production.bicepparam:9",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/paddleroll.md:29",
+      "here": "0.5 GiB [memory limit]",
+      "there": "1024 MiB [memory] at infra/paddleroll.production.bicepparam:9",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: guideprice
+  servlet:
+    multipart:
+      max-file-size: 16MB
+      max-request-size: 16MB
+server:
+  port: 9051
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+guideprice:
+  comparisonTimeoutSeconds: 38
+logging:
+  level:
+    root: info
+---
+spring:
+  config:
+    activate:
+      on-profile: staging
+guideprice:
+  comparisonTimeoutSeconds: 70
+logging:
+  level:
+    root: debug

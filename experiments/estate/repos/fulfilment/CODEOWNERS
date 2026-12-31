@@ -1,0 +1,4 @@
+# Owners of fulfilment. The last matching line wins.
+/services/lindrop-dispatch/ @tarnwick/team-rook
+/services/wexel-returns/ @tarnwick/team-sable
+/services/ospry-notify/ @tarnwick/team-rook

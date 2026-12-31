@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Marrow Ledger
+  version: 6.3.0
+  x-owner: team-heron
+servers:
+  - url: http://marrow-ledger:7491
+x-rate-limit-per-minute: 900
+x-max-request-bytes: 3145728
+paths:
+  /v6/bookings:
+    post:
+      operationId: createMarrowRecord
+      summary: Create or replace a record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error MRW-8015.
+  /v6/bookings/{bookingNo}:
+    get:
+      operationId: readMarrowRecord
+      summary: Read one record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error MRW-8015.

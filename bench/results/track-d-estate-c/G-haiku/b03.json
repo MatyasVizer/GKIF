@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "7 days", "confidence": "high", "files": ["wiki/ownership-and-contacts.md", "wiki/on-call-cheat-sheet.md"]},
+  {"id": "Q26", "answer": "report-composer, result-store", "confidence": "medium", "files": ["wiki/service-dependencies.md", "wiki/services/test-billing.md"]},
+  {"id": "Q27", "answer": "sample-registration, analyser-bridge", "confidence": "medium", "files": ["wiki/service-dependencies.md", "wiki/services/tube-tracker.md", "wiki/configuration.md"]},
+  {"id": "Q28", "answer": "28 s", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/configuration.md", "wiki/services/courier-booking.md"]},
+  {"id": "Q29", "answer": "6 MiB", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/report-composer.md"]},
+  {"id": "Q30", "answer": "3600 requests per minute", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/analyser-bridge.md"]},
+  {"id": "Q31", "answer": "8 replicas", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/practice-portal.md"]},
+  {"id": "Q32", "answer": "REVIEW_CASE_TIMEOUT_MS", "confidence": "medium", "files": ["wiki/configuration.md", "wiki/services/review-queue.md"]},
+  {"id": "Q33", "answer": "RESULT_QUERY_TIMEOUT_MS", "confidence": "high", "files": ["wiki/configuration.md", "wiki/services/result-store.md"]},
+  {"id": "Q34", "answer": "3 replicas", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/reagent-stock.md"]},
+  {"id": "Q35", "answer": "36 s", "confidence": "high", "files": ["wiki/configuration.md", "wiki/services/practice-portal.md"]},
+  {"id": "Q36", "answer": "2026.12.0", "confidence": "medium", "files": ["wiki/services/test-billing.md", "wiki/releases.md"]}
+]

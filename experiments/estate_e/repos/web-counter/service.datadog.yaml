@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: web-counter
+team: web-eng
+application: web-counter
+description: The public web pages, where builders look for a machine and ask to hire it.
+type: web
+languages:
+  - nodejs
+contacts:
+  - type: email
+    contact: web-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/backend-reply-timed-out

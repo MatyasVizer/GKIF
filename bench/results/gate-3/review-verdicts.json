@@ -1,0 +1,142 @@
+{
+ "R01": {
+  "verdict": "real",
+  "why": "hammerbill's staging time budget (InvoiceIssueTimeoutSeconds): '21 seconds in staging' against '34 s in staging'. Same setting, same environment; production (13) agrees."
+ },
+ "R02": {
+  "verdict": "real",
+  "why": "sellerpay's retries after a failed call: the wiki says 'none, on purpose', the production settings say MaxRetries 2 (the settlement README also says up to two)."
+ },
+ "R03": {
+  "verdict": "real",
+  "why": "guideprice's production time budget: 24 s in the on-call table, which states its budgets are production values, against comparisonTimeoutSeconds: 38 in the production profile."
+ },
+ "R04": {
+  "verdict": "real",
+  "why": "provena's production time budget: 95 s in the on-call table (production values) against registerSearchTimeoutSeconds: 160 in the production profile."
+ },
+ "R05": {
+  "verdict": "real",
+  "why": "consigndesk's production time budget: 16 s in the on-call table (production values) against consignmentIntakeTimeoutSeconds = 9 in production.conf. The code uses that key as the budget behind ConsignmentSaveTimedOut."
+ },
+ "R06": {
+  "verdict": "real",
+  "why": "Owner of wantlist: 'Ochre' in the wiki table, 'owner: madder' in ownership.yml."
+ },
+ "R07": {
+  "verdict": "real",
+  "why": "Owner of cratework: 'Umber' in the wiki table, 'owner: viridian' in ownership.yml."
+ },
+ "R08": {
+  "verdict": "real",
+  "why": "Port of paddleroll: 9041 in the wiki table, targetPort = 9047 in the production deployment file (staging is also 9047)."
+ },
+ "R09": {
+  "verdict": "real",
+  "why": "Owner of cratework: listed in the Umber row of the teams table, 'owner: viridian' in ownership.yml."
+ },
+ "R10": {
+  "verdict": "real",
+  "why": "Owner of wantlist: listed in the Ochre row of the teams table, 'owner: madder' in ownership.yml."
+ },
+ "R11": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 2.6.4 is cratework's version. The same row gives paddleroll 5.3.2, equal to the image tag 5.3.2."
+ },
+ "R12": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 21.4.3 is frontroom's version. The same row gives guideprice 3.15.1, equal to the pom's 3.15.1."
+ },
+ "R13": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 2.9.7 is sellerpay's version. The same row gives lotbook 7.0.5, equal to the pom's 7.0.5."
+ },
+ "R14": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 8.1.0 is hammerbill's version. The same row gives wantlist 0.8.6, equal to the image tag 0.8.6."
+ },
+ "R15": {
+  "verdict": "not",
+  "why": "Different things: 21.4.3 is the version of the frontroom service, v4 is the version of the shared Bicep module bicep/container-app, which frontroom (on Fly.io) does not use."
+ },
+ "R16": {
+  "verdict": "real",
+  "why": "provena's registerSearchTimeoutSeconds: 95 s in the wiki, 160 in the production profile; provena runs in production only."
+ },
+ "R17": {
+  "verdict": "real",
+  "why": "hammerbill's staging time budget (InvoiceIssueTimeoutSeconds): '21 seconds in staging' against '34 s in staging'. Same setting, same environment; production (13) agrees."
+ },
+ "R18": {
+  "verdict": "real",
+  "why": "sellerpay's retries after a failed call: the wiki says 'none, on purpose', the production settings say MaxRetries 2 (the settlement README also says up to two)."
+ },
+ "R19": {
+  "verdict": "real",
+  "why": "guideprice's production time budget: 24 s in the on-call table, which states its budgets are production values, against comparisonTimeoutSeconds: 38 in the production profile."
+ },
+ "R20": {
+  "verdict": "real",
+  "why": "provena's production time budget: 95 s in the on-call table (production values) against registerSearchTimeoutSeconds: 160 in the production profile."
+ },
+ "R21": {
+  "verdict": "real",
+  "why": "consigndesk's production time budget: 16 s in the on-call table (production values) against consignmentIntakeTimeoutSeconds = 9 in production.conf. The code uses that key as the budget behind ConsignmentSaveTimedOut."
+ },
+ "R22": {
+  "verdict": "real",
+  "why": "Owner of wantlist: 'Ochre' in the wiki table, 'owner: madder' in ownership.yml."
+ },
+ "R23": {
+  "verdict": "real",
+  "why": "Owner of cratework: 'Umber' in the wiki table, 'owner: viridian' in ownership.yml."
+ },
+ "R24": {
+  "verdict": "real",
+  "why": "Port of paddleroll: 9041 in the wiki table, targetPort = 9047 in the production deployment file (staging is also 9047)."
+ },
+ "R25": {
+  "verdict": "real",
+  "why": "Owner of cratework: listed in the Umber row of the teams table, 'owner: viridian' in ownership.yml."
+ },
+ "R26": {
+  "verdict": "real",
+  "why": "Owner of wantlist: listed in the Ochre row of the teams table, 'owner: madder' in ownership.yml."
+ },
+ "R27": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 2.6.4 is cratework's version. The same row gives paddleroll 5.3.2, equal to the image tag 5.3.2."
+ },
+ "R28": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 21.4.3 is frontroom's version. The same row gives guideprice 3.15.1, equal to the pom's 3.15.1."
+ },
+ "R29": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 2.9.7 is sellerpay's version. The same row gives lotbook 7.0.5, equal to the pom's 7.0.5."
+ },
+ "R30": {
+  "verdict": "not",
+  "why": "Misread two-pair table: 8.1.0 is hammerbill's version. The same row gives wantlist 0.8.6, equal to the image tag 0.8.6."
+ },
+ "R31": {
+  "verdict": "not",
+  "why": "Different things: 21.4.3 is the version of the frontroom service, v4 is the version of the shared Bicep module bicep/container-app, which frontroom (on Fly.io) does not use."
+ },
+ "R32": {
+  "verdict": "real",
+  "why": "lotbook's production memory per replica: 2.5 GiB in the wiki, memory = '4Gi' (4096 MiB) in the production deployment file."
+ },
+ "R33": {
+  "verdict": "real",
+  "why": "paddleroll's production memory per replica: 0.5 GiB in the wiki, memory = '1Gi' (1024 MiB) in the production deployment file."
+ },
+ "R34": {
+  "verdict": "real",
+  "why": "provena's registerSearchTimeoutSeconds: 95 s in the wiki, 160 in the production profile; provena runs in production only."
+ },
+ "R35": {
+  "verdict": "not",
+  "why": "The README sentence is about running the app locally without other services; the manifest sets AI_SERVICE_URL for a cluster deployment. The same README describes ai-service as an optional proxy target with that same variable, and the code falls back to a default URL, so the two are compatible. Borderline: 'does not rely on any other services' is loosely worded."
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "by_arm": {
+  "G-haiku tasks": {
+   "agents": 3,
+   "tool_calls": 54,
+   "input_tokens": 2464189,
+   "output_tokens": 37608,
+   "seconds": 298
+  },
+  "G-haiku facts": {
+   "agents": 5,
+   "tool_calls": 87,
+   "input_tokens": 3387204,
+   "output_tokens": 43218,
+   "seconds": 358
+  },
+  "G-sonnet tasks": {
+   "agents": 3,
+   "tool_calls": 56,
+   "input_tokens": 2836063,
+   "output_tokens": 20505,
+   "seconds": 23072
+  },
+  "G-sonnet facts": {
+   "agents": 5,
+   "tool_calls": 81,
+   "input_tokens": 5272513,
+   "output_tokens": 24026,
+   "seconds": 1031
+  },
+  "W-haiku tasks": {
+   "agents": 3,
+   "tool_calls": 73,
+   "input_tokens": 1428052,
+   "output_tokens": 25760,
+   "seconds": 251
+  },
+  "W-sonnet tasks": {
+   "agents": 3,
+   "tool_calls": 26,
+   "input_tokens": 1048184,
+   "output_tokens": 13765,
+   "seconds": 212
+  },
+  "S-sonnet tasks": {
+   "agents": 3,
+   "tool_calls": 31,
+   "input_tokens": 1493302,
+   "output_tokens": 17329,
+   "seconds": 293
+  },
+  "S-haiku tasks": {
+   "agents": 3,
+   "tool_calls": 123,
+   "input_tokens": 2981083,
+   "output_tokens": 45989,
+   "seconds": 419
+  },
+  "W-haiku facts": {
+   "agents": 5,
+   "tool_calls": 94,
+   "input_tokens": 1990582,
+   "output_tokens": 18546,
+   "seconds": 272
+  },
+  "S-haiku facts": {
+   "agents": 5,
+   "tool_calls": 211,
+   "input_tokens": 4583505,
+   "output_tokens": 44324,
+   "seconds": 508
+  },
+  "W-sonnet facts": {
+   "agents": 5,
+   "tool_calls": 39,
+   "input_tokens": 1825945,
+   "output_tokens": 8211,
+   "seconds": 239
+  },
+  "S-sonnet facts": {
+   "agents": 5,
+   "tool_calls": 41,
+   "input_tokens": 1829775,
+   "output_tokens": 12147,
+   "seconds": 340
+  }
+ },
+ "by_batch": {
+  "G-haiku/b06": {
+   "tool_calls": 20,
+   "input_tokens": 872902,
+   "output_tokens": 12514,
+   "seconds": 92
+  },
+  "G-haiku/b07": {
+   "tool_calls": 24,
+   "input_tokens": 828974,
+   "output_tokens": 15505,
+   "seconds": 117
+  },
+  "G-haiku/b08": {
+   "tool_calls": 10,
+   "input_tokens": 762313,
+   "output_tokens": 9589,
+   "seconds": 89
+  },
+  "G-haiku/b01": {
+   "tool_calls": 11,
+   "input_tokens": 829357,
+   "output_tokens": 9782,
+   "seconds": 87
+  },
+  "G-haiku/b02": {
+   "tool_calls": 17,
+   "input_tokens": 488123,
+   "output_tokens": 6983,
+   "seconds": 55
+  },
+  "G-haiku/b03": {
+   "tool_calls": 22,
+   "input_tokens": 702744,
+   "output_tokens": 8092,
+   "seconds": 75
+  },
+  "G-haiku/b04": {
+   "tool_calls": 7,
+   "input_tokens": 469766,
+   "output_tokens": 6150,
+   "seconds": 55
+  },
+  "G-haiku/b05": {
+   "tool_calls": 30,
+   "input_tokens": 897214,
+   "output_tokens": 12211,
+   "seconds": 86
+  },
+  "G-sonnet/b06": {
+   "tool_calls": 16,
+   "input_tokens": 1228437,
+   "output_tokens": 8048,
+   "seconds": 7723
+  },
+  "G-sonnet/b07": {
+   "tool_calls": 14,
+   "input_tokens": 955718,
+   "output_tokens": 6273,
+   "seconds": 7704
+  },
+  "G-sonnet/b08": {
+   "tool_calls": 26,
+   "input_tokens": 651908,
+   "output_tokens": 6184,
+   "seconds": 7645
+  },
+  "G-sonnet/b01": {
+   "tool_calls": 17,
+   "input_tokens": 954292,
+   "output_tokens": 5136,
+   "seconds": 185
+  },
+  "G-sonnet/b02": {
+   "tool_calls": 20,
+   "input_tokens": 1370511,
+   "output_tokens": 5407,
+   "seconds": 393
+  },
+  "G-sonnet/b03": {
+   "tool_calls": 13,
+   "input_tokens": 712038,
+   "output_tokens": 3554,
+   "seconds": 103
+  },
+  "G-sonnet/b04": {
+   "tool_calls": 13,
+   "input_tokens": 928960,
+   "output_tokens": 4280,
+   "seconds": 123
+  },
+  "G-sonnet/b05": {
+   "tool_calls": 18,
+   "input_tokens": 1306712,
+   "output_tokens": 5649,
+   "seconds": 227
+  },
+  "W-haiku/b06": {
+   "tool_calls": 25,
+   "input_tokens": 424007,
+   "output_tokens": 10533,
+   "seconds": 83
+  },
+  "W-sonnet/b06": {
+   "tool_calls": 9,
+   "input_tokens": 387289,
+   "output_tokens": 4335,
+   "seconds": 82
+  },
+  "S-sonnet/b06": {
+   "tool_calls": 11,
+   "input_tokens": 566561,
+   "output_tokens": 6194,
+   "seconds": 117
+  },
+  "W-sonnet/b07": {
+   "tool_calls": 8,
+   "input_tokens": 331138,
+   "output_tokens": 4178,
+   "seconds": 66
+  },
+  "S-sonnet/b07": {
+   "tool_calls": 12,
+   "input_tokens": 509132,
+   "output_tokens": 6004,
+   "seconds": 112
+  },
+  "S-haiku/b06": {
+   "tool_calls": 56,
+   "input_tokens": 990183,
+   "output_tokens": 17703,
+   "seconds": 146
+  },
+  "W-haiku/b07": {
+   "tool_calls": 27,
+   "input_tokens": 514994,
+   "output_tokens": 9191,
+   "seconds": 88
+  },
+  "S-haiku/b07": {
+   "tool_calls": 16,
+   "input_tokens": 859398,
+   "output_tokens": 13090,
+   "seconds": 128
+  },
+  "W-haiku/b08": {
+   "tool_calls": 21,
+   "input_tokens": 489051,
+   "output_tokens": 6036,
+   "seconds": 80
+  },
+  "S-haiku/b08": {
+   "tool_calls": 51,
+   "input_tokens": 1131502,
+   "output_tokens": 15196,
+   "seconds": 145
+  },
+  "W-sonnet/b08": {
+   "tool_calls": 9,
+   "input_tokens": 329757,
+   "output_tokens": 5252,
+   "seconds": 64
+  },
+  "S-sonnet/b08": {
+   "tool_calls": 8,
+   "input_tokens": 417609,
+   "output_tokens": 5131,
+   "seconds": 64
+  },
+  "W-haiku/b01": {
+   "tool_calls": 18,
+   "input_tokens": 399350,
+   "output_tokens": 3394,
+   "seconds": 64
+  },
+  "S-haiku/b01": {
+   "tool_calls": 33,
+   "input_tokens": 753032,
+   "output_tokens": 8274,
+   "seconds": 105
+  },
+  "W-sonnet/b01": {
+   "tool_calls": 7,
+   "input_tokens": 319513,
+   "output_tokens": 1475,
+   "seconds": 55
+  },
+  "S-sonnet/b01": {
+   "tool_calls": 8,
+   "input_tokens": 366523,
+   "output_tokens": 2273,
+   "seconds": 92
+  },
+  "W-haiku/b02": {
+   "tool_calls": 17,
+   "input_tokens": 315338,
+   "output_tokens": 3263,
+   "seconds": 55
+  },
+  "S-haiku/b02": {
+   "tool_calls": 32,
+   "input_tokens": 932789,
+   "output_tokens": 8163,
+   "seconds": 120
+  },
+  "W-sonnet/b02": {
+   "tool_calls": 8,
+   "input_tokens": 384897,
+   "output_tokens": 1448,
+   "seconds": 64
+  },
+  "S-sonnet/b02": {
+   "tool_calls": 9,
+   "input_tokens": 388205,
+   "output_tokens": 2613,
+   "seconds": 92
+  },
+  "W-haiku/b03": {
+   "tool_calls": 22,
+   "input_tokens": 491430,
+   "output_tokens": 4647,
+   "seconds": 73
+  },
+  "S-haiku/b03": {
+   "tool_calls": 51,
+   "input_tokens": 859768,
+   "output_tokens": 9096,
+   "seconds": 122
+  },
+  "W-sonnet/b03": {
+   "tool_calls": 8,
+   "input_tokens": 328235,
+   "output_tokens": 2629,
+   "seconds": 44
+  },
+  "S-sonnet/b03": {
+   "tool_calls": 9,
+   "input_tokens": 379133,
+   "output_tokens": 2569,
+   "seconds": 59
+  },
+  "W-haiku/b04": {
+   "tool_calls": 19,
+   "input_tokens": 397717,
+   "output_tokens": 3664,
+   "seconds": 45
+  },
+  "S-haiku/b04": {
+   "tool_calls": 44,
+   "input_tokens": 1086433,
+   "output_tokens": 8839,
+   "seconds": 94
+  },
+  "W-sonnet/b04": {
+   "tool_calls": 8,
+   "input_tokens": 396528,
+   "output_tokens": 1290,
+   "seconds": 41
+  },
+  "S-sonnet/b04": {
+   "tool_calls": 8,
+   "input_tokens": 384599,
+   "output_tokens": 2651,
+   "seconds": 55
+  },
+  "W-haiku/b05": {
+   "tool_calls": 18,
+   "input_tokens": 386747,
+   "output_tokens": 3578,
+   "seconds": 35
+  },
+  "S-haiku/b05": {
+   "tool_calls": 51,
+   "input_tokens": 951483,
+   "output_tokens": 9952,
+   "seconds": 67
+  },
+  "W-sonnet/b05": {
+   "tool_calls": 8,
+   "input_tokens": 396772,
+   "output_tokens": 1369,
+   "seconds": 35
+  },
+  "S-sonnet/b05": {
+   "tool_calls": 7,
+   "input_tokens": 311315,
+   "output_tokens": 2041,
+   "seconds": 42
+  }
+ }
+}

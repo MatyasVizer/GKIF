@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "DELETE /v2/cues/{cue_id}", "confidence": "high", "files": ["wiki/services/chinook.md", "wiki/api-reference.md"]},
+  {"id": "Q02", "answer": "Foxtrot", "confidence": "high", "files": ["wiki/services/bora.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q03", "answer": "Romeo", "confidence": "high", "files": ["wiki/services/harmattan.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q04", "answer": "24420", "confidence": "high", "files": ["wiki/services/zephyr.md", "wiki/api-reference.md"]},
+  {"id": "Q05", "answer": "PROGRAMME_SAVE_MAX_WAIT", "confidence": "high", "files": ["wiki/services/sirocco.md", "wiki/configuration.md"]},
+  {"id": "Q06", "answer": "levanter", "confidence": "high", "files": ["wiki/services/zephyr.md"]},
+  {"id": "Q07", "answer": "2.4.7", "confidence": "high", "files": ["wiki/services/pampero.md", "wiki/releases.md"]},
+  {"id": "Q08", "answer": "7 s", "confidence": "high", "files": ["wiki/services/tramontana.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q09", "answer": "21110", "confidence": "high", "files": ["wiki/services/chinook.md", "wiki/api-reference.md"]},
+  {"id": "Q10", "answer": "240 s", "confidence": "high", "files": ["wiki/services/ostro.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q11", "answer": "8.0.3", "confidence": "high", "files": ["wiki/services/zephyr.md", "wiki/releases.md"]},
+  {"id": "Q12", "answer": "TXT2402", "confidence": "high", "files": ["wiki/services/harmattan.md", "wiki/limits-and-timeouts.md"]}
+]

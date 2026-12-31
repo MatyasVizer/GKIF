@@ -1,0 +1,14 @@
+[
+ {"id":"Q01","answer":"36 hours","confidence":"high","files":["wiki/releases.md","wiki/faq.md"]},
+ {"id":"Q02","answer":"POST /v3/pickups","confidence":"high","files":["wiki/services/courier-booking.md","wiki/api-reference.md"]},
+ {"id":"Q03","answer":"400 days","confidence":"high","files":["wiki/on-call-cheat-sheet.md","wiki/faq.md"]},
+ {"id":"Q04","answer":"5120 MiB","confidence":"high","files":["wiki/services/result-store.md","wiki/limits-and-timeouts.md"]},
+ {"id":"Q05","answer":"6","confidence":"high","files":["wiki/services/courier-booking.md","wiki/limits-and-timeouts.md"]},
+ {"id":"Q06","answer":"DELETE /v3/pickups/{pickupId}","confidence":"high","files":["wiki/services/courier-booking.md","wiki/api-reference.md"]},
+ {"id":"Q07","answer":"POST /v1/reagent-batches","confidence":"high","files":["wiki/services/reagent-stock.md","wiki/api-reference.md"]},
+ {"id":"Q08","answer":"2100 requests per minute","confidence":"high","files":["wiki/services/practice-portal.md","wiki/limits-and-timeouts.md"]},
+ {"id":"Q09","answer":"5238","confidence":"high","files":["wiki/services/review-queue.md","wiki/platform-overview.md"]},
+ {"id":"Q10","answer":"1800 ms","confidence":"high","files":["wiki/services/reference-ranges.md","wiki/configuration.md"]},
+ {"id":"Q11","answer":"POST /v2/samples","confidence":"high","files":["wiki/services/sample-registration.md","wiki/api-reference.md"]},
+ {"id":"Q12","answer":"150 s","confidence":"high","files":["wiki/services/report-composer.md","wiki/configuration.md"]}
+]

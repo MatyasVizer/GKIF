@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Haulage planner API
+  version: 4.5.0
+  contact:
+    name: Rental Engineering
+servers:
+  - url: http://haulage-planner.service.consul:4730
+paths:
+  /v2/haulage-trips:
+    post:
+      summary: Create a haulage trip
+      operationId: createHaulageTrip
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is trip_plan_timed_out
+  /v2/haulage-trips/{tripId}:
+    parameters:
+      - in: path
+        name: tripId
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a haulage trip
+      operationId: fetchHaulageTrip
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is trip_plan_timed_out

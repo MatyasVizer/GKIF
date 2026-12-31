@@ -1,0 +1,34 @@
+-- The headline of a file is not monotone: one more unmatched passage removes "match".
+-- Also: the combining table as one value, for export to a test of another program.
+from laws.Status use Status, both, combine, contradicts, none, supports
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+pub data Headline : Type 0 where
+  match_ : Headline
+  unverified : Headline
+
+-- true: the passage matched a source. A file reads "match" only if every passage did.
+unfoldable pub all_matched : List Bool → Bool
+all_matched [] = true
+all_matched (p ∷ ps) = cond p (all_matched ps) false
+
+unfoldable pub headline : List Bool → Headline
+headline ps = cond (all_matched ps) match_ unverified
+
+pub before : headline (true ∷ []) ≡ match_
+unfolding headline all_matched
+before = refl
+
+pub after_one_more : headline (true ∷ false ∷ []) ≡ unverified
+unfolding headline all_matched
+after_one_more = refl
+
+pub row : Status → List Status
+unfolding combine
+row a = combine a none ∷ combine a supports ∷ combine a contradicts ∷ combine a both ∷ []
+
+pub table : List (List Status)
+unfolding row combine
+table = row none ∷ row supports ∷ row contradicts ∷ row both ∷ []

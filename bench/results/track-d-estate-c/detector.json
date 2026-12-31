@@ -1,0 +1,632 @@
+{
+  "statements": {
+    "bad": 41,
+    "correct": 284,
+    "other": 43
+  },
+  "recall": {
+    "caught": 34,
+    "of": 41
+  },
+  "shown_findings": 73,
+  "true_alarms": 43,
+  "false_alarms": 26,
+  "unlabelled": 4,
+  "missed_examples": [
+    {
+      "fact_id": "reference-ranges.port",
+      "page": "api-reference.md",
+      "line": 36,
+      "outcome": "outdated",
+      "found": "5224"
+    },
+    {
+      "fact_id": "reference-ranges.port",
+      "page": "services/reference-ranges.md",
+      "line": 40,
+      "outcome": "outdated",
+      "found": "5224"
+    },
+    {
+      "fact_id": "review-queue.config_key",
+      "page": "services/review-queue.md",
+      "line": 36,
+      "outcome": "outdated",
+      "found": "REVIEW_STEP_TIMEOUT_MS"
+    },
+    {
+      "fact_id": "practice-portal.rate_limit",
+      "page": "services/practice-portal.md",
+      "line": 48,
+      "outcome": "outdated",
+      "found": "2100 requests per minute"
+    },
+    {
+      "fact_id": "report-composer.rate_limit",
+      "page": "services/report-composer.md",
+      "line": 49,
+      "outcome": "outdated",
+      "found": "420 requests per minute"
+    },
+    {
+      "fact_id": "test-billing.retries",
+      "page": "faq.md",
+      "line": 64,
+      "outcome": "outdated",
+      "found": "no retries"
+    },
+    {
+      "fact_id": "courier-booking.retries",
+      "page": "services/courier-booking.md",
+      "line": 46,
+      "outcome": "outdated",
+      "found": "6"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:42",
+      "here": "GET /v4/reports/{reportId} [endpoint]",
+      "there": "GET /v4/reports/{reportId}/document [endpoint] at docs/openapi.json:30",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:45",
+      "here": "POST /v3/pickups [endpoint]",
+      "there": "POST /v3/pickup-requests [endpoint] at packages/courier-booking/openapi.yaml:11",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:31",
+      "here": "POST /v2/samples/{sampleId}/withdrawal [endpoint]",
+      "there": "no POST /v2/samples/{sampleId}/withdrawal [endpoint] at contracts/sample-registration.openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:61",
+      "here": "120s [production]",
+      "there": "200s [INSTRUMENT_RUN_TIME_LIMIT] at apps/analyser-bridge/values-production.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:64",
+      "here": "REVIEW_STEP_TIMEOUT_MS [configuration key]",
+      "there": "REVIEW_CASE_TIMEOUT_MS [REVIEW_CASE_TIMEOUT_MS] at apps/review-queue/values-production.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:59",
+      "here": "24s [staging]",
+      "there": "15s [REGISTRATION_TIME_LIMIT] at apps/sample-registration/values-staging.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "4300 [port] at apps/practice-portal/values.yaml:10",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "7710 [port] at packages/test-billing/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "5261 [port] at src/ReferenceRanges/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "7741 [port] at packages/reagent-stock/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "7726 [port] at packages/courier-booking/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:48",
+      "here": "6110 [port]",
+      "there": "5210 [port] at src/ResultStore/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:51",
+      "here": "24 s [sample registration staging]",
+      "there": "15 s [sample registration timeout staging] at docs/timeouts-and-quotas.md:9",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:53",
+      "here": "120 s [analyser bridge production]",
+      "there": "200 s [analyser bridge timeout production] at docs/timeouts-and-quotas.md:11",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:58",
+      "here": "65 s [report composer production]",
+      "there": "90 s [report composer timeout production] at docs/timeouts-and-quotas.md:16",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:60",
+      "here": "28 s [courier booking production]",
+      "there": "18 s [courier booking timeout production] at docs/timeouts-and-quotas.md:18",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:77",
+      "here": "2100 [practice portal requests]",
+      "there": "2700 req/min [practice portal] at docs/timeouts-and-quotas.md:29",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:78",
+      "here": "420 [report composer requests]",
+      "there": "300 req/min [report composer] at docs/timeouts-and-quotas.md:30",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:94",
+      "here": "5120 MiB [memory per replica]",
+      "there": "7168 MiB [memory_limit] at apps/result-store/values.yaml:16",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:92",
+      "here": "480 MiB [memory per replica]",
+      "there": "640 MiB [memory_limit] at apps/tube-tracker/values.yaml:16",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:40",
+      "here": "5224 [reference ranges port]",
+      "there": "5261 [reference ranges port] at docs/service-catalogue.md:11",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:46",
+      "here": "Site Logistics [team]",
+      "there": "finance-systems [team] at packages/reagent-stock/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:38",
+      "here": "Specimen Desk [team]",
+      "there": "clinical-data [team] at analyser-bridge/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:46",
+      "here": "7.3.1 [sample registration version]",
+      "there": "7.4.0 [sample registration version] at docs/service-catalogue.md:15",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:54",
+      "here": "2026.11.1 [test billing version]",
+      "there": "2026.12.0 [test billing version] at docs/service-catalogue.md:16",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:19",
+      "here": "no analyser-bridge [calls]",
+      "there": "analyser-bridge [calls] at apps/tube-tracker/values-production.yaml:7",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:26",
+      "here": "no result-store [calls]",
+      "there": "result-store [calls] at packages/test-billing/catalog-info.yaml:18",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:24",
+      "here": "courier-booking [calls]",
+      "there": "no courier-booking [calls] at catalog-info.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/analyser-bridge.md:25",
+      "here": "Specimen Desk [owner]",
+      "there": "clinical-data [owner] at analyser-bridge/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/courier-booking.md:32",
+      "here": "POST /v3/pickups [endpoint]",
+      "there": "POST /v3/pickup-requests [endpoint] at packages/courier-booking/openapi.yaml:11",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/reagent-stock.md:22",
+      "here": "Site Logistics [owner]",
+      "there": "finance-systems [owner] at packages/reagent-stock/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/reference-ranges.md:27",
+      "here": "5224 [port]",
+      "there": "5261 [port] at apps/reference-ranges/values.yaml:10",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/report-composer.md:36",
+      "here": "GET /v4/reports/{reportId} [endpoint]",
+      "there": "GET /v4/reports/{reportId}/document [endpoint] at docs/openapi.json:30",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/result-store.md:52",
+      "here": "5120 MiB [memory per replica]",
+      "there": "7168 MiB [memory_limit] at apps/result-store/values.yaml:16",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sample-registration.md:29",
+      "here": "7.3.1 [version]",
+      "there": "7.4.0 [version] at sample-registration/gradle.properties:2",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sample-registration.md:29",
+      "here": "7.3.1 [version]",
+      "there": "7.4.0 [version] at contracts/sample-registration.openapi.yaml:5",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sample-registration.md:29",
+      "here": "7.3.1 [version]",
+      "there": "7.4.0 [version] at sample-registration/README.md:6",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "contested",
+      "where": "services/sample-registration.md:29",
+      "here": "7.3.1 [version]",
+      "there": "5.4.3 [version] at services/analyser-bridge.md:28",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/sample-registration.md:29",
+      "here": "7.3.1 [version]",
+      "there": "2.16.0 [version] at services/tube-tracker.md:25",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sample-registration.md:38",
+      "here": "POST /v2/samples/{sampleId}/withdrawal [endpoint]",
+      "there": "no POST /v2/samples/{sampleId}/withdrawal [endpoint] at contracts/sample-registration.openapi.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "configuration.md:66",
+      "here": "65000 ms [production]",
+      "there": "90000 ms [REPORT_BUILD_TIMEOUT_MS] at apps/report-composer/values-production.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "4300 [port] at apps/practice-portal/values.yaml:10",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "7710 [port] at packages/test-billing/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "5261 [port] at src/ReferenceRanges/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "7741 [port] at packages/reagent-stock/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "7726 [port] at packages/courier-booking/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "faq.md:56",
+      "here": "5238 [port]",
+      "there": "5210 [port] at src/ResultStore/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:55",
+      "here": "Specimen Desk [team]",
+      "there": "clinical-data [team] at analyser-bridge/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:63",
+      "here": "Site Logistics [team]",
+      "there": "finance-systems [team] at packages/reagent-stock/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "contested",
+      "where": "services/analyser-bridge.md:27",
+      "here": "6140 [port]",
+      "there": "6125 [port] at services/tube-tracker.md:24",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/analyser-bridge.md:28",
+      "here": "5.4.3 [version]",
+      "there": "2.16.0 [version] at services/tube-tracker.md:25",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/analyser-bridge.md:44",
+      "here": "120 s [request timeout]",
+      "there": "200s [INSTRUMENT_RUN_TIME_LIMIT] at apps/analyser-bridge/values-production.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "contested",
+      "where": "services/reagent-stock.md:24",
+      "here": "7741 [port]",
+      "there": "7726 [port] at services/courier-booking.md:24",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/reagent-stock.md:25",
+      "here": "2026.10.2 [version]",
+      "there": "2026.9.4 [version] at services/courier-booking.md:25",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/report-composer.md:27",
+      "here": "4415 [port]",
+      "there": "4300 [port] at services/practice-portal.md:27",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/report-composer.md:28",
+      "here": "4.0.9 [version]",
+      "there": "12.6.0 [version] at services/practice-portal.md:28",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/report-composer.md:48",
+      "here": "65 s [request timeout]",
+      "there": "90000 ms [REPORT_BUILD_TIMEOUT_MS] at apps/report-composer/values-production.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "contested",
+      "where": "services/result-store.md:28",
+      "here": "5210 [port]",
+      "there": "5224 [port] at services/reference-ranges.md:27",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/result-store.md:29",
+      "here": "9.1.0 [version]",
+      "there": "1.28.2 [version] at services/reference-ranges.md:28",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/review-queue.md:24",
+      "here": "5238 [port]",
+      "there": "5210 [port] at services/result-store.md:28",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/review-queue.md:24",
+      "here": "5238 [port]",
+      "there": "5224 [port] at services/reference-ranges.md:27",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/review-queue.md:25",
+      "here": "0.17.5 [version]",
+      "there": "9.1.0 [version] at services/result-store.md:29",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/review-queue.md:25",
+      "here": "0.17.5 [version]",
+      "there": "1.28.2 [version] at services/reference-ranges.md:28",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/sample-registration.md:28",
+      "here": "6110 [port]",
+      "there": "6140 [port] at services/analyser-bridge.md:27",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "contested",
+      "where": "services/sample-registration.md:28",
+      "here": "6110 [port]",
+      "there": "6125 [port] at services/tube-tracker.md:24",
+      "aligned_by": null,
+      "basis": null
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sample-registration.md:48",
+      "here": "24 s [request timeout]",
+      "there": "15s [REGISTRATION_TIME_LIMIT] at apps/sample-registration/values-staging.yaml:4",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:22",
+      "here": "Site Logistics for reagent-stock [team]",
+      "there": "finance-systems [team] at packages/reagent-stock/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:18",
+      "here": "Specimen Desk for analyser-bridge [team]",
+      "there": "clinical-data [team] at analyser-bridge/catalog-info.yaml:12",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/practice-portal.md:57",
+      "here": "courier-booking [calls]",
+      "there": "no courier-booking [calls] at catalog-info.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/result-store.md:34",
+      "here": "clinical/proto/result_store.proto [contract rpc]",
+      "there": "proto/ [rpc contract] at src/ResultStore/README.md:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    }
+  ]
+}

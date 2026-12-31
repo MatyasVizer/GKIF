@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: berth-planner
+  version: "1.7.4"
+  summary: Decides which ship moors where, given the tide, the length of the ship and what is broken that day.
+servers:
+  - url: http://berth-planner.sailing-platform:10125
+paths:
+  /v1/berth-plans:
+    post:
+      operationId: addBerthPlan
+      tags:
+        - berth-planner
+      summary: Add a berth plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BerthPlan"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BerthPlan"
+        "503":
+          description: Out of time, with ERR_BERTH_PLAN_TIMEOUT in the field code
+  /v1/berth-plans/{planId}:
+    get:
+      operationId: showBerthPlan
+      tags:
+        - berth-planner
+      summary: Show one berth plan
+      parameters:
+        - name: planId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BerthPlan"
+        "503":
+          description: Out of time, with ERR_BERTH_PLAN_TIMEOUT in the field code
+components:
+  schemas:
+    BerthPlan:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

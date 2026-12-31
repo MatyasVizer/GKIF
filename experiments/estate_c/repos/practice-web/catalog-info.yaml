@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: practice-portal
+  title: Practice portal
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/practice-portal.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:practice-experience
+  system: practice-web
+  providesApis:
+    - practice-portal-api
+  dependsOn:
+    - component:sample-registration
+    - component:report-composer

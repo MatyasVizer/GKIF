@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notice-sender
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: notice-sender
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: notice-sender
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/notice-sender
+          ports:
+            - name: http
+              containerPort: 10385
+          envFrom:
+            - configMapRef:
+                name: notice-sender-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 288Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notice-sender
+spec:
+  selector:
+    app.kubernetes.io/name: notice-sender
+  ports:
+    - name: http
+      port: 10385
+      targetPort: http

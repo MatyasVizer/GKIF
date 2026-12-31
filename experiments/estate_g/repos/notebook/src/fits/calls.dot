@@ -1,0 +1,22 @@
+digraph calls {
+  rankdir = LR;
+  node [shape = box, fontname = "Helvetica"];
+
+  "bannock" -> "lavash";
+  "panettone" -> "bannock";
+  "panettone" -> "injera";
+  "panettone" -> "farinata";
+  "focaccia" -> "bannock";
+  "focaccia" -> "lavash";
+  "focaccia" -> "stollen";
+  "stollen" -> "lavash";
+  "challah" -> "lavash";
+  "challah" -> "stollen";
+  "pretzel" -> "focaccia";
+  "ciabatta" -> "bannock";
+  "ciabatta" -> "farinata";
+  "injera" -> "bannock";
+  "injera" -> "farinata";
+  "chapati" -> "bannock";
+  "chapati" -> "panettone";
+}

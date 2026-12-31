@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <set-backend-service base-url="http://frontroom.apps.everscombe.example:3300" />
+    <rate-limit-by-key calls="3400" renewal-period="60" counter-key="@(context.Subscription?.Id ?? context.Request.IpAddress)" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <set-header name="Server" exists-action="delete" />
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

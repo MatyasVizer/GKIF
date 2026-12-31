@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: yard-board
+team: depot-eng
+application: depot-ops
+description: Shows which machine stands on which spot of which yard, on the big screen and on the tablets.
+type: web
+languages:
+  - elixir
+contacts:
+  - type: email
+    contact: depot-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/slot-update-timed-out

@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Workshop queue API
+  version: 1.9.11
+  contact:
+    name: Depot Engineering
+servers:
+  - url: http://workshop-queue.service.consul:4720
+paths:
+  /v1/repair-jobs:
+    post:
+      summary: Create a repair job
+      operationId: createRepairJob
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is job_booking_timed_out
+  /v1/repair-jobs/{jobNo}/progress:
+    parameters:
+      - in: path
+        name: jobNo
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a repair job
+      operationId: fetchRepairJob
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is job_booking_timed_out

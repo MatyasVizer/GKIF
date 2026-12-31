@@ -1,0 +1,22 @@
+# result-store: settings that are the same everywhere.
+nameOverride: result-store
+
+image:
+  repository: containers.quillhaven.example/result-store
+  tag: "9.1.0"
+
+service:
+  type: ClusterIP
+  port: 5210
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 7168Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 9m
+    nginx.ingress.kubernetes.io/limit-rpm: "6600"

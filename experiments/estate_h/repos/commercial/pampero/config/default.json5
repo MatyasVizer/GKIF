@@ -1,0 +1,8 @@
+{
+  port: 23320,
+  programs: {
+    chinook: 'http://chinook.calderwick.lan:21110',
+    tramontana: 'http://tramontana.calderwick.lan:22220',
+    ostro: 'http://ostro.calderwick.lan:22230',
+  },
+}

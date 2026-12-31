@@ -1,0 +1,4560 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 132,
+    "outdated": 21,
+    "wrong": 4,
+    "lost": 3,
+    "unclear": 0
+  },
+  "questions": {
+    "affected": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q07",
+      "Q14",
+      "Q17",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q24",
+      "Q27",
+      "Q30",
+      "Q37",
+      "Q40",
+      "Q43",
+      "Q44",
+      "Q46",
+      "Q47",
+      "Q48",
+      "Q55",
+      "Q56",
+      "Q60"
+    ],
+    "unaffected": [
+      "Q01",
+      "Q06",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q19",
+      "Q23",
+      "Q25",
+      "Q26",
+      "Q28",
+      "Q29",
+      "Q31",
+      "Q32",
+      "Q33",
+      "Q34",
+      "Q35",
+      "Q36",
+      "Q38",
+      "Q39",
+      "Q41",
+      "Q42",
+      "Q45",
+      "Q49",
+      "Q50",
+      "Q51",
+      "Q52",
+      "Q53",
+      "Q54",
+      "Q57",
+      "Q58",
+      "Q59"
+    ],
+    "undecided": []
+  },
+  "to_confirm": [
+    "bannock.dependencies",
+    "focaccia.forbidden_caller",
+    "stollen.forbidden_caller",
+    "ciabatta.dependencies",
+    "injera.dependencies",
+    "farinata.forbidden_caller",
+    "chapati.dependencies"
+  ],
+  "facts": [
+    {
+      "id": "bannock.timeout.production",
+      "service": "bannock",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "1600 ms",
+          "why": "one value for this service and key",
+          "text": "| [bannock](services/bannock.md) | 1600 ms | 4200 ms | `order-save-timeout` | `ORDER-504` |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "1600 ms; 3 s; 12 s; 17 s",
+          "why": "several services in one sentence",
+          "text": "In production bannock gives up after 1600 ms while lavash allows itself 3 s, and chapati gives up after 12 s while panettone allows itself 17 s."
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "1600 ms; 4200 ms",
+          "why": "environment not clear",
+          "text": "| Time limit | 1600 ms in production, 4200 ms in staging (`order-save-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.timeout.staging",
+      "service": "bannock",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "4200 ms",
+          "why": "one value for this service and key",
+          "text": "| [bannock](services/bannock.md) | 1600 ms | 4200 ms | `order-save-timeout` | `ORDER-504` |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "1600 ms; 4200 ms",
+          "why": "environment not clear",
+          "text": "| Time limit | 1600 ms in production, 4200 ms in staging (`order-save-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.retries",
+      "service": "bannock",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| bannock | 2 MiB | 5200 | 3 |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.port",
+      "service": "bannock",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/bannock.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "17110",
+          "why": "one value for this service and key",
+          "text": "| Address | `bannock.wrenbury.internal:17110` |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.replicas.production",
+      "service": "bannock",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| bannock | 6 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| bannock | 6 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.memory_limit",
+      "service": "bannock",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "outdated",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| bannock | 6 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| bannock | 6 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.payload_limit",
+      "service": "bannock",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| bannock | 2 MiB | 5200 | 3 |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 2 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.rate_limit",
+      "service": "bannock",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "5200",
+          "why": "one value for this service and key",
+          "text": "| bannock | 2 MiB | 5200 | 3 |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "5200 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 5200 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.version",
+      "service": "bannock",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "9.4.1",
+          "why": "one value for this service and key",
+          "text": "| [bannock](services/bannock.md) | 9.4.1 |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "9.4.1",
+          "why": "one value for this service and key",
+          "text": "| Release | 9.4.1 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.create",
+      "service": "bannock",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v4/shop-orders",
+          "why": "exact and unique",
+          "text": "| [bannock](services/bannock.md) `:17110` | `POST /v4/shop-orders` | Create an order | 201 | yes |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v4/shop-orders",
+          "why": "exact and unique",
+          "text": "| `POST /v4/shop-orders` | Create an order | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.read",
+      "service": "bannock",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v4/shop-orders/{order_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v4/shop-orders/{order_no}` | Read an order | 200 | yes |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v4/shop-orders/{order_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/shop-orders/{order_no}` | Read an order | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.endpoint.cancel",
+      "service": "bannock",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "POST /v4/shop-orders/{order_no}/cancellation",
+          "why": "exact and unique",
+          "text": "| | `POST /v4/shop-orders/{order_no}/cancellation` | Cancel an order | 204 | yes |"
+        },
+        {
+          "page": "faq.md",
+          "line": 66,
+          "outcome": "outdated",
+          "found": "POST /v4/shop-orders/{order_no}/cancellation",
+          "why": "exact and unique",
+          "text": "**How do I cancel an order?** `POST /v4/shop-orders/{order_no}/cancellation` on [bannock](services/bannock.md)."
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "POST /v4/shop-orders/{order_no}/cancellation",
+          "why": "exact and unique",
+          "text": "| `POST /v4/shop-orders/{order_no}/cancellation` | Cancel an order | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.owner",
+      "service": "bannock",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "Tamar",
+          "why": "one value for this service and key",
+          "text": "| [bannock](services/bannock.md) | order office | API | Tamar | `orders-and-accounts` |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "Tamar; sq-tamar",
+          "why": "one value for this service and key",
+          "text": "| Owner | Tamar squad (`sq-tamar`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.error_code",
+      "service": "bannock",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "ORDER-504",
+          "why": "exact and unique",
+          "text": "| 504 | the service | Time limit reached, with a code such as `ORDER-504` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "ORDER-504",
+          "why": "exact and unique",
+          "text": "| [bannock](services/bannock.md) | 1600 ms | 4200 ms | `order-save-timeout` | `ORDER-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "ORDER-504",
+          "why": "exact and unique",
+          "text": "| `ORDER-504` | [bannock](services/bannock.md) | 1600 ms | lavash | Rush before the book closes? It passes. If not, have the book held open and add tasks. |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "ORDER-504",
+          "why": "exact and unique",
+          "text": "**`ORDER-504` (out of time).** First check whether lavash logged a `RECIPE-504` just before."
+        }
+      ]
+    },
+    {
+      "id": "bannock.config_key",
+      "service": "bannock",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "order-save-timeout",
+          "why": "exact and unique",
+          "text": "| bannock | `bannock.order-save-timeout` | `quarkus.http.limits.max-body-size` | `bannock.max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "order-save-timeout",
+          "why": "exact and unique",
+          "text": "| [bannock](services/bannock.md) | 1600 ms | 4200 ms | `order-save-timeout` | `ORDER-504` |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "order-save-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 1600 ms in production, 4200 ms in staging (`order-save-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "bannock.dependencies",
+      "service": "bannock",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "lavash",
+          "why": "set of called services",
+          "text": "| [bannock](services/bannock.md) | lavash | panettone, focaccia, ciabatta, injera, chapati |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 43,
+          "outcome": "wrong",
+          "found": "farinata",
+          "why": "set of called services",
+          "text": "| bannock | farinata | An order must not fail because a crate is missing. |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.timeout.production",
+      "service": "panettone",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "17 s",
+          "why": "one value for this service and key",
+          "text": "| [panettone](services/panettone.md) | 17 s | 44 s | `statement-run-timeout` | `STATEMENT-504` |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "1600 ms; 3 s; 12 s; 17 s",
+          "why": "several services in one sentence",
+          "text": "In production bannock gives up after 1600 ms while lavash allows itself 3 s, and chapati gives up after 12 s while panettone allows itself 17 s."
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "17 s; 44 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 17 s in production, 44 s in staging (`statement-run-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.timeout.staging",
+      "service": "panettone",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "44 s",
+          "why": "one value for this service and key",
+          "text": "| [panettone](services/panettone.md) | 17 s | 44 s | `statement-run-timeout` | `STATEMENT-504` |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "17 s; 44 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 17 s in production, 44 s in staging (`statement-run-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.retries",
+      "service": "panettone",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 83,
+          "outcome": "undecided",
+          "found": "once; two",
+          "why": "several values",
+          "text": "**Why does panettone not retry?** Because a second attempt once produced two statements for the same week, and the shop paid both."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "| panettone | 3 MiB | not on the gateway | 0, on purpose |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "undecided",
+          "found": "never retries; once; twice",
+          "why": "several values",
+          "text": "- **panettone never retries**, because a second attempt once billed a shop twice."
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | **0, on purpose** |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "once; two",
+          "why": "several values",
+          "text": "A second attempt once gave a village shop two statements for the same week, and it paid both."
+        }
+      ]
+    },
+    {
+      "id": "panettone.port",
+      "service": "panettone",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/panettone.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "17120",
+          "why": "one value for this service and key",
+          "text": "| Address | `panettone.wrenbury.internal:17120` |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.replicas.production",
+      "service": "panettone",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| panettone | 2 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| panettone | 2 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.memory_limit",
+      "service": "panettone",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| panettone | 2 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| panettone | 2 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.payload_limit",
+      "service": "panettone",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| panettone | 3 MiB | not on the gateway | 0, on purpose |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 3 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.version",
+      "service": "panettone",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "6.8.2",
+          "why": "one value for this service and key",
+          "text": "| [panettone](services/panettone.md) | 6.8.2 |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "6.8.2",
+          "why": "one value for this service and key",
+          "text": "| Release | 6.8.2 |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.endpoint.create",
+      "service": "panettone",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v2/statements",
+          "why": "exact and unique",
+          "text": "| [panettone](services/panettone.md) `:17120` | `POST /v2/statements` | Create a statement | 201 | **no** |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POST /v2/statements",
+          "why": "exact and unique",
+          "text": "| `POST /v2/statements` | Create a statement | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.endpoint.read",
+      "service": "panettone",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v2/statements/{statement_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/statements/{statement_no}` | Read a statement | 200 | **no** |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "GET /v2/statements/{statement_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/statements/{statement_no}` | Read a statement | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.owner",
+      "service": "panettone",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "Tamar",
+          "why": "one value for this service and key",
+          "text": "| [panettone](services/panettone.md) | shop billing | API | Tamar | `orders-and-accounts` |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Tamar; sq-tamar",
+          "why": "one value for this service and key",
+          "text": "| Owner | Tamar squad (`sq-tamar`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.error_code",
+      "service": "panettone",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "STATEMENT-504",
+          "why": "exact and unique",
+          "text": "| [panettone](services/panettone.md) | 17 s | 44 s | `statement-run-timeout` | `STATEMENT-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "STATEMENT-504",
+          "why": "exact and unique",
+          "text": "| `STATEMENT-504` | [panettone](services/panettone.md) | 17 s | bannock, injera | Run the big chains' statements one by one. |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "STATEMENT-504",
+          "why": "exact and unique",
+          "text": "**`STATEMENT-504` (out of time).** Check bannock and injera for an earlier 504."
+        }
+      ]
+    },
+    {
+      "id": "panettone.config_key",
+      "service": "panettone",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "statement-run-timeout",
+          "why": "exact and unique",
+          "text": "| panettone | `panettone.statement-run-timeout` | `quarkus.http.limits.max-body-size` | `panettone.max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "statement-run-timeout",
+          "why": "exact and unique",
+          "text": "| [panettone](services/panettone.md) | 17 s | 44 s | `statement-run-timeout` | `STATEMENT-504` |"
+        },
+        {
+          "page": "services/panettone.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "statement-run-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 17 s in production, 44 s in staging (`statement-run-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "panettone.dependencies",
+      "service": "panettone",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 21,
+          "outcome": "outdated",
+          "found": "bannock, injera",
+          "why": "set of called services",
+          "text": "| [panettone](services/panettone.md) | bannock, injera | chapati |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.timeout.production",
+      "service": "focaccia",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "55 s",
+          "why": "one value for this service and key",
+          "text": "| [focaccia](services/focaccia.md) | 55 s | 140 s | `bake-plan-timeout` | `PLAN-504` |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "55 s; 140 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 55 s in production, 140 s in staging (`bake-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.timeout.staging",
+      "service": "focaccia",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "140 s",
+          "why": "one value for this service and key",
+          "text": "| [focaccia](services/focaccia.md) | 55 s | 140 s | `bake-plan-timeout` | `PLAN-504` |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "55 s; 140 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 55 s in production, 140 s in staging (`bake-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.port",
+      "service": "focaccia",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/focaccia.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "17210",
+          "why": "one value for this service and key",
+          "text": "| Address | `focaccia.wrenbury.internal:17210` |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.replicas.production",
+      "service": "focaccia",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 2 | 4096 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 2 | 4096 |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.memory_limit",
+      "service": "focaccia",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "4096",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 2 | 4096 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "4096",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 2 | 4096 |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.payload_limit",
+      "service": "focaccia",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "10 MiB",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 10 MiB | 310 | not set or documented |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "10 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 10 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.rate_limit",
+      "service": "focaccia",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "310",
+          "why": "one value for this service and key",
+          "text": "| focaccia | 10 MiB | 310 | not set or documented |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "310 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 310 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.version",
+      "service": "focaccia",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "3.6.3",
+          "why": "one value for this service and key",
+          "text": "| [focaccia](services/focaccia.md) | 3.6.3 |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "3.6.3",
+          "why": "one value for this service and key",
+          "text": "| Release | 3.6.3 |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.endpoint.create",
+      "service": "focaccia",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "POST /v3/bake-plans",
+          "why": "exact and unique",
+          "text": "| [focaccia](services/focaccia.md) `:17210` | `POST /v3/bake-plans` | Create a plan | 201 | yes |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v3/bake-plans",
+          "why": "exact and unique",
+          "text": "| `POST /v3/bake-plans` | Create a plan | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.endpoint.read",
+      "service": "focaccia",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "GET /v3/bake-plans/{plan_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v3/bake-plans/{plan_no}` | Read a plan | 200 | yes |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v3/bake-plans/{plan_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/bake-plans/{plan_no}` | Read a plan | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.owner",
+      "service": "focaccia",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "Wye",
+          "why": "one value for this service and key",
+          "text": "| [focaccia](services/focaccia.md) | bake planner | API | Wye | `bakehouse` |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Wye; sq-wye",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wye squad (`sq-wye`), see [ownership](../ownership-and-contacts.md) |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "Wye; Teme",
+          "why": "several values",
+          "text": "It shares a repository with three Teme services but belongs to Wye."
+        }
+      ]
+    },
+    {
+      "id": "focaccia.error_code",
+      "service": "focaccia",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "PLAN-504",
+          "why": "exact and unique",
+          "text": "| [focaccia](services/focaccia.md) | 55 s | 140 s | `bake-plan-timeout` | `PLAN-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "PLAN-504",
+          "why": "exact and unique",
+          "text": "| `PLAN-504` | [focaccia](services/focaccia.md) | 55 s | bannock, lavash, stollen | Plan each bakery separately. Last resort: last week's plan in the bakehouse office. |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "PLAN-504",
+          "why": "exact and unique",
+          "text": "**`PLAN-504` (out of time).** focaccia has three services behind it and tends to complain loudest, so check them for an earlier 504 first."
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "PLAN-504",
+          "why": "exact and unique",
+          "text": "Check focaccia for a `PLAN-504` as well."
+        }
+      ]
+    },
+    {
+      "id": "focaccia.config_key",
+      "service": "focaccia",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "bake-plan-timeout",
+          "why": "exact and unique",
+          "text": "| focaccia | `bake-plan-timeout` | `max-body-bytes` | none |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "bake-plan-timeout",
+          "why": "exact and unique",
+          "text": "| [focaccia](services/focaccia.md) | 55 s | 140 s | `bake-plan-timeout` | `PLAN-504` |"
+        },
+        {
+          "page": "services/focaccia.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "bake-plan-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 55 s in production, 140 s in staging (`bake-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.dependencies",
+      "service": "focaccia",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "bannock, lavash, stollen",
+          "why": "set of called services",
+          "text": "| [focaccia](services/focaccia.md) | bannock, lavash, stollen | pretzel |"
+        }
+      ]
+    },
+    {
+      "id": "focaccia.forbidden_caller",
+      "service": "focaccia",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "lavash.timeout.production",
+      "service": "lavash",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "3 s",
+          "why": "one value for this service and key",
+          "text": "| [lavash](services/lavash.md) | 3 s | 8 s | `recipe-read-timeout` | `RECIPE-504` |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "1600 ms; 3 s; 12 s; 17 s",
+          "why": "several services in one sentence",
+          "text": "In production bannock gives up after 1600 ms while lavash allows itself 3 s, and chapati gives up after 12 s while panettone allows itself 17 s."
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 45,
+          "outcome": "undecided",
+          "found": "3 s; 8 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 3 s in production, 8 s in staging (`recipe-read-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.timeout.staging",
+      "service": "lavash",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| [lavash](services/lavash.md) | 3 s | 8 s | `recipe-read-timeout` | `RECIPE-504` |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 45,
+          "outcome": "undecided",
+          "found": "3 s; 8 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 3 s in production, 8 s in staging (`recipe-read-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.port",
+      "service": "lavash",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/lavash.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "17220",
+          "why": "one value for this service and key",
+          "text": "| Address | `lavash.wrenbury.internal:17220` |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.replicas.production",
+      "service": "lavash",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "It kept all 4 production copies of [lavash](services/lavash.md) busy, and hardly any request finished within the 3 second limit."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| lavash | 4 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| lavash | 4 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.memory_limit",
+      "service": "lavash",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| lavash | 4 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| lavash | 4 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.payload_limit",
+      "service": "lavash",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| lavash | 12 MiB | 2900 | calls nobody |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 12 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.rate_limit",
+      "service": "lavash",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "outdated",
+          "found": "2900",
+          "why": "one value for this service and key",
+          "text": "| lavash | 12 MiB | 2900 | calls nobody |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 47,
+          "outcome": "outdated",
+          "found": "2900 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 2900 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.version",
+      "service": "lavash",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "12.1.6",
+          "why": "one value for this service and key",
+          "text": "| [lavash](services/lavash.md) | 12.1.6 |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "12.1.6",
+          "why": "one value for this service and key",
+          "text": "| Release | 12.1.6 |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.endpoint.create",
+      "service": "lavash",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "POST /v6/recipes",
+          "why": "exact and unique",
+          "text": "| [lavash](services/lavash.md) `:17220` | `POST /v6/recipes` | Create a recipe | 201 | yes |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v6/recipes",
+          "why": "exact and unique",
+          "text": "| `POST /v6/recipes` | Create a recipe | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.endpoint.read",
+      "service": "lavash",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "outdated",
+          "found": "GET /v6/recipes/{recipe_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v6/recipes/{recipe_no}` | Read a recipe | 200 | yes |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "GET /v6/recipes/{recipe_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v6/recipes/{recipe_no}` | Read a recipe | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.owner",
+      "service": "lavash",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "Teme",
+          "why": "one value for this service and key",
+          "text": "| [lavash](services/lavash.md) | recipe book | API | Teme | `bakehouse` |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Teme; sq-teme",
+          "why": "one value for this service and key",
+          "text": "| Owner | Teme squad (`sq-teme`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.error_code",
+      "service": "lavash",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 19,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "**What people saw.** Shortly after eleven, bakers at all sites had empty screens and the log filled with `RECIPE-504`."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "| [lavash](services/lavash.md) | 3 s | 8 s | `recipe-read-timeout` | `RECIPE-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "| `RECIPE-504` | [lavash](services/lavash.md) | 3 s | nothing below it | Stop the export; the export screen shows who runs it. |"
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "**`ORDER-504` (out of time).** First check whether lavash logged a `RECIPE-504` just before."
+        },
+        {
+          "page": "services/challah.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "**`LABEL-504` (out of time).** Check lavash for an earlier `RECIPE-504`."
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "**`RECIPE-504` (out of time).** Somebody is probably exporting the whole book."
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "RECIPE-504",
+          "why": "exact and unique",
+          "text": "**`STOCK-504` (out of time).** Check lavash for an earlier `RECIPE-504`, then check whether a stocktake is under way."
+        }
+      ]
+    },
+    {
+      "id": "lavash.config_key",
+      "service": "lavash",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "recipe-read-timeout",
+          "why": "exact and unique",
+          "text": "| lavash | `recipe-read-timeout` | `max-body-bytes` | none |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "recipe-read-timeout",
+          "why": "exact and unique",
+          "text": "| [lavash](services/lavash.md) | 3 s | 8 s | `recipe-read-timeout` | `RECIPE-504` |"
+        },
+        {
+          "page": "services/lavash.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "recipe-read-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 3 s in production, 8 s in staging (`recipe-read-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "lavash.forbidden_caller",
+      "service": "lavash",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "chapati",
+          "why": "one value for this service and key",
+          "text": "chapati must never call lavash."
+        }
+      ]
+    },
+    {
+      "id": "stollen.timeout.production",
+      "service": "stollen",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "| [stollen](services/stollen.md) | 11 s | 29 s | `stock-count-timeout` | `STOCK-504` |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "11 s; 29 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 11 s in production, 29 s in staging (`stock-count-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.timeout.staging",
+      "service": "stollen",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "29 s",
+          "why": "one value for this service and key",
+          "text": "| [stollen](services/stollen.md) | 11 s | 29 s | `stock-count-timeout` | `STOCK-504` |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 43,
+          "outcome": "undecided",
+          "found": "11 s; 29 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 11 s in production, 29 s in staging (`stock-count-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.retries",
+      "service": "stollen",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| stollen | 5 MiB | 760 | 2 |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.port",
+      "service": "stollen",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/stollen.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "17230",
+          "why": "one value for this service and key",
+          "text": "| Address | `stollen.wrenbury.internal:17230` |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.replicas.production",
+      "service": "stollen",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| stollen | 3 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| stollen | 3 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.memory_limit",
+      "service": "stollen",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| stollen | 3 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| stollen | 3 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.payload_limit",
+      "service": "stollen",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| stollen | 5 MiB | 760 | 2 |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 5 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.rate_limit",
+      "service": "stollen",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "760",
+          "why": "one value for this service and key",
+          "text": "| stollen | 5 MiB | 760 | 2 |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "760 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 760 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.version",
+      "service": "stollen",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "4.7.2",
+          "why": "one value for this service and key",
+          "text": "| [stollen](services/stollen.md) | 4.7.2 |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "4.7.2",
+          "why": "one value for this service and key",
+          "text": "| Release | 4.7.2 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.endpoint.create",
+      "service": "stollen",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "POST /v1/goods-in",
+          "why": "exact and unique",
+          "text": "| [stollen](services/stollen.md) `:17230` | `POST /v1/goods-in` | Book in a delivery | 201 | yes |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v1/goods-in",
+          "why": "exact and unique",
+          "text": "| `POST /v1/goods-in` | Book in a delivery | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.endpoint.read",
+      "service": "stollen",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "GET /v1/goods-in/{delivery_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/goods-in/{delivery_no}` | Read a delivery | 200 | yes |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v1/goods-in/{delivery_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/goods-in/{delivery_no}` | Read a delivery | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.owner",
+      "service": "stollen",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "Teme",
+          "why": "one value for this service and key",
+          "text": "| [stollen](services/stollen.md) | ingredient store | API | Teme | `bakehouse` |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Teme; sq-teme",
+          "why": "one value for this service and key",
+          "text": "| Owner | Teme squad (`sq-teme`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.error_code",
+      "service": "stollen",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "STOCK-504",
+          "why": "exact and unique",
+          "text": "| [stollen](services/stollen.md) | 11 s | 29 s | `stock-count-timeout` | `STOCK-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "STOCK-504",
+          "why": "exact and unique",
+          "text": "| `STOCK-504` | [stollen](services/stollen.md) | 11 s | lavash | Stocktake running? The storekeeper can pause it. |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "STOCK-504",
+          "why": "exact and unique",
+          "text": "**`STOCK-504` (out of time).** Check lavash for an earlier `RECIPE-504`, then check whether a stocktake is under way."
+        }
+      ]
+    },
+    {
+      "id": "stollen.config_key",
+      "service": "stollen",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "stock-count-timeout",
+          "why": "exact and unique",
+          "text": "| stollen | `stock-count-timeout` | `max-body-bytes` | `max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "stock-count-timeout",
+          "why": "exact and unique",
+          "text": "| [stollen](services/stollen.md) | 11 s | 29 s | `stock-count-timeout` | `STOCK-504` |"
+        },
+        {
+          "page": "services/stollen.md",
+          "line": 43,
+          "outcome": "outdated",
+          "found": "stock-count-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 11 s in production, 29 s in staging (`stock-count-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.dependencies",
+      "service": "stollen",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "lavash",
+          "why": "set of called services",
+          "text": "| [stollen](services/stollen.md) | lavash | focaccia |"
+        }
+      ]
+    },
+    {
+      "id": "stollen.forbidden_caller",
+      "service": "stollen",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "challah.timeout.production",
+      "service": "challah",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "6 s",
+          "why": "one value for this service and key",
+          "text": "| [challah](services/challah.md) | 6 s | 15 s | `label-print-timeout` | `LABEL-504` |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "6 s; 15 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 6 s in production, 15 s in staging (`label-print-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "challah.timeout.staging",
+      "service": "challah",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "15 s",
+          "why": "one value for this service and key",
+          "text": "| [challah](services/challah.md) | 6 s | 15 s | `label-print-timeout` | `LABEL-504` |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "6 s; 15 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 6 s in production, 15 s in staging (`label-print-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "challah.retries",
+      "service": "challah",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| challah | 1 MiB | 1350 | 4 |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.port",
+      "service": "challah",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/challah.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "17240",
+          "why": "one value for this service and key",
+          "text": "| Address | `challah.wrenbury.internal:17240` |"
+        }
+      ]
+    },
+    {
+      "id": "challah.replicas.production",
+      "service": "challah",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| challah | 3 | 512 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| challah | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.memory_limit",
+      "service": "challah",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "512",
+          "why": "one value for this service and key",
+          "text": "| challah | 3 | 512 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "512",
+          "why": "one value for this service and key",
+          "text": "| challah | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.payload_limit",
+      "service": "challah",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| challah | 1 MiB | 1350 | 4 |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 1 MiB, the smallest of all services |"
+        }
+      ]
+    },
+    {
+      "id": "challah.rate_limit",
+      "service": "challah",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "1350",
+          "why": "one value for this service and key",
+          "text": "| challah | 1 MiB | 1350 | 4 |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "1350 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 1350 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "challah.version",
+      "service": "challah",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "2.13.4",
+          "why": "one value for this service and key",
+          "text": "| [challah](services/challah.md) | 2.13.4 |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "2.13.4",
+          "why": "one value for this service and key",
+          "text": "| Release | 2.13.4 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.endpoint.create",
+      "service": "challah",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "POST /v2/labels",
+          "why": "exact and unique",
+          "text": "| [challah](services/challah.md) `:17240` | `POST /v2/labels` | Create a label | 201 | yes |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POST /v2/labels",
+          "why": "exact and unique",
+          "text": "| `POST /v2/labels` | Create a label | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.endpoint.read",
+      "service": "challah",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "GET /v2/labels/{label_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v2/labels/{label_no}` | Read a label | 200 | yes |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "GET /v2/labels/{label_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/labels/{label_no}` | Read a label | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "challah.owner",
+      "service": "challah",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "Teme",
+          "why": "one value for this service and key",
+          "text": "| [challah](services/challah.md) | label printer | API | Teme | `bakehouse` |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "Teme; sq-teme",
+          "why": "one value for this service and key",
+          "text": "| Owner | Teme squad (`sq-teme`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "challah.error_code",
+      "service": "challah",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "LABEL-504",
+          "why": "exact and unique",
+          "text": "| [challah](services/challah.md) | 6 s | 15 s | `label-print-timeout` | `LABEL-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "LABEL-504",
+          "why": "exact and unique",
+          "text": "| `LABEL-504` | [challah](services/challah.md) | 6 s | lavash | Find the printer with the red lamp. Usually paper. |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "LABEL-504",
+          "why": "exact and unique",
+          "text": "**`LABEL-504` (out of time).** Check lavash for an earlier `RECIPE-504`."
+        }
+      ]
+    },
+    {
+      "id": "challah.config_key",
+      "service": "challah",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "label-print-timeout",
+          "why": "exact and unique",
+          "text": "| challah | `label-print-timeout` | `max-body-bytes` | `max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "label-print-timeout",
+          "why": "exact and unique",
+          "text": "| [challah](services/challah.md) | 6 s | 15 s | `label-print-timeout` | `LABEL-504` |"
+        },
+        {
+          "page": "services/challah.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "label-print-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 6 s in production, 15 s in staging (`label-print-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "challah.dependencies",
+      "service": "challah",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 25,
+          "outcome": "outdated",
+          "found": "lavash",
+          "why": "set of called services",
+          "text": "| [challah](services/challah.md) | lavash | chapati |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.timeout.production",
+      "service": "pretzel",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "130 s",
+          "why": "one value for this service and key",
+          "text": "| [pretzel](services/pretzel.md) | 130 s | 210 s | `oven-round-timeout` | `OVEN-504` |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 36,
+          "outcome": "undecided",
+          "found": "130 s; 210 s",
+          "why": "environment not clear",
+          "text": "| Time limit for one round | 130 s in production, 210 s in staging (`oven-round-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.timeout.staging",
+      "service": "pretzel",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "210 s",
+          "why": "one value for this service and key",
+          "text": "| [pretzel](services/pretzel.md) | 130 s | 210 s | `oven-round-timeout` | `OVEN-504` |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 36,
+          "outcome": "undecided",
+          "found": "130 s; 210 s",
+          "why": "environment not clear",
+          "text": "| Time limit for one round | 130 s in production, 210 s in staging (`oven-round-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.retries",
+      "service": "pretzel",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| pretzel | job, no API | job, no API | 5 |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.port",
+      "service": "pretzel",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/pretzel.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "17310",
+          "why": "one value for this service and key",
+          "text": "| Address | `pretzel.wrenbury.internal:17310` (liveness check only) |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "17310",
+          "why": "one value for this service and key",
+          "text": "The platform uses port 17310 to check that it is alive."
+        }
+      ]
+    },
+    {
+      "id": "pretzel.replicas.production",
+      "service": "pretzel",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 82,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| pretzel | 2 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| pretzel | 2 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.memory_limit",
+      "service": "pretzel",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 82,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| pretzel | 2 | 1024 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "1024",
+          "why": "one value for this service and key",
+          "text": "| pretzel | 2 | 1024 |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.version",
+      "service": "pretzel",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "0.33.5",
+          "why": "one value for this service and key",
+          "text": "| [pretzel](services/pretzel.md) | 0.33.5 |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "0.33.5",
+          "why": "one value for this service and key",
+          "text": "| Release | 0.33.5 |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.owner",
+      "service": "pretzel",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "Wye",
+          "why": "one value for this service and key",
+          "text": "| [pretzel](services/pretzel.md) | oven watcher | job | Wye | `night-jobs` |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "Wye; sq-wye",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wye squad (`sq-wye`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.error_code",
+      "service": "pretzel",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "OVEN-504",
+          "why": "exact and unique",
+          "text": "| [pretzel](services/pretzel.md) | 130 s | 210 s | `oven-round-timeout` | `OVEN-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "OVEN-504",
+          "why": "exact and unique",
+          "text": "| `OVEN-504` | [pretzel](services/pretzel.md) | 130 s | focaccia | Send somebody with a thermometer to the oven named; take it out of the round until its gateway has been restarted. |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "OVEN-504",
+          "why": "exact and unique",
+          "text": "**`OVEN-504` (out of time).** The message names the oven that kept silent."
+        }
+      ]
+    },
+    {
+      "id": "pretzel.config_key",
+      "service": "pretzel",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "oven-round-timeout",
+          "why": "exact and unique",
+          "text": "| pretzel | `oven-round-timeout` | none | `max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "oven-round-timeout",
+          "why": "exact and unique",
+          "text": "| [pretzel](services/pretzel.md) | 130 s | 210 s | `oven-round-timeout` | `OVEN-504` |"
+        },
+        {
+          "page": "services/pretzel.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "oven-round-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit for one round | 130 s in production, 210 s in staging (`oven-round-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "pretzel.dependencies",
+      "service": "pretzel",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "focaccia",
+          "why": "set of called services",
+          "text": "| [pretzel](services/pretzel.md) | focaccia | nobody |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.timeout.production",
+      "service": "ciabatta",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "420 s",
+          "why": "one value for this service and key",
+          "text": "| [ciabatta](services/ciabatta.md) | 420 s | no staging | `forecast-run-timeout` | `FORECAST-504` |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "420 s",
+          "why": "one value for this service and key",
+          "text": "| Time limit for one run | 420 s in production (`forecast-run-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.port",
+      "service": "ciabatta",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/ciabatta.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "17320",
+          "why": "one value for this service and key",
+          "text": "| Address | `ciabatta.wrenbury.internal:17320` (liveness check only) |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "17320",
+          "why": "one value for this service and key",
+          "text": "The platform uses port 17320 to check that it is alive."
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.replicas.production",
+      "service": "ciabatta",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| ciabatta | 2 | 6144 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| ciabatta | 2 | 6144 |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.memory_limit",
+      "service": "ciabatta",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "6144",
+          "why": "one value for this service and key",
+          "text": "| ciabatta | 2 | 6144 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "6144",
+          "why": "one value for this service and key",
+          "text": "| ciabatta | 2 | 6144 |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.version",
+      "service": "ciabatta",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "1.22.7",
+          "why": "one value for this service and key",
+          "text": "| [ciabatta](services/ciabatta.md) | 1.22.7 |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "1.22.7",
+          "why": "one value for this service and key",
+          "text": "| Release | 1.22.7 |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.owner",
+      "service": "ciabatta",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "Wye",
+          "why": "one value for this service and key",
+          "text": "| [ciabatta](services/ciabatta.md) | demand forecaster | job | Wye | `night-jobs` |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "Wye; sq-wye",
+          "why": "one value for this service and key",
+          "text": "| Owner | Wye squad (`sq-wye`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.error_code",
+      "service": "ciabatta",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "FORECAST-504",
+          "why": "exact and unique",
+          "text": "| [ciabatta](services/ciabatta.md) | 420 s | no staging | `forecast-run-timeout` | `FORECAST-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "FORECAST-504",
+          "why": "exact and unique",
+          "text": "| `FORECAST-504` | [ciabatta](services/ciabatta.md) | 420 s | bannock, farinata | Leave it until morning. |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "FORECAST-504",
+          "why": "exact and unique",
+          "text": "**`FORECAST-504` (out of time).** Leave it until morning."
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.config_key",
+      "service": "ciabatta",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "forecast-run-timeout",
+          "why": "exact and unique",
+          "text": "| ciabatta | `forecast-run-timeout` | none | none |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "forecast-run-timeout",
+          "why": "exact and unique",
+          "text": "| [ciabatta](services/ciabatta.md) | 420 s | no staging | `forecast-run-timeout` | `FORECAST-504` |"
+        },
+        {
+          "page": "services/ciabatta.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "forecast-run-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit for one run | 420 s in production (`forecast-run-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "ciabatta.dependencies",
+      "service": "ciabatta",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "bannock, farinata",
+          "why": "set of called services",
+          "text": "| [ciabatta](services/ciabatta.md) | bannock, farinata | nobody |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 42,
+          "outcome": "wrong",
+          "found": "stollen",
+          "why": "set of called services",
+          "text": "| ciabatta | stollen | A forecast that knows the shelves starts to forecast the shelves. It was tried, and the rye ran out. |"
+        }
+      ]
+    },
+    {
+      "id": "injera.timeout.production",
+      "service": "injera",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "28 s",
+          "why": "one value for this service and key",
+          "text": "| [injera](services/injera.md) | 28 s | 75 s | `round-plan-timeout` | `ROUND-504` |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "28 s; 75 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 28 s in production, 75 s in staging (`round-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "injera.timeout.staging",
+      "service": "injera",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "75 s",
+          "why": "one value for this service and key",
+          "text": "| [injera](services/injera.md) | 28 s | 75 s | `round-plan-timeout` | `ROUND-504` |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "28 s; 75 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 28 s in production, 75 s in staging (`round-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "injera.retries",
+      "service": "injera",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| injera | 4 MiB | 240 | 3 |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.port",
+      "service": "injera",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/injera.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "17410",
+          "why": "one value for this service and key",
+          "text": "| Address | `injera.wrenbury.internal:17410` |"
+        }
+      ]
+    },
+    {
+      "id": "injera.replicas.production",
+      "service": "injera",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| injera | 2 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| injera | 2 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.memory_limit",
+      "service": "injera",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| injera | 2 | 2048 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "2048",
+          "why": "one value for this service and key",
+          "text": "| injera | 2 | 2048 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.payload_limit",
+      "service": "injera",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| injera | 4 MiB | 240 | 3 |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 4 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "injera.rate_limit",
+      "service": "injera",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "240",
+          "why": "one value for this service and key",
+          "text": "| injera | 4 MiB | 240 | 3 |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "240 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 240 requests per minute per client, the lowest of all |"
+        }
+      ]
+    },
+    {
+      "id": "injera.version",
+      "service": "injera",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "5.5.4",
+          "why": "one value for this service and key",
+          "text": "| [injera](services/injera.md) | 5.5.4 |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "5.5.4",
+          "why": "one value for this service and key",
+          "text": "| Release | 5.5.4 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.create",
+      "service": "injera",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "POST /v1/delivery-rounds",
+          "why": "exact and unique",
+          "text": "| [injera](services/injera.md) `:17410` | `POST /v1/delivery-rounds` | Create a round | 201 | yes |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "POST /v1/delivery-rounds",
+          "why": "exact and unique",
+          "text": "| `POST /v1/delivery-rounds` | Create a round | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.read",
+      "service": "injera",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "GET /v1/delivery-rounds/{round_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/delivery-rounds/{round_no}` | Read a round | 200 | yes |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v1/delivery-rounds/{round_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/delivery-rounds/{round_no}` | Read a round | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.endpoint.cancel",
+      "service": "injera",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "DELETE /v1/delivery-rounds/{round_no}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v1/delivery-rounds/{round_no}` | Drop a round | 204 | yes |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "DELETE /v1/delivery-rounds/{round_no}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/delivery-rounds/{round_no}` | Drop a round | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "injera.owner",
+      "service": "injera",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "Avon",
+          "why": "one value for this service and key",
+          "text": "| [injera](services/injera.md) | round planner | API | Avon | `dispatch` |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Avon; sq-avon",
+          "why": "one value for this service and key",
+          "text": "| Owner | Avon squad (`sq-avon`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "injera.error_code",
+      "service": "injera",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ROUND-504",
+          "why": "exact and unique",
+          "text": "| [injera](services/injera.md) | 28 s | 75 s | `round-plan-timeout` | `ROUND-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "ROUND-504",
+          "why": "exact and unique",
+          "text": "| `ROUND-504` | [injera](services/injera.md) | 28 s | bannock, farinata | Give out yesterday's sheets. |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "ROUND-504",
+          "why": "exact and unique",
+          "text": "**`ROUND-504` (out of time).** Check bannock and farinata for an earlier 504."
+        }
+      ]
+    },
+    {
+      "id": "injera.config_key",
+      "service": "injera",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "round-plan-timeout",
+          "why": "exact and unique",
+          "text": "| injera | `round-plan-timeout` | `body-limit` | `max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "round-plan-timeout",
+          "why": "exact and unique",
+          "text": "| [injera](services/injera.md) | 28 s | 75 s | `round-plan-timeout` | `ROUND-504` |"
+        },
+        {
+          "page": "services/injera.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "round-plan-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 28 s in production, 75 s in staging (`round-plan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "injera.dependencies",
+      "service": "injera",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "bannock, farinata",
+          "why": "set of called services",
+          "text": "| [injera](services/injera.md) | bannock, farinata | panettone |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 41,
+          "outcome": "wrong",
+          "found": "focaccia",
+          "why": "set of called services",
+          "text": "| injera | focaccia | Vans wait for bread. Bread that waits for vans is stale. |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.timeout.production",
+      "service": "farinata",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "9 s",
+          "why": "one value for this service and key",
+          "text": "| [farinata](services/farinata.md) | 9 s | 23 s | `crate-scan-timeout` | `CRATE-504` |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "9 s; 23 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 9 s in production, 23 s in staging (`crate-scan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.timeout.staging",
+      "service": "farinata",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "23 s",
+          "why": "one value for this service and key",
+          "text": "| [farinata](services/farinata.md) | 9 s | 23 s | `crate-scan-timeout` | `CRATE-504` |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "9 s; 23 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 9 s in production, 23 s in staging (`crate-scan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.port",
+      "service": "farinata",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/farinata.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "17420",
+          "why": "one value for this service and key",
+          "text": "| Address | `farinata.wrenbury.internal:17420` |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.replicas.production",
+      "service": "farinata",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| farinata | 3 | 512 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| farinata | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.memory_limit",
+      "service": "farinata",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "outdated",
+          "found": "512",
+          "why": "one value for this service and key",
+          "text": "| farinata | 3 | 512 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 63,
+          "outcome": "outdated",
+          "found": "512",
+          "why": "one value for this service and key",
+          "text": "| farinata | 3 | 512 |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.payload_limit",
+      "service": "farinata",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| farinata | 6 MiB | 1800 | calls nobody |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 6 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.rate_limit",
+      "service": "farinata",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "1800",
+          "why": "one value for this service and key",
+          "text": "| farinata | 6 MiB | 1800 | calls nobody |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "1800 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 1800 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.version",
+      "service": "farinata",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "7.3.3",
+          "why": "one value for this service and key",
+          "text": "| [farinata](services/farinata.md) | 7.3.3 |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "7.3.3",
+          "why": "one value for this service and key",
+          "text": "| Release | 7.3.3 |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.endpoint.create",
+      "service": "farinata",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "POST /v3/crate-scans",
+          "why": "exact and unique",
+          "text": "| [farinata](services/farinata.md) `:17420` | `POST /v3/crate-scans` | Record a scan | 201 | yes |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v3/crate-scans",
+          "why": "exact and unique",
+          "text": "| `POST /v3/crate-scans` | Record a scan | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.endpoint.read",
+      "service": "farinata",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "GET /v3/crate-scans/{scan_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v3/crate-scans/{scan_no}` | Read a scan | 200 | yes |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v3/crate-scans/{scan_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/crate-scans/{scan_no}` | Read a scan | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.owner",
+      "service": "farinata",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "Avon",
+          "why": "one value for this service and key",
+          "text": "| [farinata](services/farinata.md) | crate counter | API | Avon | `dispatch` |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Avon; sq-avon",
+          "why": "one value for this service and key",
+          "text": "| Owner | Avon squad (`sq-avon`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.error_code",
+      "service": "farinata",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "CRATE-504",
+          "why": "exact and unique",
+          "text": "| [farinata](services/farinata.md) | 9 s | 23 s | `crate-scan-timeout` | `CRATE-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "CRATE-504",
+          "why": "exact and unique",
+          "text": "| `CRATE-504` | [farinata](services/farinata.md) | 9 s | nothing below it | Handhelds keep their scans. Loading bay carries on; look at the database. |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "CRATE-504",
+          "why": "exact and unique",
+          "text": "**`CRATE-504` (out of time).** No scans are lost, because the handhelds keep them when they get no answer."
+        }
+      ]
+    },
+    {
+      "id": "farinata.config_key",
+      "service": "farinata",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "crate-scan-timeout",
+          "why": "exact and unique",
+          "text": "| farinata | `crate-scan-timeout` | `body-limit` | none |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "crate-scan-timeout",
+          "why": "exact and unique",
+          "text": "| [farinata](services/farinata.md) | 9 s | 23 s | `crate-scan-timeout` | `CRATE-504` |"
+        },
+        {
+          "page": "services/farinata.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "crate-scan-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 9 s in production, 23 s in staging (`crate-scan-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "farinata.forbidden_caller",
+      "service": "farinata",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "chapati.timeout.production",
+      "service": "chapati",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "12 s",
+          "why": "one value for this service and key",
+          "text": "| [chapati](services/chapati.md) | 12 s | 31 s | `page-part-timeout` | `PAGE-504` |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "1600 ms; 3 s; 12 s; 17 s",
+          "why": "several services in one sentence",
+          "text": "In production bannock gives up after 1600 ms while lavash allows itself 3 s, and chapati gives up after 12 s while panettone allows itself 17 s."
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 57,
+          "outcome": "undecided",
+          "found": "12 s; 31 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 12 s in production, 31 s in staging (`page-part-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.timeout.staging",
+      "service": "chapati",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "31 s",
+          "why": "one value for this service and key",
+          "text": "| [chapati](services/chapati.md) | 12 s | 31 s | `page-part-timeout` | `PAGE-504` |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 57,
+          "outcome": "undecided",
+          "found": "12 s; 31 s",
+          "why": "environment not clear",
+          "text": "| Time limit | 12 s in production, 31 s in staging (`page-part-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.retries",
+      "service": "chapati",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| chapati | 7 MiB | 3600 | 2 |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries on failed calls | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.port",
+      "service": "chapati",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/chapati.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "17510",
+          "why": "one value for this service and key",
+          "text": "| Internal address | `chapati.wrenbury.internal:17510` |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.replicas.production",
+      "service": "chapati",
+      "key": "replicas",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 71,
+          "outcome": "undecided",
+          "found": "two",
+          "why": "another value in running text",
+          "text": "- **Copies and memory** are in `cloudformation.yaml` (`Tasks`, `Memory`), and in the two manifests for chapati (`instances`, `memory`)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| chapati | 5 | 1536 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| chapati | 5 | 1536 |"
+        }
+      ],
+      "found_by_reviewer": "5 replicas"
+    },
+    {
+      "id": "chapati.memory_limit",
+      "service": "chapati",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "1536",
+          "why": "one value for this service and key",
+          "text": "| chapati | 5 | 1536 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "1536",
+          "why": "one value for this service and key",
+          "text": "| chapati | 5 | 1536 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.payload_limit",
+      "service": "chapati",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "undecided",
+          "found": "1 MiB",
+          "why": "another value in running text",
+          "text": "The Python services and chapati use a bare number of seconds, and `max-body-bytes` is in bytes (1048576 is 1 MiB)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "7 MiB",
+          "why": "one value for this service and key",
+          "text": "| chapati | 7 MiB | 3600 | 2 |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "7 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 7 MiB, enforced by nginx |"
+        }
+      ],
+      "found_by_reviewer": "7 MiB"
+    },
+    {
+      "id": "chapati.rate_limit",
+      "service": "chapati",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "3600",
+          "why": "one value for this service and key",
+          "text": "| chapati | 7 MiB | 3600 | 2 |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "3600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Gateway rate limit | 3600 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.version",
+      "service": "chapati",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 62,
+          "outcome": "outdated",
+          "found": "18.2.1",
+          "why": "one value for this service and key",
+          "text": "| [chapati](services/chapati.md) | 18.2.1 |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "18.2.1",
+          "why": "one value for this service and key",
+          "text": "| Release | 18.2.1 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.create",
+      "service": "chapati",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "POST /v1/standing-orders",
+          "why": "exact and unique",
+          "text": "| [chapati](services/chapati.md) `:17510` | `POST /v1/standing-orders` | Create a standing order | 201 | yes |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "POST /v1/standing-orders",
+          "why": "exact and unique",
+          "text": "| `POST /v1/standing-orders` | Create a standing order | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.read",
+      "service": "chapati",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "GET /v1/standing-orders/{standing_order_no}",
+          "why": "exact and unique",
+          "text": "| | `GET /v1/standing-orders/{standing_order_no}` | Read a standing order | 200 | yes |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "GET /v1/standing-orders/{standing_order_no}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/standing-orders/{standing_order_no}` | Read a standing order | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.endpoint.cancel",
+      "service": "chapati",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "DELETE /v1/standing-orders/{standing_order_no}",
+          "why": "exact and unique",
+          "text": "| | `DELETE /v1/standing-orders/{standing_order_no}` | Cancel a standing order | 204 | yes |"
+        },
+        {
+          "page": "faq.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "DELETE /v1/standing-orders/{standing_order_no}",
+          "why": "exact and unique",
+          "text": "Standing orders are different: `DELETE /v1/standing-orders/{standing_order_no}` on [chapati](services/chapati.md)."
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "DELETE /v1/standing-orders/{standing_order_no}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/standing-orders/{standing_order_no}` | Cancel a standing order | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.owner",
+      "service": "chapati",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "Nene",
+          "why": "one value for this service and key",
+          "text": "| [chapati](services/chapati.md) | shopkeeper portal | API and web pages | Nene | `shopfront` |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "Nene; sq-nene",
+          "why": "one value for this service and key",
+          "text": "| Owner | Nene squad (`sq-nene`), see [ownership](../ownership-and-contacts.md) |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.error_code",
+      "service": "chapati",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "PAGE-504",
+          "why": "exact and unique",
+          "text": "| [chapati](services/chapati.md) | 12 s | 31 s | `page-part-timeout` | `PAGE-504` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "PAGE-504",
+          "why": "exact and unique",
+          "text": "| `PAGE-504` | [chapati](services/chapati.md) | 12 s | bannock, challah, panettone | Put up the notice that sends shops to the telephone line. |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "PAGE-504",
+          "why": "exact and unique",
+          "text": "**`PAGE-504` (out of time).** The message names the part of the page that stayed empty, which points to the service to check."
+        }
+      ]
+    },
+    {
+      "id": "chapati.config_key",
+      "service": "chapati",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "page-part-timeout",
+          "why": "exact and unique",
+          "text": "| chapati | `page-part-timeout` | `client_max_body_size` in `docker/nginx.conf` | `max-retries` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "page-part-timeout",
+          "why": "exact and unique",
+          "text": "| [chapati](services/chapati.md) | 12 s | 31 s | `page-part-timeout` | `PAGE-504` |"
+        },
+        {
+          "page": "services/chapati.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "page-part-timeout",
+          "why": "exact and unique",
+          "text": "| Time limit | 12 s in production, 31 s in staging (`page-part-timeout`) |"
+        }
+      ]
+    },
+    {
+      "id": "chapati.dependencies",
+      "service": "chapati",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "bannock, challah, panettone",
+          "why": "set of called services",
+          "text": "| [chapati](services/chapati.md) | bannock, challah, panettone | nobody |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 40,
+          "outcome": "wrong",
+          "found": "lavash",
+          "why": "set of called services",
+          "text": "| chapati | lavash | Recipes are what Wrenbury has and others do not. Nothing reachable from the internet gets near them. |"
+        }
+      ]
+    },
+    {
+      "id": "platform.batch_record_retention",
+      "service": "platform",
+      "key": "batch record retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "1100 days",
+          "why": "one value for this service and key",
+          "text": "**How long are batch records kept, and can I correct one?** 1100 days."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "1100 days",
+          "why": "one value for this service and key",
+          "text": "- Records are kept for 1100 days, longer than the law requires, because the insurers asked for it."
+        }
+      ]
+    },
+    {
+      "id": "platform.order_cut_off",
+      "service": "platform",
+      "key": "order cut-off before the first bake",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "5 hours",
+          "why": "one value for this service and key",
+          "text": "**When is the order cut-off, and can it be moved?** 5 hours before the first bake."
+        },
+        {
+          "page": "services/bannock.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "5 hours",
+          "why": "one value for this service and key",
+          "text": "The cut-off is 5 hours before the first bake; anything later counts for the next night."
+        }
+      ]
+    },
+    {
+      "id": "platform.trial_run",
+      "service": "platform",
+      "key": "trial run of a release at one bakery",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "40 hours",
+          "why": "one value for this service and key",
+          "text": "The trial takes 40 hours, which covers two nights."
+        }
+      ]
+    },
+    {
+      "id": "platform.call_back",
+      "service": "platform",
+      "key": "standby call-back time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "12 minutes",
+          "why": "one value for this service and key",
+          "text": "How long do I have?** Call back within 12 minutes."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 18,
+          "outcome": "correct",
+          "found": "12 minutes",
+          "why": "one value for this service and key",
+          "text": "**Call back within 12 minutes.** Dough does not stop rising."
+        }
+      ]
+    }
+  ]
+}

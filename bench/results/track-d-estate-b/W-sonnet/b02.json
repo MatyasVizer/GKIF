@@ -1,0 +1,110 @@
+[
+ {
+  "id": "Q13",
+  "answer": "crew-gannet",
+  "confidence": "high",
+  "files": [
+   "wiki/services/fenwright.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ },
+ {
+  "id": "Q14",
+  "answer": "1.14.2",
+  "confidence": "high",
+  "files": [
+   "wiki/services/tambrel.md",
+   "wiki/releases.md"
+  ]
+ },
+ {
+  "id": "Q15",
+  "answer": "MOS-E26",
+  "confidence": "high",
+  "files": [
+   "wiki/services/mossop.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "Q16",
+  "answer": "5 days",
+  "confidence": "high",
+  "files": [
+   "wiki/releases.md"
+  ]
+ },
+ {
+  "id": "Q17",
+  "answer": "12s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/mossop.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q18",
+  "answer": "35 days",
+  "confidence": "high",
+  "files": [
+   "wiki/faq.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "Q19",
+  "answer": "3",
+  "confidence": "high",
+  "files": [
+   "wiki/services/skerrow.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q20",
+  "answer": "ARCHIVE_QUERY_DEADLINE",
+  "confidence": "high",
+  "files": [
+   "wiki/configuration.md",
+   "wiki/services/ostwick.md"
+  ]
+ },
+ {
+  "id": "Q21",
+  "answer": "20 MiB",
+  "confidence": "high",
+  "files": [
+   "wiki/services/fenwright.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q22",
+  "answer": "0",
+  "confidence": "high",
+  "files": [
+   "wiki/services/wendle.md",
+   "wiki/limits-and-timeouts.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q23",
+  "answer": "WEN-E73",
+  "confidence": "high",
+  "files": [
+   "wiki/services/wendle.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "Q24",
+  "answer": "75s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/corvane.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ }
+]

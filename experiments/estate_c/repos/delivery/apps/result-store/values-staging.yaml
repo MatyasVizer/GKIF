@@ -1,0 +1,5 @@
+replicaCount: 1
+
+env:
+  RESULT_QUERY_TIMEOUT_MS: "4000"
+  LOG_LEVEL: debug

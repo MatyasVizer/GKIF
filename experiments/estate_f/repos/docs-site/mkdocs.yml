@@ -1,0 +1,25 @@
+site_name: Saleroom software
+theme:
+  name: material
+markdown_extensions:
+  - admonition
+  - tables
+nav:
+  - Home: index.md
+  - On call:
+      - The rota: on-call/rota.md
+      - Before the sale: on-call/before-the-sale.md
+      - During the sale: on-call/during-the-sale.md
+      - After the hammer: on-call/after-the-hammer.md
+  - Numbers:
+      - Ports and versions: numbers/ports-and-versions.md
+      - Time budgets: numbers/time-budgets.md
+      - Capacity: numbers/capacity.md
+  - Map:
+      - Who calls whom: map/who-calls-whom.md
+      - Calls we do not want: map/calls-we-do-not-want.md
+  - Teams: teams.md
+  - Routines:
+      - Releasing: routines/releasing.md
+      - Before a sale: routines/before-a-sale.md
+      - Records and secrets: routines/records-and-secrets.md

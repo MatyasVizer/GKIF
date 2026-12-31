@@ -1,0 +1,4644 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 126,
+    "outdated": 22,
+    "wrong": 5,
+    "lost": 2,
+    "unclear": 0
+  },
+  "questions": {
+    "affected": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q08",
+      "Q10",
+      "Q11",
+      "Q14",
+      "Q15",
+      "Q22",
+      "Q24",
+      "Q25",
+      "Q28",
+      "Q29",
+      "Q33",
+      "Q34",
+      "Q41",
+      "Q42",
+      "Q45",
+      "Q46",
+      "Q48",
+      "Q57",
+      "Q58",
+      "Q59"
+    ],
+    "unaffected": [
+      "Q01",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q09",
+      "Q12",
+      "Q13",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q23",
+      "Q26",
+      "Q27",
+      "Q30",
+      "Q31",
+      "Q32",
+      "Q35",
+      "Q36",
+      "Q37",
+      "Q38",
+      "Q39",
+      "Q40",
+      "Q43",
+      "Q44",
+      "Q47",
+      "Q49",
+      "Q50",
+      "Q51",
+      "Q52",
+      "Q53",
+      "Q54",
+      "Q55",
+      "Q56",
+      "Q60"
+    ],
+    "undecided": []
+  },
+  "to_confirm": [
+    "chinook.version",
+    "chinook.forbidden_caller",
+    "bora.version",
+    "bora.forbidden_caller",
+    "khamsin.version",
+    "harmattan.version",
+    "levanter.version"
+  ],
+  "facts": [
+    {
+      "id": "chinook.timeout.production",
+      "service": "chinook",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "450ms",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | `CUE_START_MAX_WAIT` | `450ms` | `1300ms` |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "450 ms",
+          "why": "one value for this service and key",
+          "text": "**What happened.** The disk in the studio machine was dying and answered slowly. [Chinook](services/chinook.md) gives up on an item after 450 ms in production, and nothing was ready in that time."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "450 ms",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | 450 ms | 1300 ms | 0 | `CUE1108` |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "450 ms",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`CUE_START_MAX_WAIT`) | 450 ms | 1300 ms |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.timeout.staging",
+      "service": "chinook",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "1300ms",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | `CUE_START_MAX_WAIT` | `450ms` | `1300ms` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "1300 ms",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | 450 ms | 1300 ms | 0 | `CUE1108` |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "1300 ms",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`CUE_START_MAX_WAIT`) | 450 ms | 1300 ms |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.retries",
+      "service": "chinook",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "never retry; one",
+          "why": "several values",
+          "text": "**Why does chinook never retry?** An item that starts late is worse than one that does not start, because the emergency reel covers a gap."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | 450 ms | 1300 ms | 0 | `CUE1108` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 46,
+          "outcome": "undecided",
+          "found": "no retries; one",
+          "why": "several values",
+          "text": "Chinook has no retries on purpose: an item that starts late is worse than one that does not start."
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "- Retries after a failed call: **none** (`MAX_RETRIES=0`)."
+        }
+      ]
+    },
+    {
+      "id": "chinook.port",
+      "service": "chinook",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "21110",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | 21110 | `POST /v2/cues` | create a cue | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "21110",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | playout desk | Foxtrot | 21110 | rack room | 4 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "21110",
+          "why": "one value for this service and key",
+          "text": "| Port | 21110 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.replicas.production",
+      "service": "chinook",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 30,
+          "outcome": "undecided",
+          "found": "4; one",
+          "why": "several values",
+          "text": "- Chinook has 4 machines in production, so that one is always spare."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| chinook | 768 MiB | 4 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | playout desk | Foxtrot | 21110 | rack room | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.memory_limit",
+      "service": "chinook",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "768 MiB",
+          "why": "one value for this service and key",
+          "text": "| chinook | 768 MiB | 4 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "768 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 768 MiB per unit |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.payload_limit",
+      "service": "chinook",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| chinook | 640 | 1 MiB |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 1 MiB."
+        }
+      ]
+    },
+    {
+      "id": "chinook.rate_limit",
+      "service": "chinook",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "640",
+          "why": "one value for this service and key",
+          "text": "| chinook | 640 | 1 MiB |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "640 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 640 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "chinook.version",
+      "service": "chinook",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "10.3.2",
+          "why": "one value for this service and key",
+          "text": "| chinook | 10.3.2 | | sirocco | 6.1.7 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 80,
+          "outcome": "wrong",
+          "found": "6.1.7",
+          "why": "another value in a labelled place",
+          "text": "| chinook | 10.3.2 | | sirocco | 6.1.7 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "10.3.2",
+          "why": "one value for this service and key",
+          "text": "| Release | 10.3.2 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.create",
+      "service": "chinook",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "POST /v2/cues",
+          "why": "exact and unique",
+          "text": "| [chinook](services/chinook.md) | 21110 | `POST /v2/cues` | create a cue | 201 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "POST /v2/cues",
+          "why": "exact and unique",
+          "text": "| `POST /v2/cues` | create a cue | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.read",
+      "service": "chinook",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v2/cues/{cue_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/cues/{cue_id}` | fetch a cue | 200 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "GET /v2/cues/{cue_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/cues/{cue_id}` | look at a cue | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.cancel",
+      "service": "chinook",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "DELETE /v2/cues/{cue_id}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v2/cues/{cue_id}` | withdraw a cue | 204 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "DELETE /v2/cues/{cue_id}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v2/cues/{cue_id}` | withdraw a cue | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.owner",
+      "service": "chinook",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| [chinook](services/chinook.md) | playout desk | Foxtrot | 21110 | rack room | 4 |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| Owner | Foxtrot |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.error_code",
+      "service": "chinook",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "CUE1108",
+          "why": "exact and unique",
+          "text": "The log filled with `CUE1108` and nothing was played."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "CUE1108",
+          "why": "exact and unique",
+          "text": "| [chinook](services/chinook.md) | 450 ms | 1300 ms | 0 | `CUE1108` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "CUE1108",
+          "why": "exact and unique",
+          "text": "| `CUE1108` | [chinook](services/chinook.md) | Foxtrot | **Urgent.** Presenter goes to the fader and keeps talking. Switch the studio to the spare machine at the rack. Restart nothing while live. |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "CUE1108",
+          "why": "exact and unique",
+          "text": "**`CUE1108`: a cue did not start within the max wait.**"
+        }
+      ]
+    },
+    {
+      "id": "chinook.config_key",
+      "service": "chinook",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "CUE_START_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [chinook](services/chinook.md) | `CUE_START_MAX_WAIT` | `450ms` | `1300ms` |"
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "CUE_START_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`CUE_START_MAX_WAIT`) | 450 ms | 1300 ms |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.dependencies",
+      "service": "chinook",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "bora, sirocco",
+          "why": "set of called services",
+          "text": "| [chinook](services/chinook.md) | sirocco, bora | pampero |"
+        }
+      ]
+    },
+    {
+      "id": "chinook.forbidden_caller",
+      "service": "chinook",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "bora.timeout.production",
+      "service": "bora",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "5s",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | `MOUNT_OPEN_MAX_WAIT` | `5s` | `13s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "5 s",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | 5 s | 13 s | makes no calls | `MNT1207` |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "5 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`MOUNT_OPEN_MAX_WAIT`) | 5 s | 13 s |"
+        }
+      ]
+    },
+    {
+      "id": "bora.timeout.staging",
+      "service": "bora",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "13s",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | `MOUNT_OPEN_MAX_WAIT` | `5s` | `13s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "13 s",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | 5 s | 13 s | makes no calls | `MNT1207` |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "13 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`MOUNT_OPEN_MAX_WAIT`) | 5 s | 13 s |"
+        }
+      ]
+    },
+    {
+      "id": "bora.port",
+      "service": "bora",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "21120",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | 21120 | `POST /v1/mounts` | create a mount | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "21120",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | stream origin | Foxtrot | 21120 | rack room | 6 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "21120",
+          "why": "one value for this service and key",
+          "text": "| Port | 21120 |"
+        }
+      ]
+    },
+    {
+      "id": "bora.replicas.production",
+      "service": "bora",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| bora | 3072 MiB | 6 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | stream origin | Foxtrot | 21120 | rack room | 6 |"
+        }
+      ]
+    },
+    {
+      "id": "bora.memory_limit",
+      "service": "bora",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "outdated",
+          "found": "3072 MiB",
+          "why": "one value for this service and key",
+          "text": "| bora | 3072 MiB | 6 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 29,
+          "outcome": "outdated",
+          "found": "3072 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 3072 MiB per unit |"
+        }
+      ]
+    },
+    {
+      "id": "bora.payload_limit",
+      "service": "bora",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| bora | 9,000 | 2 MiB |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 2 MiB."
+        }
+      ]
+    },
+    {
+      "id": "bora.rate_limit",
+      "service": "bora",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "outdated",
+          "found": "9,000",
+          "why": "one value for this service and key",
+          "text": "| bora | 9,000 | 2 MiB |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "9,000 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 9,000 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "bora.version",
+      "service": "bora",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "2.8.5",
+          "why": "one value for this service and key",
+          "text": "| bora | 2.8.5 | | pampero | 2.4.7 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 79,
+          "outcome": "wrong",
+          "found": "2.4.7",
+          "why": "another value in a labelled place",
+          "text": "| bora | 2.8.5 | | pampero | 2.4.7 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2.8.5",
+          "why": "one value for this service and key",
+          "text": "| Release | 2.8.5 |"
+        }
+      ]
+    },
+    {
+      "id": "bora.endpoint.create",
+      "service": "bora",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v1/mounts",
+          "why": "exact and unique",
+          "text": "| [bora](services/bora.md) | 21120 | `POST /v1/mounts` | create a mount | 201 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v1/mounts",
+          "why": "exact and unique",
+          "text": "| `POST /v1/mounts` | create a mount | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "bora.endpoint.read",
+      "service": "bora",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /v1/mounts/{mount_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/mounts/{mount_id}` | fetch a mount | 200 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v1/mounts/{mount_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/mounts/{mount_id}` | look at a mount | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "bora.owner",
+      "service": "bora",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| [bora](services/bora.md) | stream origin | Foxtrot | 21120 | rack room | 6 |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| Owner | Foxtrot |"
+        }
+      ]
+    },
+    {
+      "id": "bora.error_code",
+      "service": "bora",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "MNT1207",
+          "why": "exact and unique",
+          "text": "| [bora](services/bora.md) | 5 s | 13 s | makes no calls | `MNT1207` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "MNT1207",
+          "why": "exact and unique",
+          "text": "| `MNT1207` | [bora](services/bora.md) | Foxtrot | Listen on a phone off the office network. If you hear the station, one format is affected and it can wait until morning. |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "MNT1207",
+          "why": "exact and unique",
+          "text": "**`MNT1207`: a mount did not open within the max wait.** Listen to the stream yourself, on a phone that is not on the office network."
+        }
+      ]
+    },
+    {
+      "id": "bora.config_key",
+      "service": "bora",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "MOUNT_OPEN_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [bora](services/bora.md) | `MOUNT_OPEN_MAX_WAIT` | `5s` | `13s` |"
+        },
+        {
+          "page": "services/bora.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "MOUNT_OPEN_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`MOUNT_OPEN_MAX_WAIT`) | 5 s | 13 s |"
+        }
+      ]
+    },
+    {
+      "id": "bora.forbidden_caller",
+      "service": "bora",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "khamsin.timeout.production",
+      "service": "khamsin",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "70s",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | `WIRE_FETCH_MAX_WAIT` | `70s` | `160s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "70 s",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | 70 s | 160 s | 6 | `WIR1304` |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "70 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`WIRE_FETCH_MAX_WAIT`) | 70 s | 160 s |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.timeout.staging",
+      "service": "khamsin",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "160s",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | `WIRE_FETCH_MAX_WAIT` | `70s` | `160s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "160 s",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | 70 s | 160 s | 6 | `WIR1304` |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "160 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`WIRE_FETCH_MAX_WAIT`) | 70 s | 160 s |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.retries",
+      "service": "khamsin",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | 70 s | 160 s | 6 | `WIR1304` |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "After a failed call it makes up to 6 retries (`MAX_RETRIES`), the most of any service."
+        }
+      ]
+    },
+    {
+      "id": "khamsin.port",
+      "service": "khamsin",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "21130",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | wire reader | Romeo | 21130 | rack room | 2 |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "21130",
+          "why": "one value for this service and key",
+          "text": "| Port | 21130 (liveness only) |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.replicas.production",
+      "service": "khamsin",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| khamsin | 384 MiB | 2 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | wire reader | Romeo | 21130 | rack room | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.memory_limit",
+      "service": "khamsin",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "384 MiB",
+          "why": "one value for this service and key",
+          "text": "| khamsin | 384 MiB | 2 |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "384 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 384 MiB per unit |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.version",
+      "service": "khamsin",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 82,
+          "outcome": "correct",
+          "found": "0.19.4",
+          "why": "one value for this service and key",
+          "text": "| khamsin | 0.19.4 | | tramontana | 4.16.0 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 82,
+          "outcome": "wrong",
+          "found": "4.16.0",
+          "why": "another value in a labelled place",
+          "text": "| khamsin | 0.19.4 | | tramontana | 4.16.0 |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "0.19.4",
+          "why": "one value for this service and key",
+          "text": "| Release | 0.19.4 |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.owner",
+      "service": "khamsin",
+      "key": "owning team",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "- khamsin is in `airchain` but belongs to Romeo;"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| [khamsin](services/khamsin.md) | wire reader | Romeo | 21130 | rack room | 2 |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Romeo |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 29,
+          "outcome": "undecided",
+          "found": "Foxtrot",
+          "why": "another value in running text",
+          "text": "Khamsin is the one rack-room service that does not belong to Foxtrot."
+        }
+      ],
+      "found_by_reviewer": "romeo"
+    },
+    {
+      "id": "khamsin.error_code",
+      "service": "khamsin",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "WIR1304",
+          "why": "exact and unique",
+          "text": "| [khamsin](services/khamsin.md) | 70 s | 160 s | 6 | `WIR1304` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "WIR1304",
+          "why": "exact and unique",
+          "text": "| `WIR1304` | [khamsin](services/khamsin.md) | Romeo | Check the agencies' status pages. The newsroom can use the agency websites. |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "WIR1304",
+          "why": "exact and unique",
+          "text": "**`WIR1304`: an agency sent nothing within the max wait.** Check the agencies' status pages first, since the cause is nearly always on their side."
+        }
+      ]
+    },
+    {
+      "id": "khamsin.config_key",
+      "service": "khamsin",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "outdated",
+          "found": "WIRE_FETCH_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [khamsin](services/khamsin.md) | `WIRE_FETCH_MAX_WAIT` | `70s` | `160s` |"
+        },
+        {
+          "page": "services/khamsin.md",
+          "line": 39,
+          "outcome": "outdated",
+          "found": "WIRE_FETCH_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`WIRE_FETCH_MAX_WAIT`) | 70 s | 160 s |"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.dependencies",
+      "service": "khamsin",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "sirocco",
+          "why": "set of called services",
+          "text": "| [khamsin](services/khamsin.md) | sirocco | none |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.timeout.production",
+      "service": "sirocco",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | `PROGRAMME_SAVE_MAX_WAIT` | 14 s | 37 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | 14 s | 37 s | 2 | `PRG2106` |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`PROGRAMME_SAVE_MAX_WAIT`) | 14 s | 37 s |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.timeout.staging",
+      "service": "sirocco",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "outdated",
+          "found": "37 s",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | `PROGRAMME_SAVE_MAX_WAIT` | 14 s | 37 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "37 s",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | 14 s | 37 s | 2 | `PRG2106` |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "37 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`PROGRAMME_SAVE_MAX_WAIT`) | 14 s | 37 s |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.retries",
+      "service": "sirocco",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | 14 s | 37 s | 2 | `PRG2106` |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "- Retries after a failed call: 2."
+        }
+      ]
+    },
+    {
+      "id": "sirocco.port",
+      "service": "sirocco",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "22210",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | 22210 | `POST /v5/programmes` | add a programme | 201 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "22210",
+          "why": "one value for this service and key",
+          "text": "**How do I reach a service from inside the network?** Use `http://<name>.calderwick.lan:<port>`, for example `http://sirocco.calderwick.lan:22210`."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "22210",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | programme schedule | Foxtrot | 22210 | cluster | 3 |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "22210",
+          "why": "one value for this service and key",
+          "text": "| Port | 22210 |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.replicas.production",
+      "service": "sirocco",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| sirocco | 1024 MiB | 3 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | programme schedule | Foxtrot | 22210 | cluster | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.memory_limit",
+      "service": "sirocco",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "1024 MiB",
+          "why": "one value for this service and key",
+          "text": "| sirocco | 1024 MiB | 3 |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "1024 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1024 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.payload_limit",
+      "service": "sirocco",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| sirocco | 2,200 | 3 MiB |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 3 MiB."
+        }
+      ]
+    },
+    {
+      "id": "sirocco.rate_limit",
+      "service": "sirocco",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "2,200",
+          "why": "one value for this service and key",
+          "text": "| sirocco | 2,200 | 3 MiB |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "2,200 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 2,200 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "sirocco.version",
+      "service": "sirocco",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/sirocco.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "6.1.7",
+          "why": "one value for this service and key",
+          "text": "| Release | 6.1.7 |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.endpoint.create",
+      "service": "sirocco",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "POST /v5/programmes",
+          "why": "exact and unique",
+          "text": "| [sirocco](services/sirocco.md) | 22210 | `POST /v5/programmes` | add a programme | 201 |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v5/programmes",
+          "why": "exact and unique",
+          "text": "| `POST /v5/programmes` | add a programme | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.endpoint.read",
+      "service": "sirocco",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "GET /v5/programmes/{programme_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v5/programmes/{programme_id}` | fetch a programme | 200 |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "GET /v5/programmes/{programme_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v5/programmes/{programme_id}` | fetch a programme | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.owner",
+      "service": "sirocco",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 32,
+          "outcome": "undecided",
+          "found": "Foxtrot; Tango",
+          "why": "several services in one sentence",
+          "text": "- sirocco and tramontana are in `editorial` but belong to Foxtrot and Tango;"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| [sirocco](services/sirocco.md) | programme schedule | Foxtrot | 22210 | cluster | 3 |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Foxtrot",
+          "why": "one value for this service and key",
+          "text": "| Owner | Foxtrot |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.error_code",
+      "service": "sirocco",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "PRG2106",
+          "why": "exact and unique",
+          "text": "| [sirocco](services/sirocco.md) | 14 s | 37 s | 2 | `PRG2106` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "PRG2106",
+          "why": "exact and unique",
+          "text": "| `PRG2106` | [sirocco](services/sirocco.md) | Foxtrot | No hurry, studios have the day's schedule on disk. Find whoever is copying a whole season and ask them to stop. |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "PRG2106",
+          "why": "exact and unique",
+          "text": "**`PRG2106`: a programme was not saved within the max wait.** There is no hurry: the studios keep the day's schedule on disk and carry on with it."
+        }
+      ]
+    },
+    {
+      "id": "sirocco.config_key",
+      "service": "sirocco",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "PROGRAMME_SAVE_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [sirocco](services/sirocco.md) | `PROGRAMME_SAVE_MAX_WAIT` | 14 s | 37 s |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "PROGRAMME_SAVE_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`PROGRAMME_SAVE_MAX_WAIT`) | 14 s | 37 s |"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.dependencies",
+      "service": "sirocco",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "tramontana",
+          "why": "set of called services",
+          "text": "| [sirocco](services/sirocco.md) | tramontana | chinook, khamsin, ostro, levanter, solano |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "tramontana",
+          "why": "set of called services",
+          "text": "Sirocco depends on tramontana, so look for `REC2203` as well."
+        }
+      ]
+    },
+    {
+      "id": "tramontana.timeout.production",
+      "service": "tramontana",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "outdated",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | `RECORDING_LOAD_MAX_WAIT` | 7 s | 21 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | 7 s | 21 s | makes no calls | `REC2203` |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`RECORDING_LOAD_MAX_WAIT`) | 7 s | 21 s |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.timeout.staging",
+      "service": "tramontana",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "21 s",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | `RECORDING_LOAD_MAX_WAIT` | 7 s | 21 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "21 s",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | 7 s | 21 s | makes no calls | `REC2203` |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "21 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`RECORDING_LOAD_MAX_WAIT`) | 7 s | 21 s |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.port",
+      "service": "tramontana",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "22220",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | 22220 | `POST /v3/recordings` | add a recording | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "22220",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | music library | Tango | 22220 | cluster | 5 |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "22220",
+          "why": "one value for this service and key",
+          "text": "| Port | 22220 |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.replicas.production",
+      "service": "tramontana",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| tramontana | 2560 MiB | 5 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | music library | Tango | 22220 | cluster | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.memory_limit",
+      "service": "tramontana",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "2560 MiB",
+          "why": "one value for this service and key",
+          "text": "| tramontana | 2560 MiB | 5 |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "2560 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 2560 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.payload_limit",
+      "service": "tramontana",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "250 MiB; 80 MiB; 8 MiB; 5 MiB",
+          "why": "several services in one sentence",
+          "text": "**What is the largest file I can upload?** It depends on the service: 250 MiB for ostro, 80 MiB for tramontana, 8 MiB for levanter, and 5 MiB or less for the rest."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "80 MiB",
+          "why": "one value for this service and key",
+          "text": "| tramontana | 1,700 | 80 MiB |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "80 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 80 MiB."
+        }
+      ]
+    },
+    {
+      "id": "tramontana.rate_limit",
+      "service": "tramontana",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "1,700",
+          "why": "one value for this service and key",
+          "text": "| tramontana | 1,700 | 80 MiB |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "1,700 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 1,700 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "tramontana.version",
+      "service": "tramontana",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/tramontana.md",
+          "line": 25,
+          "outcome": "outdated",
+          "found": "4.16.0",
+          "why": "one value for this service and key",
+          "text": "| Release | 4.16.0 |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.endpoint.create",
+      "service": "tramontana",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "POST /v3/recordings",
+          "why": "exact and unique",
+          "text": "| [tramontana](services/tramontana.md) | 22220 | `POST /v3/recordings` | add a recording | 201 |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v3/recordings",
+          "why": "exact and unique",
+          "text": "| `POST /v3/recordings` | add a recording | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.endpoint.read",
+      "service": "tramontana",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "GET /v3/recordings/{recording_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v3/recordings/{recording_id}` | fetch a recording | 200 |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v3/recordings/{recording_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/recordings/{recording_id}` | fetch a recording | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.owner",
+      "service": "tramontana",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 32,
+          "outcome": "undecided",
+          "found": "Foxtrot; Tango",
+          "why": "several services in one sentence",
+          "text": "- sirocco and tramontana are in `editorial` but belong to Foxtrot and Tango;"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "Tango",
+          "why": "one value for this service and key",
+          "text": "| [tramontana](services/tramontana.md) | music library | Tango | 22220 | cluster | 5 |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Tango",
+          "why": "one value for this service and key",
+          "text": "| Owner | Tango |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.error_code",
+      "service": "tramontana",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "REC2203",
+          "why": "exact and unique",
+          "text": "| [tramontana](services/tramontana.md) | 7 s | 21 s | makes no calls | `REC2203` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "REC2203",
+          "why": "exact and unique",
+          "text": "| `REC2203` | [tramontana](services/tramontana.md) | Tango | Check the disk array. A drive rebuild slows large files and passes by itself. |"
+        },
+        {
+          "page": "services/sirocco.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "REC2203",
+          "why": "exact and unique",
+          "text": "Sirocco depends on tramontana, so look for `REC2203` as well."
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "REC2203",
+          "why": "exact and unique",
+          "text": "**`REC2203`: a recording could not be loaded within the max wait.** Check the disk array first."
+        }
+      ]
+    },
+    {
+      "id": "tramontana.config_key",
+      "service": "tramontana",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "RECORDING_LOAD_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [tramontana](services/tramontana.md) | `RECORDING_LOAD_MAX_WAIT` | 7 s | 21 s |"
+        },
+        {
+          "page": "services/tramontana.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "RECORDING_LOAD_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`RECORDING_LOAD_MAX_WAIT`) | 7 s | 21 s |"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.forbidden_caller",
+      "service": "tramontana",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "solano; solano",
+          "why": "one value for this service and key",
+          "text": "**Why can't the app show album covers or play the last song again?** The music licence does not cover the app, so [solano](services/solano.md) must not call tramontana."
+        }
+      ]
+    },
+    {
+      "id": "ostro.timeout.production",
+      "service": "ostro",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "outdated",
+          "found": "240 s",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | `EPISODE_PUBLISH_MAX_WAIT` | 240 s | 600 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "outdated",
+          "found": "240 s",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | 240 s | 600 s | 3 | `EPI2309` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "8 s; 240 s",
+          "why": "several services in one sentence",
+          "text": "Solano waits 8 s in production while ostro may work for 240 s, so a slow dependency can show up first as the caller's code."
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "240 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`EPISODE_PUBLISH_MAX_WAIT`) | 240 s | 600 s |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.timeout.staging",
+      "service": "ostro",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "600 s",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | `EPISODE_PUBLISH_MAX_WAIT` | 240 s | 600 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "600 s",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | 240 s | 600 s | 3 | `EPI2309` |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "600 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`EPISODE_PUBLISH_MAX_WAIT`) | 240 s | 600 s |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.retries",
+      "service": "ostro",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | 240 s | 600 s | 3 | `EPI2309` |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "- Retries after a failed call: 3."
+        }
+      ]
+    },
+    {
+      "id": "ostro.port",
+      "service": "ostro",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "22230",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | 22230 | `POST /v2/episodes` | add an episode | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "22230",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | podcast press | Romeo | 22230 | cluster | 2 |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "22230",
+          "why": "one value for this service and key",
+          "text": "| Port | 22230 |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.replicas.production",
+      "service": "ostro",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| ostro | 1536 MiB | 2 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | podcast press | Romeo | 22230 | cluster | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.memory_limit",
+      "service": "ostro",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 88,
+          "outcome": "correct",
+          "found": "1536 MiB",
+          "why": "one value for this service and key",
+          "text": "| ostro | 1536 MiB | 2 |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "1536 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1536 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.payload_limit",
+      "service": "ostro",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "250 MiB; 80 MiB; 8 MiB; 5 MiB",
+          "why": "several services in one sentence",
+          "text": "**What is the largest file I can upload?** It depends on the service: 250 MiB for ostro, 80 MiB for tramontana, 8 MiB for levanter, and 5 MiB or less for the rest."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "250 MiB",
+          "why": "one value for this service and key",
+          "text": "| ostro | 480 | 250 MiB |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "250 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 250 MiB, the largest of all services."
+        }
+      ]
+    },
+    {
+      "id": "ostro.rate_limit",
+      "service": "ostro",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "480",
+          "why": "one value for this service and key",
+          "text": "| ostro | 480 | 250 MiB |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "480 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 480 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "ostro.version",
+      "service": "ostro",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "3.2.8",
+          "why": "one value for this service and key",
+          "text": "| ostro | 3.2.8 | | | |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "3.2.8",
+          "why": "one value for this service and key",
+          "text": "| Release | 3.2.8 |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.endpoint.create",
+      "service": "ostro",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "POST /v2/episodes",
+          "why": "exact and unique",
+          "text": "| [ostro](services/ostro.md) | 22230 | `POST /v2/episodes` | add an episode | 201 |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v2/episodes",
+          "why": "exact and unique",
+          "text": "| `POST /v2/episodes` | add an episode | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.endpoint.read",
+      "service": "ostro",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "GET /v2/episodes/{episode_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/episodes/{episode_id}` | fetch an episode | 200 |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "GET /v2/episodes/{episode_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/episodes/{episode_id}` | fetch an episode | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.owner",
+      "service": "ostro",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| [ostro](services/ostro.md) | podcast press | Romeo | 22230 | cluster | 2 |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Romeo |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.error_code",
+      "service": "ostro",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "EPI2309",
+          "why": "exact and unique",
+          "text": "| [ostro](services/ostro.md) | 240 s | 600 s | 3 | `EPI2309` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "EPI2309",
+          "why": "exact and unique",
+          "text": "| `EPI2309` | [ostro](services/ostro.md) | Romeo | Take the slow directory off the list for the day. |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "EPI2309",
+          "why": "exact and unique",
+          "text": "**`EPI2309`: an episode was not published within the max wait.** Find the slow directory and take it off the list for the day."
+        }
+      ]
+    },
+    {
+      "id": "ostro.config_key",
+      "service": "ostro",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "EPISODE_PUBLISH_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [ostro](services/ostro.md) | `EPISODE_PUBLISH_MAX_WAIT` | 240 s | 600 s |"
+        },
+        {
+          "page": "services/ostro.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "EPISODE_PUBLISH_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`EPISODE_PUBLISH_MAX_WAIT`) | 240 s | 600 s |"
+        }
+      ]
+    },
+    {
+      "id": "ostro.dependencies",
+      "service": "ostro",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "bora, sirocco",
+          "why": "set of called services",
+          "text": "| [ostro](services/ostro.md) | bora, sirocco | harmattan, solano |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.timeout.production",
+      "service": "harmattan",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "900 s",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | `TRANSCRIPT_RUN_MAX_WAIT` | 900 s | 1500 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "900 s",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | 900 s | 1500 s | 1 | `TXT2402` |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "900 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`TRANSCRIPT_RUN_MAX_WAIT`) | 900 s | 1500 s |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.timeout.staging",
+      "service": "harmattan",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "1500 s",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | `TRANSCRIPT_RUN_MAX_WAIT` | 900 s | 1500 s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "1500 s",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | 900 s | 1500 s | 1 | `TXT2402` |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "1500 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`TRANSCRIPT_RUN_MAX_WAIT`) | 900 s | 1500 s |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.retries",
+      "service": "harmattan",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "1",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | 900 s | 1500 s | 1 | `TXT2402` |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "1",
+          "why": "one value for this service and key",
+          "text": "After a failed call it makes 1 retry."
+        }
+      ]
+    },
+    {
+      "id": "harmattan.port",
+      "service": "harmattan",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "22240",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | transcriber | Romeo | 22240 | cluster | 3 |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "22240",
+          "why": "one value for this service and key",
+          "text": "| Port | 22240 (health check only) |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.replicas.production",
+      "service": "harmattan",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| harmattan | 8192 MiB | 3 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | transcriber | Romeo | 22240 | cluster | 3 |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.memory_limit",
+      "service": "harmattan",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 89,
+          "outcome": "correct",
+          "found": "8192 MiB",
+          "why": "one value for this service and key",
+          "text": "| harmattan | 8192 MiB | 3 |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "8192 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 8192 MiB per copy, the largest of all services |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.version",
+      "service": "harmattan",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "0.11.6",
+          "why": "one value for this service and key",
+          "text": "| harmattan | 0.11.6 | | solano | 13.5.1 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 81,
+          "outcome": "wrong",
+          "found": "13.5.1",
+          "why": "another value in a labelled place",
+          "text": "| harmattan | 0.11.6 | | solano | 13.5.1 |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "0.11.6",
+          "why": "one value for this service and key",
+          "text": "| Release | 0.11.6 |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.owner",
+      "service": "harmattan",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| [harmattan](services/harmattan.md) | transcriber | Romeo | 22240 | cluster | 3 |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "Romeo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Romeo |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.error_code",
+      "service": "harmattan",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "TXT2402",
+          "why": "exact and unique",
+          "text": "| [harmattan](services/harmattan.md) | 900 s | 1500 s | 1 | `TXT2402` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "TXT2402",
+          "why": "exact and unique",
+          "text": "| `TXT2402` | [harmattan](services/harmattan.md) | Romeo | Move the episode to the end of the queue. |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "TXT2402",
+          "why": "exact and unique",
+          "text": "**`TXT2402`: a transcript was not finished within the max wait.** Put the episode at the end of the queue."
+        }
+      ]
+    },
+    {
+      "id": "harmattan.config_key",
+      "service": "harmattan",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "TRANSCRIPT_RUN_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| [harmattan](services/harmattan.md) | `TRANSCRIPT_RUN_MAX_WAIT` | 900 s | 1500 s |"
+        },
+        {
+          "page": "services/harmattan.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "TRANSCRIPT_RUN_MAX_WAIT",
+          "why": "exact and unique",
+          "text": "| Max wait (`TRANSCRIPT_RUN_MAX_WAIT`) | 900 s | 1500 s |"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.dependencies",
+      "service": "harmattan",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "ostro",
+          "why": "set of called services",
+          "text": "| [harmattan](services/harmattan.md) | ostro | none |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.timeout.production",
+      "service": "levanter",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "19 s",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | 19 s | 50 s | 4 | `AIR3105` |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "19 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`bookingConfirmMaxWait`) | 19 s | 50 s |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.timeout.staging",
+      "service": "levanter",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "50 s",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | 19 s | 50 s | 4 | `AIR3105` |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "50 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`bookingConfirmMaxWait`) | 19 s | 50 s |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.retries",
+      "service": "levanter",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | 19 s | 50 s | 4 | `AIR3105` |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "- Retries after a failed call: 4."
+        }
+      ]
+    },
+    {
+      "id": "levanter.port",
+      "service": "levanter",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "23310",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | 23310 | `POST /v4/airtime-bookings` | make a booking | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "23310",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | airtime sales | Sierra | 23310 | cluster | 2 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "23310",
+          "why": "one value for this service and key",
+          "text": "| Port | 23310 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.replicas.production",
+      "service": "levanter",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| levanter | 896 MiB | 2 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | airtime sales | Sierra | 23310 | cluster | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.memory_limit",
+      "service": "levanter",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 90,
+          "outcome": "correct",
+          "found": "896 MiB",
+          "why": "one value for this service and key",
+          "text": "| levanter | 896 MiB | 2 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "896 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 896 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.payload_limit",
+      "service": "levanter",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "250 MiB; 80 MiB; 8 MiB; 5 MiB",
+          "why": "several services in one sentence",
+          "text": "**What is the largest file I can upload?** It depends on the service: 250 MiB for ostro, 80 MiB for tramontana, 8 MiB for levanter, and 5 MiB or less for the rest."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "| levanter | 150 | 8 MiB |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 8 MiB, enough for a finished advertisement in good quality."
+        }
+      ]
+    },
+    {
+      "id": "levanter.rate_limit",
+      "service": "levanter",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "150",
+          "why": "one value for this service and key",
+          "text": "| levanter | 150 | 8 MiB |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "150 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 150 requests per minute per key, the lowest limit we have."
+        }
+      ]
+    },
+    {
+      "id": "levanter.version",
+      "service": "levanter",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "5.9.2",
+          "why": "one value for this service and key",
+          "text": "| levanter | 5.9.2 | | zephyr | 8.0.3 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 83,
+          "outcome": "wrong",
+          "found": "8.0.3",
+          "why": "another value in a labelled place",
+          "text": "| levanter | 5.9.2 | | zephyr | 8.0.3 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "5.9.2",
+          "why": "one value for this service and key",
+          "text": "| Release | 5.9.2 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.create",
+      "service": "levanter",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "POST /v4/airtime-bookings",
+          "why": "exact and unique",
+          "text": "| [levanter](services/levanter.md) | 23310 | `POST /v4/airtime-bookings` | make a booking | 201 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v4/airtime-bookings",
+          "why": "exact and unique",
+          "text": "| `POST /v4/airtime-bookings` | make a booking | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.read",
+      "service": "levanter",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "GET /v4/airtime-bookings/{booking_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v4/airtime-bookings/{booking_id}` | fetch a booking | 200 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v4/airtime-bookings/{booking_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/airtime-bookings/{booking_id}` | look up a booking | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.cancel",
+      "service": "levanter",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "DELETE /v4/airtime-bookings/{booking_id}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v4/airtime-bookings/{booking_id}` | withdraw a booking | 204 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "DELETE /v4/airtime-bookings/{booking_id}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v4/airtime-bookings/{booking_id}` | withdraw a booking | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.owner",
+      "service": "levanter",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "Sierra",
+          "why": "one value for this service and key",
+          "text": "| [levanter](services/levanter.md) | airtime sales | Sierra | 23310 | cluster | 2 |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Sierra",
+          "why": "one value for this service and key",
+          "text": "| Owner | Sierra |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.error_code",
+      "service": "levanter",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "AIR3105",
+          "why": "exact and unique",
+          "text": "| [levanter](services/levanter.md) | 19 s | 50 s | 4 | `AIR3105` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "AIR3105",
+          "why": "exact and unique",
+          "text": "| `AIR3105` | [levanter](services/levanter.md) | Sierra | Sales writes bookings on paper. Look for a very long campaign in the log. |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "AIR3105",
+          "why": "exact and unique",
+          "text": "**`AIR3105`: a booking was not confirmed within the max wait.** Tell the sales floor to write bookings on paper."
+        }
+      ]
+    },
+    {
+      "id": "levanter.config_key",
+      "service": "levanter",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "bookingConfirmMaxWait",
+          "why": "exact and unique",
+          "text": "| [levanter](services/levanter.md) | `bookingConfirmMaxWait` | `19000` | `50000` |"
+        },
+        {
+          "page": "services/levanter.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "bookingConfirmMaxWait",
+          "why": "exact and unique",
+          "text": "| Max wait (`bookingConfirmMaxWait`) | 19 s | 50 s |"
+        }
+      ]
+    },
+    {
+      "id": "levanter.dependencies",
+      "service": "levanter",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "sirocco",
+          "why": "set of called services",
+          "text": "| [levanter](services/levanter.md) | sirocco | none |"
+        }
+      ]
+    },
+    {
+      "id": "pampero.timeout.production",
+      "service": "pampero",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "1800 s",
+          "why": "one value for this service and key",
+          "text": "| [pampero](services/pampero.md) | 1800 s | not run | not documented | `ROY3208` |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "1800 s; 30 minutes",
+          "why": "one value for this service and key",
+          "text": "The max wait in production is 1800 s (30 minutes), the longest of all services."
+        }
+      ]
+    },
+    {
+      "id": "pampero.port",
+      "service": "pampero",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "23320",
+          "why": "one value for this service and key",
+          "text": "| [pampero](services/pampero.md) | royalty clerk | Tango | 23320 | cluster | 2 |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "23320",
+          "why": "one value for this service and key",
+          "text": "| Port | 23320 (health check only) |"
+        }
+      ]
+    },
+    {
+      "id": "pampero.replicas.production",
+      "service": "pampero",
+      "key": "replicas",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| pampero | 5120 MiB | 2 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [pampero](services/pampero.md) | royalty clerk | Tango | 23320 | cluster | 2 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "undecided",
+          "found": "one",
+          "why": "environment not clear",
+          "text": "Staging has one copy of each, except pampero, which runs in production only."
+        }
+      ],
+      "found_by_reviewer": "2 replicas"
+    },
+    {
+      "id": "pampero.memory_limit",
+      "service": "pampero",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "5120 MiB",
+          "why": "one value for this service and key",
+          "text": "| pampero | 5120 MiB | 2 |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "5120 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 5120 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "pampero.version",
+      "service": "pampero",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/pampero.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "2.4.7",
+          "why": "one value for this service and key",
+          "text": "| Release | 2.4.7 |"
+        }
+      ]
+    },
+    {
+      "id": "pampero.owner",
+      "service": "pampero",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "Tango",
+          "why": "one value for this service and key",
+          "text": "- pampero is in `commercial` but belongs to Tango."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "Tango",
+          "why": "one value for this service and key",
+          "text": "| [pampero](services/pampero.md) | royalty clerk | Tango | 23320 | cluster | 2 |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Tango",
+          "why": "one value for this service and key",
+          "text": "| Owner | Tango |"
+        }
+      ]
+    },
+    {
+      "id": "pampero.error_code",
+      "service": "pampero",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "ROY3208",
+          "why": "exact and unique",
+          "text": "| [pampero](services/pampero.md) | 1800 s | not run | not documented | `ROY3208` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "ROY3208",
+          "why": "exact and unique",
+          "text": "| `ROY3208` | [pampero](services/pampero.md) | Tango | Not urgent before the tenth. Rerun one station at a time and compare with last month. |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "ROY3208",
+          "why": "exact and unique",
+          "text": "**`ROY3208`: a royalty run was not completed within the max wait.** Nothing is urgent before the tenth of the month."
+        }
+      ]
+    },
+    {
+      "id": "pampero.config_key",
+      "service": "pampero",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "royaltyRunMaxWait",
+          "why": "exact and unique",
+          "text": "| [pampero](services/pampero.md) | `royaltyRunMaxWait` | `1800000` | none |"
+        },
+        {
+          "page": "services/pampero.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "royaltyRunMaxWait",
+          "why": "exact and unique",
+          "text": "The setting is `royaltyRunMaxWait`, in milliseconds (1800000)."
+        }
+      ]
+    },
+    {
+      "id": "pampero.dependencies",
+      "service": "pampero",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "chinook, tramontana",
+          "why": "set of called services",
+          "text": "| [pampero](services/pampero.md) | chinook, tramontana | none |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.timeout.production",
+      "service": "zephyr",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "1100ms",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | `signInMaxWait` | `1100ms` | `3200ms` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "1100 ms",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | 1100 ms | 3200 ms | makes no calls | `LSN4101` |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "1100 ms",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`signInMaxWait`) | 1100 ms | 3200 ms |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.timeout.staging",
+      "service": "zephyr",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "3200ms",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | `signInMaxWait` | `1100ms` | `3200ms` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "3200 ms",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | 1100 ms | 3200 ms | makes no calls | `LSN4101` |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "3200 ms",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`signInMaxWait`) | 1100 ms | 3200 ms |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.port",
+      "service": "zephyr",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "outdated",
+          "found": "24420",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | 24420 | `POST /v1/listeners` | store a listener | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "24420",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | listener accounts | Kilo | 24420 | cluster | 4 |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 29,
+          "outcome": "outdated",
+          "found": "24420",
+          "why": "one value for this service and key",
+          "text": "| Port | 24420 |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.replicas.production",
+      "service": "zephyr",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| zephyr | 640 MiB | 4 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | listener accounts | Kilo | 24420 | cluster | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.memory_limit",
+      "service": "zephyr",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "640 MiB",
+          "why": "one value for this service and key",
+          "text": "| zephyr | 640 MiB | 4 |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "640 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 640 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.payload_limit",
+      "service": "zephyr",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| zephyr | not reachable from outside | 4 MiB, checked by zephyr itself |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 4 MiB."
+        }
+      ]
+    },
+    {
+      "id": "zephyr.version",
+      "service": "zephyr",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/zephyr.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "8.0.3",
+          "why": "one value for this service and key",
+          "text": "| Release | 8.0.3 |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.endpoint.create",
+      "service": "zephyr",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "POST /v1/listeners",
+          "why": "exact and unique",
+          "text": "| [zephyr](services/zephyr.md) | 24420 | `POST /v1/listeners` | store a listener | 201 |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v1/listeners",
+          "why": "exact and unique",
+          "text": "| `POST /v1/listeners` | store a listener | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.endpoint.read",
+      "service": "zephyr",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "GET /v1/listeners/{listener_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/listeners/{listener_id}` | fetch a listener | 200 |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v1/listeners/{listener_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/listeners/{listener_id}` | read a listener | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.owner",
+      "service": "zephyr",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "Kilo",
+          "why": "one value for this service and key",
+          "text": "| [zephyr](services/zephyr.md) | listener accounts | Kilo | 24420 | cluster | 4 |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Kilo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Kilo |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.error_code",
+      "service": "zephyr",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "LSN4101",
+          "why": "exact and unique",
+          "text": "| [zephyr](services/zephyr.md) | 1100 ms | 3200 ms | makes no calls | `LSN4101` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "LSN4101",
+          "why": "exact and unique",
+          "text": "| `LSN4101` | [zephyr](services/zephyr.md) | Kilo | The app plays without accounts. Check whether the letter is being sent. |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "LSN4101",
+          "why": "exact and unique",
+          "text": "**`LSN4101`: a listener was not signed in within the max wait.** The station is in no danger, since the app plays without an account."
+        }
+      ]
+    },
+    {
+      "id": "zephyr.config_key",
+      "service": "zephyr",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "signInMaxWait",
+          "why": "exact and unique",
+          "text": "| [zephyr](services/zephyr.md) | `signInMaxWait` | `1100ms` | `3200ms` |"
+        },
+        {
+          "page": "services/zephyr.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "signInMaxWait",
+          "why": "exact and unique",
+          "text": "| Max wait (`signInMaxWait`) | 1100 ms | 3200 ms |"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.forbidden_caller",
+      "service": "zephyr",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "Levanter; levanter",
+          "why": "one value for this service and key",
+          "text": "**Can we target advertisements at listeners in one town?** No. [Levanter](services/levanter.md) must not call zephyr, with no exceptions for good customers."
+        }
+      ]
+    },
+    {
+      "id": "solano.timeout.production",
+      "service": "solano",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "8s",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | `screenLoadMaxWait` | `8s` | `25s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | 8 s | 25 s | 3 | `APP4207` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "8 s; 240 s",
+          "why": "several services in one sentence",
+          "text": "Solano waits 8 s in production while ostro may work for 240 s, so a slow dependency can show up first as the caller's code."
+        },
+        {
+          "page": "services/solano.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`screenLoadMaxWait`) | 8 s | 25 s |"
+        }
+      ]
+    },
+    {
+      "id": "solano.timeout.staging",
+      "service": "solano",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "25s",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | `screenLoadMaxWait` | `8s` | `25s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "25 s",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | 8 s | 25 s | 3 | `APP4207` |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "25 s",
+          "why": "one value for this service and key",
+          "text": "| Max wait (`screenLoadMaxWait`) | 8 s | 25 s |"
+        }
+      ]
+    },
+    {
+      "id": "solano.retries",
+      "service": "solano",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | 8 s | 25 s | 3 | `APP4207` |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "- Retries after a failed call: 3 at most."
+        }
+      ]
+    },
+    {
+      "id": "solano.port",
+      "service": "solano",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "24410",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | 24410 | `POST /v6/song-requests` | store a song request | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "24410",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | app backend | Kilo | 24410 | cluster | 7 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "24410",
+          "why": "one value for this service and key",
+          "text": "| Port | 24410 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.replicas.production",
+      "service": "solano",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 93,
+          "outcome": "correct",
+          "found": "7",
+          "why": "one value for this service and key",
+          "text": "| solano | 1280 MiB | 7 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "7",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | app backend | Kilo | 24410 | cluster | 7 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.memory_limit",
+      "service": "solano",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 93,
+          "outcome": "outdated",
+          "found": "1280 MiB",
+          "why": "one value for this service and key",
+          "text": "| solano | 1280 MiB | 7 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "1280 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1280 MiB per copy |"
+        }
+      ]
+    },
+    {
+      "id": "solano.payload_limit",
+      "service": "solano",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| solano | 7,500 | 5 MiB |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "- Largest request body: 5 MiB."
+        }
+      ]
+    },
+    {
+      "id": "solano.rate_limit",
+      "service": "solano",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "7,500",
+          "why": "one value for this service and key",
+          "text": "| solano | 7,500 | 5 MiB |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "7,500 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- At the edge: 7,500 requests per minute per key."
+        }
+      ]
+    },
+    {
+      "id": "solano.version",
+      "service": "solano",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/solano.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "13.5.1",
+          "why": "one value for this service and key",
+          "text": "| Release | 13.5.1 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.create",
+      "service": "solano",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "POST /v6/song-requests",
+          "why": "exact and unique",
+          "text": "| [solano](services/solano.md) | 24410 | `POST /v6/song-requests` | store a song request | 201 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v6/song-requests",
+          "why": "exact and unique",
+          "text": "| `POST /v6/song-requests` | store a song request | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.read",
+      "service": "solano",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "GET /v6/song-requests/{request_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v6/song-requests/{request_id}` | fetch a song request | 200 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v6/song-requests/{request_id}",
+          "why": "exact and unique",
+          "text": "| `GET /v6/song-requests/{request_id}` | read a song request | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.cancel",
+      "service": "solano",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "DELETE /v6/song-requests/{request_id}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v6/song-requests/{request_id}` | drop a song request | 204 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "DELETE /v6/song-requests/{request_id}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v6/song-requests/{request_id}` | drop a song request | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "solano.owner",
+      "service": "solano",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "Kilo",
+          "why": "one value for this service and key",
+          "text": "| [solano](services/solano.md) | app backend | Kilo | 24410 | cluster | 7 |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Kilo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Kilo |"
+        }
+      ]
+    },
+    {
+      "id": "solano.error_code",
+      "service": "solano",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "APP4207",
+          "why": "exact and unique",
+          "text": "| [solano](services/solano.md) | 8 s | 25 s | 3 | `APP4207` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "APP4207",
+          "why": "exact and unique",
+          "text": "| `APP4207` | [solano](services/solano.md) | Kilo | Turn on the plain screen in the app's control page. |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "APP4207",
+          "why": "exact and unique",
+          "text": "**`APP4207`: a screen was not filled within the max wait.** Turn on the plain screen in the app's control page."
+        }
+      ]
+    },
+    {
+      "id": "solano.config_key",
+      "service": "solano",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "screenLoadMaxWait",
+          "why": "exact and unique",
+          "text": "| [solano](services/solano.md) | `screenLoadMaxWait` | `8s` | `25s` |"
+        },
+        {
+          "page": "services/solano.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "screenLoadMaxWait",
+          "why": "exact and unique",
+          "text": "| Max wait (`screenLoadMaxWait`) | 8 s | 25 s |"
+        }
+      ]
+    },
+    {
+      "id": "solano.dependencies",
+      "service": "solano",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "ostro, sirocco, zephyr",
+          "why": "set of called services",
+          "text": "| [solano](services/solano.md) | sirocco, ostro, zephyr | none (the app uses it) |"
+        }
+      ]
+    },
+    {
+      "id": "platform.recording_retention",
+      "service": "platform",
+      "key": "broadcast recording retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "98 days",
+          "why": "one value for this service and key",
+          "text": "**How long do we keep recordings of what we broadcast?** 98 days, for all five stations."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "98 days",
+          "why": "one value for this service and key",
+          "text": "- Broadcast recordings: kept 98 days, see the [FAQ](faq.md)."
+        }
+      ]
+    },
+    {
+      "id": "platform.change_freeze",
+      "service": "platform",
+      "key": "change freeze before an outside broadcast",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "30 hours",
+          "why": "one value for this service and key",
+          "text": "**When may I not release to production?** Between 06:00 and 09:00, on election nights, and from 30 hours before an outside broadcast van leaves until it is back."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "30 hours",
+          "why": "one value for this service and key",
+          "text": "- Change freeze before an outside broadcast: 30 hours, see [releases](releases.md)."
+        }
+      ]
+    },
+    {
+      "id": "platform.silence_alarm",
+      "service": "platform",
+      "key": "silence before the alarm goes off",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 16,
+          "outcome": "undecided",
+          "found": "Four minutes",
+          "why": "another value in running text",
+          "text": "Four minutes of silence, 8 August 2026"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "20 seconds",
+          "why": "one value for this service and key",
+          "text": "**Why the safety net failed.** The emergency reel should start after 20 seconds of silence."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 99,
+          "outcome": "correct",
+          "found": "20 seconds",
+          "why": "one value for this service and key",
+          "text": "- Silence alarm and emergency reel: after 20 seconds, see the [on-call cheat sheet](on-call-cheat-sheet.md)."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 17,
+          "outcome": "correct",
+          "found": "20 seconds",
+          "why": "one value for this service and key",
+          "text": "After 20 seconds of silence the alarm sounds and the emergency reel starts by itself."
+        },
+        {
+          "page": "services/chinook.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "20 seconds",
+          "why": "one value for this service and key",
+          "text": "After 20 seconds of silence the alarm sounds and the emergency reel should start by itself."
+        }
+      ],
+      "found_by_reviewer": "20 s"
+    },
+    {
+      "id": "platform.studio_answer",
+      "service": "platform",
+      "key": "time to answer a call from a studio",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 114,
+          "outcome": "correct",
+          "found": "6 minutes",
+          "why": "one value for this service and key",
+          "text": "**How quickly must I answer a studio?** Within 6 minutes."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 20,
+          "outcome": "undecided",
+          "found": "450 ms",
+          "why": "another value in running text",
+          "text": "**What happened.** The disk in the studio machine was dying and answered slowly. [Chinook](services/chinook.md) gives up on an item after 450 ms in production, and nothing was ready in that time."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "6 minutes",
+          "why": "one value for this service and key",
+          "text": "Answer a calling studio within 6 minutes."
+        }
+      ],
+      "found_by_reviewer": "6 min"
+    }
+  ]
+}

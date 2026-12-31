@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "lavash, stollen", "confidence": "medium", "files": ["wiki/services/challah.md", "wiki/service-dependencies.md"]},
+  {"id": "Q38", "answer": "Wye squad (sq-wye)", "confidence": "high", "files": ["wiki/services/focaccia.md"]},
+  {"id": "Q39", "answer": "6 MiB", "confidence": "medium", "files": ["wiki/services/farinata.md"]},
+  {"id": "Q40", "answer": "18 s", "confidence": "medium", "files": ["wiki/services/stollen.md"]},
+  {"id": "Q41", "answer": "2", "confidence": "medium", "files": ["wiki/services/ciabatta.md"]},
+  {"id": "Q42", "answer": "OVEN-504", "confidence": "high", "files": ["wiki/services/pretzel.md"]},
+  {"id": "Q43", "answer": "bannock, panettone", "confidence": "low", "files": ["wiki/services/chapati.md", "wiki/service-dependencies.md"]},
+  {"id": "Q44", "answer": "bannock", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/bannock.md", "wiki/services/farinata.md"]},
+  {"id": "Q45", "answer": "GET /v2/statements/{statement_no}", "confidence": "high", "files": ["wiki/services/panettone.md"]},
+  {"id": "Q46", "answer": "2048 MiB", "confidence": "high", "files": ["wiki/services/bannock.md"]},
+  {"id": "Q47", "answer": "17420", "confidence": "low", "files": ["wiki/services/farinata.md"]},
+  {"id": "Q48", "answer": "0", "confidence": "medium", "files": ["wiki/services/challah.md"]}
+]

@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sample-registration
+  title: Sample registration service
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/sample-registration.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:specimen-desk
+  system: specimen-services
+  providesApis:
+    - sample-registration-api
+  dependsOn:
+    - component:result-store
+    - component:test-billing

@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: sirocco API
+  version: 6.1.7
+  description: Holds what goes out when, on all five of our stations, from the breakfast show to the shipping forecast.
+servers:
+  - url: http://sirocco.calderwick.lan:22210
+paths:
+  /v5/programmes:
+    post:
+      operationId: programme_create
+      tags:
+        - programme
+      responses:
+        "201":
+          description: Programme
+        "503":
+          description: The max wait is over (PRG2106)
+  /v5/programmes/{programme_id}:
+    get:
+      operationId: programme_read
+      tags:
+        - programme
+      parameters:
+        - name: programme_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Programme
+        "503":
+          description: The max wait is over (PRG2106)

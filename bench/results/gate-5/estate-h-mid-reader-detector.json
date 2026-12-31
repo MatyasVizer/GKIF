@@ -1,0 +1,486 @@
+{
+  "statements": {
+    "bad": 43,
+    "correct": 294,
+    "other": 19
+  },
+  "recall": {
+    "caught": 42,
+    "of": 43
+  },
+  "shown_findings": 59,
+  "true_alarms": 42,
+  "false_alarms": 5,
+  "unlabelled": 12,
+  "missed_examples": [
+    {
+      "fact_id": "levanter.dependencies",
+      "page": "service-dependencies.md",
+      "line": 31,
+      "outcome": "outdated",
+      "found": "sirocco"
+    }
+  ],
+  "true_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:54",
+      "here": "DELETE /v6/song-requests/{request_id} [endpoint]",
+      "there": "no DELETE /v6/song-requests/{request_id} [endpoint] at solano/src/main/resources/openapi/documentation.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:38",
+      "here": "POST /v2/cues [endpoint]",
+      "there": "POST /v2/cue-requests [endpoint] at cmd/chinook/main.go:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:48",
+      "here": "GET /v2/episodes/{episode_id} [endpoint]",
+      "there": "GET /v2/published-episodes/{episode_id} [endpoint] at ostro/schema.yaml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "api-reference.md:55",
+      "here": "24420 [port]",
+      "there": "24480 [port] at cluster/production.tfvars:49",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:65",
+      "here": "7 s [timeout]",
+      "there": "11 s [RECORDING_LOAD_MAX_WAIT] at tramontana/src/tramontana/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:64",
+      "here": "37 s [timeout]",
+      "there": "22 s [PROGRAMME_SAVE_MAX_WAIT] at sirocco/src/sirocco/settings/staging.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:63",
+      "here": "WIRE_FETCH_MAX_WAIT [configuration key]",
+      "there": "AGENCY_FETCH_MAX_WAIT [AGENCY_FETCH_MAX_WAIT] at deploy/units/khamsin.container.d/production.conf:2",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:66",
+      "here": "240 s [timeout]",
+      "there": "150 s [EPISODE_PUBLISH_MAX_WAIT] at ostro/src/ostro/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:41",
+      "here": "19 s [timeout]",
+      "there": "27 s [bookingConfirmMaxWait] at levanter/config/production.json5:3",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:37",
+      "here": "37 s [timeout]",
+      "there": "22 s [PROGRAMME_SAVE_MAX_WAIT] at sirocco/src/sirocco/settings/staging.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:41",
+      "here": "4 retries [retries after a failed call]",
+      "there": "no retries [maxRetries] at levanter/config/default.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:38",
+      "here": "7 s [timeout]",
+      "there": "11 s [RECORDING_LOAD_MAX_WAIT] at tramontana/src/tramontana/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:34",
+      "here": "no retries [retries after a failed call]",
+      "there": "2 retries [MAX_RETRIES] at deploy/units/chinook.container:9",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:39",
+      "here": "240 s [timeout]",
+      "there": "150 s [EPISODE_PUBLISH_MAX_WAIT] at ostro/src/ostro/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:59",
+      "here": "9,000 [bora requests]",
+      "there": "12,500 [bora requests] at docs/lists/edge.md:11",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:60",
+      "here": "2,200 [sirocco requests]",
+      "there": "1,400 [sirocco requests] at docs/lists/edge.md:12",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:84",
+      "here": "3072 MiB [bora memory copy]",
+      "there": "4 GiB [bora memory one copy] at docs/lists/sizes.md:11",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:93",
+      "here": "1280 MiB [solano memory copy]",
+      "there": "1.75 GiB [solano memory one copy] at docs/lists/sizes.md:20",
+      "aligned_by": "label_overlap",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:35",
+      "here": "24420 [zephyr port]",
+      "there": "24480 [zephyr port] at docs/lists/programs.md:20",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:26",
+      "here": "Foxtrot [team]",
+      "there": "kilo [bora] at rota/services.tf:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "platform-overview.md:31",
+      "here": "Romeo [team]",
+      "there": "tango [harmattan] at rota/services.tf:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:33",
+      "here": "ostro [calls]",
+      "there": "no ostro [to] at cluster/calls.tf:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "service-dependencies.md:32",
+      "here": "no ostro [calls]",
+      "there": "ostro [calls] at pampero/config/default.json5:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bora.md:29",
+      "here": "3072 MiB [memory limit]",
+      "there": "4096 MiB [MemoryMax] at deploy/units/bora.container:12",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bora.md:24",
+      "here": "Foxtrot [owner]",
+      "there": "kilo [bora] at rota/services.tf:5",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/bora.md:49",
+      "here": "9000 requests per minute [requests_per_minute]",
+      "there": "12500 requests per minute [gt] at edge/haproxy.cfg:34",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/chinook.md:42",
+      "here": "POST /v2/cues [endpoint]",
+      "there": "POST /v2/cue-requests [endpoint] at cmd/chinook/main.go:24",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/chinook.md:52",
+      "here": "0 [max retries]",
+      "there": "2 [max retries] at deploy/units/chinook.container:9",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/harmattan.md:23",
+      "here": "Romeo [owner]",
+      "there": "tango [harmattan] at rota/services.tf:10",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/khamsin.md:39",
+      "here": "WIRE_FETCH_MAX_WAIT [configuration key]",
+      "there": "AGENCY_FETCH_MAX_WAIT [AGENCY_FETCH_MAX_WAIT] at deploy/units/khamsin.container.d/production.conf:2",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/levanter.md:48",
+      "here": "19 s [timeout]",
+      "there": "27 s [bookingConfirmMaxWait] at levanter/config/production.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/levanter.md:52",
+      "here": "4 retries [retries after a failed call]",
+      "there": "no retries [maxRetries] at levanter/config/default.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/ostro.md:38",
+      "here": "GET /v2/episodes/{episode_id} [endpoint]",
+      "there": "GET /v2/published-episodes/{episode_id} [endpoint] at ostro/schema.yaml:20",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/ostro.md:46",
+      "here": "240 s [timeout]",
+      "there": "150 s [EPISODE_PUBLISH_MAX_WAIT] at ostro/src/ostro/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sirocco.md:48",
+      "here": "37 s [timeout]",
+      "there": "22 s [PROGRAMME_SAVE_MAX_WAIT] at sirocco/src/sirocco/settings/staging.py:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/sirocco.md:52",
+      "here": "2200 requests per minute [requests_per_minute]",
+      "there": "1400 requests per minute [gt] at edge/haproxy.cfg:41",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:30",
+      "here": "1280 MiB [memory limit]",
+      "there": "1792 MiB [memory_mib] at cluster/production.tfvars:57",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:40",
+      "here": "DELETE /v6/song-requests/{request_id} [endpoint]",
+      "there": "no DELETE /v6/song-requests/{request_id} [endpoint] at solano/src/main/resources/openapi/documentation.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tramontana.md:25",
+      "here": "4.16.0 [release]",
+      "there": "4.18.0 [release] at tramontana/README.md:8",
+      "aligned_by": "label",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/tramontana.md:46",
+      "here": "7 s [timeout]",
+      "there": "11 s [RECORDING_LOAD_MAX_WAIT] at tramontana/src/tramontana/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ],
+  "false_alarm_examples": [
+    {
+      "type": "value_differs",
+      "where": "configuration.md:68",
+      "here": "19000 [production]",
+      "there": "27000 [bookingConfirmMaxWait] at levanter/config/production.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:40",
+      "here": "Romeo [team]",
+      "there": "tango [harmattan] at rota/services.tf:10",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "on-call-cheat-sheet.md:34",
+      "here": "Foxtrot [team]",
+      "there": "kilo [bora] at rota/services.tf:5",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:83",
+      "here": "8.0.3 [release]",
+      "there": "8.1.0 [release] at cluster/production.tfvars:48",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "releases.md:82",
+      "here": "4.16.0 [release]",
+      "there": "4.18.0 [version] at tramontana/pyproject.toml:3",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    }
+  ],
+  "unlabelled_examples": [
+    {
+      "type": "value_differs",
+      "where": "configuration.md:81",
+      "here": "3 [maxRetries]",
+      "there": "0 [maxRetries] at levanter/config/default.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:79",
+      "here": "no retries [retries]",
+      "there": "2 retries [MAX_RETRIES] at deploy/units/chinook.container:9",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "configuration.md:81",
+      "here": "4 retries [retries]",
+      "there": "no retries [maxRetries] at levanter/config/default.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:46",
+      "here": "no retries [retries]",
+      "there": "2 retries [MAX_RETRIES] at deploy/units/chinook.container:9",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:48",
+      "here": "240 s [timeout]",
+      "there": "150 s [EPISODE_PUBLISH_MAX_WAIT] at ostro/src/ostro/settings/production.py:6",
+      "aligned_by": "system_map",
+      "basis": "inferred"
+    },
+    {
+      "type": "value_differs",
+      "where": "limits-and-timeouts.md:48",
+      "here": "ostro [dependency]",
+      "there": "no ostro [dependency] at solano/src/main/resources/application.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:23",
+      "here": "Foxtrot for bora [team]",
+      "there": "kilo [bora] at rota/services.tf:5",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "ownership-and-contacts.md:25",
+      "here": "Romeo for harmattan [team]",
+      "there": "tango [harmattan] at rota/services.tf:10",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/levanter.md:50",
+      "here": "19 s [timeout]",
+      "there": "27 s [bookingConfirmMaxWait] at levanter/config/production.json5:3",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/pampero.md:41",
+      "here": "no ostro [dependency]",
+      "there": "ostro [dependency] at pampero/config/default.json5:6",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/solano.md:57",
+      "here": "ostro [dependency]",
+      "there": "no ostro [dependency] at solano/src/main/resources/application.yaml:0",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    },
+    {
+      "type": "value_differs",
+      "where": "services/zephyr.md:34",
+      "here": "24420 [port]",
+      "there": "24480 [port] at cluster/production.tfvars:49",
+      "aligned_by": "system_map",
+      "basis": "declared"
+    }
+  ]
+}

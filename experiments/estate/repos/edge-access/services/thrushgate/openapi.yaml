@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Thrushgate
+  version: 4.2.0
+  x-owner: team-marl
+servers:
+  - url: http://thrushgate:7401
+x-rate-limit-per-minute: 3000
+x-max-request-bytes: 6291456
+paths:
+  /v4/passes:
+    post:
+      operationId: createThrushgateRecord
+      summary: Create or replace a record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error THG-5043.
+  /v4/passes/{passId}:
+    get:
+      operationId: readThrushgateRecord
+      summary: Read one record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error THG-5043.

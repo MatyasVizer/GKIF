@@ -1,0 +1,134 @@
+{
+ "R01": {
+  "collection": "H",
+  "finding_id": "73d1ac19175d5541575a59ee182995b2212b6c31bbc21d5dca00956c67235411",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R02": {
+  "collection": "H",
+  "finding_id": "9107095485b85c2c157af95827d694bb6468823275309742b902f73c74823900",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R03": {
+  "collection": "H",
+  "finding_id": "946cf62e4bd49b68d25beaac7ca8dbac58f8ec96be9f485070c264ce047459be",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R04": {
+  "collection": "H",
+  "finding_id": "c3bcd92511787d8be62dc0e3122498193949f88aec33c2dc96a55d76acb92bb3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R05": {
+  "collection": "H",
+  "finding_id": "865838a89e16838572638c45cdc9173d1877efe103bd725b18cc0841f614917c",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R06": {
+  "collection": "H",
+  "finding_id": "8117256f25598cd14d3c612e36008805873e267b60c24be9396d64e4cc17c04d",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R07": {
+  "collection": "H",
+  "finding_id": "fc57c4daa08bc975fe97c993cdcbe951543446d30ddcb9f5173496b25d91327c",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R08": {
+  "collection": "H",
+  "finding_id": "09b8cded27f8f7de4d1de35af73d48c92e3287f392ffe6db6fd49c45df39cfc8",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R09": {
+  "collection": "H",
+  "finding_id": "bb427699c73eda40e815b2289415ff62aa4e285c5987d1805ef14a1b1bb40b45",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R10": {
+  "collection": "H",
+  "finding_id": "a5a70add81603199951adaa2ab872a60d17801f619884c8a520dd880a7180a12",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R11": {
+  "collection": "H",
+  "finding_id": "d66f15ea7d386bb2039dbf9c92a21270c14630fc4339e77215ad01338698885d",
+  "type": "value_differs",
+  "detector": "conformance.owner"
+ },
+ "R12": {
+  "collection": "H",
+  "finding_id": "34fa823fb3fa06566f68de60aa8b080e4873e50bd21a21efcffdc20a4b0304a3",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R13": {
+  "collection": "H",
+  "finding_id": "d131adf53c12f3d6957e1591fb6fc862baf20d7ec0ccfbf5f5959d937d17e3cb",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R14": {
+  "collection": "H",
+  "finding_id": "6bde2967b8a3a65ffad14665970e882a7a049c84be37efd8e172d7c0f8a35c26",
+  "type": "value_differs",
+  "detector": "conformance.value"
+ },
+ "R15": {
+  "collection": "H",
+  "finding_id": "06307f801d4b0b658cf789a979bc07f4ffff8a47df5593d647f5ee08f0d97aa9",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R16": {
+  "collection": "H",
+  "finding_id": "9894bd1bafdf8aa99834702b4ab5199349aea6a40529fb7ac659be5f587cd330",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R17": {
+  "collection": "H",
+  "finding_id": "bcb7884e0f281960e5615d3352fc1470665a1b0f95a02ec10a8f9d03b010e76a",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R18": {
+  "collection": "podinfo",
+  "finding_id": "ffb1b00801622312085ba2f651139e9b0864122badeb66e4abba3fa91c66204b",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R19": {
+  "collection": "podinfo",
+  "finding_id": "43e9728dd024d2040f0abe78e7e98a7737b3a9f9c273886cf25706095bcc300e",
+  "type": "value_differs",
+  "detector": "conformance.dependencies"
+ },
+ "R20": {
+  "collection": "podinfo",
+  "finding_id": "e57db96487116d789f88eba95e8d18a82ef3795db1e1ff13383bef32e3c5e0ca",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ },
+ "R21": {
+  "collection": "podinfo",
+  "finding_id": "8619ca6a009b6ccf2062b72d69998bfc62f39cb07079785b50ab78db00428312",
+  "type": "contested",
+  "detector": "compare.contested"
+ },
+ "R22": {
+  "collection": "podinfo",
+  "finding_id": "914c352914607b105d0075a90e04c5ca73770a0fe5bf72d37a25797df2985164",
+  "type": "value_differs",
+  "detector": "conformance.port"
+ }
+}

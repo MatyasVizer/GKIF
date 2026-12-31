@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: thrushgate
+  namespace: staging
+  labels:
+    app: thrushgate
+    team: team-marl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: thrushgate
+  template:
+    metadata:
+      labels:
+        app: thrushgate
+    spec:
+      containers:
+        - name: thrushgate
+          image: registry.tarnwick.example/thrushgate:4.2.0
+          ports:
+            - containerPort: 7401
+          env:
+            - name: THG_UPSTREAM_DEADLINE_MS
+              value: "40000"
+            - name: THG_MAX_RETRIES
+              value: "0"
+            - name: THG_LOG_LEVEL
+              value: "debug"
+            - name: QUENBY_IDENTITY_URL
+              value: http://quenby-identity:7408
+            - name: BRINDLE_ORDERS_URL
+              value: http://brindle-orders:7415
+            - name: CASSELYN_REFUNDS_URL
+              value: http://casselyn-refunds:7436
+            - name: WEXEL_RETURNS_URL
+              value: http://wexel-returns:7457
+          resources:
+            limits:
+              memory: 768Mi

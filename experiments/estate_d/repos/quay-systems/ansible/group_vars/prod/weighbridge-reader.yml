@@ -1,0 +1,10 @@
+weighbridge_reader:
+  version: "0.9.8"
+  port: 15440
+  instances: 2
+  memory_max: 256M
+  environment:
+    SCALE_READ_TIMEOUT_SECONDS: 35
+    HTTP_RETRIES: 6
+    LANE_ALLOCATOR_BASE: http://lane-allocator.quay.tolvanes.example:15425
+    LOG_LEVEL: warn

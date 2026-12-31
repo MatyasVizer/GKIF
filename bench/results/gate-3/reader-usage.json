@@ -1,0 +1,326 @@
+{
+ "haiku:f:b1": {
+  "tool_calls": 19,
+  "input_tokens": 418836,
+  "output_tokens": 37693,
+  "seconds": 464
+ },
+ "haiku:f:b2": {
+  "tool_calls": 20,
+  "input_tokens": 482950,
+  "output_tokens": 33610,
+  "seconds": 675
+ },
+ "haiku:f:b3": {
+  "tool_calls": 20,
+  "input_tokens": 537146,
+  "output_tokens": 24302,
+  "seconds": 677
+ },
+ "haiku:f:b4": {
+  "tool_calls": 19,
+  "input_tokens": 387804,
+  "output_tokens": 27123,
+  "seconds": 521
+ },
+ "haiku:f:b5": {
+  "tool_calls": 20,
+  "input_tokens": 583633,
+  "output_tokens": 42933,
+  "seconds": 676
+ },
+ "haiku:f:b6": {
+  "tool_calls": 19,
+  "input_tokens": 421997,
+  "output_tokens": 47421,
+  "seconds": 734
+ },
+ "haiku:f:b7": {
+  "tool_calls": 9,
+  "input_tokens": 490549,
+  "output_tokens": 11375,
+  "seconds": 581
+ },
+ "haiku:f:b8": {
+  "tool_calls": 20,
+  "input_tokens": 580210,
+  "output_tokens": 60797,
+  "seconds": 758
+ },
+ "haiku:f:b9": {
+  "tool_calls": 19,
+  "input_tokens": 507782,
+  "output_tokens": 50597,
+  "seconds": 731
+ },
+ "haiku:f:b10": {
+  "tool_calls": 21,
+  "input_tokens": 990727,
+  "output_tokens": 115582,
+  "seconds": 1129
+ },
+ "haiku:f:b11": {
+  "tool_calls": 18,
+  "input_tokens": 835145,
+  "output_tokens": 56776,
+  "seconds": 675
+ },
+ "sonnet:f-mid:b1": {
+  "tool_calls": 5,
+  "input_tokens": 257382,
+  "output_tokens": 4023,
+  "seconds": 418
+ },
+ "sonnet:f-mid:b2": {
+  "tool_calls": 6,
+  "input_tokens": 342495,
+  "output_tokens": 5633,
+  "seconds": 469
+ },
+ "sonnet:f-mid:b3": {
+  "tool_calls": 6,
+  "input_tokens": 262329,
+  "output_tokens": 5963,
+  "seconds": 460
+ },
+ "sonnet:f-mid:b4": {
+  "tool_calls": 5,
+  "input_tokens": 251915,
+  "output_tokens": 4254,
+  "seconds": 307
+ },
+ "sonnet:f-mid:b5": {
+  "tool_calls": 7,
+  "input_tokens": 327849,
+  "output_tokens": 5697,
+  "seconds": 700
+ },
+ "sonnet:f-mid:b6": {
+  "tool_calls": 5,
+  "input_tokens": 256599,
+  "output_tokens": 5957,
+  "seconds": 330
+ },
+ "sonnet:f-mid:b7": {
+  "tool_calls": 4,
+  "input_tokens": 250018,
+  "output_tokens": 2027,
+  "seconds": 315
+ },
+ "sonnet:f-mid:b8": {
+  "tool_calls": 6,
+  "input_tokens": 346578,
+  "output_tokens": 6673,
+  "seconds": 695
+ },
+ "sonnet:f-mid:b9": {
+  "tool_calls": 7,
+  "input_tokens": 332979,
+  "output_tokens": 4848,
+  "seconds": 634
+ },
+ "sonnet:f-mid:b10": {
+  "tool_calls": 9,
+  "input_tokens": 480311,
+  "output_tokens": 12397,
+  "seconds": 1014
+ },
+ "sonnet:f-mid:b11": {
+  "tool_calls": 5,
+  "input_tokens": 274941,
+  "output_tokens": 5453,
+  "seconds": 601
+ },
+ "haiku:robot-shop:b1": {
+  "tool_calls": 19,
+  "input_tokens": 376379,
+  "output_tokens": 16319,
+  "seconds": 518
+ },
+ "haiku:robot-shop:b2": {
+  "tool_calls": 21,
+  "input_tokens": 666824,
+  "output_tokens": 17947,
+  "seconds": 838
+ },
+ "haiku:robot-shop:b3": {
+  "tool_calls": 19,
+  "input_tokens": 362387,
+  "output_tokens": 14196,
+  "seconds": 455
+ },
+ "haiku:robot-shop:b4": {
+  "tool_calls": 19,
+  "input_tokens": 358771,
+  "output_tokens": 13670,
+  "seconds": 477
+ },
+ "haiku:robot-shop:b5": {
+  "tool_calls": 27,
+  "input_tokens": 789695,
+  "output_tokens": 24031,
+  "seconds": 896
+ },
+ "haiku:robot-shop:b6": {
+  "tool_calls": 20,
+  "input_tokens": 534542,
+  "output_tokens": 12915,
+  "seconds": 591
+ },
+ "haiku:robot-shop:b7": {
+  "tool_calls": 19,
+  "input_tokens": 558349,
+  "output_tokens": 18480,
+  "seconds": 517
+ },
+ "haiku:robot-shop:b8": {
+  "tool_calls": 21,
+  "input_tokens": 678064,
+  "output_tokens": 14187,
+  "seconds": 680
+ },
+ "haiku:robot-shop:b9": {
+  "tool_calls": 20,
+  "input_tokens": 632200,
+  "output_tokens": 35240,
+  "seconds": 635
+ },
+ "haiku:robot-shop:b10": {
+  "tool_calls": 17,
+  "input_tokens": 689316,
+  "output_tokens": 7890,
+  "seconds": 549
+ },
+ "haiku:robot-shop:b11": {
+  "tool_calls": 15,
+  "input_tokens": 560098,
+  "output_tokens": 17076,
+  "seconds": 511
+ },
+ "haiku:aks-store-demo:b1": {
+  "tool_calls": 19,
+  "input_tokens": 406636,
+  "output_tokens": 5796,
+  "seconds": 393
+ },
+ "haiku:aks-store-demo:b2": {
+  "tool_calls": 15,
+  "input_tokens": 757140,
+  "output_tokens": 35811,
+  "seconds": 379
+ },
+ "haiku:aks-store-demo:b3": {
+  "tool_calls": 19,
+  "input_tokens": 473138,
+  "output_tokens": 30608,
+  "seconds": 307
+ },
+ "haiku:aks-store-demo:b4": {
+  "tool_calls": 20,
+  "input_tokens": 696232,
+  "output_tokens": 36896,
+  "seconds": 582
+ },
+ "haiku:aks-store-demo:b5": {
+  "tool_calls": 21,
+  "input_tokens": 802989,
+  "output_tokens": 7601,
+  "seconds": 658
+ },
+ "haiku:aks-store-demo:b6": {
+  "tool_calls": 19,
+  "input_tokens": 416214,
+  "output_tokens": 7779,
+  "seconds": 246
+ },
+ "haiku:aks-store-demo:b7": {
+  "tool_calls": 21,
+  "input_tokens": 659292,
+  "output_tokens": 32454,
+  "seconds": 623
+ },
+ "haiku:aks-store-demo:b8": {
+  "tool_calls": 19,
+  "input_tokens": 376692,
+  "output_tokens": 14380,
+  "seconds": 420
+ },
+ "haiku:aks-store-demo:b9": {
+  "tool_calls": 21,
+  "input_tokens": 688690,
+  "output_tokens": 33084,
+  "seconds": 752
+ },
+ "haiku:aks-store-demo:b10": {
+  "tool_calls": 20,
+  "input_tokens": 730806,
+  "output_tokens": 28773,
+  "seconds": 707
+ },
+ "haiku:aks-store-demo:b11": {
+  "tool_calls": 20,
+  "input_tokens": 641228,
+  "output_tokens": 17429,
+  "seconds": 676
+ },
+ "haiku:aks-store-demo:b12": {
+  "tool_calls": 20,
+  "input_tokens": 605998,
+  "output_tokens": 19687,
+  "seconds": 776
+ },
+ "haiku:aks-store-demo:b13": {
+  "tool_calls": 21,
+  "input_tokens": 610667,
+  "output_tokens": 20582,
+  "seconds": 835
+ },
+ "haiku:aks-store-demo:b14": {
+  "tool_calls": 20,
+  "input_tokens": 682737,
+  "output_tokens": 9693,
+  "seconds": 545
+ },
+ "haiku:aks-store-demo:b15": {
+  "tool_calls": 19,
+  "input_tokens": 413725,
+  "output_tokens": 23273,
+  "seconds": 503
+ },
+ "haiku:aks-store-demo:b16": {
+  "tool_calls": 20,
+  "input_tokens": 625112,
+  "output_tokens": 8311,
+  "seconds": 423
+ },
+ "haiku:aks-store-demo:b17": {
+  "tool_calls": 20,
+  "input_tokens": 725468,
+  "output_tokens": 23230,
+  "seconds": 453
+ },
+ "haiku:aks-store-demo:b18": {
+  "tool_calls": 12,
+  "input_tokens": 384665,
+  "output_tokens": 2454,
+  "seconds": 379
+ },
+ "haiku:aks-store-demo:b19": {
+  "tool_calls": 19,
+  "input_tokens": 505326,
+  "output_tokens": 14843,
+  "seconds": 304
+ },
+ "haiku:aks-store-demo:b20": {
+  "tool_calls": 17,
+  "input_tokens": 632420,
+  "output_tokens": 43085,
+  "seconds": 321
+ },
+ "haiku:aks-store-demo:b21": {
+  "tool_calls": 7,
+  "input_tokens": 268887,
+  "output_tokens": 2445,
+  "seconds": 167
+ }
+}

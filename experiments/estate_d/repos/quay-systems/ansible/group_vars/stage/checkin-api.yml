@@ -1,0 +1,11 @@
+checkin_api:
+  version: "2.20.1"
+  port: 15410
+  instances: 1
+  memory_max: 352M
+  environment:
+    GATE_SCAN_TIMEOUT_SECONDS: 11
+    HTTP_RETRIES: 0
+    RESERVATION_API_BASE: http://reservation-api.shore.tolvanes.example:10240
+    LANE_ALLOCATOR_BASE: http://lane-allocator.quay.tolvanes.example:15425
+    LOG_LEVEL: debug

@@ -1,0 +1,4 @@
+# cratework
+POST   /v1/shipments    controllers.Cratework.create()
+GET    /v1/shipments/:shipmentId    controllers.Cratework.read(shipmentId)
+GET    /health    controllers.Cratework.health

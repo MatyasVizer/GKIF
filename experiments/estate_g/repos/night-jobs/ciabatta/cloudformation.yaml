@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: ciabatta, demand forecaster
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues:
+      - production
+Mappings:
+  Size:
+    production:
+      Tasks: 2
+Resources:
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: ciabatta
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: 1024
+      Memory: 6144
+      ContainerDefinitions:
+        - Name: ciabatta
+          Image: registry.wrenbury.example/ciabatta:1.22.7
+          PortMappings:
+            - ContainerPort: 17320
+          Environment:
+            - Name: STAGE
+              Value:
+                Ref: Stage
+      Tags:
+        - Key: squad
+          Value: sq-tamar
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster:
+        Fn::Sub: wrenbury-${Stage}
+      TaskDefinition:
+        Ref: TaskDefinition
+      LaunchType: FARGATE
+      DesiredCount:
+        Fn::FindInMap:
+          - Size
+          - Ref: Stage
+          - Tasks
+      ServiceRegistries:
+        - RegistryArn:
+            Fn::ImportValue: wrenbury-names-ciabatta

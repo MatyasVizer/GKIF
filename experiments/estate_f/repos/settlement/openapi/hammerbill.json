@@ -1,0 +1,57 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "hammerbill",
+    "description": "Adds premium, tax and artist's resale right to the hammer price and sends the invoice to the buyer.",
+    "version": "8.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://hammerbill.apps.everscombe.example:9070"
+    }
+  ],
+  "paths": {
+    "/v4/hammer-invoices": {
+      "post": {
+        "tags": [
+          "invoice"
+        ],
+        "summary": "Add an invoice",
+        "responses": {
+          "201": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "InvoiceIssueTimedOut, the time budget was used up"
+          }
+        }
+      }
+    },
+    "/v4/buyer-invoices/{invoiceId}": {
+      "get": {
+        "tags": [
+          "invoice"
+        ],
+        "summary": "Return an invoice",
+        "parameters": [
+          {
+            "name": "invoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "InvoiceIssueTimedOut, the time budget was used up"
+          }
+        }
+      }
+    }
+  }
+}

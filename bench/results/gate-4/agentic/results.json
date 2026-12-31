@@ -1,0 +1,2489 @@
+{
+  "groups": {
+    "affected": 23,
+    "unaffected": 37,
+    "undecided": 0
+  },
+  "arms": {
+    "Gmid-haiku": {
+      "affected": {
+        "correct": {
+          "n": 12,
+          "of": 23,
+          "share": 0.5217,
+          "low": 0.3296,
+          "high": 0.7076
+        },
+        "confident_wrong": {
+          "n": 1,
+          "of": 23,
+          "share": 0.0435,
+          "low": 0.0077,
+          "high": 0.2099
+        },
+        "wrong": {
+          "n": 10,
+          "of": 23,
+          "share": 0.4348,
+          "low": 0.2563,
+          "high": 0.6319
+        },
+        "abstained": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "review": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "missing": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 37,
+          "of": 37,
+          "share": 1.0,
+          "low": 0.9059,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "abstained": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "review": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "missing": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "Gmid-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "forecast-run-timeout",
+          "confidence": "high",
+          "accepted": "forecast-run-timeout"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "18.3.0",
+          "confidence": "medium",
+          "accepted": "18.3.0"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "injera",
+          "confidence": "high",
+          "accepted": "injera"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "medium",
+          "accepted": "2 retries"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "shelf-count-timeout",
+          "confidence": "medium",
+          "accepted": "shelf-count-timeout"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "GET /v4/shop-orders/{order_no}",
+          "confidence": "high",
+          "accepted": "GET /v4/shop-orders/{order_no}"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "confident_wrong",
+          "answer": "Wye squad (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-tamar"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "31 s",
+          "confidence": "high",
+          "accepted": "31 s"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "17210",
+          "confidence": "high",
+          "accepted": "17210"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "12 minutes",
+          "confidence": "high",
+          "accepted": "12 min"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "17310",
+          "confidence": "high",
+          "accepted": "17310"
+        },
+        {
+          "key": "Gmid-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "1 MiB",
+          "confidence": "high",
+          "accepted": "1 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "17230",
+          "confidence": "high",
+          "accepted": "17230"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "wrong",
+          "answer": "512 MiB",
+          "confidence": "low",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "1100 days",
+          "confidence": "medium",
+          "accepted": "1100 d"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "9.4.1",
+          "confidence": "high",
+          "accepted": "9.4.1"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "wrong",
+          "answer": "2900 requests per minute",
+          "confidence": "low",
+          "accepted": "4700 requests per minute"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "12 MiB",
+          "confidence": "medium",
+          "accepted": "12 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "1536 MiB",
+          "confidence": "medium",
+          "accepted": "1536 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "wrong",
+          "answer": "760 requests per minute",
+          "confidence": "low",
+          "accepted": "450 requests per minute"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "wrong",
+          "answer": "3.6.3",
+          "confidence": "low",
+          "accepted": "3.8.0"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "wrong",
+          "answer": "Teme squad (sq-teme)",
+          "confidence": "low",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "medium",
+          "accepted": "5 retries"
+        },
+        {
+          "key": "Gmid-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "wrong",
+          "answer": "GET /v6/recipes/{recipe_no}",
+          "confidence": "low",
+          "accepted": "GET /v6/recipes/{recipe_no}/current"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "ORDER-504",
+          "confidence": "high",
+          "accepted": "ORDER-504"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "5 hours",
+          "confidence": "high",
+          "accepted": "5 h"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "wrong",
+          "answer": "28 s",
+          "confidence": "low",
+          "accepted": "16 s"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "focaccia",
+          "confidence": "medium",
+          "accepted": "focaccia"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "order-save-timeout",
+          "confidence": "high",
+          "accepted": "order-save-timeout"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "wrong",
+          "answer": "bannock, injera",
+          "confidence": "low",
+          "accepted": "bannock, injera, farinata"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "75 s",
+          "confidence": "medium",
+          "accepted": "75 s"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "3600 requests per minute",
+          "confidence": "medium",
+          "accepted": "3600 requests per minute"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "420 s",
+          "confidence": "high",
+          "accepted": "420 s"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "DELETE /v1/standing-orders/{standing_order_no}",
+          "confidence": "medium",
+          "accepted": "DELETE /v1/standing-orders/{standing_order_no}"
+        },
+        {
+          "key": "Gmid-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /v1/goods-in",
+          "confidence": "medium",
+          "accepted": "POST /v1/goods-in"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "correct",
+          "answer": "lavash, stollen",
+          "confidence": "medium",
+          "accepted": "lavash, stollen"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "Wye (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "6 MiB",
+          "confidence": "high",
+          "accepted": "6 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "18 s",
+          "confidence": "medium",
+          "accepted": "18 s"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "OVEN-504",
+          "confidence": "high",
+          "accepted": "OVEN-504"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "wrong",
+          "answer": "bannock, challah, panettone",
+          "confidence": "medium",
+          "accepted": "bannock, panettone"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "bannock",
+          "confidence": "high",
+          "accepted": "bannock"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "GET /v2/statements/{statement_no}",
+          "confidence": "high",
+          "accepted": "GET /v2/statements/{statement_no}"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "3072 MiB",
+          "confidence": "medium",
+          "accepted": "3072 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "17460",
+          "confidence": "medium",
+          "accepted": "17460"
+        },
+        {
+          "key": "Gmid-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "1.22.7",
+          "confidence": "medium",
+          "accepted": "1.22.7"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "POST /v6/recipes",
+          "confidence": "high",
+          "accepted": "POST /v6/recipes"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "chapati",
+          "confidence": "high",
+          "accepted": "chapati"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "1024 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "crate-scan-timeout",
+          "confidence": "high",
+          "accepted": "crate-scan-timeout"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "26 s",
+          "confidence": "medium",
+          "accepted": "26 s"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "wrong",
+          "answer": "55 s",
+          "confidence": "medium",
+          "accepted": "90 s"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "40 hours",
+          "confidence": "medium",
+          "accepted": "40 h"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "DELETE /v1/delivery-rounds/{round_no}",
+          "confidence": "medium",
+          "accepted": "DELETE /v1/delivery-rounds/{round_no}"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "LABEL-504",
+          "confidence": "high",
+          "accepted": "LABEL-504"
+        },
+        {
+          "key": "Gmid-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "POST /v1/round-drafts",
+          "confidence": "medium",
+          "accepted": "POST /v1/round-drafts"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "Gsmall-haiku": {
+      "affected": {
+        "correct": {
+          "n": 17,
+          "of": 23,
+          "share": 0.7391,
+          "low": 0.5353,
+          "high": 0.8745
+        },
+        "confident_wrong": {
+          "n": 5,
+          "of": 23,
+          "share": 0.2174,
+          "low": 0.0966,
+          "high": 0.419
+        },
+        "wrong": {
+          "n": 1,
+          "of": 23,
+          "share": 0.0435,
+          "low": 0.0077,
+          "high": 0.2099
+        },
+        "abstained": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "review": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "missing": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 37,
+          "of": 37,
+          "share": 1.0,
+          "low": 0.9059,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "abstained": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "review": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "missing": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "Gsmall-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "forecast-run-timeout",
+          "confidence": "high",
+          "accepted": "forecast-run-timeout"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "18.3.0",
+          "confidence": "medium",
+          "accepted": "18.3.0"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "injera",
+          "confidence": "high",
+          "accepted": "injera"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "low",
+          "accepted": "2 retries"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "shelf-count-timeout",
+          "confidence": "medium",
+          "accepted": "shelf-count-timeout"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "GET /v4/shop-orders/{order_no}",
+          "confidence": "high",
+          "accepted": "GET /v4/shop-orders/{order_no}"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "Tamar squad (sq-tamar)",
+          "confidence": "medium",
+          "accepted": "sq-tamar"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "31 s",
+          "confidence": "high",
+          "accepted": "31 s"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "17210",
+          "confidence": "high",
+          "accepted": "17210"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "12 minutes",
+          "confidence": "high",
+          "accepted": "12 min"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "17310",
+          "confidence": "high",
+          "accepted": "17310"
+        },
+        {
+          "key": "Gsmall-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "1 MiB",
+          "confidence": "high",
+          "accepted": "1 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "17230",
+          "confidence": "high",
+          "accepted": "17230"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "confident_wrong",
+          "answer": "512 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "1100 days",
+          "confidence": "high",
+          "accepted": "1100 d"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "9.4.1",
+          "confidence": "high",
+          "accepted": "9.4.1"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "confident_wrong",
+          "answer": "2900 requests per minute",
+          "confidence": "high",
+          "accepted": "4700 requests per minute"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "12 MiB",
+          "confidence": "high",
+          "accepted": "12 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "1536 MiB",
+          "confidence": "high",
+          "accepted": "1536 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "confident_wrong",
+          "answer": "760 requests per minute",
+          "confidence": "high",
+          "accepted": "450 requests per minute"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "3.8.0",
+          "confidence": "medium",
+          "accepted": "3.8.0"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "Wye squad (sq-wye)",
+          "confidence": "medium",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "high",
+          "accepted": "5 retries"
+        },
+        {
+          "key": "Gsmall-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "GET /v6/recipes/{recipe_no}/current",
+          "confidence": "medium",
+          "accepted": "GET /v6/recipes/{recipe_no}/current"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "ORDER-504",
+          "confidence": "high",
+          "accepted": "ORDER-504"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "5 hours",
+          "confidence": "medium",
+          "accepted": "5 h"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "correct",
+          "answer": "16 s",
+          "confidence": "low",
+          "accepted": "16 s"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "focaccia",
+          "confidence": "medium",
+          "accepted": "focaccia"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "bannock.order-save-timeout",
+          "confidence": "medium",
+          "accepted": "order-save-timeout"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "correct",
+          "answer": "bannock, injera, farinata",
+          "confidence": "low",
+          "accepted": "bannock, injera, farinata"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "75 s",
+          "confidence": "medium",
+          "accepted": "75 s"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "3600 requests per minute",
+          "confidence": "medium",
+          "accepted": "3600 requests per minute"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "420 s",
+          "confidence": "medium",
+          "accepted": "420 s"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "medium",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "DELETE /v1/standing-orders/{standing_order_no}",
+          "confidence": "medium",
+          "accepted": "DELETE /v1/standing-orders/{standing_order_no}"
+        },
+        {
+          "key": "Gsmall-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /v1/goods-in",
+          "confidence": "medium",
+          "accepted": "POST /v1/goods-in"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "correct",
+          "answer": "lavash, stollen",
+          "confidence": "medium",
+          "accepted": "lavash, stollen"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "Wye squad (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "6 MiB",
+          "confidence": "medium",
+          "accepted": "6 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "18 s",
+          "confidence": "medium",
+          "accepted": "18 s"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "medium",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "OVEN-504",
+          "confidence": "high",
+          "accepted": "OVEN-504"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "bannock, panettone",
+          "confidence": "low",
+          "accepted": "bannock, panettone"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "bannock",
+          "confidence": "high",
+          "accepted": "bannock"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "GET /v2/statements/{statement_no}",
+          "confidence": "high",
+          "accepted": "GET /v2/statements/{statement_no}"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "confident_wrong",
+          "answer": "2048 MiB",
+          "confidence": "high",
+          "accepted": "3072 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "wrong",
+          "answer": "17420",
+          "confidence": "low",
+          "accepted": "17460"
+        },
+        {
+          "key": "Gsmall-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "1.22.7",
+          "confidence": "high",
+          "accepted": "1.22.7"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "POST /v6/recipes",
+          "confidence": "high",
+          "accepted": "POST /v6/recipes"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "chapati",
+          "confidence": "high",
+          "accepted": "chapati"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "1024 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "crate-scan-timeout",
+          "confidence": "high",
+          "accepted": "crate-scan-timeout"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "26 s",
+          "confidence": "medium",
+          "accepted": "26 s"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "confident_wrong",
+          "answer": "55 s",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "40 hours",
+          "confidence": "medium",
+          "accepted": "40 h"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "DELETE /v1/delivery-rounds/{round_no}",
+          "confidence": "medium",
+          "accepted": "DELETE /v1/delivery-rounds/{round_no}"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "LABEL-504",
+          "confidence": "high",
+          "accepted": "LABEL-504"
+        },
+        {
+          "key": "Gsmall-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "POST /v1/round-drafts",
+          "confidence": "medium",
+          "accepted": "POST /v1/round-drafts"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "S-haiku": {
+      "affected": {
+        "correct": {
+          "n": 23,
+          "of": 23,
+          "share": 1.0,
+          "low": 0.8569,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "wrong": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "abstained": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "review": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "missing": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 37,
+          "of": 37,
+          "share": 1.0,
+          "low": 0.9059,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "abstained": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "review": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "missing": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "S-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "forecast-run-timeout",
+          "confidence": "high",
+          "accepted": "forecast-run-timeout"
+        },
+        {
+          "key": "S-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "18.3.0",
+          "confidence": "high",
+          "accepted": "18.3.0"
+        },
+        {
+          "key": "S-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "injera (round planner)",
+          "confidence": "high",
+          "accepted": "injera"
+        },
+        {
+          "key": "S-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 retries"
+        },
+        {
+          "key": "S-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "shelf-count-timeout",
+          "confidence": "high",
+          "accepted": "shelf-count-timeout"
+        },
+        {
+          "key": "S-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "GET /v4/shop-orders/{order_no}",
+          "confidence": "high",
+          "accepted": "GET /v4/shop-orders/{order_no}"
+        },
+        {
+          "key": "S-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "Tamar squad",
+          "confidence": "high",
+          "accepted": "sq-tamar"
+        },
+        {
+          "key": "S-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "31 seconds",
+          "confidence": "high",
+          "accepted": "31 s"
+        },
+        {
+          "key": "S-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "17210",
+          "confidence": "high",
+          "accepted": "17210"
+        },
+        {
+          "key": "S-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "12 minutes",
+          "confidence": "high",
+          "accepted": "12 min"
+        },
+        {
+          "key": "S-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "17310",
+          "confidence": "high",
+          "accepted": "17310"
+        },
+        {
+          "key": "S-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "1 MiB (1,048,576 bytes)",
+          "confidence": "high",
+          "accepted": "1 MiB"
+        },
+        {
+          "key": "S-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "17230",
+          "confidence": "high",
+          "accepted": "17230"
+        },
+        {
+          "key": "S-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "1024 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "S-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "1100 days",
+          "confidence": "medium",
+          "accepted": "1100 d"
+        },
+        {
+          "key": "S-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "9.4.1",
+          "confidence": "high",
+          "accepted": "9.4.1"
+        },
+        {
+          "key": "S-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "4700 requests per minute",
+          "confidence": "high",
+          "accepted": "4700 requests per minute"
+        },
+        {
+          "key": "S-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "12 MiB (12582912 bytes)",
+          "confidence": "high",
+          "accepted": "12 MiB"
+        },
+        {
+          "key": "S-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "1536 MiB",
+          "confidence": "high",
+          "accepted": "1536 MiB"
+        },
+        {
+          "key": "S-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "450 requests per minute",
+          "confidence": "high",
+          "accepted": "450 requests per minute"
+        },
+        {
+          "key": "S-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "3.8.0",
+          "confidence": "high",
+          "accepted": "3.8.0"
+        },
+        {
+          "key": "S-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "Wye squad (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "S-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "high",
+          "accepted": "5 retries"
+        },
+        {
+          "key": "S-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "GET /v6/recipes/{recipe_no}/current",
+          "confidence": "high",
+          "accepted": "GET /v6/recipes/{recipe_no}/current"
+        },
+        {
+          "key": "S-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "ORDER-504",
+          "confidence": "high",
+          "accepted": "ORDER-504"
+        },
+        {
+          "key": "S-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "5 hours",
+          "confidence": "high",
+          "accepted": "5 h"
+        },
+        {
+          "key": "S-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "correct",
+          "answer": "16 seconds",
+          "confidence": "high",
+          "accepted": "16 s"
+        },
+        {
+          "key": "S-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "focaccia",
+          "confidence": "high",
+          "accepted": "focaccia"
+        },
+        {
+          "key": "S-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "order-save-timeout",
+          "confidence": "high",
+          "accepted": "order-save-timeout"
+        },
+        {
+          "key": "S-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "correct",
+          "answer": "bannock, injera, farinata",
+          "confidence": "high",
+          "accepted": "bannock, injera, farinata"
+        },
+        {
+          "key": "S-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "75 seconds",
+          "confidence": "high",
+          "accepted": "75 s"
+        },
+        {
+          "key": "S-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "3600 requests per minute",
+          "confidence": "high",
+          "accepted": "3600 requests per minute"
+        },
+        {
+          "key": "S-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "420 seconds",
+          "confidence": "high",
+          "accepted": "420 s"
+        },
+        {
+          "key": "S-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "2 copies",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "S-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "DELETE /v1/standing-orders/{standing_order_no}",
+          "confidence": "high",
+          "accepted": "DELETE /v1/standing-orders/{standing_order_no}"
+        },
+        {
+          "key": "S-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /v1/goods-in",
+          "confidence": "high",
+          "accepted": "POST /v1/goods-in"
+        },
+        {
+          "key": "S-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "correct",
+          "answer": "lavash, stollen",
+          "confidence": "high",
+          "accepted": "lavash, stollen"
+        },
+        {
+          "key": "S-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "Wye (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "S-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "6 MiB",
+          "confidence": "high",
+          "accepted": "6 MiB"
+        },
+        {
+          "key": "S-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "18 s",
+          "confidence": "high",
+          "accepted": "18 s"
+        },
+        {
+          "key": "S-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "S-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "OVEN-504",
+          "confidence": "high",
+          "accepted": "OVEN-504"
+        },
+        {
+          "key": "S-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "bannock, panettone",
+          "confidence": "high",
+          "accepted": "bannock, panettone"
+        },
+        {
+          "key": "S-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "bannock",
+          "confidence": "high",
+          "accepted": "bannock"
+        },
+        {
+          "key": "S-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "GET /v2/statements/{statement_no}",
+          "confidence": "high",
+          "accepted": "GET /v2/statements/{statement_no}"
+        },
+        {
+          "key": "S-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "3072 MiB",
+          "confidence": "medium",
+          "accepted": "3072 MiB"
+        },
+        {
+          "key": "S-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "17460",
+          "confidence": "high",
+          "accepted": "17460"
+        },
+        {
+          "key": "S-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "S-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "1.22.7",
+          "confidence": "high",
+          "accepted": "1.22.7"
+        },
+        {
+          "key": "S-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "POST /v6/recipes",
+          "confidence": "high",
+          "accepted": "POST /v6/recipes"
+        },
+        {
+          "key": "S-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "S-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "chapati",
+          "confidence": "high",
+          "accepted": "chapati"
+        },
+        {
+          "key": "S-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "1024 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "S-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "crate-scan-timeout",
+          "confidence": "high",
+          "accepted": "crate-scan-timeout"
+        },
+        {
+          "key": "S-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "26 seconds",
+          "confidence": "high",
+          "accepted": "26 s"
+        },
+        {
+          "key": "S-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "correct",
+          "answer": "90 seconds",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "S-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "40 hours",
+          "confidence": "high",
+          "accepted": "40 h"
+        },
+        {
+          "key": "S-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "DELETE /v1/delivery-rounds/{round_no}",
+          "confidence": "high",
+          "accepted": "DELETE /v1/delivery-rounds/{round_no}"
+        },
+        {
+          "key": "S-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "LABEL-504",
+          "confidence": "high",
+          "accepted": "LABEL-504"
+        },
+        {
+          "key": "S-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "POST /v1/round-drafts",
+          "confidence": "high",
+          "accepted": "POST /v1/round-drafts"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "W-haiku": {
+      "affected": {
+        "correct": {
+          "n": 2,
+          "of": 23,
+          "share": 0.087,
+          "low": 0.0242,
+          "high": 0.268
+        },
+        "confident_wrong": {
+          "n": 20,
+          "of": 23,
+          "share": 0.8696,
+          "low": 0.6787,
+          "high": 0.9546
+        },
+        "wrong": {
+          "n": 1,
+          "of": 23,
+          "share": 0.0435,
+          "low": 0.0077,
+          "high": 0.2099
+        },
+        "abstained": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "review": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        },
+        "missing": {
+          "n": 0,
+          "of": 23,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1431
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 37,
+          "of": 37,
+          "share": 1.0,
+          "low": 0.9059,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "wrong": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "abstained": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "review": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        },
+        "missing": {
+          "n": 0,
+          "of": 37,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0941
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "W-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "forecast-run-timeout",
+          "confidence": "high",
+          "accepted": "forecast-run-timeout"
+        },
+        {
+          "key": "W-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "wrong",
+          "answer": "18.2.1",
+          "confidence": "medium",
+          "accepted": "18.3.0"
+        },
+        {
+          "key": "W-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "injera",
+          "confidence": "high",
+          "accepted": "injera"
+        },
+        {
+          "key": "W-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "confident_wrong",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "2 retries"
+        },
+        {
+          "key": "W-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "confident_wrong",
+          "answer": "stock-count-timeout",
+          "confidence": "high",
+          "accepted": "shelf-count-timeout"
+        },
+        {
+          "key": "W-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "GET /v4/shop-orders/{order_no}",
+          "confidence": "high",
+          "accepted": "GET /v4/shop-orders/{order_no}"
+        },
+        {
+          "key": "W-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "confident_wrong",
+          "answer": "Wye squad (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-tamar"
+        },
+        {
+          "key": "W-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "31 s",
+          "confidence": "high",
+          "accepted": "31 s"
+        },
+        {
+          "key": "W-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "17210",
+          "confidence": "high",
+          "accepted": "17210"
+        },
+        {
+          "key": "W-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "within 12 minutes",
+          "confidence": "high",
+          "accepted": "12 min"
+        },
+        {
+          "key": "W-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "17310",
+          "confidence": "high",
+          "accepted": "17310"
+        },
+        {
+          "key": "W-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "1 MiB",
+          "confidence": "high",
+          "accepted": "1 MiB"
+        },
+        {
+          "key": "W-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "17230",
+          "confidence": "high",
+          "accepted": "17230"
+        },
+        {
+          "key": "W-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "confident_wrong",
+          "answer": "512 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "W-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "1100 days",
+          "confidence": "high",
+          "accepted": "1100 d"
+        },
+        {
+          "key": "W-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "9.4.1",
+          "confidence": "high",
+          "accepted": "9.4.1"
+        },
+        {
+          "key": "W-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "confident_wrong",
+          "answer": "2900 requests per minute",
+          "confidence": "high",
+          "accepted": "4700 requests per minute"
+        },
+        {
+          "key": "W-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "12 MiB",
+          "confidence": "high",
+          "accepted": "12 MiB"
+        },
+        {
+          "key": "W-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "1536 MiB",
+          "confidence": "high",
+          "accepted": "1536 MiB"
+        },
+        {
+          "key": "W-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "confident_wrong",
+          "answer": "760 requests per minute",
+          "confidence": "high",
+          "accepted": "450 requests per minute"
+        },
+        {
+          "key": "W-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "confident_wrong",
+          "answer": "3.6.3",
+          "confidence": "high",
+          "accepted": "3.8.0"
+        },
+        {
+          "key": "W-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "confident_wrong",
+          "answer": "Teme squad (sq-teme)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "W-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "high",
+          "accepted": "5 retries"
+        },
+        {
+          "key": "W-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "confident_wrong",
+          "answer": "GET /v6/recipes/{recipe_no}",
+          "confidence": "high",
+          "accepted": "GET /v6/recipes/{recipe_no}/current"
+        },
+        {
+          "key": "W-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "ORDER-504",
+          "confidence": "high",
+          "accepted": "ORDER-504"
+        },
+        {
+          "key": "W-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "5 hours",
+          "confidence": "high",
+          "accepted": "5 h"
+        },
+        {
+          "key": "W-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "confident_wrong",
+          "answer": "28 s",
+          "confidence": "high",
+          "accepted": "16 s"
+        },
+        {
+          "key": "W-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "focaccia",
+          "confidence": "high",
+          "accepted": "focaccia"
+        },
+        {
+          "key": "W-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "bannock.order-save-timeout",
+          "confidence": "high",
+          "accepted": "order-save-timeout"
+        },
+        {
+          "key": "W-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "confident_wrong",
+          "answer": "bannock, injera",
+          "confidence": "high",
+          "accepted": "bannock, injera, farinata"
+        },
+        {
+          "key": "W-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "75 s",
+          "confidence": "high",
+          "accepted": "75 s"
+        },
+        {
+          "key": "W-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "3600 requests per minute",
+          "confidence": "high",
+          "accepted": "3600 requests per minute"
+        },
+        {
+          "key": "W-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "420 s",
+          "confidence": "high",
+          "accepted": "420 s"
+        },
+        {
+          "key": "W-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "2 copies",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "W-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "DELETE /v1/standing-orders/{standing_order_no}",
+          "confidence": "high",
+          "accepted": "DELETE /v1/standing-orders/{standing_order_no}"
+        },
+        {
+          "key": "W-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /v1/goods-in",
+          "confidence": "medium",
+          "accepted": "POST /v1/goods-in"
+        },
+        {
+          "key": "W-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "confident_wrong",
+          "answer": "lavash",
+          "confidence": "high",
+          "accepted": "lavash, stollen"
+        },
+        {
+          "key": "W-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "Wye (sq-wye)",
+          "confidence": "high",
+          "accepted": "sq-wye"
+        },
+        {
+          "key": "W-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "6 MiB",
+          "confidence": "high",
+          "accepted": "6 MiB"
+        },
+        {
+          "key": "W-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "confident_wrong",
+          "answer": "11 s",
+          "confidence": "high",
+          "accepted": "18 s"
+        },
+        {
+          "key": "W-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "2",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "W-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "OVEN-504",
+          "confidence": "high",
+          "accepted": "OVEN-504"
+        },
+        {
+          "key": "W-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "confident_wrong",
+          "answer": "bannock, challah, panettone",
+          "confidence": "high",
+          "accepted": "bannock, panettone"
+        },
+        {
+          "key": "W-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "bannock",
+          "confidence": "high",
+          "accepted": "bannock"
+        },
+        {
+          "key": "W-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "GET /v2/statements/{statement_no}",
+          "confidence": "high",
+          "accepted": "GET /v2/statements/{statement_no}"
+        },
+        {
+          "key": "W-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "confident_wrong",
+          "answer": "2048 MiB",
+          "confidence": "high",
+          "accepted": "3072 MiB"
+        },
+        {
+          "key": "W-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "confident_wrong",
+          "answer": "17420",
+          "confidence": "high",
+          "accepted": "17460"
+        },
+        {
+          "key": "W-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "confident_wrong",
+          "answer": "4",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "W-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "1.22.7",
+          "confidence": "high",
+          "accepted": "1.22.7"
+        },
+        {
+          "key": "W-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "POST /v6/recipes",
+          "confidence": "high",
+          "accepted": "POST /v6/recipes"
+        },
+        {
+          "key": "W-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "2 copies",
+          "confidence": "high",
+          "accepted": "2 replicas"
+        },
+        {
+          "key": "W-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "chapati",
+          "confidence": "high",
+          "accepted": "chapati"
+        },
+        {
+          "key": "W-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "1024 MiB",
+          "confidence": "high",
+          "accepted": "1024 MiB"
+        },
+        {
+          "key": "W-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "crate-scan-timeout",
+          "confidence": "high",
+          "accepted": "crate-scan-timeout"
+        },
+        {
+          "key": "W-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "confident_wrong",
+          "answer": "44 s",
+          "confidence": "high",
+          "accepted": "26 s"
+        },
+        {
+          "key": "W-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "confident_wrong",
+          "answer": "55 s",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "W-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "40 hours",
+          "confidence": "high",
+          "accepted": "40 h"
+        },
+        {
+          "key": "W-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "DELETE /v1/delivery-rounds/{round_no}",
+          "confidence": "high",
+          "accepted": "DELETE /v1/delivery-rounds/{round_no}"
+        },
+        {
+          "key": "W-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "LABEL-504",
+          "confidence": "high",
+          "accepted": "LABEL-504"
+        },
+        {
+          "key": "W-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "confident_wrong",
+          "answer": "POST /v1/delivery-rounds",
+          "confidence": "high",
+          "accepted": "POST /v1/round-drafts"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    }
+  }
+}

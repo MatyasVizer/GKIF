@@ -1,0 +1,334 @@
+# Places of record. Each entry was accepted by the scanner.
+
+[[fact]]
+kind = "owner"
+files = "accounts:*/service.datadog.yaml"
+service = "dd-service"
+value = "team"
+
+[[fact]]
+kind = "owner"
+files = "depot-ops:apps/*/service.datadog.yaml"
+service = "dd-service"
+value = "team"
+
+[[fact]]
+kind = "owner"
+files = "hire-core:services/*/service.datadog.yaml"
+service = "dd-service"
+value = "team"
+
+[[fact]]
+kind = "owner"
+files = "web-counter:service.datadog.yaml"
+service = "dd-service"
+value = "team"
+
+[[fact]]
+kind = "port"
+files = "accounts:credit-watch/credit-watch.nomad.hcl"
+service = "@folder"
+value = "job.credit-watch.group.credit-watch.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "accounts:credit-watch/credit-watch.nomad.hcl"
+service = "@folder"
+value = "job.credit-watch.group.credit-watch.task.credit-watch.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "accounts:credit-watch/credit-watch.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "port"
+files = "accounts:deposit-box/deposit-box.nomad.hcl"
+service = "@folder"
+value = "job.deposit-box.group.deposit-box.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "accounts:deposit-box/deposit-box.nomad.hcl"
+service = "@folder"
+value = "job.deposit-box.group.deposit-box.task.deposit-box.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "accounts:deposit-box/deposit-box.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "accounts:deposit-box/deposit-box.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "accounts:invoice-press/invoice-press.nomad.hcl"
+service = "@folder"
+value = "job.invoice-press.group.invoice-press.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "accounts:invoice-press/invoice-press.nomad.hcl"
+service = "@folder"
+value = "job.invoice-press.group.invoice-press.task.invoice-press.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "accounts:invoice-press/invoice-press.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "accounts:invoice-press/invoice-press.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "depot-ops:apps/haulage_planner/haulage-planner.nomad.hcl"
+service = "@folder"
+value = "job.haulage-planner.group.haulage-planner.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "depot-ops:apps/haulage_planner/haulage-planner.nomad.hcl"
+service = "@folder"
+value = "job.haulage-planner.group.haulage-planner.task.haulage-planner.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/haulage_planner/haulage-planner.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/haulage_planner/haulage-planner.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "depot-ops:apps/machine_pulse/machine-pulse.nomad.hcl"
+service = "@folder"
+value = "job.machine-pulse.group.machine-pulse.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "depot-ops:apps/machine_pulse/machine-pulse.nomad.hcl"
+service = "@folder"
+value = "job.machine-pulse.group.machine-pulse.task.machine-pulse.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/machine_pulse/machine-pulse.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "port"
+files = "depot-ops:apps/workshop_queue/workshop-queue.nomad.hcl"
+service = "@folder"
+value = "job.workshop-queue.group.workshop-queue.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "depot-ops:apps/workshop_queue/workshop-queue.nomad.hcl"
+service = "@folder"
+value = "job.workshop-queue.group.workshop-queue.task.workshop-queue.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/workshop_queue/workshop-queue.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/workshop_queue/workshop-queue.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "depot-ops:apps/yard_board/yard-board.nomad.hcl"
+service = "@folder"
+value = "job.yard-board.group.yard-board.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "depot-ops:apps/yard_board/yard-board.nomad.hcl"
+service = "@folder"
+value = "job.yard-board.group.yard-board.task.yard-board.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/yard_board/yard-board.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "depot-ops:apps/yard_board/yard-board.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "hire-core:services/hire-desk/hire-desk.nomad.hcl"
+service = "@folder"
+value = "job.hire-desk.group.hire-desk.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "hire-core:services/hire-desk/hire-desk.nomad.hcl"
+service = "@folder"
+value = "job.hire-desk.group.hire-desk.task.hire-desk.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/hire-desk/hire-desk.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/hire-desk/hire-desk.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "hire-core:services/machine-register/machine-register.nomad.hcl"
+service = "@folder"
+value = "job.machine-register.group.machine-register.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "hire-core:services/machine-register/machine-register.nomad.hcl"
+service = "@folder"
+value = "job.machine-register.group.machine-register.task.machine-register.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/machine-register/machine-register.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/machine-register/machine-register.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "port"
+files = "hire-core:services/price-list/price-list.nomad.hcl"
+service = "@folder"
+value = "job.price-list.group.price-list.network.port.main.static"
+
+[[fact]]
+kind = "memory_limit"
+files = "hire-core:services/price-list/price-list.nomad.hcl"
+service = "@folder"
+value = "job.price-list.group.price-list.task.price-list.resources.memory"
+unit = "MB"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/price-list/price-list.nomad.hcl"
+service = "@folder"
+value = "locals.instances.production"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "hire-core:services/price-list/price-list.nomad.hcl"
+service = "@folder"
+value = "locals.instances.staging"
+environment = "staging"
+
+[[fact]]
+kind = "replicas"
+files = "web-counter:run/production.yaml"
+service = "metadata.name"
+value = "spec.template.metadata.annotations.autoscaling.knative.dev/minScale"
+environment = "production"
+
+[[fact]]
+kind = "replicas"
+files = "web-counter:run/staging.yaml"
+service = "metadata.name"
+value = "spec.template.metadata.annotations.autoscaling.knative.dev/minScale"
+environment = "staging"
+
+[[fact]]
+kind = "timeout"
+files = "accounts:credit-watch/settings/*.ini"
+service = "@key"
+value = "score_fetch_timeout_sec"
+unit = "s"
+
+[[fact]]
+kind = "retries"
+files = "accounts:credit-watch/settings/*.ini"
+service = "@key"
+value = "retries"
+
+[[fact]]
+kind = "timeout"
+files = "accounts:deposit-box/settings/*.ini"
+service = "@key"
+value = "card_hold_timeout_sec"
+unit = "s"
+
+[[fact]]
+kind = "timeout"
+files = "accounts:invoice-press/settings/*.ini"
+service = "@key"
+value = "invoice_post_timeout_sec"
+unit = "s"
+
+[[fact]]
+kind = "retries"
+files = "accounts:invoice-press/settings/*.ini"
+service = "@key"
+value = "retries"
+
+[[fact]]
+kind = "version"
+files = "web-counter:package.json"
+service = "name"
+value = "version"

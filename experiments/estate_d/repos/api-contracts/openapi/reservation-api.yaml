@@ -1,0 +1,79 @@
+openapi: 3.1.0
+info:
+  title: reservation-api
+  version: "8.2.1"
+  summary: Keeps the places of passengers and vehicles on each departure, and makes sure that no deck is sold twice.
+servers:
+  - url: http://reservation-api.booking:10240
+paths:
+  /v4/reservations:
+    post:
+      operationId: addReservation
+      tags:
+        - reservation-api
+      summary: Add a reservation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Reservation"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reservation"
+        "503":
+          description: Out of time, with ERR_RESERVATION_HOLD_TIMEOUT in the field code
+  /v4/reservations/{bookingRef}:
+    get:
+      operationId: showReservation
+      tags:
+        - reservation-api
+      summary: Show one reservation
+      parameters:
+        - name: bookingRef
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reservation"
+        "503":
+          description: Out of time, with ERR_RESERVATION_HOLD_TIMEOUT in the field code
+  /v4/reservations/{bookingRef}/cancellation:
+    post:
+      operationId: dropReservation
+      tags:
+        - reservation-api
+      summary: Give up a reservation
+      parameters:
+        - name: bookingRef
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Done
+        "503":
+          description: Out of time, with ERR_RESERVATION_HOLD_TIMEOUT in the field code
+components:
+  schemas:
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

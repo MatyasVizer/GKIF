@@ -1,0 +1,362 @@
+[
+  {
+    "id": "gavel.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "1200 ms",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "faq.md",
+        "line": 60,
+        "outcome": "undecided",
+        "found": "1200 milliseconds",
+        "why": "environment not clear",
+        "text": "1200 milliseconds in production and 3500 in staging."
+      },
+      {
+        "page": "incidents.md",
+        "line": 28,
+        "outcome": "correct",
+        "found": "1200 ms",
+        "why": "one value for this service and key",
+        "text": "All 8 production replicas of [gavel](services/gavel.md) were busy with people who only wanted to look, and gavel gives up on a bid after 1200 ms."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 27,
+        "outcome": "correct",
+        "found": "1200 ms",
+        "why": "one value for this service and key",
+        "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+      },
+      {
+        "page": "services/gavel.md",
+        "line": 47,
+        "outcome": "correct",
+        "found": "1200 ms",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 1200 ms in production, 3500 ms in staging (`BidAcceptTimeoutMs`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "1200 ms",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "gavel.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "3500 ms",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "faq.md",
+        "line": 60,
+        "outcome": "undecided",
+        "found": "1200 milliseconds",
+        "why": "environment not clear",
+        "text": "1200 milliseconds in production and 3500 in staging."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 27,
+        "outcome": "correct",
+        "found": "3500 ms",
+        "why": "one value for this service and key",
+        "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+      },
+      {
+        "page": "services/gavel.md",
+        "line": 47,
+        "outcome": "correct",
+        "found": "3500 ms",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 1200 ms in production, 3500 ms in staging (`BidAcceptTimeoutMs`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "3500 ms",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "gavel.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "wantlist",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 64,
+        "outcome": "undecided",
+        "found": "sellerpay",
+        "why": "another value in running text",
+        "text": "| gavel | sellerpay | nothing in the heat of a sale may set money in motion |"
+      },
+      {
+        "page": "services/gavel.md",
+        "line": 43,
+        "outcome": "correct",
+        "found": "wantlist; wantlist",
+        "why": "one value for this service and key",
+        "text": "[wantlist](wantlist.md) must not call gavel: asking about every lot for a mailing would slow down the sale being advertised."
+      }
+    ],
+    "decision": "correct",
+    "found": "wantlist",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "paddleroll.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "7 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 28,
+        "outcome": "correct",
+        "found": "7 s",
+        "why": "one value for this service and key",
+        "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+      },
+      {
+        "page": "services/paddleroll.md",
+        "line": 44,
+        "outcome": "correct",
+        "found": "7 s",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 7 s in production, 19 s in staging (`BidderCheckTimeoutSeconds`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "7 s",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "paddleroll.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "19 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 28,
+        "outcome": "correct",
+        "found": "19 s",
+        "why": "one value for this service and key",
+        "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+      },
+      {
+        "page": "services/paddleroll.md",
+        "line": 44,
+        "outcome": "correct",
+        "found": "19 s",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 7 s in production, 19 s in staging (`BidderCheckTimeoutSeconds`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "19 s",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "lotbook.timeout.production",
+    "key": "request timeout",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "4 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 30,
+        "outcome": "correct",
+        "found": "4 s",
+        "why": "one value for this service and key",
+        "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+      },
+      {
+        "page": "services/lotbook.md",
+        "line": 40,
+        "outcome": "correct",
+        "found": "4 s",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 4 s in production, 11 s in staging (`lotQueryTimeoutSeconds`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "4 s",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "lotbook.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "11 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 30,
+        "outcome": "correct",
+        "found": "11 s",
+        "why": "one value for this service and key",
+        "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+      },
+      {
+        "page": "services/lotbook.md",
+        "line": 40,
+        "outcome": "correct",
+        "found": "11 s",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 4 s in production, 11 s in staging (`lotQueryTimeoutSeconds`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "11 s",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "hammerbill.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "frontroom",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/frontroom.md",
+        "line": 53,
+        "outcome": "undecided",
+        "found": "guideprice; guideprice",
+        "why": "another value in running text",
+        "text": "It must not call [guideprice](guideprice.md) (unsigned estimates are private) or [hammerbill](hammerbill.md) (invoices show the buyer's name)."
+      }
+    ],
+    "decision": "correct",
+    "found": "frontroom",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "frontroom.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "27 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10-second",
+        "why": "environment not clear",
+        "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 37,
+        "outcome": "correct",
+        "found": "27 s",
+        "why": "one value for this service and key",
+        "text": "| [frontroom](services/frontroom.md) | 10 s | 27 s | `upstreamAnswerTimeoutSeconds` | `UpstreamAnswerTimedOut` |"
+      },
+      {
+        "page": "services/frontroom.md",
+        "line": 44,
+        "outcome": "correct",
+        "found": "27 s",
+        "why": "one value for this service and key",
+        "text": "- **Time budget:** 10 s in production, 27 s in staging (`upstreamAnswerTimeoutSeconds`)."
+      }
+    ],
+    "decision": "correct",
+    "found": "27 s",
+    "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate"
+  }
+]

@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sailing-platform
+resources:
+  - ../../base
+images:
+  - name: cr.tolvanes.example/position-listener
+    newTag: "0.31.2"
+replicas:
+  - name: position-listener
+    count: 2
+configMapGenerator:
+  - name: position-listener-settings
+    literals:
+      - POSITION_FEED_TIMEOUT_SECONDS=150
+      - HTTP_RETRIES=4
+      - BERTH_PLANNER_BASE=http://berth-planner.sailing-platform:10125
+      - TIMETABLE_API_BASE=http://timetable-api.sailing-platform:10117
+      - LOG_LEVEL=warn

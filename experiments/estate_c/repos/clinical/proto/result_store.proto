@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package quillhaven.clinical.resultstore.v3;
+
+import "google/api/annotations.proto";
+
+// Holds one sheet per sample with all measured values, including those that no vet has looked at yet.
+// A call that takes too long ends with DEADLINE_EXCEEDED and the reason RESULT_QUERY_TIMED_OUT.
+service ResultStore {
+  rpc CreateResultSheet(CreateResultSheetRequest) returns (ResultSheet) {
+    option (google.api.http) = {
+      post: "/v3/result-sheets"
+      body: "*"
+    };
+  }
+
+  rpc GetResultSheet(GetResultSheetRequest) returns (ResultSheet) {
+    option (google.api.http) = {
+      get: "/v3/result-sheets/{sheet_id}"
+    };
+  }
+}
+
+message CreateResultSheetRequest {
+  ResultSheet entry = 1;
+}
+
+message GetResultSheetRequest {
+  string sheet_id = 1;
+}
+
+message ResultSheet {
+  string sheet_id = 1;
+  string species = 2;
+  string test_code = 3;
+}

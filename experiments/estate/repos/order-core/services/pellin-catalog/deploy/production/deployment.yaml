@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pellin-catalog
+  namespace: production
+  labels:
+    app: pellin-catalog
+    team: team-sable
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pellin-catalog
+  template:
+    metadata:
+      labels:
+        app: pellin-catalog
+    spec:
+      containers:
+        - name: pellin-catalog
+          image: registry.tarnwick.example/pellin-catalog:1.9.4
+          ports:
+            - containerPort: 7429
+          env:
+            - name: PLN_READ_DEADLINE_MS
+              value: "900"
+            - name: PLN_MAX_RETRIES
+              value: "2"
+            - name: PLN_LOG_LEVEL
+              value: "info"
+          resources:
+            limits:
+              memory: 1536Mi

@@ -1,0 +1,15 @@
+[Unit]
+Description=Stream origin
+After=network-online.target
+
+[Container]
+Image=registry.calderwick.example/airchain/bora:2.8.5
+ContainerName=bora
+PublishPort=21120:21120
+
+[Service]
+Restart=always
+MemoryMax=4096M
+
+[Install]
+WantedBy=multi-user.target

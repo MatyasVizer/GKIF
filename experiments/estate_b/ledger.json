@@ -1,0 +1,6106 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "tambrel.timeout.production",
+      "service": "tambrel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 40,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 30,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 13,
+          "text": "40s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 5,
+          "text": "40s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "40s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.timeout.staging",
+      "service": "tambrel",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 90,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 13,
+          "text": "90s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 5,
+          "text": "90s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 7,
+          "text": "90s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.retries",
+      "service": "tambrel",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 41,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 7,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.port",
+      "service": "tambrel",
+      "key": "port",
+      "type": "port",
+      "value": 8110,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 5,
+          "text": "8110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 28,
+          "text": "8110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/service.yaml",
+          "line": 11,
+          "text": "8110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml",
+          "line": 28,
+          "text": "8110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/service.yaml",
+          "line": 11,
+          "text": "8110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/main.go",
+          "line": 32,
+          "text": "8110",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.replicas.production",
+      "service": "tambrel",
+      "key": "replicas",
+      "type": "count",
+      "value": 9,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 9,
+          "text": "9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 9,
+          "text": "9",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.memory_limit",
+      "service": "tambrel",
+      "key": "memory limit",
+      "type": "size",
+      "value": 640,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 9,
+          "text": "640Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 34,
+          "text": "640Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml",
+          "line": 34,
+          "text": "640Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.payload_limit",
+      "service": "tambrel",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 10,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/decisions/12-large-bodies-only-where-needed.md",
+          "line": 13,
+          "text": "10 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 18,
+          "text": "10 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 9,
+          "text": "10Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 9,
+          "text": "10Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.rate_limit",
+      "service": "tambrel",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 7200,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 18,
+          "text": "120 requests per second",
+          "form": "per_second"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 10,
+          "text": "7200",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 10,
+          "text": "7200",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.version",
+      "service": "tambrel",
+      "key": "service version",
+      "type": "version",
+      "value": "1.15.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "1.14.2",
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 5,
+          "text": "1.15.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 4,
+          "text": "1.15.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 18,
+          "text": "1.15.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 22,
+          "text": "1.15.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml",
+          "line": 18,
+          "text": "1.15.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml",
+          "line": 22,
+          "text": "1.15.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.endpoint.create",
+      "service": "tambrel",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v1/meter-readings",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 10,
+          "text": "POST /api/v1/meter-readings",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 8,
+          "text": "/api/v1/meter-readings",
+          "form": "path"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/main.go",
+          "line": 30,
+          "text": "/api/v1/meter-readings",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.endpoint.read",
+      "service": "tambrel",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v1/meter-readings/{reading_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 15,
+          "text": "GET /api/v1/meter-readings/{reading_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 18,
+          "text": "/api/v1/meter-readings/{reading_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/main.go",
+          "line": 31,
+          "text": "/api/v1/meter-readings/{reading_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.owner",
+      "service": "tambrel",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-lantern",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 11,
+          "text": "crew-lantern",
+          "form": "noted"
+        },
+        {
+          "file": "repos/telemetry/.github/CODEOWNERS",
+          "line": 1,
+          "text": "crew-lantern",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 5,
+          "text": "Lantern",
+          "form": "crew"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 6,
+          "text": "crew-lantern",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+          "line": 7,
+          "text": "crew-lantern",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml",
+          "line": 7,
+          "text": "crew-lantern",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.error_code",
+      "service": "tambrel",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "TAM-E17",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 19,
+          "text": "TAM-E17",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 11,
+          "text": "TAM-E17",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 17,
+          "text": "TAM-E17",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/api/openapi.yaml",
+          "line": 27,
+          "text": "TAM-E17",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/main.go",
+          "line": 17,
+          "text": "TAM-E17",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.config_key",
+      "service": "tambrel",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "INTAKE_REQUEST_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/tambrel/OPERATIONS.md",
+          "line": 5,
+          "text": "INTAKE_REQUEST_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "INTAKE_REQUEST_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 7,
+          "text": "INTAKE_REQUEST_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/main.go",
+          "line": 13,
+          "text": "INTAKE_REQUEST_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.dependencies",
+      "service": "tambrel",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "ostwick"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 11,
+          "text": "ostwick",
+          "form": "list"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/README.md",
+          "line": 22,
+          "text": "ostwick",
+          "form": "list"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 12,
+          "text": "ostwick",
+          "form": "member"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 12,
+          "text": "ostwick",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.timeout.production",
+      "service": "skerrow",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 70,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 45,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 14,
+          "text": "70s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 5,
+          "text": "70s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "70s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.retries",
+      "service": "skerrow",
+      "key": "retry count",
+      "type": "count",
+      "value": 6,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 31,
+          "text": "tries again, up to six times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 7,
+          "text": "tries again, up to six times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 8,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.port",
+      "service": "skerrow",
+      "key": "port",
+      "type": "port",
+      "value": 8124,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/skerrow/README.md",
+          "line": 5,
+          "text": "8124",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 28,
+          "text": "8124",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/service.yaml",
+          "line": 11,
+          "text": "8124",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/main.go",
+          "line": 30,
+          "text": "8124",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.replicas.production",
+      "service": "skerrow",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 9,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 9,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.memory_limit",
+      "service": "skerrow",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1792,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 9,
+          "text": "1792Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 34,
+          "text": "1792Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.version",
+      "service": "skerrow",
+      "key": "service version",
+      "type": "version",
+      "value": "0.23.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/skerrow/README.md",
+          "line": 5,
+          "text": "0.23.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 18,
+          "text": "0.23.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 22,
+          "text": "0.23.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.owner",
+      "service": "skerrow",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-lantern",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 11,
+          "text": "crew-lantern",
+          "form": "noted"
+        },
+        {
+          "file": "repos/telemetry/.github/CODEOWNERS",
+          "line": 2,
+          "text": "crew-lantern",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/README.md",
+          "line": 5,
+          "text": "Lantern",
+          "form": "crew"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/deployment.yaml",
+          "line": 7,
+          "text": "crew-lantern",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.error_code",
+      "service": "skerrow",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "SKR-E21",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 20,
+          "text": "SKR-E21",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 11,
+          "text": "SKR-E21",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/main.go",
+          "line": 17,
+          "text": "SKR-E21",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.config_key",
+      "service": "skerrow",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "CHECK_STEP_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/skerrow/OPERATIONS.md",
+          "line": 5,
+          "text": "CHECK_STEP_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "CHECK_STEP_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/main.go",
+          "line": 13,
+          "text": "CHECK_STEP_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.dependencies",
+      "service": "skerrow",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "ostwick",
+        "mossop"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 12,
+          "text": "ostwick and mossop",
+          "form": "list"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/README.md",
+          "line": 9,
+          "text": "ostwick and mossop",
+          "form": "list"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 10,
+          "text": "ostwick",
+          "form": "member"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 11,
+          "text": "mossop",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.timeout.production",
+      "service": "ostwick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/decisions/09-the-portal-stays-out-of-the-archive.md",
+          "line": 15,
+          "text": "2s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 15,
+          "text": "2s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 5,
+          "text": "2s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "2s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.timeout.staging",
+      "service": "ostwick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/decisions/09-the-portal-stays-out-of-the-archive.md",
+          "line": 15,
+          "text": "6s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 15,
+          "text": "6s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 5,
+          "text": "6s",
+          "form": "go"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/configmap.yaml",
+          "line": 7,
+          "text": "6s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.port",
+      "service": "ostwick",
+      "key": "port",
+      "type": "port",
+      "value": 8131,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 12,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 12,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 5,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 28,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/service.yaml",
+          "line": 11,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml",
+          "line": 28,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/service.yaml",
+          "line": 11,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/main.go",
+          "line": 32,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 10,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+          "line": 12,
+          "text": "8131",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/tambrel/k8s/staging/configmap.yaml",
+          "line": 12,
+          "text": "8131",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.replicas.production",
+      "service": "ostwick",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 7,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 9,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.memory_limit",
+      "service": "ostwick",
+      "key": "memory limit",
+      "type": "size",
+      "value": 6144,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4096,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 7,
+          "text": "6144Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 34,
+          "text": "6144Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml",
+          "line": 34,
+          "text": "6144Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.payload_limit",
+      "service": "ostwick",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 16,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 18,
+          "text": "16 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/configmap.yaml",
+          "line": 8,
+          "text": "16Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/configmap.yaml",
+          "line": 8,
+          "text": "16Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.rate_limit",
+      "service": "ostwick",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 9000,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 18,
+          "text": "150 requests per second",
+          "form": "per_second"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/configmap.yaml",
+          "line": 9,
+          "text": "9000",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/configmap.yaml",
+          "line": 9,
+          "text": "9000",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.version",
+      "service": "ostwick",
+      "key": "service version",
+      "type": "version",
+      "value": "3.5.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 5,
+          "text": "3.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 4,
+          "text": "3.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 18,
+          "text": "3.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 22,
+          "text": "3.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml",
+          "line": 18,
+          "text": "3.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml",
+          "line": 22,
+          "text": "3.5.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.endpoint.create",
+      "service": "ostwick",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v3/archive-entries",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 10,
+          "text": "POST /api/v3/archive-entries",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 8,
+          "text": "/api/v3/archive-entries",
+          "form": "path"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/main.go",
+          "line": 30,
+          "text": "/api/v3/archive-entries",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.endpoint.read",
+      "service": "ostwick",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v3/archive-entries/{entry_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 15,
+          "text": "GET /api/v3/archive-entries/{entry_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 18,
+          "text": "/api/v3/archive-entries/{entry_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/main.go",
+          "line": 31,
+          "text": "/api/v3/archive-entries/{entry_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.owner",
+      "service": "ostwick",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-cobalt",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "crew-lantern",
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 15,
+          "text": "crew-cobalt",
+          "form": "noted"
+        },
+        {
+          "file": "repos/telemetry/.github/CODEOWNERS",
+          "line": 3,
+          "text": "crew-cobalt",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 5,
+          "text": "Cobalt",
+          "form": "crew"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 6,
+          "text": "crew-cobalt",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+          "line": 7,
+          "text": "crew-cobalt",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml",
+          "line": 7,
+          "text": "crew-cobalt",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.error_code",
+      "service": "ostwick",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "OST-E09",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 21,
+          "text": "OST-E09",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 9,
+          "text": "OST-E09",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 17,
+          "text": "OST-E09",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/api/openapi.yaml",
+          "line": 27,
+          "text": "OST-E09",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/main.go",
+          "line": 17,
+          "text": "OST-E09",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.config_key",
+      "service": "ostwick",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "ARCHIVE_QUERY_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/telemetry/apps/ostwick/OPERATIONS.md",
+          "line": 5,
+          "text": "ARCHIVE_QUERY_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/production/configmap.yaml",
+          "line": 7,
+          "text": "ARCHIVE_QUERY_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/k8s/staging/configmap.yaml",
+          "line": 7,
+          "text": "ARCHIVE_QUERY_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/main.go",
+          "line": 13,
+          "text": "ARCHIVE_QUERY_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.forbidden_caller",
+      "service": "ostwick",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "dunmere",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/decisions/09-the-portal-stays-out-of-the-archive.md",
+          "line": 13,
+          "text": "dunmere",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 24,
+          "text": "dunmere",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/ostwick/README.md",
+          "line": 22,
+          "text": "dunmere",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.timeout.production",
+      "service": "brackle",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 750,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/brackle-settings.yaml",
+          "line": 7,
+          "text": "750ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 5,
+          "text": "750 ms",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 16,
+          "text": "750ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "brackle.timeout.staging",
+      "service": "brackle",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 2000,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/staging/brackle-settings.yaml",
+          "line": 7,
+          "text": "2000ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 6,
+          "text": "2000 ms",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 16,
+          "text": "2000ms",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "brackle.retries",
+      "service": "brackle",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 17,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle-settings.yaml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle-settings.yaml",
+          "line": 8,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 32,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "brackle.port",
+      "service": "brackle",
+      "key": "port",
+      "type": "port",
+      "value": 8236,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 8230,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 7,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 13,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle-service.yaml",
+          "line": 11,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 28,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 11,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle-service.yaml",
+          "line": 11,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle.yaml",
+          "line": 28,
+          "text": "8236",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 11,
+          "text": "8236",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.replicas.production",
+      "service": "brackle",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.memory_limit",
+      "service": "brackle",
+      "key": "memory limit",
+      "type": "size",
+      "value": 384,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 10,
+          "text": "384Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 34,
+          "text": "384Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle.yaml",
+          "line": 34,
+          "text": "384Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 10,
+          "text": "384Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "brackle.payload_limit",
+      "service": "brackle",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 11,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle-settings.yaml",
+          "line": 9,
+          "text": "1Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle-settings.yaml",
+          "line": 9,
+          "text": "1Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "brackle.rate_limit",
+      "service": "brackle",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 2700,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 13,
+          "text": "2,700",
+          "form": "thousands"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle-settings.yaml",
+          "line": 10,
+          "text": "2700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle-settings.yaml",
+          "line": 10,
+          "text": "2700",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.version",
+      "service": "brackle",
+      "key": "service version",
+      "type": "version",
+      "value": "2.0.8",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 8,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 5,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/pyproject.toml",
+          "line": 3,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 18,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 22,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle.yaml",
+          "line": 18,
+          "text": "2.0.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle.yaml",
+          "line": 22,
+          "text": "2.0.8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.endpoint.create",
+      "service": "brackle",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v2/tariff-tables",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 13,
+          "text": "POST /api/v2/tariff-tables",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 11,
+          "text": "/api/v2/tariff-tables",
+          "form": "path"
+        },
+        {
+          "file": "repos/billing/brackle/src/errors.py",
+          "line": 10,
+          "text": "/api/v2/tariff-tables",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "brackle.endpoint.read",
+      "service": "brackle",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v2/tariff-tables/{table_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 13,
+          "text": "GET /api/v2/tariff-tables/{table_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 27,
+          "text": "/api/v2/tariff-tables/{table_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/billing/brackle/src/errors.py",
+          "line": 11,
+          "text": "/api/v2/tariff-tables/{table_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "brackle.owner",
+      "service": "brackle",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-bramble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/.github/CODEOWNERS",
+          "line": 2,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/README.md",
+          "line": 9,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/README.md",
+          "line": 9,
+          "text": "Bramble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/pyproject.toml",
+          "line": 8,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle.yaml",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle.yaml",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 13,
+          "text": "crew-bramble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "brackle.error_code",
+      "service": "brackle",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "BRK-E44",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 22,
+          "text": "BRK-E44",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/openapi.json",
+          "line": 38,
+          "text": "BRK-E44",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/brackle/src/errors.py",
+          "line": 17,
+          "text": "BRK-E44",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 8,
+          "text": "BRK-E44",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 22,
+          "text": "BRK-E44",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "brackle.config_key",
+      "service": "brackle",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "TARIFF_PRICE_TIMEOUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "TARIFF_LOOKUP_TIMEOUT",
+      "stated_in": [
+        {
+          "file": "repos/billing/brackle/src/errors.py",
+          "line": 8,
+          "text": "TARIFF_PRICE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/brackle-settings.yaml",
+          "line": 7,
+          "text": "TARIFF_PRICE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/brackle-settings.yaml",
+          "line": 7,
+          "text": "TARIFF_PRICE_TIMEOUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/brackle.md",
+          "line": 8,
+          "text": "TARIFF_PRICE_TIMEOUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.timeout.production",
+      "service": "corvane",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 25,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 7,
+          "text": "25s",
+          "form": "go"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 5,
+          "text": "25 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 17,
+          "text": "25s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "corvane.timeout.staging",
+      "service": "corvane",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 50,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 75,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 7,
+          "text": "50s",
+          "form": "go"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 6,
+          "text": "50 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 17,
+          "text": "50s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "corvane.retries",
+      "service": "corvane",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 17,
+          "text": "tries again, up to five times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 8,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 33,
+          "text": "tries again, up to five times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "corvane.port",
+      "service": "corvane",
+      "key": "port",
+      "type": "port",
+      "value": 8242,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 7,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 13,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-service.yaml",
+          "line": 11,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 28,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 10,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-service.yaml",
+          "line": 11,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane.yaml",
+          "line": 28,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 13,
+          "text": "8242",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 13,
+          "text": "8242",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.replicas.production",
+      "service": "corvane",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 9,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 5,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.memory_limit",
+      "service": "corvane",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1408,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 10,
+          "text": "1408Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 34,
+          "text": "1408Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane.yaml",
+          "line": 34,
+          "text": "1408Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 10,
+          "text": "1408Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "corvane.payload_limit",
+      "service": "corvane",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 11,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 9,
+          "text": "4Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 9,
+          "text": "4Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "corvane.version",
+      "service": "corvane",
+      "key": "service version",
+      "type": "version",
+      "value": "4.11.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 8,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 5,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/pyproject.toml",
+          "line": 3,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 18,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 22,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane.yaml",
+          "line": 18,
+          "text": "4.11.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane.yaml",
+          "line": 22,
+          "text": "4.11.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.create",
+      "service": "corvane",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v4/invoice-runs",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": "POST /api/v4/invoices",
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 13,
+          "text": "POST /api/v4/invoice-runs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 11,
+          "text": "/api/v4/invoice-runs",
+          "form": "path"
+        },
+        {
+          "file": "repos/billing/corvane/src/errors.py",
+          "line": 10,
+          "text": "/api/v4/invoice-runs",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.read",
+      "service": "corvane",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v4/invoices/{invoice_no}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 13,
+          "text": "GET /api/v4/invoices/{invoice_no}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 27,
+          "text": "/api/v4/invoices/{invoice_no}",
+          "form": "path"
+        },
+        {
+          "file": "repos/billing/corvane/src/errors.py",
+          "line": 11,
+          "text": "/api/v4/invoices/{invoice_no}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.cancel",
+      "service": "corvane",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": "DELETE /api/v4/invoices/{invoice_no}/draft",
+      "stated_in": []
+    },
+    {
+      "id": "corvane.owner",
+      "service": "corvane",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-bramble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/.github/CODEOWNERS",
+          "line": 3,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/README.md",
+          "line": 9,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 9,
+          "text": "Bramble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/pyproject.toml",
+          "line": 8,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane.yaml",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane.yaml",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 13,
+          "text": "crew-bramble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "corvane.error_code",
+      "service": "corvane",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "CRV-E60",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 22,
+          "text": "CRV-E60",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/openapi.json",
+          "line": 38,
+          "text": "CRV-E60",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/corvane/src/errors.py",
+          "line": 17,
+          "text": "CRV-E60",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 8,
+          "text": "CRV-E60",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 23,
+          "text": "CRV-E60",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.config_key",
+      "service": "corvane",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "INVOICE_RUN_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/src/errors.py",
+          "line": 8,
+          "text": "INVOICE_RUN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 7,
+          "text": "INVOICE_RUN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 7,
+          "text": "INVOICE_RUN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/corvane.md",
+          "line": 8,
+          "text": "INVOICE_RUN_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "corvane.dependencies",
+      "service": "corvane",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "brackle",
+        "ostwick",
+        "fenwright"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 17,
+          "text": "brackle, ostwick and fenwright",
+          "form": "list"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 11,
+          "text": "brackle",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 12,
+          "text": "ostwick",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 13,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 11,
+          "text": "brackle",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 12,
+          "text": "ostwick",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 13,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 13,
+          "text": "brackle, ostwick and fenwright",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "corvane.forbidden_caller",
+      "service": "corvane",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "yarrick",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/corvane/README.md",
+          "line": 21,
+          "text": "yarrick",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 25,
+          "text": "yarrick",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.timeout.production",
+      "service": "wendle",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 90,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 7,
+          "text": "90s",
+          "form": "go"
+        },
+        {
+          "file": "repos/billing/docs/ops/wendle.md",
+          "line": 5,
+          "text": "90 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 18,
+          "text": "90s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "wendle.retries",
+      "service": "wendle",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/wendle/README.md",
+          "line": 13,
+          "text": "tries again, up to three times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 34,
+          "text": "tries again, up to three times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "wendle.port",
+      "service": "wendle",
+      "key": "port",
+      "type": "port",
+      "value": 8255,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 7,
+          "text": "8255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle-service.yaml",
+          "line": 11,
+          "text": "8255",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 28,
+          "text": "8255",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.replicas.production",
+      "service": "wendle",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/wendle.md",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.memory_limit",
+      "service": "wendle",
+      "key": "memory limit",
+      "type": "size",
+      "value": 704,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 10,
+          "text": "704Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 34,
+          "text": "704Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/billing/docs/ops/wendle.md",
+          "line": 11,
+          "text": "704Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "wendle.version",
+      "service": "wendle",
+      "key": "service version",
+      "type": "version",
+      "value": "1.1.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/README.md",
+          "line": 8,
+          "text": "1.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 18,
+          "text": "1.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 22,
+          "text": "1.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/wendle/pyproject.toml",
+          "line": 3,
+          "text": "1.1.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.owner",
+      "service": "wendle",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-bramble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/.github/CODEOWNERS",
+          "line": 4,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/README.md",
+          "line": 9,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle.yaml",
+          "line": 7,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/wendle/README.md",
+          "line": 9,
+          "text": "Bramble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/billing/wendle/pyproject.toml",
+          "line": 8,
+          "text": "crew-bramble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 13,
+          "text": "crew-bramble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "wendle.error_code",
+      "service": "wendle",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "WEN-E73",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/docs/ops/wendle.md",
+          "line": 9,
+          "text": "WEN-E73",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/wendle/src/errors.py",
+          "line": 12,
+          "text": "WEN-E73",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 24,
+          "text": "WEN-E73",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.config_key",
+      "service": "wendle",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "MATCH_BATCH_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 7,
+          "text": "MATCH_BATCH_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/docs/ops/wendle.md",
+          "line": 9,
+          "text": "MATCH_BATCH_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/wendle/src/errors.py",
+          "line": 8,
+          "text": "MATCH_BATCH_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "wendle.dependencies",
+      "service": "wendle",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "corvane",
+        "fenwright"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "corvane"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 10,
+          "text": "corvane",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 11,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/billing/wendle/README.md",
+          "line": 13,
+          "text": "corvane and fenwright",
+          "form": "list"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 14,
+          "text": "corvane and fenwright",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.timeout.production",
+      "service": "dunmere",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 6,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 10,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 8,
+          "text": "6s",
+          "form": "go"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 5,
+          "text": "6 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 19,
+          "text": "6s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.timeout.staging",
+      "service": "dunmere",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 28,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 8,
+          "text": "28s",
+          "form": "go"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 5,
+          "text": "28 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 19,
+          "text": "28s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.retries",
+      "service": "dunmere",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 9,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 35,
+          "text": "tries again, up to two times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.port",
+      "service": "dunmere",
+      "key": "port",
+      "type": "port",
+      "value": 3070,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 9,
+          "text": "3070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 16,
+          "text": "3070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 16,
+          "text": "3070",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 20,
+          "text": "3070",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.replicas.production",
+      "service": "dunmere",
+      "key": "replicas",
+      "type": "count",
+      "value": 7,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 18,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 13,
+          "text": "7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.memory_limit",
+      "service": "dunmere",
+      "key": "memory limit",
+      "type": "size",
+      "value": 576,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 19,
+          "text": "576m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 19,
+          "text": "576m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 13,
+          "text": "576Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.payload_limit",
+      "service": "dunmere",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 15,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 10,
+          "text": "3Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 10,
+          "text": "3Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.rate_limit",
+      "service": "dunmere",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1700,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 1100,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 15,
+          "text": "1700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 11,
+          "text": "1700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 11,
+          "text": "1700",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.version",
+      "service": "dunmere",
+      "key": "service version",
+      "type": "version",
+      "value": "6.8.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 5,
+          "text": "6.8.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 5,
+          "text": "6.8.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 5,
+          "text": "6.8.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 4,
+          "text": "6.8.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/package.json",
+          "line": 3,
+          "text": "6.8.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.create",
+      "service": "dunmere",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v6/portal-logins",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 11,
+          "text": "POST /api/v6/portal-logins",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 8,
+          "text": "/api/v6/portal-logins",
+          "form": "path"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 6,
+          "text": "/api/v6/portal-logins",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.read",
+      "service": "dunmere",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v6/portal-logins/{login_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 12,
+          "text": "GET /api/v6/portal-logins/{login_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 18,
+          "text": "/api/v6/portal-logins/{login_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 7,
+          "text": "/api/v6/portal-logins/{login_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.cancel",
+      "service": "dunmere",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /api/v6/portal-logins/{login_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 13,
+          "text": "DELETE /api/v6/portal-logins/{login_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 18,
+          "text": "/api/v6/portal-logins/{login_id}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 8,
+          "text": "/api/v6/portal-logins/{login_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.owner",
+      "service": "dunmere",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-cobalt",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/.github/CODEOWNERS",
+          "line": 1,
+          "text": "crew-cobalt",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 5,
+          "text": "Cobalt",
+          "form": "crew"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 6,
+          "text": "crew-cobalt",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 15,
+          "text": "crew-cobalt",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.error_code",
+      "service": "dunmere",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "DUN-E05",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 5,
+          "text": "DUN-E05",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 17,
+          "text": "DUN-E05",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 27,
+          "text": "DUN-E05",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/openapi.yml",
+          "line": 36,
+          "text": "DUN-E05",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 12,
+          "text": "DUN-E05",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 25,
+          "text": "DUN-E05",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.config_key",
+      "service": "dunmere",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "PORTAL_UPSTREAM_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 8,
+          "text": "PORTAL_UPSTREAM_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 8,
+          "text": "PORTAL_UPSTREAM_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/docs/operations.md",
+          "line": 5,
+          "text": "PORTAL_UPSTREAM_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/src/server.js",
+          "line": 3,
+          "text": "PORTAL_UPSTREAM_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.dependencies",
+      "service": "dunmere",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "corvane",
+        "yarrick"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "corvane",
+        "tambrel",
+        "yarrick"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/dunmere/README.md",
+          "line": 21,
+          "text": "corvane and yarrick",
+          "form": "list"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 13,
+          "text": "corvane",
+          "form": "member"
+        },
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 14,
+          "text": "yarrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 13,
+          "text": "corvane",
+          "form": "member"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 14,
+          "text": "yarrick",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 15,
+          "text": "corvane and yarrick",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.timeout.production",
+      "service": "yarrick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 18,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "18 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 7,
+          "text": "18s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 20,
+          "text": "18s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.timeout.staging",
+      "service": "yarrick",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 55,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "55 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 7,
+          "text": "55s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 20,
+          "text": "55s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.retries",
+      "service": "yarrick",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 6,
+          "text": "tries again, up to three times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 36,
+          "text": "tries again, up to three times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.port",
+      "service": "yarrick",
+      "key": "port",
+      "type": "port",
+      "value": 9310,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/dunmere/compose.staging.yaml",
+          "line": 14,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/dunmere/compose.yaml",
+          "line": 14,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 8,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 33,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 42,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 60,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 42,
+          "text": "9310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 60,
+          "text": "9310",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.replicas.production",
+      "service": "yarrick",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 23,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.memory_limit",
+      "service": "yarrick",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1152,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "1152Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 48,
+          "text": "1152Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 48,
+          "text": "1152Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.payload_limit",
+      "service": "yarrick",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 8,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 9,
+          "text": "5Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 9,
+          "text": "5Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.rate_limit",
+      "service": "yarrick",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 360,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 480,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 8,
+          "text": "360",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 10,
+          "text": "360",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 10,
+          "text": "360",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.version",
+      "service": "yarrick",
+      "key": "service version",
+      "type": "version",
+      "value": "2.9.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 8,
+          "text": "2.9.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 4,
+          "text": "2.9.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 32,
+          "text": "2.9.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 36,
+          "text": "2.9.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 32,
+          "text": "2.9.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 36,
+          "text": "2.9.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.create",
+      "service": "yarrick",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v2/field-visits",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 12,
+          "text": "POST /api/v2/field-visits",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 30,
+          "text": "/api/v2/field-visits",
+          "form": "path"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 8,
+          "text": "/api/v2/field-visits",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.read",
+      "service": "yarrick",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v2/field-visits/{visit_id}/plan",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "GET /api/v2/field-visits/{visit_id}",
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 16,
+          "text": "GET /api/v2/field-visits/{visit_id}/plan",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 31,
+          "text": "/api/v2/field-visits/{visit_id}/plan",
+          "form": "path"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 18,
+          "text": "/api/v2/field-visits/{visit_id}/plan",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.cancel",
+      "service": "yarrick",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /api/v2/field-visits/{visit_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 20,
+          "text": "DELETE /api/v2/field-visits/{visit_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 32,
+          "text": "/api/v2/field-visits/{visit_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 28,
+          "text": "/api/v2/field-visits/{visit_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.owner",
+      "service": "yarrick",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-thimble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/CODEOWNERS",
+          "line": 1,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 8,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 6,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 11,
+          "text": "Thimble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 21,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 21,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 17,
+          "text": "crew-thimble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.error_code",
+      "service": "yarrick",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "YAR-E81",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 17,
+          "text": "YAR-E81",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 17,
+          "text": "YAR-E81",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 27,
+          "text": "YAR-E81",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/api.yaml",
+          "line": 37,
+          "text": "YAR-E81",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 4,
+          "text": "YAR-E81",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 26,
+          "text": "YAR-E81",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.config_key",
+      "service": "yarrick",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "VISIT_PLAN_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+          "line": 13,
+          "text": "VISIT_PLAN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "VISIT_PLAN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 7,
+          "text": "VISIT_PLAN_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 7,
+          "text": "VISIT_PLAN_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.dependencies",
+      "service": "yarrick",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "fenwright",
+        "mossop"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "fenwright"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/yarrick/README.md",
+          "line": 22,
+          "text": "fenwright and mossop",
+          "form": "list"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 12,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 13,
+          "text": "mossop",
+          "form": "member"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 12,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 13,
+          "text": "mossop",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 16,
+          "text": "fenwright and mossop",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "lathby.timeout.production",
+      "service": "lathby",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 60,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "one minute",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 7,
+          "text": "60s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/decisions/03-valve-orders-are-sent-once.md",
+          "line": 13,
+          "text": "one minute",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 21,
+          "text": "60s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "lathby.timeout.staging",
+      "service": "lathby",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "20 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 7,
+          "text": "20s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 21,
+          "text": "20s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "lathby.retries",
+      "service": "lathby",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 6,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/decisions/03-valve-orders-are-sent-once.md",
+          "line": 13,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 42,
+          "text": "does not try again",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "lathby.port",
+      "service": "lathby",
+      "key": "port",
+      "type": "port",
+      "value": 9322,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 8,
+          "text": "9322",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/cmd/lathby/main.go",
+          "line": 32,
+          "text": "9322",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 40,
+          "text": "9322",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 58,
+          "text": "9322",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 40,
+          "text": "9322",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 58,
+          "text": "9322",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lathby.replicas.production",
+      "service": "lathby",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 21,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lathby.memory_limit",
+      "service": "lathby",
+      "key": "memory limit",
+      "type": "size",
+      "value": 320,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 256,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "320Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 46,
+          "text": "320Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 46,
+          "text": "320Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "lathby.payload_limit",
+      "service": "lathby",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 8,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 9,
+          "text": "2Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 9,
+          "text": "2Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "lathby.version",
+      "service": "lathby",
+      "key": "service version",
+      "type": "version",
+      "value": "5.2.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 8,
+          "text": "5.2.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 4,
+          "text": "5.2.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 30,
+          "text": "5.2.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 34,
+          "text": "5.2.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 30,
+          "text": "5.2.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 34,
+          "text": "5.2.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lathby.endpoint.create",
+      "service": "lathby",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v5/valve-orders",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 12,
+          "text": "POST /api/v5/valve-orders",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/cmd/lathby/main.go",
+          "line": 30,
+          "text": "/api/v5/valve-orders",
+          "form": "path"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 8,
+          "text": "/api/v5/valve-orders",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lathby.endpoint.read",
+      "service": "lathby",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v5/valve-orders/{order_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 16,
+          "text": "GET /api/v5/valve-orders/{order_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/cmd/lathby/main.go",
+          "line": 31,
+          "text": "/api/v5/valve-orders/{order_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 18,
+          "text": "/api/v5/valve-orders/{order_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "lathby.owner",
+      "service": "lathby",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-thimble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/CODEOWNERS",
+          "line": 2,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 8,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 6,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 11,
+          "text": "Thimble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 19,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 19,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 17,
+          "text": "crew-thimble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "lathby.error_code",
+      "service": "lathby",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "LAT-E92",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/cmd/lathby/main.go",
+          "line": 17,
+          "text": "LAT-E92",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 17,
+          "text": "LAT-E92",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/api.yaml",
+          "line": 27,
+          "text": "LAT-E92",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 4,
+          "text": "LAT-E92",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 27,
+          "text": "LAT-E92",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lathby.config_key",
+      "service": "lathby",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "VALVE_ACK_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/cmd/lathby/main.go",
+          "line": 13,
+          "text": "VALVE_ACK_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "VALVE_ACK_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 7,
+          "text": "VALVE_ACK_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 7,
+          "text": "VALVE_ACK_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "lathby.dependencies",
+      "service": "lathby",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "mossop"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 18,
+          "text": "mossop",
+          "form": "list"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 11,
+          "text": "mossop",
+          "form": "member"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 11,
+          "text": "mossop",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 17,
+          "text": "mossop",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "lathby.forbidden_caller",
+      "service": "lathby",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "dunmere",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/README.md",
+          "line": 18,
+          "text": "dunmere",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/decisions/03-valve-orders-are-sent-once.md",
+          "line": 15,
+          "text": "dunmere",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 26,
+          "text": "dunmere",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.timeout.production",
+      "service": "mossop",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 5,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "5 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 7,
+          "text": "5s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 22,
+          "text": "5s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 13,
+          "text": "5 seconds",
+          "form": "spoken"
+        }
+      ]
+    },
+    {
+      "id": "mossop.timeout.staging",
+      "service": "mossop",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 12,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "12 seconds",
+          "form": "spoken"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 7,
+          "text": "12s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 22,
+          "text": "12s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "mossop.retries",
+      "service": "mossop",
+      "key": "retry count",
+      "type": "count",
+      "value": 8,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 6,
+          "text": "tries again, up to eight times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 8,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 8,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 37,
+          "text": "tries again, up to eight times",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 13,
+          "text": "tries again, up to eight times",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "mossop.port",
+      "service": "mossop",
+      "key": "port",
+      "type": "port",
+      "value": 9337,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/lathby/manifests/production.yaml",
+          "line": 11,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/lathby/manifests/staging.yaml",
+          "line": 11,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/README.md",
+          "line": 8,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/cmd/mossop/main.go",
+          "line": 30,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 39,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 57,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 39,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 57,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 13,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 13,
+          "text": "9337",
+          "form": "plain"
+        },
+        {
+          "file": "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml",
+          "line": 11,
+          "text": "9337",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.replicas.production",
+      "service": "mossop",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 20,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.memory_limit",
+      "service": "mossop",
+      "key": "memory limit",
+      "type": "size",
+      "value": 448,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 7,
+          "text": "448Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 45,
+          "text": "448Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 45,
+          "text": "448Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "mossop.version",
+      "service": "mossop",
+      "key": "service version",
+      "type": "version",
+      "value": "0.10.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "0.9.12",
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/README.md",
+          "line": 8,
+          "text": "0.10.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 29,
+          "text": "0.10.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 33,
+          "text": "0.10.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 29,
+          "text": "0.10.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 33,
+          "text": "0.10.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.owner",
+      "service": "mossop",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-gannet",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/CODEOWNERS",
+          "line": 3,
+          "text": "crew-gannet",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/README.md",
+          "line": 8,
+          "text": "crew-gannet",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 11,
+          "text": "Gannet",
+          "form": "crew"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 18,
+          "text": "crew-gannet",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 18,
+          "text": "crew-gannet",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 19,
+          "text": "crew-gannet",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "mossop.error_code",
+      "service": "mossop",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "MOS-E26",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/cmd/mossop/main.go",
+          "line": 17,
+          "text": "MOS-E26",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 4,
+          "text": "MOS-E26",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 28,
+          "text": "MOS-E26",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 15,
+          "text": "MOS-E26",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.config_key",
+      "service": "mossop",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "ALARM_SEND_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/cmd/mossop/main.go",
+          "line": 13,
+          "text": "ALARM_SEND_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/doc/when-it-breaks.md",
+          "line": 5,
+          "text": "ALARM_SEND_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 7,
+          "text": "ALARM_SEND_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 7,
+          "text": "ALARM_SEND_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "mossop.dependencies",
+      "service": "mossop",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "fenwright"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/README.md",
+          "line": 10,
+          "text": "fenwright",
+          "form": "list"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 10,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 10,
+          "text": "fenwright",
+          "form": "member"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 18,
+          "text": "fenwright",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "mossop.forbidden_caller",
+      "service": "mossop",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "tambrel",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/field-work/services/mossop/README.md",
+          "line": 10,
+          "text": "tambrel",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-calls-whom.md",
+          "line": 27,
+          "text": "tambrel",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.timeout.production",
+      "service": "fenwright",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 35,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/production/settings.yaml",
+          "line": 7,
+          "text": "35s",
+          "form": "go"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 5,
+          "text": "35 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 23,
+          "text": "35s",
+          "form": "go"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 15,
+          "text": "35 seconds",
+          "form": "spoken"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.timeout.staging",
+      "service": "fenwright",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 120,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/staging/settings.yaml",
+          "line": 7,
+          "text": "120s",
+          "form": "go"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 5,
+          "text": "120 sec",
+          "form": "sec"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 23,
+          "text": "120s",
+          "form": "go"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.retries",
+      "service": "fenwright",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/production/settings.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/settings.yaml",
+          "line": 8,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 9,
+          "text": "does not try again",
+          "form": "again_clause"
+        },
+        {
+          "file": "repos/platform/handbook/patience.md",
+          "line": 43,
+          "text": "does not try again",
+          "form": "again_clause"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.port",
+      "service": "fenwright",
+      "key": "port",
+      "type": "port",
+      "value": 8460,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/billing/deploy/prod/corvane-settings.yaml",
+          "line": 13,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/prod/wendle-settings.yaml",
+          "line": 11,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/billing/deploy/staging/corvane-settings.yaml",
+          "line": 13,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 9,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/production/service.yaml",
+          "line": 11,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 28,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/service.yaml",
+          "line": 11,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/workload.yaml",
+          "line": 28,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/src/server.js",
+          "line": 19,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/production.yaml",
+          "line": 10,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/mossop/manifests/staging.yaml",
+          "line": 10,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/production.yaml",
+          "line": 12,
+          "text": "8460",
+          "form": "plain"
+        },
+        {
+          "file": "repos/field-work/services/yarrick/manifests/staging.yaml",
+          "line": 12,
+          "text": "8460",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.replicas.production",
+      "service": "fenwright",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 13,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 15,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.memory_limit",
+      "service": "fenwright",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2304,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 34,
+          "text": "2304Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/workload.yaml",
+          "line": 34,
+          "text": "2304Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 13,
+          "text": "2304Mi",
+          "form": "mebi"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.payload_limit",
+      "service": "fenwright",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 20,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 14,
+          "text": "20 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/fenwright/chart/production/settings.yaml",
+          "line": 9,
+          "text": "20Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/settings.yaml",
+          "line": 9,
+          "text": "20Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/platform/decisions/12-large-bodies-only-where-needed.md",
+          "line": 13,
+          "text": "20 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.rate_limit",
+      "service": "fenwright",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 240,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 14,
+          "text": "240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/production/settings.yaml",
+          "line": 10,
+          "text": "240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/settings.yaml",
+          "line": 10,
+          "text": "240",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.version",
+      "service": "fenwright",
+      "key": "service version",
+      "type": "version",
+      "value": "3.0.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 5,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 18,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 22,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/workload.yaml",
+          "line": 18,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/workload.yaml",
+          "line": 22,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 5,
+          "text": "3.0.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/package.json",
+          "line": 3,
+          "text": "3.0.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.endpoint.create",
+      "service": "fenwright",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /api/v3/letters",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 11,
+          "text": "POST /api/v3/letters",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 11,
+          "text": "/api/v3/letters",
+          "form": "path"
+        },
+        {
+          "file": "repos/fenwright/src/server.js",
+          "line": 6,
+          "text": "/api/v3/letters",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.endpoint.read",
+      "service": "fenwright",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /api/v3/letters/{letter_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 12,
+          "text": "GET /api/v3/letters/{letter_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 27,
+          "text": "/api/v3/letters/{letter_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/fenwright/src/server.js",
+          "line": 7,
+          "text": "/api/v3/letters/{letter_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.owner",
+      "service": "fenwright",
+      "key": "owning team",
+      "type": "owner",
+      "value": "crew-thimble",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "crew-gannet",
+      "stated_in": [
+        {
+          "file": "repos/fenwright/.github/CODEOWNERS",
+          "line": 1,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/README.md",
+          "line": 5,
+          "text": "Thimble",
+          "form": "crew"
+        },
+        {
+          "file": "repos/fenwright/chart/production/workload.yaml",
+          "line": 7,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/workload.yaml",
+          "line": 7,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 7,
+          "text": "crew-thimble",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/who-does-what.md",
+          "line": 17,
+          "text": "crew-thimble",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.error_code",
+      "service": "fenwright",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "FEN-E33",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 5,
+          "text": "FEN-E33",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 22,
+          "text": "FEN-E33",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/openapi.json",
+          "line": 38,
+          "text": "FEN-E33",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/src/server.js",
+          "line": 11,
+          "text": "FEN-E33",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 29,
+          "text": "FEN-E33",
+          "form": "plain"
+        },
+        {
+          "file": "repos/platform/looking-back/02-11-late-alarms.md",
+          "line": 15,
+          "text": "FEN-E33",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.config_key",
+      "service": "fenwright",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "LETTER_RENDER_DEADLINE",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/fenwright/chart/production/settings.yaml",
+          "line": 7,
+          "text": "LETTER_RENDER_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/chart/staging/settings.yaml",
+          "line": 7,
+          "text": "LETTER_RENDER_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/docs/operations.md",
+          "line": 5,
+          "text": "LETTER_RENDER_DEADLINE",
+          "form": "plain"
+        },
+        {
+          "file": "repos/fenwright/src/server.js",
+          "line": 3,
+          "text": "LETTER_RENDER_DEADLINE",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "platform.first_response",
+      "service": "platform",
+      "key": "first response time",
+      "type": "duration",
+      "value": 15,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 13,
+          "text": "15 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.handover_length",
+      "service": "platform",
+      "key": "shift length",
+      "type": "duration",
+      "value": 12,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 9,
+          "text": "12 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.backup_retention",
+      "service": "platform",
+      "key": "backup retention",
+      "type": "duration",
+      "value": 35,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/on-duty.md",
+          "line": 35,
+          "text": "35 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.freeze_length",
+      "service": "platform",
+      "key": "release freeze",
+      "type": "duration",
+      "value": 5,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/platform/handbook/releases.md",
+          "line": 11,
+          "text": "5 days",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: crew-roster-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 180
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: crew-roster-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 8388608
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: crew-roster
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`crew-roster.tolvanes.example`)
+      middlewares:
+        - name: crew-roster-rate
+        - name: crew-roster-body
+      services:
+        - name: crew-roster
+          port: http

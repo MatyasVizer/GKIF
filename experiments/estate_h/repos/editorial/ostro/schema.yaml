@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: ostro API
+  version: 3.2.8
+  description: Cuts broadcasts into podcast episodes and sends them to the directories.
+servers:
+  - url: http://ostro.calderwick.lan:22230
+paths:
+  /v2/episodes:
+    post:
+      operationId: episode_create
+      tags:
+        - episode
+      responses:
+        "201":
+          description: Episode
+        "503":
+          description: The max wait is over (EPI2309)
+  /v2/published-episodes/{episode_id}:
+    get:
+      operationId: episode_read
+      tags:
+        - episode
+      parameters:
+        - name: episode_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Episode
+        "503":
+          description: The max wait is over (EPI2309)

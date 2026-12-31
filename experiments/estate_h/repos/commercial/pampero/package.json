@@ -1,0 +1,13 @@
+{
+  "name": "@calderwick/pampero",
+  "version": "2.4.7",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "config": "^3.3.12",
+    "json5": "^2.2.3"
+  }
+}

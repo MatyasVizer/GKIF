@@ -1,0 +1,14 @@
+{
+  "name": "@quillhaven/reagent-stock",
+  "version": "2026.10.2",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/main.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

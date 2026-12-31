@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Price list API
+  version: 6.0.9
+  contact:
+    name: Money Engineering
+servers:
+  - url: http://price-list.service.consul:4630
+paths:
+  /v6/hire-prices:
+    post:
+      summary: Create a hire price
+      operationId: createHirePrice
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is price_lookup_timed_out
+  /v6/hire-prices/{priceCode}:
+    parameters:
+      - in: path
+        name: priceCode
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a hire price
+      operationId: fetchHirePrice
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is price_lookup_timed_out

@@ -1,0 +1,5448 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 116,
+    "outdated": 21,
+    "wrong": 1,
+    "lost": 1,
+    "unclear": 17
+  },
+  "questions": {
+    "affected": [
+      "Q02",
+      "Q05",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q24",
+      "Q27",
+      "Q30",
+      "Q31",
+      "Q35",
+      "Q37",
+      "Q39",
+      "Q44",
+      "Q52",
+      "Q53",
+      "Q55",
+      "Q56"
+    ],
+    "unaffected": [
+      "Q01",
+      "Q03",
+      "Q04",
+      "Q06",
+      "Q10",
+      "Q11",
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q23",
+      "Q25",
+      "Q26",
+      "Q28",
+      "Q29",
+      "Q32",
+      "Q33",
+      "Q34",
+      "Q36",
+      "Q38",
+      "Q40",
+      "Q41",
+      "Q42",
+      "Q43",
+      "Q45",
+      "Q46",
+      "Q48",
+      "Q49",
+      "Q50",
+      "Q51",
+      "Q54",
+      "Q57",
+      "Q58",
+      "Q59"
+    ],
+    "undecided": [
+      "Q17",
+      "Q22",
+      "Q47",
+      "Q60"
+    ]
+  },
+  "to_confirm": [
+    "corvane.forbidden_caller",
+    "lathby.retries"
+  ],
+  "facts": [
+    {
+      "id": "tambrel.timeout.production",
+      "service": "tambrel",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "outdated",
+          "found": "30s",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "30s",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "30s; 90s",
+          "why": "environment not clear",
+          "text": "| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.timeout.staging",
+      "service": "tambrel",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "90s",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "90s",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "30s; 90s",
+          "why": "environment not clear",
+          "text": "| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.retries",
+      "service": "tambrel",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "faq.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "does not retry",
+          "why": "one value for this service and key",
+          "text": "**If tambrel does not retry, do we lose readings?** Readings sent through a collector are kept there until accepted, and the collector tries again."
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "does not retry",
+          "why": "one value for this service and key",
+          "text": "Failed requests are not lost: tambrel does not retry, but a collector keeps its readings until they are accepted and comes back by itself."
+        }
+      ]
+    },
+    {
+      "id": "tambrel.port",
+      "service": "tambrel",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "8110",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | 8110 | `POST /api/v1/meter-readings` | 201 | TAM-E17 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "8110",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | Takes in meter readings | lantern | `telemetry` | 8110 |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "8110",
+          "why": "one value for this service and key",
+          "text": "| Port | 8110 |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.replicas.production",
+      "service": "tambrel",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "9",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 9 | 1 | 640Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "9",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 9 | 640Mi |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "9; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 9 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.memory_limit",
+      "service": "tambrel",
+      "key": "memory limit",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "undecided",
+          "found": "20 MiB; 10 MiB",
+          "why": "several services in one sentence",
+          "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "640Mi",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 9 | 1 | 640Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "640Mi",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 9 | 640Mi |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "640Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 640Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.payload_limit",
+      "service": "tambrel",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "10 MiB",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 10 MiB | 7200 per sender (120 a second) |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "undecided",
+          "found": "20 MiB; 10 MiB",
+          "why": "several services in one sentence",
+          "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "10 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 10 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.rate_limit",
+      "service": "tambrel",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "120 a second",
+          "why": "one value for this service and key",
+          "text": "| tambrel | 10 MiB | 7200 per sender (120 a second) |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "7200 requests a minute; 120 a second",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 7200 requests a minute per sender (120 a second, counted over a minute) |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.version",
+      "service": "tambrel",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 68,
+          "outcome": "outdated",
+          "found": "1.14.2",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | 1.14.2 | image only | `api/openapi.yaml` |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "1.14.2",
+          "why": "one value for this service and key",
+          "text": "| Release | 1.14.2 |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.endpoint.create",
+      "service": "tambrel",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /api/v1/meter-readings",
+          "why": "exact and unique",
+          "text": "| [tambrel](services/tambrel.md) | 8110 | `POST /api/v1/meter-readings` | 201 | TAM-E17 |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /api/v1/meter-readings",
+          "why": "exact and unique",
+          "text": "| `POST /api/v1/meter-readings` | Submit a reading | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.endpoint.read",
+      "service": "tambrel",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /api/v1/meter-readings/{reading_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v1/meter-readings/{reading_id}` | 200 | |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /api/v1/meter-readings/{reading_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v1/meter-readings/{reading_id}` | Fetch one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.owner",
+      "service": "tambrel",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| [tambrel](services/tambrel.md) | Takes in meter readings | lantern | `telemetry` | 8110 |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-lantern |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.error_code",
+      "service": "tambrel",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "TAM-E17",
+          "why": "exact and unique",
+          "text": "| [tambrel](services/tambrel.md) | 8110 | `POST /api/v1/meter-readings` | 201 | TAM-E17 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "TAM-E17",
+          "why": "exact and unique",
+          "text": "| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "TAM-E17",
+          "why": "exact and unique",
+          "text": "| [tambrel](services/tambrel.md) | TAM-E17 | 30s | TAM-E31 | Collector signature does not match its key |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "TAM-E17",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (TAM-E17)."
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "TAM-E17",
+          "why": "exact and unique",
+          "text": "| TAM-E17 | A reading was not stored in time; the line names the reading, the collector and the elapsed time | Find out what was slow before touching the limit. ostwick is the only service tambrel calls |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.config_key",
+      "service": "tambrel",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "INTAKE_REQUEST_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |"
+        },
+        {
+          "page": "services/tambrel.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "INTAKE_REQUEST_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |"
+        }
+      ]
+    },
+    {
+      "id": "tambrel.dependencies",
+      "service": "tambrel",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "ostwick",
+          "why": "set of called services",
+          "text": "| [tambrel](services/tambrel.md) | ostwick | dunmere |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.timeout.production",
+      "service": "skerrow",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 57,
+          "outcome": "outdated",
+          "found": "45s",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "outdated",
+          "found": "45s",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "45s",
+          "why": "one value for this service and key",
+          "text": "| Time limit (`CHECK_STEP_DEADLINE`) | 45s per step in production |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.retries",
+      "service": "skerrow",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 6 |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.port",
+      "service": "skerrow",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "8124; 8255; 9337",
+          "why": "several services in one sentence",
+          "text": "[skerrow](services/skerrow.md) (8124), [wendle](services/wendle.md) (8255) and [mossop](services/mossop.md) (9337) listen on a port but have no API description."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "8124",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | Checks readings for the impossible | lantern | `telemetry` | 8124 |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "8124",
+          "why": "one value for this service and key",
+          "text": "| Port | 8124 |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.replicas.production",
+      "service": "skerrow",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| skerrow | 3 | – | 1792Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| skerrow | 3 | 1792Mi |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| Copies | 3 in production |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.memory_limit",
+      "service": "skerrow",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "1792Mi",
+          "why": "one value for this service and key",
+          "text": "| skerrow | 3 | – | 1792Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "1792Mi",
+          "why": "one value for this service and key",
+          "text": "| skerrow | 3 | 1792Mi |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "1792Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1792Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.version",
+      "service": "skerrow",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "0.23.0",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | 0.23.0 | image only | none |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "0.23.0",
+          "why": "one value for this service and key",
+          "text": "| Release | 0.23.0 |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.owner",
+      "service": "skerrow",
+      "key": "owning team",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "gannet",
+          "why": "another value in running text",
+          "text": "mossop is called by skerrow and lathby all the same; ask crew-gannet about its interface."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| [skerrow](services/skerrow.md) | Checks readings for the impossible | lantern | `telemetry` | 8124 |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-lantern |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.error_code",
+      "service": "skerrow",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "SKR-E21",
+          "why": "exact and unique",
+          "text": "| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "SKR-E21",
+          "why": "exact and unique",
+          "text": "| [skerrow](services/skerrow.md) | SKR-E21 | 45s | SKR-E38 | Rule has no threshold for the meter class |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "SKR-E21",
+          "why": "exact and unique",
+          "text": "| SKR-E21 | A check ran out of time; the line names the rule, the entry and the elapsed time | Find what was slow before changing the limit |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.config_key",
+      "service": "skerrow",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "CHECK_STEP_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |"
+        },
+        {
+          "page": "services/skerrow.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "CHECK_STEP_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`CHECK_STEP_DEADLINE`) | 45s per step in production |"
+        }
+      ]
+    },
+    {
+      "id": "skerrow.dependencies",
+      "service": "skerrow",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "mossop, ostwick",
+          "why": "set of called services",
+          "text": "| [skerrow](services/skerrow.md) | ostwick, mossop | – |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.timeout.production",
+      "service": "ostwick",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "2s",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "2s",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "undecided",
+          "found": "2s",
+          "why": "environment not clear",
+          "text": "- **ostwick's 2s** makes a greedy query hurt only its sender (decision 9)."
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "2s; 6s",
+          "why": "environment not clear",
+          "text": "| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.timeout.staging",
+      "service": "ostwick",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "6s",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "6s",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "undecided",
+          "found": "2s",
+          "why": "environment not clear",
+          "text": "- **ostwick's 2s** makes a greedy query hurt only its sender (decision 9)."
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "2s; 6s",
+          "why": "environment not clear",
+          "text": "| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.port",
+      "service": "ostwick",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "8131",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | 8131 | `POST /api/v3/archive-entries` | 201 | OST-E09 |"
+        },
+        {
+          "page": "configuration.md",
+          "line": 96,
+          "outcome": "undecided",
+          "found": "8131; 8242",
+          "why": "several services in one sentence",
+          "text": "Inside the cluster an address looks like `http://ostwick.telemetry.svc.cluster.local:8131`. dunmere uses names such as `http://corvane.billing.internal:8242`."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "8131",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | Archive of all readings | lantern | `telemetry` | 8131 |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "8131",
+          "why": "one value for this service and key",
+          "text": "| Port | 8131 |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.replicas.production",
+      "service": "ostwick",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 99,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 4 | 1 | 4096Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 99,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 4 | 4096Mi |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "4; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 4 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.memory_limit",
+      "service": "ostwick",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 99,
+          "outcome": "outdated",
+          "found": "4096Mi",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 4 | 1 | 4096Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 99,
+          "outcome": "outdated",
+          "found": "4096Mi",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 4 | 4096Mi |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "4096Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 4096Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.payload_limit",
+      "service": "ostwick",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "16 MiB",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 16 MiB | 9000 per sender (150 a second) |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "16 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 16 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.rate_limit",
+      "service": "ostwick",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "150 a second",
+          "why": "one value for this service and key",
+          "text": "| ostwick | 16 MiB | 9000 per sender (150 a second) |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "9000 requests a minute; 150 a second",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 9000 requests a minute per sender (150 a second, counted over a minute) |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.version",
+      "service": "ostwick",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "3.5.1",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | 3.5.1 | image only | `api/openapi.yaml` |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "3.5.1",
+          "why": "one value for this service and key",
+          "text": "| Release | 3.5.1 |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.endpoint.create",
+      "service": "ostwick",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /api/v3/archive-entries",
+          "why": "exact and unique",
+          "text": "| [ostwick](services/ostwick.md) | 8131 | `POST /api/v3/archive-entries` | 201 | OST-E09 |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /api/v3/archive-entries",
+          "why": "exact and unique",
+          "text": "| `POST /api/v3/archive-entries` | Add an entry | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.endpoint.read",
+      "service": "ostwick",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /api/v3/archive-entries/{entry_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v3/archive-entries/{entry_id}` | 200 | |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /api/v3/archive-entries/{entry_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v3/archive-entries/{entry_id}` | Fetch one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.owner",
+      "service": "ostwick",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "outdated",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "The decision does not mention ostwick's 16 MiB; ask crew-lantern for the reason."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| [ostwick](services/ostwick.md) | Archive of all readings | lantern | `telemetry` | 8131 |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "lantern",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-lantern |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.error_code",
+      "service": "ostwick",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "OST-E09",
+          "why": "exact and unique",
+          "text": "| [ostwick](services/ostwick.md) | 8131 | `POST /api/v3/archive-entries` | 201 | OST-E09 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "OST-E09",
+          "why": "exact and unique",
+          "text": "| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "OST-E09",
+          "why": "exact and unique",
+          "text": "| [ostwick](services/ostwick.md) | OST-E09 | 2s | OST-E12 | Entry refers to a missing entry |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "OST-E09",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (OST-E09)."
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "OST-E09",
+          "why": "exact and unique",
+          "text": "| OST-E09 | A query for a meter was cancelled at the limit | Find what was slow before changing the limit |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.config_key",
+      "service": "ostwick",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "ARCHIVE_QUERY_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |"
+        },
+        {
+          "page": "services/ostwick.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "ARCHIVE_QUERY_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |"
+        }
+      ]
+    },
+    {
+      "id": "ostwick.forbidden_caller",
+      "service": "ostwick",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "dunmere",
+          "why": "one value for this service and key",
+          "text": "**What followed (decision 9, June meeting).** dunmere must never call ostwick, and shows only what invoices contain."
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "Portal",
+          "why": "one value for this service and key",
+          "text": "| dunmere → ostwick | Portal charts once halted the archive, and with it the burst-pipe checks (decision 9). The price is that charts are a day old |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.timeout.production",
+      "service": "brackle",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "750ms",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "750ms",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "750ms; 2000ms",
+          "why": "environment not clear",
+          "text": "| Time limit (`TARIFF_LOOKUP_TIMEOUT`) | 750ms production, 2000ms staging |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.timeout.staging",
+      "service": "brackle",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "2000ms",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "2000ms",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "750ms; 2000ms",
+          "why": "environment not clear",
+          "text": "| Time limit (`TARIFF_LOOKUP_TIMEOUT`) | 750ms production, 2000ms staging |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.retries",
+      "service": "brackle",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 2 |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.port",
+      "service": "brackle",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "8230",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | 8230 | `POST /api/v2/tariff-tables` | 201 | BRK-E44 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "8230",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | Tariffs | bramble | `billing` | 8230 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "8230",
+          "why": "one value for this service and key",
+          "text": "| Port | 8230 |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.replicas.production",
+      "service": "brackle",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| brackle | 2 | 1 | 384Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| brackle | 2 | 384Mi |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 30,
+          "outcome": "undecided",
+          "found": "2; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 2 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.memory_limit",
+      "service": "brackle",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "384Mi",
+          "why": "one value for this service and key",
+          "text": "| brackle | 2 | 1 | 384Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "384Mi",
+          "why": "one value for this service and key",
+          "text": "| brackle | 2 | 384Mi |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "384Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 384Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.payload_limit",
+      "service": "brackle",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| brackle | 1 MiB | 2700 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 1 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.rate_limit",
+      "service": "brackle",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "2700",
+          "why": "one value for this service and key",
+          "text": "| brackle | 1 MiB | 2700 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "2700 requests a minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 2700 requests a minute |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.version",
+      "service": "brackle",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "2.0.8",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | 2.0.8 | `pyproject.toml` | `openapi.json` |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2.0.8",
+          "why": "one value for this service and key",
+          "text": "| Release | 2.0.8 |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.endpoint.create",
+      "service": "brackle",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "POST /api/v2/tariff-tables",
+          "why": "exact and unique",
+          "text": "| [brackle](services/brackle.md) | 8230 | `POST /api/v2/tariff-tables` | 201 | BRK-E44 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /api/v2/tariff-tables",
+          "why": "exact and unique",
+          "text": "| `POST /api/v2/tariff-tables` | Create a table | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.endpoint.read",
+      "service": "brackle",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "GET /api/v2/tariff-tables/{table_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v2/tariff-tables/{table_id}` | 200 | |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /api/v2/tariff-tables/{table_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v2/tariff-tables/{table_id}` | Fetch one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.owner",
+      "service": "brackle",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| [brackle](services/brackle.md) | Tariffs | bramble | `billing` | 8230 |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-bramble |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.error_code",
+      "service": "brackle",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "BRK-E44",
+          "why": "exact and unique",
+          "text": "| [brackle](services/brackle.md) | 8230 | `POST /api/v2/tariff-tables` | 201 | BRK-E44 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "BRK-E44",
+          "why": "exact and unique",
+          "text": "| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "BRK-E44",
+          "why": "exact and unique",
+          "text": "| [brackle](services/brackle.md) | BRK-E44 | 750ms | BRK-E52 | Two tariff tables begin on the same day |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "BRK-E44",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (BRK-E44)."
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "BRK-E44",
+          "why": "exact and unique",
+          "text": "| BRK-E44 | No tariff found for a household class within the limit | Look for what was slow |"
+        }
+      ]
+    },
+    {
+      "id": "brackle.config_key",
+      "service": "brackle",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "outdated",
+          "found": "TARIFF_LOOKUP_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |"
+        },
+        {
+          "page": "services/brackle.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "TARIFF_LOOKUP_TIMEOUT",
+          "why": "exact and unique",
+          "text": "| Time limit (`TARIFF_LOOKUP_TIMEOUT`) | 750ms production, 2000ms staging |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.timeout.production",
+      "service": "corvane",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "25s",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "25s",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 117,
+          "outcome": "undecided",
+          "found": "25s",
+          "why": "environment not clear",
+          "text": "| corvane | fenwright | 25s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 117,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| corvane | fenwright | 25s | 35s |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "25s; 75s",
+          "why": "environment not clear",
+          "text": "| Time limit (`INVOICE_RUN_DEADLINE`) | 25s production, 75s staging |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.timeout.staging",
+      "service": "corvane",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "75s",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "outdated",
+          "found": "75s",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 117,
+          "outcome": "undecided",
+          "found": "25s",
+          "why": "environment not clear",
+          "text": "| corvane | fenwright | 25s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 117,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| corvane | fenwright | 25s | 35s |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "25s; 75s",
+          "why": "environment not clear",
+          "text": "| Time limit (`INVOICE_RUN_DEADLINE`) | 25s production, 75s staging |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.retries",
+      "service": "corvane",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 5 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.port",
+      "service": "corvane",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "8242",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | 8242 | `POST /api/v4/invoices` | 201 | CRV-E60 |"
+        },
+        {
+          "page": "configuration.md",
+          "line": 96,
+          "outcome": "undecided",
+          "found": "8131; 8242",
+          "why": "several services in one sentence",
+          "text": "Inside the cluster an address looks like `http://ostwick.telemetry.svc.cluster.local:8131`. dunmere uses names such as `http://corvane.billing.internal:8242`."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "8242",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | Invoices | bramble | `billing` | 8242 |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "8242",
+          "why": "one value for this service and key",
+          "text": "| Port | 8242 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.replicas.production",
+      "service": "corvane",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| corvane | 3 | 1 | 1408Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| corvane | 3 | 1408Mi |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 31,
+          "outcome": "undecided",
+          "found": "3; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 3 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.memory_limit",
+      "service": "corvane",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "1408Mi",
+          "why": "one value for this service and key",
+          "text": "| corvane | 3 | 1 | 1408Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "1408Mi",
+          "why": "one value for this service and key",
+          "text": "| corvane | 3 | 1408Mi |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "1408Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1408Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.payload_limit",
+      "service": "corvane",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| corvane | 4 MiB | not set |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 4 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.version",
+      "service": "corvane",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "4.11.0",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | 4.11.0 | `pyproject.toml` | `openapi.json` |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "4.11.0",
+          "why": "one value for this service and key",
+          "text": "| Release | 4.11.0 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.create",
+      "service": "corvane",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "POST /api/v4/invoices",
+          "why": "exact and unique",
+          "text": "| [corvane](services/corvane.md) | 8242 | `POST /api/v4/invoices` | 201 | CRV-E60 |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "POST /api/v4/invoices",
+          "why": "exact and unique",
+          "text": "| `POST /api/v4/invoices` | Create an invoice | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.read",
+      "service": "corvane",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "GET /api/v4/invoices/{invoice_no}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v4/invoices/{invoice_no}` | 200 | |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /api/v4/invoices/{invoice_no}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v4/invoices/{invoice_no}` | Fetch one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.endpoint.cancel",
+      "service": "corvane",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "outdated",
+          "found": "DELETE /api/v4/invoices/{invoice_no}/draft",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /api/v4/invoices/{invoice_no}/draft` | 204 | |"
+        },
+        {
+          "page": "faq.md",
+          "line": 85,
+          "outcome": "outdated",
+          "found": "DELETE /api/v4/invoices/{invoice_no}/draft",
+          "why": "exact and unique",
+          "text": "**Can I delete an invoice?** Only while it is a draft: `DELETE /api/v4/invoices/{invoice_no}/draft`."
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "DELETE /api/v4/invoices/{invoice_no}/draft",
+          "why": "exact and unique",
+          "text": "| `DELETE /api/v4/invoices/{invoice_no}/draft` | Discard it, only while it is a draft | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.owner",
+      "service": "corvane",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| [corvane](services/corvane.md) | Invoices | bramble | `billing` | 8242 |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-bramble |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.error_code",
+      "service": "corvane",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "CRV-E60",
+          "why": "exact and unique",
+          "text": "| [corvane](services/corvane.md) | 8242 | `POST /api/v4/invoices` | 201 | CRV-E60 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "CRV-E60",
+          "why": "exact and unique",
+          "text": "| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "CRV-E60",
+          "why": "exact and unique",
+          "text": "| [corvane](services/corvane.md) | CRV-E60 | 25s | CRV-E67 | Household has no class on that day |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "CRV-E60",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (CRV-E60)."
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "CRV-E60",
+          "why": "exact and unique",
+          "text": "| CRV-E60 | A run is stuck; the line names the run, the household, the silent upstream and the elapsed time | Look at the upstream it names |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.config_key",
+      "service": "corvane",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "INVOICE_RUN_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |"
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "INVOICE_RUN_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`INVOICE_RUN_DEADLINE`) | 25s production, 75s staging |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.dependencies",
+      "service": "corvane",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "brackle, fenwright, ostwick",
+          "why": "set of called services",
+          "text": "| [corvane](services/corvane.md) | brackle, ostwick, fenwright | wendle, dunmere |"
+        }
+      ]
+    },
+    {
+      "id": "corvane.forbidden_caller",
+      "service": "corvane",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "wendle.timeout.production",
+      "service": "wendle",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "90s",
+          "why": "one value for this service and key",
+          "text": "| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "90s",
+          "why": "one value for this service and key",
+          "text": "| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "90s",
+          "why": "one value for this service and key",
+          "text": "| Time limit (`MATCH_BATCH_DEADLINE`) | 90s per batch in production |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.retries",
+      "service": "wendle",
+      "key": "retry count",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        }
+      ]
+    },
+    {
+      "id": "wendle.port",
+      "service": "wendle",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "8124; 8255; 9337",
+          "why": "several services in one sentence",
+          "text": "[skerrow](services/skerrow.md) (8124), [wendle](services/wendle.md) (8255) and [mossop](services/mossop.md) (9337) listen on a port but have no API description."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "8255",
+          "why": "one value for this service and key",
+          "text": "| [wendle](services/wendle.md) | Matches bank payments to invoices | bramble | `billing` | 8255 |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "8255",
+          "why": "one value for this service and key",
+          "text": "| Port | 8255 |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.replicas.production",
+      "service": "wendle",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 102,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| wendle | 2 | – | 704Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 102,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| wendle | 2 | 704Mi |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Copies | 2 in production |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.memory_limit",
+      "service": "wendle",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 102,
+          "outcome": "correct",
+          "found": "704Mi",
+          "why": "one value for this service and key",
+          "text": "| wendle | 2 | – | 704Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 102,
+          "outcome": "correct",
+          "found": "704Mi",
+          "why": "one value for this service and key",
+          "text": "| wendle | 2 | 704Mi |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "704Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 704Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.version",
+      "service": "wendle",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "1.1.7",
+          "why": "one value for this service and key",
+          "text": "| [wendle](services/wendle.md) | 1.1.7 | `pyproject.toml` | none |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "1.1.7",
+          "why": "one value for this service and key",
+          "text": "| Release | 1.1.7 |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.owner",
+      "service": "wendle",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| [wendle](services/wendle.md) | Matches bank payments to invoices | bramble | `billing` | 8255 |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "bramble",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-bramble |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.error_code",
+      "service": "wendle",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "WEN-E73",
+          "why": "exact and unique",
+          "text": "| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "WEN-E73",
+          "why": "exact and unique",
+          "text": "| [wendle](services/wendle.md) | WEN-E73 | 90s | WEN-E79 | Payment fits two invoices |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "WEN-E73",
+          "why": "exact and unique",
+          "text": "| WEN-E73 | A batch was closed at the limit; the line says how many payments were left | The next batch takes the rest. If it recurs, look for what was slow |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.config_key",
+      "service": "wendle",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "MATCH_BATCH_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |"
+        },
+        {
+          "page": "services/wendle.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "MATCH_BATCH_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`MATCH_BATCH_DEADLINE`) | 90s per batch in production |"
+        }
+      ]
+    },
+    {
+      "id": "wendle.dependencies",
+      "service": "wendle",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "corvane",
+          "why": "set of called services",
+          "text": "| [wendle](services/wendle.md) | corvane | – |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.timeout.production",
+      "service": "dunmere",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "outdated",
+          "found": "10s",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "10s",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 118,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | corvane | 10s | 25s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 118,
+          "outcome": "undecided",
+          "found": "25s",
+          "why": "environment not clear",
+          "text": "| dunmere | corvane | 10s | 25s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 119,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | tambrel | 10s | 30s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 119,
+          "outcome": "undecided",
+          "found": "30s",
+          "why": "environment not clear",
+          "text": "| dunmere | tambrel | 10s | 30s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 120,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | yarrick | 10s | 18s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 120,
+          "outcome": "undecided",
+          "found": "18s",
+          "why": "environment not clear",
+          "text": "| dunmere | yarrick | 10s | 18s |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "10s; 28s",
+          "why": "environment not clear",
+          "text": "| Time limit (`PORTAL_UPSTREAM_DEADLINE`) | 10s production, 28s staging |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.timeout.staging",
+      "service": "dunmere",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "28s",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "28s",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 118,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | corvane | 10s | 25s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 118,
+          "outcome": "undecided",
+          "found": "25s",
+          "why": "environment not clear",
+          "text": "| dunmere | corvane | 10s | 25s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 119,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | tambrel | 10s | 30s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 119,
+          "outcome": "undecided",
+          "found": "30s",
+          "why": "environment not clear",
+          "text": "| dunmere | tambrel | 10s | 30s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 120,
+          "outcome": "undecided",
+          "found": "10s",
+          "why": "environment not clear",
+          "text": "| dunmere | yarrick | 10s | 18s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 120,
+          "outcome": "undecided",
+          "found": "18s",
+          "why": "environment not clear",
+          "text": "| dunmere | yarrick | 10s | 18s |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 26,
+          "outcome": "undecided",
+          "found": "10s; 28s",
+          "why": "environment not clear",
+          "text": "| Time limit (`PORTAL_UPSTREAM_DEADLINE`) | 10s production, 28s staging |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.retries",
+      "service": "dunmere",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 2 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.port",
+      "service": "dunmere",
+      "key": "port",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "3070",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |"
+        },
+        {
+          "page": "configuration.md",
+          "line": 96,
+          "outcome": "undecided",
+          "found": "8131; 8242",
+          "why": "several services in one sentence",
+          "text": "Inside the cluster an address looks like `http://ostwick.telemetry.svc.cluster.local:8131`. dunmere uses names such as `http://corvane.billing.internal:8242`."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "3070",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | Customer portal | cobalt | `dunmere` | 3070 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "3070",
+          "why": "one value for this service and key",
+          "text": "| Port | 3070 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.replicas.production",
+      "service": "dunmere",
+      "key": "replicas",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "twice",
+          "why": "several services in one sentence",
+          "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 103,
+          "outcome": "correct",
+          "found": "7",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 7 | 1 | 576Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 103,
+          "outcome": "correct",
+          "found": "7",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 7 | 576Mi |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 30,
+          "outcome": "undecided",
+          "found": "7; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 7 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.memory_limit",
+      "service": "dunmere",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "576Mi; 2304Mi",
+          "why": "several services in one sentence",
+          "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 103,
+          "outcome": "correct",
+          "found": "576Mi",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 7 | 1 | 576Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 103,
+          "outcome": "correct",
+          "found": "576Mi",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 7 | 576Mi |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "576Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 576Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.payload_limit",
+      "service": "dunmere",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 3 MiB | 1100 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 3 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.rate_limit",
+      "service": "dunmere",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "outdated",
+          "found": "1100",
+          "why": "one value for this service and key",
+          "text": "| dunmere | 3 MiB | 1100 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 29,
+          "outcome": "outdated",
+          "found": "1100 requests a minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 1100 requests a minute |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.version",
+      "service": "dunmere",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "6.8.4",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | 6.8.4 | `package.json` | `openapi.yml` |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "6.8.4",
+          "why": "one value for this service and key",
+          "text": "| Release | 6.8.4 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.create",
+      "service": "dunmere",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "POST /api/v6/portal-logins",
+          "why": "exact and unique",
+          "text": "| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /api/v6/portal-logins",
+          "why": "exact and unique",
+          "text": "| `POST /api/v6/portal-logins` | Start a login | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.read",
+      "service": "dunmere",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "GET /api/v6/portal-logins/{login_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v6/portal-logins/{login_id}` | 200 | |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /api/v6/portal-logins/{login_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v6/portal-logins/{login_id}` | Look at one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.endpoint.cancel",
+      "service": "dunmere",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "DELETE /api/v6/portal-logins/{login_id}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /api/v6/portal-logins/{login_id}` | 204 | |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "DELETE /api/v6/portal-logins/{login_id}",
+          "why": "exact and unique",
+          "text": "| `DELETE /api/v6/portal-logins/{login_id}` | End one | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.owner",
+      "service": "dunmere",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "cobalt",
+          "why": "one value for this service and key",
+          "text": "| [dunmere](services/dunmere.md) | Customer portal | cobalt | `dunmere` | 3070 |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "cobalt",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-cobalt |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.error_code",
+      "service": "dunmere",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "DUN-E05",
+          "why": "exact and unique",
+          "text": "| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "DUN-E05",
+          "why": "exact and unique",
+          "text": "| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "DUN-E05",
+          "why": "exact and unique",
+          "text": "| [dunmere](services/dunmere.md) | DUN-E05 | 10s | DUN-E11 | Member may not see that household |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "DUN-E05",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (DUN-E05)."
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "DUN-E05",
+          "why": "exact and unique",
+          "text": "| DUN-E05 | A page was given up; the line names the upstream it was waiting for | Look at that upstream first |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.config_key",
+      "service": "dunmere",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "PORTAL_UPSTREAM_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |"
+        },
+        {
+          "page": "services/dunmere.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "PORTAL_UPSTREAM_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`PORTAL_UPSTREAM_DEADLINE`) | 10s production, 28s staging |"
+        }
+      ]
+    },
+    {
+      "id": "dunmere.dependencies",
+      "service": "dunmere",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "corvane, tambrel, yarrick",
+          "why": "set of called services",
+          "text": "| [dunmere](services/dunmere.md) | corvane, tambrel, yarrick | – |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.timeout.production",
+      "service": "yarrick",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "18s",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "18s",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 116,
+          "outcome": "undecided",
+          "found": "18s",
+          "why": "environment not clear",
+          "text": "| yarrick | fenwright | 18s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 116,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| yarrick | fenwright | 18s | 35s |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "18s; 55s",
+          "why": "environment not clear",
+          "text": "| Time limit (`VISIT_PLAN_DEADLINE`) | 18s production, 55s staging |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.timeout.staging",
+      "service": "yarrick",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "55s",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "55s",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 116,
+          "outcome": "undecided",
+          "found": "18s",
+          "why": "environment not clear",
+          "text": "| yarrick | fenwright | 18s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 116,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| yarrick | fenwright | 18s | 35s |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "18s; 55s",
+          "why": "environment not clear",
+          "text": "| Time limit (`VISIT_PLAN_DEADLINE`) | 18s production, 55s staging |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.retries",
+      "service": "yarrick",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 3 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.port",
+      "service": "yarrick",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "9310",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | 9310 | `POST /api/v2/field-visits` | 201 | YAR-E81 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "9310",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | Plans fitters' visits | thimble | `field-work` | 9310 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "9310",
+          "why": "one value for this service and key",
+          "text": "| Port | 9310 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.replicas.production",
+      "service": "yarrick",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 104,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 2 | 1 | 1152Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 104,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 2 | 1152Mi |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 28,
+          "outcome": "undecided",
+          "found": "2; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 2 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.memory_limit",
+      "service": "yarrick",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 104,
+          "outcome": "correct",
+          "found": "1152Mi",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 2 | 1 | 1152Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 104,
+          "outcome": "correct",
+          "found": "1152Mi",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 2 | 1152Mi |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "1152Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 1152Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.payload_limit",
+      "service": "yarrick",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 5 MiB | 480 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 5 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.rate_limit",
+      "service": "yarrick",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "outdated",
+          "found": "480",
+          "why": "one value for this service and key",
+          "text": "| yarrick | 5 MiB | 480 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "480 requests a minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 480 requests a minute |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.version",
+      "service": "yarrick",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "2.9.3",
+          "why": "one value for this service and key",
+          "text": "- The API version in the path is separate from the release version: yarrick is release 2.9.3 with `/api/v2`, for example."
+        },
+        {
+          "page": "releases.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "2.9.3",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | 2.9.3 | image only | `doc/api.yaml` |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "2.9.3",
+          "why": "one value for this service and key",
+          "text": "| Release | 2.9.3 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.create",
+      "service": "yarrick",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "POST /api/v2/field-visits",
+          "why": "exact and unique",
+          "text": "| [yarrick](services/yarrick.md) | 9310 | `POST /api/v2/field-visits` | 201 | YAR-E81 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /api/v2/field-visits",
+          "why": "exact and unique",
+          "text": "| `POST /api/v2/field-visits` | Request a visit | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.read",
+      "service": "yarrick",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "GET /api/v2/field-visits/{visit_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v2/field-visits/{visit_id}` | 200 | |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "GET /api/v2/field-visits/{visit_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v2/field-visits/{visit_id}` | Look one up | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.endpoint.cancel",
+      "service": "yarrick",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "DELETE /api/v2/field-visits/{visit_id}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /api/v2/field-visits/{visit_id}` | 204 | |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "DELETE /api/v2/field-visits/{visit_id}",
+          "why": "exact and unique",
+          "text": "| `DELETE /api/v2/field-visits/{visit_id}` | Call one off | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.owner",
+      "service": "yarrick",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "thimble; gannet",
+          "why": "several services in one sentence",
+          "text": "**The usual trap:** mossop is in the `field-work` repository next to yarrick and lathby, but it belongs to crew-gannet, not crew-thimble."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "| [yarrick](services/yarrick.md) | Plans fitters' visits | thimble | `field-work` | 9310 |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-thimble |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "If you are stuck, wake crew-thimble."
+        }
+      ]
+    },
+    {
+      "id": "yarrick.error_code",
+      "service": "yarrick",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "YAR-E81",
+          "why": "exact and unique",
+          "text": "| [yarrick](services/yarrick.md) | 9310 | `POST /api/v2/field-visits` | 201 | YAR-E81 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "YAR-E81",
+          "why": "exact and unique",
+          "text": "| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "YAR-E81",
+          "why": "exact and unique",
+          "text": "| [yarrick](services/yarrick.md) | YAR-E81 | 18s | YAR-E88 | Visit already announced, cannot move |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "YAR-E81",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (YAR-E81)."
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "YAR-E81",
+          "why": "exact and unique",
+          "text": "| YAR-E81 | A day's plan was not finished in time; the line says how many visits are open | Look for what was slow, including fenwright |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.config_key",
+      "service": "yarrick",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "VISIT_PLAN_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |"
+        },
+        {
+          "page": "services/yarrick.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "VISIT_PLAN_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`VISIT_PLAN_DEADLINE`) | 18s production, 55s staging |"
+        }
+      ]
+    },
+    {
+      "id": "yarrick.dependencies",
+      "service": "yarrick",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 34,
+          "outcome": "outdated",
+          "found": "fenwright",
+          "why": "set of called services",
+          "text": "| [yarrick](services/yarrick.md) | fenwright | dunmere |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.timeout.production",
+      "service": "lathby",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "60s",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "60s",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 28,
+          "outcome": "undecided",
+          "found": "60s; 20s",
+          "why": "environment not clear",
+          "text": "| Time limit (`VALVE_ACK_DEADLINE`) | 60s production, 20s staging |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.timeout.staging",
+      "service": "lathby",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "20s",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "20s",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 28,
+          "outcome": "undecided",
+          "found": "60s; 20s",
+          "why": "environment not clear",
+          "text": "| Time limit (`VALVE_ACK_DEADLINE`) | 60s production, 20s staging |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.retries",
+      "service": "lathby",
+      "key": "retry count",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 45,
+          "outcome": "undecided",
+          "found": "3; never retries",
+          "why": "several values",
+          "text": "**What followed (decision 3, March meeting).** [lathby](services/lathby.md) never retries."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "wrong",
+          "found": "once",
+          "why": "another value in a labelled place",
+          "text": "lathby is the exception: staging valves are simulated and answer at once."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "undecided",
+          "found": "twice; 3",
+          "why": "several values",
+          "text": "- **lathby's missing retries** stop a valve from being moved twice (decision 3)."
+        }
+      ]
+    },
+    {
+      "id": "lathby.port",
+      "service": "lathby",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "9322",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | 9322 | `POST /api/v5/valve-orders` | 201 | LAT-E92 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "9322",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | Opens and closes street valves | thimble | `field-work` | 9322 |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "9322",
+          "why": "one value for this service and key",
+          "text": "| Port | 9322 |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.replicas.production",
+      "service": "lathby",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 105,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| lathby | 3 | 1 | 256Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 105,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| lathby | 3 | 256Mi |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 32,
+          "outcome": "undecided",
+          "found": "3; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 3 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.memory_limit",
+      "service": "lathby",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 105,
+          "outcome": "outdated",
+          "found": "256Mi",
+          "why": "one value for this service and key",
+          "text": "| lathby | 3 | 1 | 256Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 105,
+          "outcome": "outdated",
+          "found": "256Mi",
+          "why": "one value for this service and key",
+          "text": "| lathby | 3 | 256Mi |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "256Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 256Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.payload_limit",
+      "service": "lathby",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| lathby | 2 MiB | not set |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 2 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.version",
+      "service": "lathby",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "5.2.6",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | 5.2.6 | image only | `doc/api.yaml` |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "5.2.6",
+          "why": "one value for this service and key",
+          "text": "| Release | 5.2.6 |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.endpoint.create",
+      "service": "lathby",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "POST /api/v5/valve-orders",
+          "why": "exact and unique",
+          "text": "| [lathby](services/lathby.md) | 9322 | `POST /api/v5/valve-orders` | 201 | LAT-E92 |"
+        },
+        {
+          "page": "api-reference.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "POST /api/v5/valve-orders",
+          "why": "exact and unique",
+          "text": "- **Do not retry `POST /api/v5/valve-orders`.** A 503 there does not mean the valve stayed where it was."
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /api/v5/valve-orders",
+          "why": "exact and unique",
+          "text": "| `POST /api/v5/valve-orders` | Send an order | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.endpoint.read",
+      "service": "lathby",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "GET /api/v5/valve-orders/{order_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v5/valve-orders/{order_id}` | 200 | |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /api/v5/valve-orders/{order_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v5/valve-orders/{order_id}` | Look one up | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.owner",
+      "service": "lathby",
+      "key": "owning team",
+      "label": "unclear",
+      "why": "another value in running text",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "gannet",
+          "why": "another value in running text",
+          "text": "mossop is called by skerrow and lathby all the same; ask crew-gannet about its interface."
+        },
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "thimble; gannet",
+          "why": "several services in one sentence",
+          "text": "**The usual trap:** mossop is in the `field-work` repository next to yarrick and lathby, but it belongs to crew-gannet, not crew-thimble."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "| [lathby](services/lathby.md) | Opens and closes street valves | thimble | `field-work` | 9322 |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-thimble |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "thimble",
+          "why": "one value for this service and key",
+          "text": "If you are stuck, wake crew-thimble."
+        }
+      ]
+    },
+    {
+      "id": "lathby.error_code",
+      "service": "lathby",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "| [lathby](services/lathby.md) | 9322 | `POST /api/v5/valve-orders` | 201 | LAT-E92 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "| [lathby](services/lathby.md) | LAT-E92 | 60s | LAT-E97 | Valve is locked by a fitter |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "- **Never resend a valve order.** After LAT-E92, call the control room and have someone look at the valve."
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (LAT-E92)."
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "LAT-E92",
+          "why": "exact and unique",
+          "text": "| LAT-E92 | A valve was silent for the whole limit; the line gives its last known position | Call the control room. Do not resend |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.config_key",
+      "service": "lathby",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "VALVE_ACK_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |"
+        },
+        {
+          "page": "services/lathby.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "VALVE_ACK_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`VALVE_ACK_DEADLINE`) | 60s production, 20s staging |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.dependencies",
+      "service": "lathby",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "mossop",
+          "why": "set of called services",
+          "text": "| [lathby](services/lathby.md) | mossop | – |"
+        }
+      ]
+    },
+    {
+      "id": "lathby.forbidden_caller",
+      "service": "lathby",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "dunmere",
+          "why": "one value for this service and key",
+          "text": "dunmere must never call lathby."
+        }
+      ]
+    },
+    {
+      "id": "mossop.timeout.production",
+      "service": "mossop",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "5s",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "35 seconds",
+          "why": "environment not clear",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "5 seconds",
+          "why": "environment not clear",
+          "text": "mossop waits 5 seconds per call and tries again up to eight times, and it did this for every household in the street before picking up the telephone."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "5s",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 115,
+          "outcome": "undecided",
+          "found": "5s",
+          "why": "environment not clear",
+          "text": "| mossop | fenwright | 5s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 115,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| mossop | fenwright | 5s | 35s |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "5s; 12s",
+          "why": "environment not clear",
+          "text": "| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.timeout.staging",
+      "service": "mossop",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "12s",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "35 seconds",
+          "why": "environment not clear",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "5 seconds",
+          "why": "environment not clear",
+          "text": "mossop waits 5 seconds per call and tries again up to eight times, and it did this for every household in the street before picking up the telephone."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "12s",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 115,
+          "outcome": "undecided",
+          "found": "5s",
+          "why": "environment not clear",
+          "text": "| mossop | fenwright | 5s | 35s |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 115,
+          "outcome": "undecided",
+          "found": "35s",
+          "why": "environment not clear",
+          "text": "| mossop | fenwright | 5s | 35s |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "5s; 12s",
+          "why": "environment not clear",
+          "text": "| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.retries",
+      "service": "mossop",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "correct",
+          "found": "eight",
+          "why": "one value for this service and key",
+          "text": "mossop waits 5 seconds per call and tries again up to eight times, and it did this for every household in the street before picking up the telephone."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 8 |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.port",
+      "service": "mossop",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "8124; 8255; 9337",
+          "why": "several services in one sentence",
+          "text": "[skerrow](services/skerrow.md) (8124), [wendle](services/wendle.md) (8255) and [mossop](services/mossop.md) (9337) listen on a port but have no API description."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "9337",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | Raises alarms | gannet | `field-work` | 9337 |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "9337",
+          "why": "one value for this service and key",
+          "text": "| Port | 9337 |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "9337",
+          "why": "one value for this service and key",
+          "text": "mossop listens on port 9337 and two services call it, but there is no API description and its source registers no routes."
+        }
+      ]
+    },
+    {
+      "id": "mossop.replicas.production",
+      "service": "mossop",
+      "key": "replicas",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 106,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| mossop | 5 | 1 | 448Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 106,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| mossop | 5 | 448Mi |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 27,
+          "outcome": "undecided",
+          "found": "5; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 5 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.memory_limit",
+      "service": "mossop",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 106,
+          "outcome": "correct",
+          "found": "448Mi",
+          "why": "one value for this service and key",
+          "text": "| mossop | 5 | 1 | 448Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 106,
+          "outcome": "correct",
+          "found": "448Mi",
+          "why": "one value for this service and key",
+          "text": "| mossop | 5 | 448Mi |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "448Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 448Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.version",
+      "service": "mossop",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 77,
+          "outcome": "outdated",
+          "found": "0.9.12",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | 0.9.12 | image only | none |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 23,
+          "outcome": "outdated",
+          "found": "0.9.12",
+          "why": "one value for this service and key",
+          "text": "| Release | 0.9.12 |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.owner",
+      "service": "mossop",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "mossop is called by skerrow and lathby all the same; ask crew-gannet about its interface."
+        },
+        {
+          "page": "faq.md",
+          "line": 105,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "**Who owns mossop?** crew-gannet, even though the code is in `field-work`."
+        },
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "thimble; gannet",
+          "why": "several services in one sentence",
+          "text": "**The usual trap:** mossop is in the `field-work` repository next to yarrick and lathby, but it belongs to crew-gannet, not crew-thimble."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "| [mossop](services/mossop.md) | Raises alarms | gannet | `field-work` | 9337 |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-gannet (although the code is in the `field-work` repository) |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "Ask crew-gannet for the interface."
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "If you are stuck, wake crew-gannet."
+        }
+      ]
+    },
+    {
+      "id": "mossop.error_code",
+      "service": "mossop",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "MOS-E26",
+          "why": "exact and unique",
+          "text": "mossop's own code, MOS-E26, appeared only once, so nobody looked at mossop."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "MOS-E26",
+          "why": "exact and unique",
+          "text": "| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "MOS-E26",
+          "why": "exact and unique",
+          "text": "| [mossop](services/mossop.md) | MOS-E26 | 5s | MOS-E29 | Alarm names an unknown street |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "MOS-E26",
+          "why": "exact and unique",
+          "text": "| MOS-E26 | An alarm for a street was not delivered in time | Check fenwright as well. Take even a single line seriously: in the February incident it appeared only once |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.config_key",
+      "service": "mossop",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "ALARM_SEND_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "ALARM_SEND_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.dependencies",
+      "service": "mossop",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "fenwright",
+          "why": "set of called services",
+          "text": "| [mossop](services/mossop.md) | fenwright | skerrow, lathby |"
+        }
+      ]
+    },
+    {
+      "id": "mossop.forbidden_caller",
+      "service": "mossop",
+      "key": "forbidden caller",
+      "label": "unclear",
+      "why": "several values",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 68,
+          "outcome": "undecided",
+          "found": "dunmere; ostwick; dunmere; lathby; yarrick; corvane; tambrel",
+          "why": "several values",
+          "text": "Four calls are [forbidden](service-dependencies.md#forbidden-calls): dunmere → ostwick, dunmere → lathby, yarrick → corvane and tambrel → mossop."
+        }
+      ]
+    },
+    {
+      "id": "fenwright.timeout.production",
+      "service": "fenwright",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "35s",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "35 seconds",
+          "why": "environment not clear",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "35s",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 29,
+          "outcome": "undecided",
+          "found": "35s; 120s",
+          "why": "environment not clear",
+          "text": "| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "25s; 18s; 5s; 35s",
+          "why": "environment not clear",
+          "text": "All three callers wait for less time than fenwright may take (25s, 18s and 5s against 35s), so they can give up while a letter is still being made."
+        }
+      ]
+    },
+    {
+      "id": "fenwright.timeout.staging",
+      "service": "fenwright",
+      "key": "request timeout",
+      "label": "unclear",
+      "why": "environment not clear",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "120s",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "35 seconds",
+          "why": "environment not clear",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "120s",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 29,
+          "outcome": "undecided",
+          "found": "35s; 120s",
+          "why": "environment not clear",
+          "text": "| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "25s; 18s; 5s; 35s",
+          "why": "environment not clear",
+          "text": "All three callers wait for less time than fenwright may take (25s, 18s and 5s against 35s), so they can give up while a letter is still being made."
+        }
+      ]
+    },
+    {
+      "id": "fenwright.retries",
+      "service": "fenwright",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "undecided",
+          "found": "6; 2; 5; 2; 3; 8; 4; do not retry",
+          "why": "several services in one sentence",
+          "text": "**Which services retry by themselves?** skerrow (6), brackle (2), corvane (5), dunmere (2), yarrick (3), mossop (8) and fenwright (4), each \"up to\". tambrel, wendle and lathby do not retry."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| Retries | up to 4 |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.port",
+      "service": "fenwright",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "8460",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | 8460 | `POST /api/v3/letters` | 201 | FEN-E33 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "8460",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | Makes letters | gannet | `fenwright` | 8460 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "8460",
+          "why": "one value for this service and key",
+          "text": "| Port | 8460 |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.replicas.production",
+      "service": "fenwright",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 18,
+          "outcome": "undecided",
+          "found": "2",
+          "why": "several services in one sentence",
+          "text": "**What happened.** The alarm itself was raised in time. [mossop](services/mossop.md) then tried to have the letters to members made *before* telephoning the control room. [fenwright](services/fenwright.md) was busy with a large mailing: a letter there may take 35 seconds, and only 2 copies were running."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "twice",
+          "why": "several services in one sentence",
+          "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 107,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 2 | 1 | 2304Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 107,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 2 | 2304Mi |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 33,
+          "outcome": "undecided",
+          "found": "2; 1",
+          "why": "environment not clear",
+          "text": "| Copies | 2 production, 1 staging |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.memory_limit",
+      "service": "fenwright",
+      "key": "memory limit",
+      "label": "unclear",
+      "why": "several services in one sentence",
+      "decided_by": null,
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 51,
+          "outcome": "undecided",
+          "found": "576Mi; 2304Mi",
+          "why": "several services in one sentence",
+          "text": "dunmere and fenwright have each reached their memory limit twice (576Mi and 2304Mi per copy)."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "undecided",
+          "found": "20 MiB; 10 MiB",
+          "why": "several services in one sentence",
+          "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 107,
+          "outcome": "correct",
+          "found": "2304Mi",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 2 | 1 | 2304Mi |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 107,
+          "outcome": "correct",
+          "found": "2304Mi",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 2 | 2304Mi |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "2304Mi",
+          "why": "one value for this service and key",
+          "text": "| Memory limit | 2304Mi per copy |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.payload_limit",
+      "service": "fenwright",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "20 MiB",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 20 MiB | 240 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "undecided",
+          "found": "20 MiB; 10 MiB",
+          "why": "several services in one sentence",
+          "text": "Body limits are set per program, since accepting files costs memory (decision 12). fenwright needs 20 MiB for scanned pages, tambrel 10 MiB for a collector's offline week."
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "20 MiB",
+          "why": "one value for this service and key",
+          "text": "| Largest body | 20 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.rate_limit",
+      "service": "fenwright",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "240",
+          "why": "one value for this service and key",
+          "text": "| fenwright | 20 MiB | 240 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "240 requests a minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 240 requests a minute |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.version",
+      "service": "fenwright",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "3.0.5",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | 3.0.5 | `package.json` | `openapi.json` |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "3.0.5",
+          "why": "one value for this service and key",
+          "text": "| Release | 3.0.5 |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.endpoint.create",
+      "service": "fenwright",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "POST /api/v3/letters",
+          "why": "exact and unique",
+          "text": "| [fenwright](services/fenwright.md) | 8460 | `POST /api/v3/letters` | 201 | FEN-E33 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "POST /api/v3/letters",
+          "why": "exact and unique",
+          "text": "| `POST /api/v3/letters` | Start a letter | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.endpoint.read",
+      "service": "fenwright",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "GET /api/v3/letters/{letter_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /api/v3/letters/{letter_id}` | 200 | |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "GET /api/v3/letters/{letter_id}",
+          "why": "exact and unique",
+          "text": "| `GET /api/v3/letters/{letter_id}` | Look at one | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.owner",
+      "service": "fenwright",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "| [fenwright](services/fenwright.md) | Makes letters | gannet | `fenwright` | 8460 |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "gannet",
+          "why": "one value for this service and key",
+          "text": "| Owner | crew-gannet |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.error_code",
+      "service": "fenwright",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "| [fenwright](services/fenwright.md) | 8460 | `POST /api/v3/letters` | 201 | FEN-E33 |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "**Why it was hard to see.** The log was full of FEN-E33 from fenwright."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "| [fenwright](services/fenwright.md) | FEN-E33 | 35s | FEN-E36 | Template field missing |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "A 503 means the time limit was exceeded (FEN-E33)."
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "| FEN-E33 | A letter was not rendered in time; the line names the letter and template | Check for a large mailing, and check the callers, [mossop](mossop.md) above all |"
+        },
+        {
+          "page": "services/mossop.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "FEN-E33",
+          "why": "exact and unique",
+          "text": "| Many FEN-E33 in fenwright's log | mossop may be stuck retrying letters | Look at mossop too |"
+        }
+      ]
+    },
+    {
+      "id": "fenwright.config_key",
+      "service": "fenwright",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "LETTER_RENDER_DEADLINE",
+          "why": "exact and unique",
+          "text": "| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |"
+        },
+        {
+          "page": "services/fenwright.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "LETTER_RENDER_DEADLINE",
+          "why": "exact and unique",
+          "text": "| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |"
+        }
+      ]
+    },
+    {
+      "id": "platform.first_response",
+      "service": "platform",
+      "key": "first response time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "15 minutes",
+          "why": "one value for this service and key",
+          "text": "**How quickly must I answer a page?** Within 15 minutes."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "15 minutes",
+          "why": "one value for this service and key",
+          "text": "- **Acknowledge a page within 15 minutes.** That means saying \"I am looking at it\", not having a fix."
+        }
+      ]
+    },
+    {
+      "id": "platform.handover_length",
+      "service": "platform",
+      "key": "shift length",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "12 hours",
+          "why": "one value for this service and key",
+          "text": "- A shift is 12 hours."
+        }
+      ]
+    },
+    {
+      "id": "platform.backup_retention",
+      "service": "platform",
+      "key": "backup retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "35 days",
+          "why": "one value for this service and key",
+          "text": "**Can we restore data from last month?** Backups are kept for 35 days."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "35 days",
+          "why": "one value for this service and key",
+          "text": "- Backups go back 35 days."
+        }
+      ]
+    },
+    {
+      "id": "platform.freeze_length",
+      "service": "platform",
+      "key": "release freeze",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "5 days",
+          "why": "one value for this service and key",
+          "text": "The exception is the freeze: **no releases of any program for 5 days before an invoice run**."
+        },
+        {
+          "page": "services/corvane.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "5 days",
+          "why": "one value for this service and key",
+          "text": "[Releases](../releases.md) of every program are frozen for 5 days before an invoice run."
+        }
+      ]
+    }
+  ]
+}

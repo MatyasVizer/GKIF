@@ -1,0 +1,44 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: specimen-desk
+  description: The way of a sample from the practice to the instrument
+spec:
+  type: team
+  parent: laboratory-software
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: clinical-data
+  description: Measured values and the judgement of vets
+spec:
+  type: team
+  parent: laboratory-software
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: practice-experience
+  description: Everything a veterinary practice gets to see
+spec:
+  type: team
+  parent: laboratory-software
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: finance-systems
+  description: Prices, accounts and purchasing
+spec:
+  type: team
+  parent: laboratory-software
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: site-logistics
+  description: Vans, cool boxes and shelves
+spec:
+  type: team
+  parent: laboratory-software

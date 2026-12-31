@@ -1,0 +1,361 @@
+[
+  {
+    "fact_id": "lane-allocator.timeout.production",
+    "kind": "timeout raised",
+    "service": "lane-allocator",
+    "key": "request timeout",
+    "old_value": 25,
+    "new_value": 45,
+    "unit": "s",
+    "files": [
+      "repos/handbook/operations/environments.md",
+      "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+      "repos/quay-systems/docs/on-call.md"
+    ]
+  },
+  {
+    "fact_id": "position-listener.timeout.production",
+    "kind": "timeout raised",
+    "service": "position-listener",
+    "key": "request timeout",
+    "old_value": 90,
+    "new_value": 150,
+    "unit": "s",
+    "files": [
+      "repos/handbook/operations/environments.md",
+      "repos/sailing-platform/docs/on-call.md",
+      "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "reservation-api.timeout.production",
+    "kind": "timeout lowered",
+    "service": "reservation-api",
+    "key": "request timeout",
+    "old_value": 12,
+    "new_value": 7,
+    "unit": "s",
+    "files": [
+      "repos/booking/docs/on-call.md",
+      "repos/booking/reservation-api/README.md",
+      "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+      "repos/handbook/operations/environments.md"
+    ]
+  },
+  {
+    "fact_id": "checkin-api.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "checkin-api",
+    "key": "request timeout",
+    "old_value": 16,
+    "new_value": 11,
+    "unit": "s",
+    "files": [
+      "repos/handbook/operations/environments.md",
+      "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+      "repos/quay-systems/docs/on-call.md"
+    ]
+  },
+  {
+    "fact_id": "timetable-api.port",
+    "kind": "port moved",
+    "service": "timetable-api",
+    "key": "port",
+    "old_value": 10110,
+    "new_value": 10117,
+    "unit": null,
+    "files": [
+      "repos/api-contracts/openapi/timetable-api.yaml",
+      "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+      "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+      "repos/booking/reservation-api/deploy/overlays/prod/kustomization.yaml",
+      "repos/booking/reservation-api/deploy/overlays/stage/kustomization.yaml",
+      "repos/handbook/architecture/how-the-services-fit.md",
+      "repos/quay-systems/ansible/group_vars/prod/lane-allocator.yml",
+      "repos/quay-systems/ansible/group_vars/stage/lane-allocator.yml",
+      "repos/sailing-platform/position-listener/deploy/overlays/prod/kustomization.yaml",
+      "repos/sailing-platform/timetable-api/README.md",
+      "repos/sailing-platform/timetable-api/deploy/base/app.yaml",
+      "repos/sailing-platform/timetable-api/src/main/kotlin/Main.kt",
+      "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml",
+      "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "fare-api.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "fare-api",
+    "key": "write endpoint",
+    "old_value": "POST /v2/fare-quotes",
+    "new_value": "POST /v2/price-quotes",
+    "unit": null,
+    "files": [
+      "repos/api-contracts/openapi/fare-api.yaml",
+      "repos/booking/fare-api/README.md",
+      "repos/booking/fare-api/src/main/kotlin/Main.kt"
+    ]
+  },
+  {
+    "fact_id": "lane-allocator.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "lane-allocator",
+    "key": "read endpoint",
+    "old_value": "GET /v2/lane-assignments/{vehicleId}",
+    "new_value": "GET /v2/lane-assignments/{vehicleId}/current",
+    "unit": null,
+    "files": [
+      "repos/quay-systems/lane-allocator/README.md",
+      "repos/quay-systems/lane-allocator/src/main.rs",
+      "repos/quay-systems/lane-allocator/swagger.json"
+    ]
+  },
+  {
+    "fact_id": "booking-site.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "booking-site",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /v1/trip-baskets/{basketId}",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/api-contracts/openapi/booking-site.yaml",
+      "repos/booking-site/README.md",
+      "repos/booking-site/src/app.php"
+    ]
+  },
+  {
+    "fact_id": "booking-site.dependencies",
+    "kind": "dependency removed",
+    "service": "booking-site",
+    "key": "dependencies",
+    "old_value": [
+      "reservation-api",
+      "timetable-api",
+      "fare-api"
+    ],
+    "new_value": [
+      "reservation-api",
+      "timetable-api"
+    ],
+    "unit": null,
+    "files": [
+      "repos/booking-site/README.md",
+      "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+      "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+      "repos/handbook/architecture/how-the-services-fit.md",
+      "repos/handbook/architecture/services.mmd",
+      "repos/handbook/registry/services.toml"
+    ]
+  },
+  {
+    "fact_id": "notice-sender.dependencies",
+    "kind": "dependency added",
+    "service": "notice-sender",
+    "key": "dependencies",
+    "old_value": [
+      "reservation-api"
+    ],
+    "new_value": [
+      "reservation-api",
+      "timetable-api"
+    ],
+    "unit": null,
+    "files": [
+      "repos/handbook/architecture/how-the-services-fit.md",
+      "repos/handbook/architecture/services.mmd",
+      "repos/handbook/registry/services.toml",
+      "repos/shoreside/notice-sender/README.md",
+      "repos/shoreside/notice-sender/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/notice-sender/deploy/overlays/stage/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "crew-roster.dependencies",
+    "kind": "dependency added",
+    "service": "crew-roster",
+    "key": "dependencies",
+    "old_value": [
+      "timetable-api"
+    ],
+    "new_value": [
+      "timetable-api",
+      "notice-sender"
+    ],
+    "unit": null,
+    "files": [
+      "repos/handbook/architecture/how-the-services-fit.md",
+      "repos/handbook/architecture/services.mmd",
+      "repos/handbook/registry/services.toml",
+      "repos/shoreside/crew-roster/README.md",
+      "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "berth-planner.owner",
+    "kind": "owner changed",
+    "service": "berth-planner",
+    "key": "owning team",
+    "old_value": "wheelhouse",
+    "new_value": "quayside",
+    "unit": null,
+    "files": [
+      "repos/handbook/operations/alarm-index.md",
+      "repos/handbook/people/squads.md",
+      "repos/handbook/registry/services.toml",
+      "repos/sailing-platform/berth-planner/README.md"
+    ]
+  },
+  {
+    "fact_id": "notice-sender.owner",
+    "kind": "owner changed",
+    "service": "notice-sender",
+    "key": "owning team",
+    "old_value": "promenade",
+    "new_value": "purser",
+    "unit": null,
+    "files": [
+      "repos/handbook/operations/alarm-index.md",
+      "repos/handbook/people/squads.md",
+      "repos/handbook/registry/services.toml",
+      "repos/shoreside/notice-sender/README.md"
+    ]
+  },
+  {
+    "fact_id": "checkin-api.retries",
+    "kind": "retries removed",
+    "service": "checkin-api",
+    "key": "retry count",
+    "old_value": 5,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/quay-systems/ansible/group_vars/prod/checkin-api.yml",
+      "repos/quay-systems/ansible/group_vars/stage/checkin-api.yml",
+      "repos/quay-systems/checkin-api/README.md"
+    ]
+  },
+  {
+    "fact_id": "crew-roster.retries",
+    "kind": "retries introduced",
+    "service": "crew-roster",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/shoreside/crew-roster/README.md",
+      "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "reservation-api.memory_limit",
+    "kind": "limit raised",
+    "service": "reservation-api",
+    "key": "memory limit",
+    "old_value": 1536,
+    "new_value": 2304,
+    "unit": "MiB",
+    "files": [
+      "repos/booking/README.md",
+      "repos/booking/docs/on-call.md",
+      "repos/booking/reservation-api/deploy/base/app.yaml",
+      "repos/handbook/operations/capacity.md"
+    ]
+  },
+  {
+    "fact_id": "weighbridge-reader.memory_limit",
+    "kind": "limit raised",
+    "service": "weighbridge-reader",
+    "key": "memory limit",
+    "old_value": 192,
+    "new_value": 256,
+    "unit": "MiB",
+    "files": [
+      "repos/handbook/operations/capacity.md",
+      "repos/quay-systems/ansible/group_vars/prod/weighbridge-reader.yml",
+      "repos/quay-systems/docs/on-call.md"
+    ]
+  },
+  {
+    "fact_id": "notice-sender.rate_limit",
+    "kind": "limit lowered",
+    "service": "notice-sender",
+    "key": "rate limit",
+    "old_value": 700,
+    "new_value": 450,
+    "unit": "requests per minute",
+    "files": [
+      "repos/handbook/architecture/limits-at-the-edge.md",
+      "repos/shoreside/notice-sender/README.md",
+      "repos/shoreside/notice-sender/deploy/base/edge.yaml"
+    ]
+  },
+  {
+    "fact_id": "timetable-api.rate_limit",
+    "kind": "limit raised",
+    "service": "timetable-api",
+    "key": "rate limit",
+    "old_value": 4800,
+    "new_value": 6000,
+    "unit": "requests per minute",
+    "files": [
+      "repos/handbook/architecture/limits-at-the-edge.md",
+      "repos/sailing-platform/timetable-api/README.md",
+      "repos/sailing-platform/timetable-api/deploy/base/edge.yaml"
+    ]
+  },
+  {
+    "fact_id": "booking-site.version",
+    "kind": "version released",
+    "service": "booking-site",
+    "key": "service version",
+    "old_value": "14.3.0",
+    "new_value": "14.4.0",
+    "unit": null,
+    "files": [
+      "repos/api-contracts/openapi/booking-site.yaml",
+      "repos/booking-site/README.md",
+      "repos/booking-site/composer.json",
+      "repos/booking-site/deploy/overlays/prod/kustomization.yaml",
+      "repos/booking-site/deploy/overlays/stage/kustomization.yaml",
+      "repos/handbook/architecture/how-the-services-fit.md"
+    ]
+  },
+  {
+    "fact_id": "crew-roster.version",
+    "kind": "version released",
+    "service": "crew-roster",
+    "key": "service version",
+    "old_value": "6.4.2",
+    "new_value": "6.5.0",
+    "unit": null,
+    "files": [
+      "repos/api-contracts/openapi/crew-roster.yaml",
+      "repos/handbook/architecture/how-the-services-fit.md",
+      "repos/shoreside/crew-roster/README.md",
+      "repos/shoreside/crew-roster/build.gradle.kts",
+      "repos/shoreside/crew-roster/deploy/overlays/prod/kustomization.yaml",
+      "repos/shoreside/crew-roster/deploy/overlays/stage/kustomization.yaml"
+    ]
+  },
+  {
+    "fact_id": "fare-api.config_key",
+    "kind": "configuration key renamed",
+    "service": "fare-api",
+    "key": "timeout configuration key",
+    "old_value": "FARE_QUOTE_TIMEOUT_MS",
+    "new_value": "FARE_REPLY_TIMEOUT_MS",
+    "unit": null,
+    "files": [
+      "repos/booking/docs/on-call.md",
+      "repos/booking/fare-api/README.md",
+      "repos/booking/fare-api/deploy/overlays/prod/kustomization.yaml",
+      "repos/booking/fare-api/deploy/overlays/stage/kustomization.yaml",
+      "repos/booking/fare-api/src/main/kotlin/Main.kt"
+    ]
+  }
+]

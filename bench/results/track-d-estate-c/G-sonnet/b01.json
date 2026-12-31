@@ -1,0 +1,99 @@
+[
+ {
+  "id": "Q01",
+  "answer": "36 hours",
+  "confidence": "high",
+  "files": [
+   "wiki/releases.md"
+  ]
+ },
+ {
+  "id": "Q02",
+  "answer": "POST /v3/pickup-requests",
+  "confidence": "high",
+  "files": [
+   "wiki/services/courier-booking.md"
+  ]
+ },
+ {
+  "id": "Q03",
+  "answer": "400 days",
+  "confidence": "high",
+  "files": [
+   "wiki/faq.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "Q04",
+  "answer": "7168 MiB",
+  "confidence": "high",
+  "files": [
+   "wiki/services/result-store.md"
+  ]
+ },
+ {
+  "id": "Q05",
+  "answer": "0",
+  "confidence": "high",
+  "files": [
+   "wiki/services/courier-booking.md"
+  ]
+ },
+ {
+  "id": "Q06",
+  "answer": "DELETE /v3/pickups/{pickupId}",
+  "confidence": "high",
+  "files": [
+   "wiki/services/courier-booking.md"
+  ]
+ },
+ {
+  "id": "Q07",
+  "answer": "POST /v1/reagent-batches",
+  "confidence": "high",
+  "files": [
+   "wiki/services/reagent-stock.md"
+  ]
+ },
+ {
+  "id": "Q08",
+  "answer": "2700 requests per minute",
+  "confidence": "high",
+  "files": [
+   "wiki/services/practice-portal.md"
+  ]
+ },
+ {
+  "id": "Q09",
+  "answer": "5238",
+  "confidence": "high",
+  "files": [
+   "wiki/services/review-queue.md"
+  ]
+ },
+ {
+  "id": "Q10",
+  "answer": "1800 ms",
+  "confidence": "high",
+  "files": [
+   "wiki/services/reference-ranges.md"
+  ]
+ },
+ {
+  "id": "Q11",
+  "answer": "POST /v2/samples",
+  "confidence": "high",
+  "files": [
+   "wiki/services/sample-registration.md"
+  ]
+ },
+ {
+  "id": "Q12",
+  "answer": "150000 ms",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md"
+  ]
+ }
+]

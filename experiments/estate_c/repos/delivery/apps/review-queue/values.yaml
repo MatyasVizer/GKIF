@@ -1,0 +1,16 @@
+# review-queue: settings that are the same everywhere.
+nameOverride: review-queue
+
+image:
+  repository: containers.quillhaven.example/review-queue
+  tag: "0.17.5"
+
+service:
+  type: ClusterIP
+  port: 5238
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 832Mi

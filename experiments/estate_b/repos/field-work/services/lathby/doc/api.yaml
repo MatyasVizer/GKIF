@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: Valve controller
+  version: 5.2.6
+  contact:
+    name: crew-thimble
+paths:
+  /api/v5/valve-orders:
+    post:
+      summary: Create
+      tags:
+        - lathby
+      responses:
+        "201":
+          description: Created.
+        "503":
+          description: Time limit exceeded (LAT-E92).
+  /api/v5/valve-orders/{order_id}:
+    get:
+      summary: Fetch one
+      tags:
+        - lathby
+      responses:
+        "200":
+          description: Found.
+        "503":
+          description: Time limit exceeded (LAT-E92).

@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: Reading archive
+  version: 3.5.1
+  contact:
+    name: crew-cobalt
+paths:
+  /api/v3/archive-entries:
+    post:
+      summary: Create
+      tags:
+        - ostwick
+      responses:
+        "201":
+          description: Created.
+        "503":
+          description: Time limit exceeded (OST-E09).
+  /api/v3/archive-entries/{entry_id}:
+    get:
+      summary: Fetch one
+      tags:
+        - ostwick
+      responses:
+        "200":
+          description: Found.
+        "503":
+          description: Time limit exceeded (OST-E09).

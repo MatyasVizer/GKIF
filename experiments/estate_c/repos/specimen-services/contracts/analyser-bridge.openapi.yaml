@@ -1,0 +1,27 @@
+openapi: 3.0.1
+info:
+  title: Analyser bridge API
+  description: Speaks the dialects of the instruments on the bench and turns what they print into runs that the rest of the platform understands.
+  version: "5.4.3"
+servers:
+  - url: http://localhost:6140
+    description: On your own machine
+paths:
+  /v5/instrument-runs:
+    post:
+      operationId: createAnalyserBridgeEntry
+      summary: Add an entry
+      responses:
+        "201":
+          description: Done
+        "504":
+          description: Problem document with code INSTRUMENT_RUN_TIMED_OUT
+  /v5/instrument-runs/{runId}:
+    get:
+      operationId: getAnalyserBridgeEntry
+      summary: Return one entry
+      responses:
+        "200":
+          description: Done
+        "504":
+          description: Problem document with code INSTRUMENT_RUN_TIMED_OUT

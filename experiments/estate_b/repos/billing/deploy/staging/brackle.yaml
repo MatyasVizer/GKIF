@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brackle
+  namespace: billing-staging
+  annotations:
+    orlebeck.example/crew: crew-bramble
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: brackle
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: brackle
+        app.kubernetes.io/version: 2.0.8
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/billing/brackle:2.0.8
+          envFrom:
+            - configMapRef:
+                name: brackle-settings
+          ports:
+            - name: http
+              containerPort: 8236
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 384Mi

@@ -1,0 +1,351 @@
+[
+  {
+    "fact_id": "haulage-planner.timeout.production",
+    "kind": "timeout raised",
+    "service": "haulage-planner",
+    "key": "request timeout",
+    "old_value": 55,
+    "new_value": 85,
+    "unit": "s",
+    "files": [
+      "repos/depot-ops/apps/haulage_planner/README.md",
+      "repos/depot-ops/config/production.exs",
+      "repos/tech-guide/how-to/alerts/trip-plan-timed-out.md",
+      "repos/tech-guide/reference/time-limits.md"
+    ]
+  },
+  {
+    "fact_id": "machine-pulse.timeout.production",
+    "kind": "timeout raised",
+    "service": "machine-pulse",
+    "key": "request timeout",
+    "old_value": 80,
+    "new_value": 140,
+    "unit": "s",
+    "files": [
+      "repos/depot-ops/apps/machine_pulse/README.md",
+      "repos/depot-ops/config/production.exs",
+      "repos/tech-guide/how-to/alerts/pulse-batch-timed-out.md",
+      "repos/tech-guide/reference/time-limits.md"
+    ]
+  },
+  {
+    "fact_id": "hire-desk.timeout.production",
+    "kind": "timeout lowered",
+    "service": "hire-desk",
+    "key": "request timeout",
+    "old_value": 15,
+    "new_value": 9,
+    "unit": "s",
+    "files": [
+      "repos/hire-core/services/hire-desk/README.md",
+      "repos/hire-core/services/hire-desk/config/production.yml",
+      "repos/tech-guide/how-to/alerts/contract-save-timed-out.md",
+      "repos/tech-guide/reference/time-limits.md"
+    ]
+  },
+  {
+    "fact_id": "web-counter.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "web-counter",
+    "key": "request timeout",
+    "old_value": 26,
+    "new_value": 17,
+    "unit": "s",
+    "files": [
+      "repos/tech-guide/how-to/alerts/backend-reply-timed-out.md",
+      "repos/tech-guide/reference/time-limits.md",
+      "repos/web-counter/README.md",
+      "repos/web-counter/config/staging.json"
+    ]
+  },
+  {
+    "fact_id": "yard-board.port",
+    "kind": "port moved",
+    "service": "yard-board",
+    "key": "port",
+    "old_value": 4710,
+    "new_value": 4716,
+    "unit": null,
+    "files": [
+      "repos/api-gateway/kong/kong.yml",
+      "repos/depot-ops/apps/yard_board/README.md",
+      "repos/depot-ops/apps/yard_board/openapi.yaml",
+      "repos/depot-ops/apps/yard_board/yard-board.nomad.hcl",
+      "repos/depot-ops/config/production.exs",
+      "repos/depot-ops/config/staging.exs",
+      "repos/tech-guide/reference/services-by-port.md",
+      "repos/web-counter/config/production.json",
+      "repos/web-counter/config/staging.json"
+    ]
+  },
+  {
+    "fact_id": "deposit-box.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "deposit-box",
+    "key": "write endpoint",
+    "old_value": "POST /v4/deposit-holds",
+    "new_value": "POST /v4/card-holds",
+    "unit": null,
+    "files": [
+      "repos/accounts/deposit-box/README.md",
+      "repos/accounts/deposit-box/api.apib",
+      "repos/accounts/deposit-box/deposit_box/app.py"
+    ]
+  },
+  {
+    "fact_id": "workshop-queue.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "workshop-queue",
+    "key": "read endpoint",
+    "old_value": "GET /v1/repair-jobs/{jobNo}",
+    "new_value": "GET /v1/repair-jobs/{jobNo}/progress",
+    "unit": null,
+    "files": [
+      "repos/depot-ops/apps/workshop_queue/README.md",
+      "repos/depot-ops/apps/workshop_queue/lib/workshop_queue.ex",
+      "repos/depot-ops/apps/workshop_queue/openapi.yaml"
+    ]
+  },
+  {
+    "fact_id": "web-counter.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "web-counter",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /v1/hire-enquiries/{enquiryId}",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/web-counter/README.md",
+      "repos/web-counter/openapi.yaml",
+      "repos/web-counter/src/server.js"
+    ]
+  },
+  {
+    "fact_id": "web-counter.dependencies",
+    "kind": "dependency removed",
+    "service": "web-counter",
+    "key": "dependencies",
+    "old_value": [
+      "hire-desk",
+      "price-list",
+      "yard-board"
+    ],
+    "new_value": [
+      "hire-desk",
+      "price-list"
+    ],
+    "unit": null,
+    "files": [
+      "repos/tech-guide/explanation/calls.puml",
+      "repos/tech-guide/explanation/the-path-of-a-hire.md",
+      "repos/web-counter/README.md",
+      "repos/web-counter/config/production.json",
+      "repos/web-counter/config/staging.json"
+    ]
+  },
+  {
+    "fact_id": "invoice-press.dependencies",
+    "kind": "dependency added",
+    "service": "invoice-press",
+    "key": "dependencies",
+    "old_value": [
+      "hire-desk",
+      "price-list"
+    ],
+    "new_value": [
+      "hire-desk",
+      "price-list",
+      "deposit-box"
+    ],
+    "unit": null,
+    "files": [
+      "repos/accounts/invoice-press/README.md",
+      "repos/accounts/invoice-press/settings/production.ini",
+      "repos/accounts/invoice-press/settings/staging.ini",
+      "repos/tech-guide/explanation/calls.puml",
+      "repos/tech-guide/explanation/the-path-of-a-hire.md"
+    ]
+  },
+  {
+    "fact_id": "credit-watch.dependencies",
+    "kind": "dependency added",
+    "service": "credit-watch",
+    "key": "dependencies",
+    "old_value": [
+      "hire-desk"
+    ],
+    "new_value": [
+      "hire-desk",
+      "invoice-press"
+    ],
+    "unit": null,
+    "files": [
+      "repos/accounts/credit-watch/README.md",
+      "repos/accounts/credit-watch/settings/production.ini",
+      "repos/tech-guide/explanation/calls.puml",
+      "repos/tech-guide/explanation/the-path-of-a-hire.md"
+    ]
+  },
+  {
+    "fact_id": "haulage-planner.owner",
+    "kind": "owner changed",
+    "service": "haulage-planner",
+    "key": "owning team",
+    "old_value": "depot-eng",
+    "new_value": "rental-eng",
+    "unit": null,
+    "files": [
+      "repos/depot-ops/apps/haulage_planner/README.md",
+      "repos/depot-ops/apps/haulage_planner/openapi.yaml",
+      "repos/depot-ops/apps/haulage_planner/service.datadog.yaml",
+      "repos/tech-guide/how-to/alerts/trip-plan-timed-out.md",
+      "repos/tech-guide/reference/teams.md"
+    ]
+  },
+  {
+    "fact_id": "price-list.owner",
+    "kind": "owner changed",
+    "service": "price-list",
+    "key": "owning team",
+    "old_value": "rental-eng",
+    "new_value": "money-eng",
+    "unit": null,
+    "files": [
+      "repos/hire-core/services/price-list/README.md",
+      "repos/hire-core/services/price-list/openapi.yaml",
+      "repos/hire-core/services/price-list/service.datadog.yaml",
+      "repos/tech-guide/how-to/alerts/price-lookup-timed-out.md",
+      "repos/tech-guide/reference/teams.md"
+    ]
+  },
+  {
+    "fact_id": "workshop-queue.retries",
+    "kind": "retries removed",
+    "service": "workshop-queue",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/depot-ops/apps/workshop_queue/README.md",
+      "repos/depot-ops/config/production.exs",
+      "repos/depot-ops/config/staging.exs"
+    ]
+  },
+  {
+    "fact_id": "invoice-press.retries",
+    "kind": "retries introduced",
+    "service": "invoice-press",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 3,
+    "unit": "retries",
+    "files": [
+      "repos/accounts/invoice-press/README.md",
+      "repos/accounts/invoice-press/settings/production.ini",
+      "repos/accounts/invoice-press/settings/staging.ini"
+    ]
+  },
+  {
+    "fact_id": "machine-register.memory_limit",
+    "kind": "limit raised",
+    "service": "machine-register",
+    "key": "memory limit",
+    "old_value": 2048,
+    "new_value": 3072,
+    "unit": "MiB",
+    "files": [
+      "repos/hire-core/services/machine-register/machine-register.nomad.hcl",
+      "repos/tech-guide/how-to/alerts/register-lookup-timed-out.md",
+      "repos/tech-guide/reference/sizing.md"
+    ]
+  },
+  {
+    "fact_id": "credit-watch.memory_limit",
+    "kind": "limit raised",
+    "service": "credit-watch",
+    "key": "memory limit",
+    "old_value": 256,
+    "new_value": 384,
+    "unit": "MiB",
+    "files": [
+      "repos/accounts/credit-watch/credit-watch.nomad.hcl",
+      "repos/tech-guide/how-to/alerts/score-fetch-timed-out.md",
+      "repos/tech-guide/reference/sizing.md"
+    ]
+  },
+  {
+    "fact_id": "workshop-queue.rate_limit",
+    "kind": "limit lowered",
+    "service": "workshop-queue",
+    "key": "rate limit",
+    "old_value": 340,
+    "new_value": 220,
+    "unit": "requests per minute",
+    "files": [
+      "repos/api-gateway/README.md",
+      "repos/api-gateway/kong/kong.yml"
+    ]
+  },
+  {
+    "fact_id": "yard-board.rate_limit",
+    "kind": "limit raised",
+    "service": "yard-board",
+    "key": "rate limit",
+    "old_value": 2600,
+    "new_value": 3300,
+    "unit": "requests per minute",
+    "files": [
+      "repos/api-gateway/README.md",
+      "repos/api-gateway/kong/kong.yml"
+    ]
+  },
+  {
+    "fact_id": "hire-desk.version",
+    "kind": "version released",
+    "service": "hire-desk",
+    "key": "service version",
+    "old_value": "10.4.2",
+    "new_value": "10.5.0",
+    "unit": null,
+    "files": [
+      "repos/hire-core/services/hire-desk/README.md",
+      "repos/hire-core/services/hire-desk/hire-desk.nomad.hcl",
+      "repos/hire-core/services/hire-desk/lib/version.rb",
+      "repos/hire-core/services/hire-desk/openapi.yaml",
+      "repos/tech-guide/reference/services-by-port.md"
+    ]
+  },
+  {
+    "fact_id": "machine-pulse.version",
+    "kind": "version released",
+    "service": "machine-pulse",
+    "key": "service version",
+    "old_value": "0.42.3",
+    "new_value": "0.43.0",
+    "unit": null,
+    "files": [
+      "repos/depot-ops/apps/machine_pulse/README.md",
+      "repos/depot-ops/apps/machine_pulse/machine-pulse.nomad.hcl",
+      "repos/depot-ops/apps/machine_pulse/mix.exs",
+      "repos/tech-guide/reference/services-by-port.md"
+    ]
+  },
+  {
+    "fact_id": "price-list.config_key",
+    "kind": "configuration key renamed",
+    "service": "price-list",
+    "key": "timeout configuration key",
+    "old_value": "price_lookup_timeout_ms",
+    "new_value": "price_answer_timeout_ms",
+    "unit": null,
+    "files": [
+      "repos/hire-core/services/price-list/README.md",
+      "repos/hire-core/services/price-list/config/production.yml",
+      "repos/hire-core/services/price-list/config/staging.yml",
+      "repos/hire-core/services/price-list/lib/app.rb",
+      "repos/tech-guide/how-to/alerts/price-lookup-timed-out.md"
+    ]
+  }
+]

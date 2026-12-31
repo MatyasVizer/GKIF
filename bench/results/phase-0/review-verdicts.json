@@ -1,0 +1,402 @@
+[
+ {
+  "item": "R01",
+  "verdict": "not",
+  "about": "image tag component / Go import path",
+  "first_says": "targeting the latest release version",
+  "second_says": "github.com/GoogleCloudPlatform/microservices-demo/src/checkoutservice/genproto",
+  "reason": "A README on image tags and a Go import only share the repository URL."
+ },
+ {
+  "item": "R02",
+  "verdict": "not",
+  "about": "quote service purpose / shipping item metric",
+  "first_says": "calculates the shipping costs, based on the number of items to be shipped",
+  "second_says": "Counts the number of items being shipped",
+  "reason": "They describe two different things, a cost calculation in quote and a counter in shipping, without conflict."
+ },
+ {
+  "item": "R03",
+  "verdict": "not",
+  "about": "running the JS utility tests",
+  "first_says": "Node 22.12+ / 24 ... node --test spring-petclinic-api-gateway/src/test/js/*.test.mjs",
+  "second_says": "Node >= 22.12 is required ... node-version: '24'",
+  "reason": "Same command and compatible Node versions."
+ },
+ {
+  "item": "R04",
+  "verdict": "not",
+  "about": "workload identity bindings of different service accounts",
+  "first_says": "SPANNER_DB_USER_GSA_ID ... cartservice",
+  "second_says": "ALLOYDB_USER_GSA_ID ... default/productcatalogservice",
+  "reason": "One binding is for cartservice on Spanner, the other for productcatalogservice on AlloyDB."
+ },
+ {
+  "item": "R05",
+  "verdict": "not",
+  "about": "container startup order",
+  "first_says": "coordinated with the service_healthy condition",
+  "second_says": "condition: service_healthy",
+  "reason": "The compose file does what the README says."
+ },
+ {
+  "item": "R06",
+  "verdict": "not",
+  "about": "Prometheus target_info queries",
+  "first_says": "query=target_info{service_name=\"{name}\"}",
+  "second_says": "count(group(target_info) by (service_name))",
+  "reason": "One query checks a single service and the other counts all services for warmup."
+ },
+ {
+  "item": "R07",
+  "verdict": "not",
+  "about": "OpenAI key secret of genai-service",
+  "first_says": "With genai-service, its OpenAI key in a Secret created from $OPENAI_API_KEY",
+  "second_says": "does not store the OpenAI key while genai-service is disabled",
+  "reason": "One covers genai-service enabled with an existing Secret, the other covers it disabled."
+ },
+ {
+  "item": "R08",
+  "verdict": "not",
+  "about": "api-gateway in chart templates",
+  "first_says": "kubectl port-forward ... svc/api-gateway",
+  "second_says": "if include \"petclinic.enabled\" ... \"apiGateway\"",
+  "reason": "A usage hint and a template condition; NOTES.txt applies the same condition."
+ },
+ {
+  "item": "R09",
+  "verdict": "not",
+  "about": "two different kustomize components",
+  "first_says": "components/without-loadgenerator",
+  "second_says": "components/single-shared-session",
+  "reason": "Each README shows the example for its own component."
+ },
+ {
+  "item": "R10",
+  "verdict": "not",
+  "about": "two different kustomize components",
+  "first_says": "components/cymbal-branding",
+  "second_says": "components/container-images-tag-suffix",
+  "reason": "Each README shows the example for its own component."
+ },
+ {
+  "item": "R11",
+  "verdict": "not",
+  "about": "Kafka security settings of accounting and checkout",
+  "first_says": "KAFKA_SASL_MECHANISM: PLAIN (default)",
+  "second_says": "sasl_ssl defaults to plain",
+  "reason": "Different services, and the protocols, mechanisms and defaults agree."
+ },
+ {
+  "item": "R12",
+  "verdict": "real",
+  "about": "request body the chatbot sends to the agent",
+  "first_says": "\"session_id\": \"<gradio-session-id>\"",
+  "second_says": "# \"session_id\": session_id,",
+  "reason": "The README documents a session_id field that the code has commented out and does not send."
+ },
+ {
+  "item": "R13",
+  "verdict": "not",
+  "about": "Apache licence header",
+  "first_says": "Licensed under the Apache License, Version 2.0",
+  "second_says": "Licensed under the Apache License, Version 2.0",
+  "reason": "Same licence text on two unrelated files."
+ },
+ {
+  "item": "R14",
+  "verdict": "not",
+  "about": "petclinic chart values",
+  "first_says": "configRepository.label ... defaults.enabled",
+  "second_says": "zipkin: enabled: false ... maxSpans: 100000",
+  "reason": "The table's zipkin rows match values.yaml, and the other rows concern other keys."
+ },
+ {
+  "item": "R15",
+  "verdict": "real",
+  "about": "production time limit of position-listener",
+  "first_says": "position-listener | 150 s",
+  "second_says": "POSITION_FEED_TIMEOUT_SECONDS | 90",
+  "reason": "Same production time limit with different values; the prod overlay says 150."
+ },
+ {
+  "item": "R16",
+  "verdict": "not",
+  "about": "which services are tested only in full scope",
+  "first_says": "frontend-web ... full; kafka ... full",
+  "second_says": "FULL_ONLY_SERVICES = {\"accounting\", \"fraud-detection\", \"frontend-web\", \"kafka\"}",
+  "reason": "The Scope column marks exactly these four services as full; the table's metrics entries for agentic services do differ from SIGNAL_MATRIX, but this passage does not state them."
+ },
+ {
+  "item": "R17",
+  "verdict": "not",
+  "about": "services section of chart values",
+  "first_says": "services: vetsService: replicas: 2",
+  "second_says": "\"vetsService\": {\"$ref\": \"#/definitions/service\"}",
+  "reason": "The example is an instance of what the schema describes."
+ },
+ {
+  "item": "R18",
+  "verdict": "not",
+  "about": "chaos-monkey flag of run_all.sh",
+  "first_says": "By default ... without the chaos-monkey profile",
+  "second_says": "CHAOS_MONKEY=\"no\"",
+  "reason": "Same default and same flag."
+ },
+ {
+  "item": "R19",
+  "verdict": "real",
+  "about": "AlloyDB database and table settings needed by the alloydb component",
+  "first_says": "ALLOYDB_DATABASE_NAME=carts ... ALLOYDB_TABLE_NAME=cart_items",
+  "second_says": "value: ALLOYDB_PRODUCTS_DATABASE_NAME_VAL ... ALLOYDB_PRODUCTS_TABLE_NAME_VAL",
+  "reason": "The README's variable list covers a single carts database, while the component it describes also needs a products database and table for productcatalogservice, so the README is out of date."
+ },
+ {
+  "item": "R20",
+  "verdict": "not",
+  "about": "separate changelog entries",
+  "first_says": "update .NET to .NET 8.0 (#1272)",
+  "second_says": "add nightly releases (#1398)",
+  "reason": "Entries of different releases about different changes."
+ },
+ {
+  "item": "R21",
+  "verdict": "not",
+  "about": "span names of the docs site / schema description",
+  "first_says": "GET /attributes/{business_domain}",
+  "second_says": "Attributes are organized by business domain",
+  "reason": "Different subjects, and the shared idea agrees."
+ },
+ {
+  "item": "R22",
+  "verdict": "not",
+  "about": "order of the image tag and registry components",
+  "first_says": "should be placed before components/container-images-registry",
+  "second_says": "container-images-tag, container-images-tag-suffix, container-images-registry",
+  "reason": "The listed order puts tag before registry, as the README requires."
+ },
+ {
+  "item": "R23",
+  "verdict": "not",
+  "about": "MCP server address",
+  "first_says": "http://localhost:8011/mcp",
+  "second_says": "http://{MCP_HOST}:{MCP_PORT}",
+  "reason": "Same port; the test holds the base address and appends /mcp when calling."
+ },
+ {
+  "item": "R24",
+  "verdict": "not",
+  "about": "existing Secret for the OpenAI key",
+  "first_says": "genai.existingSecret=my-openai",
+  "second_says": "genai.existingSecret: openai",
+  "reason": "The Secret name is an arbitrary example, and the key name is the same."
+ },
+ {
+  "item": "R25",
+  "verdict": "not",
+  "about": "price fix changelog / recommendation test",
+  "first_says": "nanos was divided by 100_000_000",
+  "second_says": "demo.product.count ... isEqualTo(7L)",
+  "reason": "Unrelated subjects."
+ },
+ {
+  "item": "R26",
+  "verdict": "not",
+  "about": "container startup order",
+  "first_says": "coordinated with the service_healthy condition",
+  "second_says": "condition: service_healthy",
+  "reason": "The compose file does what the README says."
+ },
+ {
+  "item": "R27",
+  "verdict": "not",
+  "about": "two different kustomize components",
+  "first_says": "components/spanner",
+  "second_says": "components/container-images-registry",
+  "reason": "Each README shows the example for its own component."
+ },
+ {
+  "item": "R28",
+  "verdict": "real",
+  "about": "production time limit of reservation-api",
+  "first_says": "reservation-api | 7 s",
+  "second_says": "RESERVATION_HOLD_TIMEOUT_SECONDS | 12",
+  "reason": "Same production time limit with different values; the prod overlay says 7."
+ },
+ {
+  "item": "R29",
+  "verdict": "not",
+  "about": "telemetry test timeouts, defaults and CI override",
+  "first_says": "WARMUP_SECONDS | 240",
+  "second_says": "WARMUP_SECONDS: \"300\"",
+  "reason": "The README gives defaults, which match the code, and the workflow deliberately overrides them for slow runners."
+ },
+ {
+  "item": "R30",
+  "verdict": "not",
+  "about": "configuration repository in spring-cloud mode",
+  "first_says": "the repository set in configRepository.uri",
+  "second_says": "accepts a configuration repository in the spring-cloud mode",
+  "reason": "The test confirms the README's statement."
+ },
+ {
+  "item": "R31",
+  "verdict": "real",
+  "about": "whether the telemetry warmup probe is best-effort",
+  "first_says": "The probe is best-effort",
+  "second_says": "_run_warmup_probe() ... required_probe_log_services",
+  "reason": "The README calls the checkout probe best-effort, but the fixture and the function it calls end in pytest.fail when checkouts or their logs are missing."
+ },
+ {
+  "item": "R32",
+  "verdict": "not",
+  "about": "configuration repository default",
+  "first_says": "config-server needs to reach GitHub, or the repository set in configRepository.uri",
+  "second_says": "Defaults to the one set in its image (spring-petclinic-microservices-config, on GitHub)",
+  "reason": "Both say GitHub by default, or the configured uri."
+ },
+ {
+  "item": "R33",
+  "verdict": "real",
+  "about": "paths and bots that trigger the agentic telemetry workflow",
+  "first_says": "Only fires when src/agent/ ... test/telemetry/, or .github/workflows/ are modified",
+  "second_says": "- '.env'",
+  "reason": "The README's list, introduced by 'Only fires when', omits .env, which the workflow also watches; it also names only dependabot where the workflow includes Renovate."
+ },
+ {
+  "item": "R34",
+  "verdict": "not",
+  "about": "shopping assistant in Kustomize and Helm",
+  "first_says": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+  "second_says": "This service is not currently available in Helm",
+  "reason": "The README describes the Kustomize deployment, and the Helm note points to it."
+ },
+ {
+  "item": "R35",
+  "verdict": "not",
+  "about": "two different kustomize components",
+  "first_says": "components/cymbal-branding",
+  "second_says": "components/without-loadgenerator",
+  "reason": "Each README shows the example for its own component."
+ },
+ {
+  "item": "R36",
+  "verdict": "not",
+  "about": "spring-cloud mode of the chart",
+  "first_says": "The architecture of docker-compose.yml ... Eureka does the discovery",
+  "second_says": "spring-cloud: the architecture of docker-compose.yml, with config-server ... and Eureka",
+  "reason": "Same description; the README section covers the non-default mode."
+ },
+ {
+  "item": "R37",
+  "verdict": "real",
+  "about": "production time limit of lane-allocator",
+  "first_says": "lane-allocator | 45 s",
+  "second_says": "LANE_PLAN_TIMEOUT_SECONDS | 25",
+  "reason": "Same production time limit with different values; the prod group_vars say 45."
+ },
+ {
+  "item": "R38",
+  "verdict": "not",
+  "about": "chart lint command",
+  "first_says": "ct lint --target-branch main --chart-dirs charts --check-version-increment=false --validate-maintainers=false",
+  "second_says": "ct lint --target-branch main --chart-dirs charts --check-version-increment=false --validate-maintainers=false",
+  "reason": "The lint command is identical."
+ },
+ {
+  "item": "R39",
+  "verdict": "not",
+  "about": "updating the floating major tag",
+  "first_says": "git tag -fa \"${MAJOR_TAG}\" -m \"Updating ...\"",
+  "second_says": "git tag -fa \"${major_tag}\" -m \"Updating ...\"",
+  "reason": "The README gives a manual fallback that does the same as the workflow."
+ },
+ {
+  "item": "R40",
+  "verdict": "not",
+  "about": "service edges in telemetry tests",
+  "first_says": "Add one tuple to SERVICE_EDGES in services.py",
+  "second_says": "return SERVICE_EDGES",
+  "reason": "The function uses the list that the README tells you to extend."
+ },
+ {
+  "item": "R41",
+  "verdict": "not",
+  "about": "demo.ad.requests counter",
+  "first_says": "adRequestsCounter (demo.ad.requests) is created via GlobalOpenTelemetry.getMeter(...)",
+  "second_says": ".counterBuilder(\"demo.ad.requests\")",
+  "reason": "The code creates the counter as the README says."
+ },
+ {
+  "item": "R42",
+  "verdict": "not",
+  "about": "Spanner connection settings of cartservice",
+  "first_says": "defaults to onlineboutique ... defaults to carts",
+  "second_says": "spannerInstanceId = DefaultInstanceName",
+  "reason": "The code's defaults are onlineboutique and carts, and an explicit connection string takes precedence as documented."
+ },
+ {
+  "item": "R43",
+  "verdict": "not",
+  "about": "kubernetes-native mode",
+  "first_says": "configuration generated by the chart",
+  "second_says": "The configuration is in ConfigMaps generated by the chart",
+  "reason": "The two descriptions agree."
+ },
+ {
+  "item": "R44",
+  "verdict": "not",
+  "about": "inputs of make-release.sh",
+  "first_says": "REPO_PREFIX=us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo",
+  "second_says": "e.g. us-central1-docker.pkg.dev\\/online-boutique-ci\\/microservices-demo",
+  "reason": "Same variables and example values; the script only escapes the slashes."
+ },
+ {
+  "item": "R45",
+  "verdict": "not",
+  "about": "chart version and application version",
+  "first_says": "Version: 0.2.0 ... AppVersion: 4.2.0",
+  "second_says": "version: 0.2.0 ... appVersion: \"4.2.0\"",
+  "reason": "Both versions match; the program compared the chart version with the app version."
+ },
+ {
+  "item": "R46",
+  "verdict": "real",
+  "about": "port of timetable-api",
+  "first_says": "timetable-api listens on port 10117",
+  "second_says": "Port | 10110",
+  "reason": "Same service port with different values; the code and manifests use 10117."
+ },
+ {
+  "item": "R47",
+  "verdict": "not",
+  "about": "telemetry test variables and warmup",
+  "first_says": "WARMUP_SECONDS | 240",
+  "second_says": "up to {WARMUP_SECONDS}s",
+  "reason": "The code uses the documented variables, and its defaults match the table."
+ },
+ {
+  "item": "R48",
+  "verdict": "not",
+  "about": "two different global addresses",
+  "first_says": "STATIC_IP_NAME=online-boutique-ip",
+  "second_says": "${ALLOYDB_SERVICE_NAME} ... --purpose=VPC_PEERING",
+  "reason": "One is the public ingress address, the other a private peering range for AlloyDB."
+ },
+ {
+  "item": "R49",
+  "verdict": "not",
+  "about": "chaos-monkey flag of run_all.sh",
+  "first_says": "By default the applications are started without the chaos-monkey profile",
+  "second_says": "(default: disabled)",
+  "reason": "Same default and same flag."
+ },
+ {
+  "item": "R50",
+  "verdict": "real",
+  "about": "placeholders substituted in alloydb/kustomization.yaml",
+  "first_says": "s/ALLOYDB_DATABASE_NAME_VAL/ ... s/ALLOYDB_TABLE_NAME_VAL/",
+  "second_says": "s/ALLOYDB_CARTS_DATABASE_NAME_VAL/ ... s/ALLOYDB_CARTS_TABLE_NAME_VAL/",
+  "reason": "The file contains only the CARTS and PRODUCTS placeholders, so the README's database and table commands match nothing and it is out of date."
+ }
+]

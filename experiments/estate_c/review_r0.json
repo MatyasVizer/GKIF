@@ -1,0 +1,274 @@
+[
+  {
+    "id": "sample-registration.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several values",
+    "current_value": "analyser-bridge",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "services/test-billing.md",
+        "line": 52,
+        "outcome": "undecided",
+        "found": "reagent-stock; reagent-stock; tube-tracker; tube-tracker",
+        "why": "several values",
+        "text": "It is called by [sample-registration](sample-registration.md) and [reagent-stock](reagent-stock.md). [tube-tracker](tube-tracker.md) must not call it."
+      }
+    ],
+    "decision": "correct",
+    "found": "analyser-bridge (service-dependencies.md:37)",
+    "decided_by": "lead, before any layer output on this estate"
+  },
+  {
+    "id": "analyser-bridge.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "several values",
+    "current_value": "0 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "faq.md",
+        "line": 148,
+        "outcome": "undecided",
+        "found": "one; three; 9",
+        "why": "several values",
+        "text": "When both repeated, one run was stored three times (RFC 9)."
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 46,
+        "outcome": "correct",
+        "found": "no retries",
+        "why": "one value for this service and key",
+        "text": "Since then [analyser-bridge](services/analyser-bridge.md) makes no retries."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 65,
+        "outcome": "undecided",
+        "found": "once",
+        "why": "another value in running text",
+        "text": "analyser-bridge leaves repeating to the instruments, since retries once stored a run several times."
+      },
+      {
+        "page": "services/analyser-bridge.md",
+        "line": 54,
+        "outcome": "correct",
+        "found": "does not retry",
+        "why": "one value for this service and key",
+        "text": "Why it does not retry"
+      },
+      {
+        "page": "services/analyser-bridge.md",
+        "line": 56,
+        "outcome": "undecided",
+        "found": "once; one; three",
+        "why": "several values",
+        "text": "A network fault once caused one run to be stored three times, by the instrument and by our own retries."
+      },
+      {
+        "page": "services/analyser-bridge.md",
+        "line": 56,
+        "outcome": "undecided",
+        "found": "9",
+        "why": "another value in running text",
+        "text": "RFC 9 settled it: the instrument keeps a run until it is accepted and sends it again itself, and the bridge never repeats."
+      }
+    ],
+    "decision": "correct",
+    "found": "no retries",
+    "decided_by": "lead, before any layer output on this estate"
+  },
+  {
+    "id": "review-queue.retries",
+    "key": "retry count",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "3 retries",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 23,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "**Why it stalled.** Each step may take 75 seconds and is retried 3 times, each time just as slowly."
+      },
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 30,
+        "outcome": "undecided",
+        "found": "one",
+        "why": "another value in running text",
+        "text": "Work out timeout times attempts before you change either one."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 56,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 107,
+        "outcome": "undecided",
+        "found": "3; one",
+        "why": "several values",
+        "text": "- **Multiply timeouts by attempts.** review-queue has 75 s and 3 retries, so one bad step can hold a replica for about five minutes."
+      },
+      {
+        "page": "services/review-queue.md",
+        "line": 38,
+        "outcome": "correct",
+        "found": "3",
+        "why": "one value for this service and key",
+        "text": "| Retries on outgoing calls | 3, then the error is logged |"
+      }
+    ],
+    "decision": "correct",
+    "found": "3",
+    "decided_by": "lead, before any layer output on this estate"
+  },
+  {
+    "id": "review-queue.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "several values",
+    "current_value": "2 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "lessons-from-incidents.md",
+        "line": 23,
+        "outcome": "correct",
+        "found": "2; two",
+        "why": "one value for this service and key",
+        "text": "With 2 replicas, two difficult cases blocked all the others."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 96,
+        "outcome": "correct",
+        "found": "2",
+        "why": "one value for this service and key",
+        "text": "| review-queue | 2 | – | 832 MiB |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 107,
+        "outcome": "undecided",
+        "found": "3; one",
+        "why": "several values",
+        "text": "- **Multiply timeouts by attempts.** review-queue has 75 s and 3 retries, so one bad step can hold a replica for about five minutes."
+      },
+      {
+        "page": "services/review-queue.md",
+        "line": 53,
+        "outcome": "correct",
+        "found": "Two",
+        "why": "one value for this service and key",
+        "text": "Two slow cases can occupy both replicas, and everything else waits, urgent cases included."
+      }
+    ],
+    "decision": "correct",
+    "found": "2",
+    "decided_by": "lead, before any layer output on this estate"
+  },
+  {
+    "id": "practice-portal.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "36 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 57,
+        "outcome": "correct",
+        "found": "36 s",
+        "why": "one value for this service and key",
+        "text": "| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 108,
+        "outcome": "undecided",
+        "found": "14 s; 65 s",
+        "why": "environment not clear",
+        "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+      },
+      {
+        "page": "services/practice-portal.md",
+        "line": 47,
+        "outcome": "undecided",
+        "found": "14 s; 36 s",
+        "why": "environment not clear",
+        "text": "| Request timeout | 14 s in production, 36 s in staging (`PORTAL_PAGE_TIMEOUT_MS`) |"
+      }
+    ],
+    "decision": "correct",
+    "found": "36 s",
+    "decided_by": "lead, before any layer output on this estate"
+  },
+  {
+    "id": "report-composer.timeout.staging",
+    "key": "request timeout",
+    "scope": {
+      "environment": "staging",
+      "version": null
+    },
+    "why": "environment not clear",
+    "current_value": "150 s",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 58,
+        "outcome": "correct",
+        "found": "150 s",
+        "why": "one value for this service and key",
+        "text": "| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |"
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 108,
+        "outcome": "undecided",
+        "found": "14 s; 65 s",
+        "why": "environment not clear",
+        "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+      },
+      {
+        "page": "services/report-composer.md",
+        "line": 48,
+        "outcome": "undecided",
+        "found": "65 s; 150 s",
+        "why": "environment not clear",
+        "text": "| Request timeout | 65 s in production, 150 s in staging (`REPORT_BUILD_TIMEOUT_MS`) |"
+      }
+    ],
+    "decision": "correct",
+    "found": "150 s",
+    "decided_by": "lead, before any layer output on this estate"
+  }
+]

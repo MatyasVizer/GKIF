@@ -1,0 +1,19 @@
+app = "everscombe-frontroom-staging"
+primary_region = "lhr"
+
+[build]
+image = "everscombe.azurecr.example/frontroom:21.4.3"
+
+[env]
+SITE_ENVIRONMENT = "staging"
+
+[http_service]
+internal_port = 3300
+force_https = true
+auto_stop_machines = "off"
+min_machines_running = 1
+
+[[vm]]
+cpu_kind = "shared"
+cpus = 2
+memory = "1024mb"

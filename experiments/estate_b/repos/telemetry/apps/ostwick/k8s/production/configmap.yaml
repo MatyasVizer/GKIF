@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ostwick-settings
+  namespace: telemetry-prod
+data:
+  ARCHIVE_QUERY_DEADLINE: 2s
+  MAX_BODY_SIZE: 16Mi
+  RATE_LIMIT_PER_MINUTE: "9000"
+  LOG_LEVEL: warn

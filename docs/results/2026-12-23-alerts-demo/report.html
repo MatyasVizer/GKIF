@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knowledge base alerts</title><style>
+:root { color-scheme: light dark; --line: #8886; --soft: #8881; --mark: #f5c04266; }
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.6rem; } h2 { margin-top: 2.5rem; } h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+section.alert { border: 1px solid var(--line); border-left-width: 6px; border-radius: 6px;
+  padding: 1rem; margin: 1rem 0; }
+.high { border-left-color: #c62828 !important; } .medium { border-left-color: #d98200 !important; }
+.low { border-left-color: #607d8b !important; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+.sides > div { min-width: 0; }
+pre { background: var(--soft); padding: .75rem; border-radius: 4px; white-space: pre-wrap;
+  overflow-wrap: anywhere; margin: .25rem 0; }
+mark { background: var(--mark); color: inherit; outline: 1px solid #d98200; }
+code { overflow-wrap: anywhere; } table { border-collapse: collapse; }
+td, th { border: 1px solid var(--line); padding: .25rem .6rem; text-align: left; vertical-align: top; }
+.notice { border: 1px solid var(--line); background: var(--soft); padding: .75rem 1rem; }
+</style></head>
+<body>
+<h1>Knowledge base alerts</h1><p><strong>30 alerts: 5 high, 17 medium, 8 low.</strong></p>
+<p class="notice">Files without an alert are unverified, not approved.</p>
+<h2>Coverage</h2><p>Scan 1, finished 2026-12-23T12:03:13Z: 126 of 126 entries captured.</p>
+<table><thead><tr><th>State</th><th>Entries</th></tr></thead><tbody><tr><td>captured</td><td>126</td></tr></tbody></table>
+<h2>Alerts</h2>
+<p>1269 doubtful findings are recorded but not listed.</p>
+<section class="alert high"><h3>1. High: Differs from its declared source</h3><p>tambrel, production: 30s here; 40s in declared source telemetry/apps/tambrel/k8s/production/configmap.yaml:7</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:56</code></div><div>Section: Configuration &gt; Time limit settings</div><div>Value: <code>30s</code></div><pre>| Service | Setting | Production | Staging |
+|---|---|---|---|
+| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | <mark>30s</mark> | 90s |
+| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |
+| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |
+| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |
+| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |
+| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |
+| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |
+| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |
+| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |
+| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |
+| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/tambrel/k8s/production/configmap.yaml:7</code></div><div>Section: data</div><div>Value: <code>40s</code></div><pre>data:
+  INTAKE_REQUEST_DEADLINE: <mark>40s</mark>
+  RETRY_LIMIT: &quot;0&quot;
+  MAX_BODY_SIZE: 10Mi
+  RATE_LIMIT_PER_MINUTE: &quot;7200&quot;
+  LOG_LEVEL: warn
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131
+</pre></div></div><p>Finding <code>d9a8873e56d60325e5c1dc795304a72a8fc03bf2aa0e0964108fea51735d76e3</code></p></section>
+<section class="alert high"><h3>2. High: Differs from its declared source</h3><p>skerrow, production: 45s here; 70s in declared source telemetry/apps/skerrow/k8s/production/configmap.yaml:7</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:57</code></div><div>Section: Configuration &gt; Time limit settings</div><div>Value: <code>45s</code></div><pre>| Service | Setting | Production | Staging |
+|---|---|---|---|
+| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |
+| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | <mark>45s</mark> | – |
+| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |
+| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |
+| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |
+| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |
+| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |
+| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |
+| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |
+| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |
+| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/skerrow/k8s/production/configmap.yaml:7</code></div><div>Section: data</div><div>Value: <code>70s</code></div><pre>data:
+  CHECK_STEP_DEADLINE: <mark>70s</mark>
+  RETRY_LIMIT: &quot;6&quot;
+  LOG_LEVEL: warn
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131
+  MOSSOP_ADDR: http://mossop.field-work.svc.cluster.local:9337
+</pre></div></div><p>Finding <code>3956d52175a43765c4bd7a01cae2cb30dd36f42f16d15de839d8469f65269db2</code></p></section>
+<section class="alert high"><h3>3. High: Differs from its declared source</h3><p>corvane, staging: 75s here; 50s in declared source billing/deploy/staging/corvane-settings.yaml:7</p><div class="sides"><div><strong>Here</strong><div><code>wiki/configuration.md:60</code></div><div>Section: Configuration &gt; Time limit settings</div><div>Value: <code>75s</code></div><pre>| Service | Setting | Production | Staging |
+|---|---|---|---|
+| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |
+| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |
+| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |
+| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |
+| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | <mark>75s</mark> |
+| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |
+| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |
+| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |
+| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |
+| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |
+| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |
+</pre></div><div><strong>Other side</strong><div><code>billing/deploy/staging/corvane-settings.yaml:7</code></div><div>Section: data</div><div>Value: <code>50s</code></div><pre>data:
+  INVOICE_RUN_DEADLINE: <mark>50s</mark>
+  RETRY_LIMIT: &quot;5&quot;
+  MAX_BODY_SIZE: 4Mi
+  LOG_LEVEL: debug
+  BRACKLE_ADDR: http://brackle.billing.svc.cluster.local:8236
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131
+  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460
+</pre></div></div><p>Finding <code>869bbee37ac85c16e135b765795fd7cf1f558aaf222a64f9fae5a43d517b18f0</code></p></section>
+<section class="alert high"><h3>4. High: Differs from its declared source</h3><p>lathby, memory limit: 256Mi here; 320 MiB in declared source field-work/services/lathby/manifests/production.yaml:46</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/lathby.md:33</code></div><div>Section: lathby: valve controller</div><div>Value: <code>256Mi</code></div><pre>| | |
+|---|---|
+| Owner | crew-thimble |
+| Port | 9322 |
+| Release | 5.2.6 |
+| Time limit (`VALVE_ACK_DEADLINE`) | 60s production, 20s staging |
+| Retries | none, on purpose |
+| Largest body | 2 MiB |
+| Rate limit | none configured |
+| Copies | 3 production, 1 staging |
+| Memory limit | <mark>256Mi</mark> per copy |
+</pre></div><div><strong>Other side</strong><div><code>field-work/services/lathby/manifests/production.yaml:46</code></div><div>Section: spec &gt; template</div><div>Value: <code>320 MiB</code></div><pre>  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lathby
+        app.kubernetes.io/version: 5.2.6
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/field-work/lathby:5.2.6
+          envFrom:
+            - configMapRef:
+                name: lathby-settings
+          ports:
+            - name: http
+              containerPort: 9322
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 320Mi
+</pre></div></div><p>Finding <code>fb8b41a3cd7cc19bcff50cbf5661f2aceabcb0b6ac482918d6c85c1e603b17da</code></p></section>
+<section class="alert high"><h3>5. High: Differs from its declared source</h3><p>yarrick, dependencies: no mossop here; mossop in declared source field-work/services/yarrick/manifests/production.yaml:13</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/yarrick.md:43</code></div><div>Section: yarrick: visit planner &gt; Dependencies</div><div>Value: <code>no mossop</code></div><pre>- Calls: [fenwright](fenwright.md).
+- Called by: [dunmere](dunmere.md).
+- **Must never call [corvane](corvane.md).** See [forbidden calls](../service-dependencies.md#forbidden-calls).
+</pre></div><div><strong>Other side</strong><div><code>field-work/services/yarrick/manifests/production.yaml:13</code></div><div>Section: data</div><div>Value: <code>mossop</code></div><pre>data:
+  VISIT_PLAN_DEADLINE: 18s
+  RETRY_LIMIT: &quot;3&quot;
+  MAX_BODY_SIZE: 5Mi
+  RATE_LIMIT_PER_MINUTE: &quot;360&quot;
+  LOG_LEVEL: warn
+  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460
+  MOSSOP_ADDR: http://<mark>mossop</mark>.field-work.svc.cluster.local:9337
+</pre></div></div><p>Finding <code>8f7f5f1a833f1495107c688628a415ddef9c46566c1c4ce86e1fba7a83d86c52</code></p></section>
+<section class="alert medium"><h3>6. Medium: Differs from its probable source</h3><p>brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/api-reference.md:40</code></div><div>Section: API reference</div><div>Value: <code>8230</code></div><pre>| Service | Port | Method and path | Success | 503 code |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | 8110 | `POST /api/v1/meter-readings` | 201 | TAM-E17 |
+| | | `GET /api/v1/meter-readings/{reading_id}` | 200 | |
+| [ostwick](services/ostwick.md) | 8131 | `POST /api/v3/archive-entries` | 201 | OST-E09 |
+| | | `GET /api/v3/archive-entries/{entry_id}` | 200 | |
+| [brackle](services/brackle.md) | <mark>8230</mark> | `POST /api/v2/tariff-tables` | 201 | BRK-E44 |
+| | | `GET /api/v2/tariff-tables/{table_id}` | 200 | |
+| [corvane](services/corvane.md) | 8242 | `POST /api/v4/invoices` | 201 | CRV-E60 |
+| | | `GET /api/v4/invoices/{invoice_no}` | 200 | |
+| | | `DELETE /api/v4/invoices/{invoice_no}/draft` | 204 | |
+| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |
+| | | `GET /api/v6/portal-logins/{login_id}` | 200 | |
+| | | `DELETE /api/v6/portal-logins/{login_id}` | 204 | |
+| [yarrick](services/yarrick.md) | 9310 | `POST /api/v2/field-visits` | 201 | YAR-E81 |
+| | | `GET /api/v2/field-visits/{visit_id}` | 200 | |
+| | | `DELETE /api/v2/field-visits/{visit_id}` | 204 | |
+| [lathby](services/lathby.md) | 9322 | `POST /api/v5/valve-orders` | 201 | LAT-E92 |
+| | | `GET /api/v5/valve-orders/{order_id}` | 200 | |
+| [fenwright](services/fenwright.md) | 8460 | `POST /api/v3/letters` | 201 | FEN-E33 |
+| | | `GET /api/v3/letters/{letter_id}` | 200 | |
+</pre></div><div><strong>Other side</strong><div><code>billing/deploy/prod/brackle-service.yaml:11</code></div><div>Section: spec &gt; ports</div><div>Value: <code>8236</code></div><pre>  ports:
+    - name: http
+      port: <mark>8236</mark>
+      targetPort: http
+</pre></div></div><p>Finding <code>5841a650a37dd0ba7f0e213ba2d6f4e75e37aa2ba7b694a0171129df4f60aefd</code></p></section>
+<section class="alert medium"><h3>7. Medium: Differs from its probable source</h3><p>tambrel production: 30s here; 40s in probable source platform/handbook/patience.md:13</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:52</code></div><div>Section: Limits and timeouts &gt; Time limits and retries</div><div>Value: <code>30s</code></div><pre>| Service | Production | Staging | Retries after a failed call | Code when exceeded |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | <mark>30s</mark> | 90s | none | TAM-E17 |
+| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |
+| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |
+| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |
+| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |
+| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |
+| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |
+| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |
+| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |
+| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |
+| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |
+</pre></div><div><strong>Other side</strong><div><code>platform/handbook/patience.md:13</code></div><div>Section: Patience</div><div>Value: <code>40s</code></div><pre>| Program | Time limit in production | Time limit in staging |
+|---|---|---|
+| tambrel | <mark>40s</mark> | 90s |
+| skerrow | 70s | not run there |
+| ostwick | 2s | 6s |
+| brackle | 750ms | 2000ms |
+| corvane | 25s | 50s |
+| wendle | 90s | not run there |
+| dunmere | 6s | 28s |
+| yarrick | 18s | 55s |
+| lathby | 60s | 20s |
+| mossop | 5s | 12s |
+| fenwright | 35s | 120s |
+</pre></div></div><p>Finding <code>fb81c8695bfcb8dd9ad220c6a0e55a3dc4350f67098463c56dbfe4fabecccd54</code></p></section>
+<section class="alert medium"><h3>8. Medium: Differs from its probable source</h3><p>skerrow production: 45s here; 70s in probable source platform/handbook/patience.md:14</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:53</code></div><div>Section: Limits and timeouts &gt; Time limits and retries</div><div>Value: <code>45s</code></div><pre>| Service | Production | Staging | Retries after a failed call | Code when exceeded |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |
+| [skerrow](services/skerrow.md) | <mark>45s</mark> | not run there | up to 6 | SKR-E21 |
+| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |
+| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |
+| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |
+| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |
+| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |
+| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |
+| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |
+| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |
+| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |
+</pre></div><div><strong>Other side</strong><div><code>platform/handbook/patience.md:14</code></div><div>Section: Patience</div><div>Value: <code>70s</code></div><pre>| Program | Time limit in production | Time limit in staging |
+|---|---|---|
+| tambrel | 40s | 90s |
+| skerrow | <mark>70s</mark> | not run there |
+| ostwick | 2s | 6s |
+| brackle | 750ms | 2000ms |
+| corvane | 25s | 50s |
+| wendle | 90s | not run there |
+| dunmere | 6s | 28s |
+| yarrick | 18s | 55s |
+| lathby | 60s | 20s |
+| mossop | 5s | 12s |
+| fenwright | 35s | 120s |
+</pre></div></div><p>Finding <code>bb098a7c577985de3e2ae74ed30a4e22f279152207fc4d4f6858feea5f513c04</code></p></section>
+<section class="alert medium"><h3>9. Medium: Differs from its probable source</h3><p>corvane staging: 75s here; 50s in probable source platform/handbook/patience.md:17</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:56</code></div><div>Section: Limits and timeouts &gt; Time limits and retries</div><div>Value: <code>75s</code></div><pre>| Service | Production | Staging | Retries after a failed call | Code when exceeded |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |
+| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |
+| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |
+| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |
+| [corvane](services/corvane.md) | 25s | <mark>75s</mark> | up to 5 | CRV-E60 |
+| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |
+| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |
+| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |
+| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |
+| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |
+| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |
+</pre></div><div><strong>Other side</strong><div><code>platform/handbook/patience.md:17</code></div><div>Section: Patience</div><div>Value: <code>50s</code></div><pre>| Program | Time limit in production | Time limit in staging |
+|---|---|---|
+| tambrel | 40s | 90s |
+| skerrow | 70s | not run there |
+| ostwick | 2s | 6s |
+| brackle | 750ms | 2000ms |
+| corvane | 25s | <mark>50s</mark> |
+| wendle | 90s | not run there |
+| dunmere | 6s | 28s |
+| yarrick | 18s | 55s |
+| lathby | 60s | 20s |
+| mossop | 5s | 12s |
+| fenwright | 35s | 120s |
+</pre></div></div><p>Finding <code>62a5f42f9ec57a8dec3fe2ad24acda35f3e2cb73684c84098595882d79869b9b</code></p></section>
+<section class="alert medium"><h3>10. Medium: Differs from its probable source</h3><p>dunmere production: 10s here; 6s in probable source platform/handbook/patience.md:19</p><div class="sides"><div><strong>Here</strong><div><code>wiki/limits-and-timeouts.md:58</code></div><div>Section: Limits and timeouts &gt; Time limits and retries</div><div>Value: <code>10s</code></div><pre>| Service | Production | Staging | Retries after a failed call | Code when exceeded |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |
+| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |
+| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |
+| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |
+| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |
+| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |
+| [dunmere](services/dunmere.md) | <mark>10s</mark> | 28s | up to 2 | DUN-E05 |
+| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |
+| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |
+| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |
+| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |
+</pre></div><div><strong>Other side</strong><div><code>platform/handbook/patience.md:19</code></div><div>Section: Patience</div><div>Value: <code>6s</code></div><pre>| Program | Time limit in production | Time limit in staging |
+|---|---|---|
+| tambrel | 40s | 90s |
+| skerrow | 70s | not run there |
+| ostwick | 2s | 6s |
+| brackle | 750ms | 2000ms |
+| corvane | 25s | 50s |
+| wendle | 90s | not run there |
+| dunmere | 6s | 28s |
+| yarrick | 18s | 55s |
+| lathby | 60s | 20s |
+| mossop | 5s | 12s |
+| fenwright | 35s | 120s |
+</pre></div></div><p>Finding <code>02cb6db519d767bb3e15b7a631267f3553f486c22d54d0b50e04b0be0d7e6c4c</code></p></section>
+<section class="alert medium"><h3>11. Medium: Differs from its probable source</h3><p>brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11</p><div class="sides"><div><strong>Here</strong><div><code>wiki/platform-overview.md:33</code></div><div>Section: Platform overview &gt; The services</div><div>Value: <code>8230</code></div><pre>| Service | What it does | Crew | Repository | Port |
+|---|---|---|---|---|
+| [tambrel](services/tambrel.md) | Takes in meter readings | lantern | `telemetry` | 8110 |
+| [skerrow](services/skerrow.md) | Checks readings for the impossible | lantern | `telemetry` | 8124 |
+| [ostwick](services/ostwick.md) | Archive of all readings | lantern | `telemetry` | 8131 |
+| [brackle](services/brackle.md) | Tariffs | bramble | `billing` | <mark>8230</mark> |
+| [corvane](services/corvane.md) | Invoices | bramble | `billing` | 8242 |
+| [wendle](services/wendle.md) | Matches bank payments to invoices | bramble | `billing` | 8255 |
+| [dunmere](services/dunmere.md) | Customer portal | cobalt | `dunmere` | 3070 |
+| [yarrick](services/yarrick.md) | Plans fitters&#x27; visits | thimble | `field-work` | 9310 |
+| [lathby](services/lathby.md) | Opens and closes street valves | thimble | `field-work` | 9322 |
+| [mossop](services/mossop.md) | Raises alarms | gannet | `field-work` | 9337 |
+| [fenwright](services/fenwright.md) | Makes letters | gannet | `fenwright` | 8460 |
+</pre></div><div><strong>Other side</strong><div><code>billing/deploy/prod/brackle-service.yaml:11</code></div><div>Section: spec &gt; ports</div><div>Value: <code>8236</code></div><pre>  ports:
+    - name: http
+      port: <mark>8236</mark>
+      targetPort: http
+</pre></div></div><p>Finding <code>66bb92eae5340e7758632793c059a32b2382642545619bd3e615734f7f126c40</code></p></section>
+<section class="alert medium"><h3>12. Medium: Differs from its probable source</h3><p>yarrick, dependencies: no mossop here; mossop in probable source field-work/services/yarrick/manifests/production.yaml:13</p><div class="sides"><div><strong>Here</strong><div><code>wiki/service-dependencies.md:34</code></div><div>Section: Service dependencies &gt; Who calls whom at run time</div><div>Value: <code>no mossop</code></div><pre>| Service | Calls | Is called by |
+|---|---|---|
+| [tambrel](services/tambrel.md) | ostwick | dunmere |
+| [skerrow](services/skerrow.md) | ostwick, mossop | – |
+| [ostwick](services/ostwick.md) | – | tambrel, skerrow, corvane |
+| [brackle](services/brackle.md) | – | corvane |
+| [corvane](services/corvane.md) | brackle, ostwick, fenwright | wendle, dunmere |
+| [wendle](services/wendle.md) | corvane | – |
+| [dunmere](services/dunmere.md) | corvane, tambrel, yarrick | – |
+| [yarrick](services/yarrick.md) | fenwright | dunmere |
+| [lathby](services/lathby.md) | mossop | – |
+| [mossop](services/mossop.md) | fenwright | skerrow, lathby |
+| [fenwright](services/fenwright.md) | – | corvane, yarrick, mossop |
+</pre></div><div><strong>Other side</strong><div><code>field-work/services/yarrick/manifests/production.yaml:13</code></div><div>Section: data</div><div>Value: <code>mossop</code></div><pre>data:
+  VISIT_PLAN_DEADLINE: 18s
+  RETRY_LIMIT: &quot;3&quot;
+  MAX_BODY_SIZE: 5Mi
+  RATE_LIMIT_PER_MINUTE: &quot;360&quot;
+  LOG_LEVEL: warn
+  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460
+  MOSSOP_ADDR: http://<mark>mossop</mark>.field-work.svc.cluster.local:9337
+</pre></div></div><p>Finding <code>9b89b1f74845671ef3a54e9c8c41747929253ccb7536bc3cadd8eec8c6395cc4</code></p></section>
+<section class="alert medium"><h3>13. Medium: Differs from its probable source</h3><p>port: 8230 here; 8236 in probable source billing/brackle/README.md:13</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/brackle.md:24</code></div><div>Section: brackle: tariff service</div><div>Value: <code>8230</code></div><pre>| | |
+|---|---|
+| Owner | crew-bramble |
+| Port | <mark>8230</mark> |
+| Release | 2.0.8 |
+| Time limit (`TARIFF_LOOKUP_TIMEOUT`) | 750ms production, 2000ms staging |
+| Retries | up to 2 |
+| Largest body | 1 MiB |
+| Rate limit | 2700 requests a minute |
+| Copies | 2 production, 1 staging |
+| Memory limit | 384Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>billing/brackle/README.md:13</code></div><div>Section: brackle &gt; How do I call it?</div><div>Value: <code>8236</code></div><pre>`POST /api/v2/tariff-tables` creates, `GET /api/v2/tariff-tables/{table_id}` fetches. It answers on port <mark>8236</mark>. Please stay below 2,700 requests a minute.
+</pre></div></div><p>Finding <code>0d9d212e1c37b189ca0c7e980a6c42548f67e9b377f15ae9a46cebdfeadc9815</code></p></section>
+<section class="alert medium"><h3>14. Medium: Differs from its probable source</h3><p>retries: 4 here; 0 in probable source fenwright/chart/production/settings.yaml:8</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/fenwright.md:30</code></div><div>Section: fenwright: letter service</div><div>Value: <code>4</code></div><pre>| | |
+|---|---|
+| Owner | crew-gannet |
+| Port | 8460 |
+| Release | 3.0.5 |
+| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |
+| Retries | up to 4 |
+| Largest body | 20 MiB |
+| Rate limit | 240 requests a minute |
+| Copies | 2 production, 1 staging |
+| Memory limit | 2304Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>fenwright/chart/production/settings.yaml:8</code></div><div>Section: data</div><div>Value: <code>0</code></div><pre>data:
+  LETTER_RENDER_DEADLINE: 35s
+  RETRY_LIMIT: &quot;0&quot;
+  MAX_BODY_SIZE: 20Mi
+  RATE_LIMIT_PER_MINUTE: &quot;240&quot;
+  LOG_LEVEL: warn
+</pre></div></div><p>Finding <code>0e3bea17401a76a2c76d370f485f6aa4f82b39c5da843784fb8e11088ee73eec</code></p></section>
+<section class="alert medium"><h3>15. Medium: Differs from its probable source</h3><p>retries: 4 here; 0 in probable source fenwright/chart/staging/settings.yaml:8</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/fenwright.md:30</code></div><div>Section: fenwright: letter service</div><div>Value: <code>4</code></div><pre>| | |
+|---|---|
+| Owner | crew-gannet |
+| Port | 8460 |
+| Release | 3.0.5 |
+| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |
+| Retries | up to 4 |
+| Largest body | 20 MiB |
+| Rate limit | 240 requests a minute |
+| Copies | 2 production, 1 staging |
+| Memory limit | 2304Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>fenwright/chart/staging/settings.yaml:8</code></div><div>Section: data</div><div>Value: <code>0</code></div><pre>data:
+  LETTER_RENDER_DEADLINE: 120s
+  RETRY_LIMIT: &quot;0&quot;
+  MAX_BODY_SIZE: 20Mi
+  RATE_LIMIT_PER_MINUTE: &quot;240&quot;
+  LOG_LEVEL: debug
+</pre></div></div><p>Finding <code>f0b7f2cd5943b9f973b456032c835900d2cfea2f86431d1ca7ebe7f5ca4a30e9</code></p></section>
+<section class="alert medium"><h3>16. Medium: Differs from its probable source</h3><p>release: 0.9.12 here; 0.10.1 in probable source field-work/services/mossop/README.md:8</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/mossop.md:23</code></div><div>Section: mossop: alarms</div><div>Value: <code>0.9.12</code></div><pre>| | |
+|---|---|
+| Owner | crew-gannet (although the code is in the `field-work` repository) |
+| Port | 9337 |
+| Release | <mark>0.9.12</mark> |
+| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |
+| Retries | up to 8 |
+| Body and rate limits | none configured |
+| Copies | 5 production, 1 staging |
+| Memory limit | 448Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>field-work/services/mossop/README.md:8</code></div><div>Value: <code>0.10.1</code></div><pre>| Port | Release | Crew |
+|---|---|---|
+| 9337 | <mark>0.10.1</mark> | crew-gannet |
+</pre></div></div><p>Finding <code>d2e384e55a12de03f4e389f56134e49eb41cb449dbf3bd7bd650d21ade71eba4</code></p></section>
+<section class="alert medium"><h3>17. Medium: Differs from its probable source</h3><p>rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/production/configmap.yaml:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/ostwick.md:30</code></div><div>Section: ostwick: reading archive</div><div>Value: <code>150</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8131 |
+| Release | 3.5.1 |
+| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |
+| Retries | none configured (it calls no other service) |
+| Largest body | 16 MiB |
+| Rate limit | 9000 requests a minute per sender (<mark>150</mark> a second, counted over a minute) |
+| Copies | 4 production, 1 staging |
+| Memory limit | 4096Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/ostwick/k8s/production/configmap.yaml:9</code></div><div>Section: data</div><div>Value: <code>9000</code></div><pre>data:
+  ARCHIVE_QUERY_DEADLINE: 2s
+  MAX_BODY_SIZE: 16Mi
+  RATE_LIMIT_PER_MINUTE: &quot;<mark>9000</mark>&quot;
+  LOG_LEVEL: warn
+</pre></div></div><p>Finding <code>10bdd4675a723302f831cafbba28f1b0264aaf6cb421a2d3361cde2e50b59e3a</code></p></section>
+<section class="alert medium"><h3>18. Medium: Differs from its probable source</h3><p>rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/staging/configmap.yaml:9</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/ostwick.md:30</code></div><div>Section: ostwick: reading archive</div><div>Value: <code>150</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8131 |
+| Release | 3.5.1 |
+| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |
+| Retries | none configured (it calls no other service) |
+| Largest body | 16 MiB |
+| Rate limit | 9000 requests a minute per sender (<mark>150</mark> a second, counted over a minute) |
+| Copies | 4 production, 1 staging |
+| Memory limit | 4096Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/ostwick/k8s/staging/configmap.yaml:9</code></div><div>Section: data</div><div>Value: <code>9000</code></div><pre>data:
+  ARCHIVE_QUERY_DEADLINE: 6s
+  MAX_BODY_SIZE: 16Mi
+  RATE_LIMIT_PER_MINUTE: &quot;<mark>9000</mark>&quot;
+  LOG_LEVEL: debug
+</pre></div></div><p>Finding <code>e87f6c0a3bd9274677107f10e14f16a53f9b164551a6c6157603ad2a5f3715c0</code></p></section>
+<section class="alert medium"><h3>19. Medium: Differs from its probable source</h3><p>time limit check step: 45s here; 70s in probable source telemetry/apps/skerrow/OPERATIONS.md:5; the only duration in both passages</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/skerrow.md:23</code></div><div>Section: skerrow: reading checks</div><div>Value: <code>45s</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8124 |
+| Release | 0.23.0 |
+| Time limit (`CHECK_STEP_DEADLINE`) | <mark>45s</mark> per step in production |
+| Retries | up to 6 |
+| Body and rate limits | none configured |
+| Copies | 3 in production |
+| Memory limit | 1792Mi per copy |
+| Staging | not run there: staging has no readings worth checking |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/skerrow/OPERATIONS.md:5</code></div><div>Section: Operating skerrow &gt; Settings that matter</div><div>Value: <code>70s</code></div><pre>One step may take <mark>70s</mark> in production. We do not run skerrow in staging; there are no readings there worth checking. The setting is `CHECK_STEP_DEADLINE` in the ConfigMap.
+</pre></div></div><p>Finding <code>3dd7aa69286c5404398a2b4cfdee1c9da307b92cca42646e42b567f65109d046</code></p></section>
+<section class="alert medium"><h3>20. Medium: Differs from its probable source</h3><p>release: 1.14.2 here; 1.15.0 in probable source telemetry/apps/tambrel/README.md:5</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/tambrel.md:26</code></div><div>Section: tambrel: intake service</div><div>Value: <code>1.14.2</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8110 |
+| Release | <mark>1.14.2</mark> |
+| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |
+| Retries | none |
+| Largest body | 10 MiB |
+| Rate limit | 7200 requests a minute per sender (120 a second, counted over a minute) |
+| Copies | 9 production, 1 staging |
+| Memory limit | 640Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/tambrel/README.md:5</code></div><div>Section: tambrel</div><div>Value: <code>1.15.0</code></div><pre>Crew: Lantern · Port: 8110 · Release: <mark>1.15.0</mark>
+</pre></div></div><p>Finding <code>270250014f4c1092847e60be84bf0ca9e961ce495ddb8fae2c650903cbaba721</code></p></section>
+<section class="alert medium"><h3>21. Medium: Differs from its probable source</h3><p>rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/production/configmap.yaml:10</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/tambrel.md:30</code></div><div>Section: tambrel: intake service</div><div>Value: <code>120</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8110 |
+| Release | 1.14.2 |
+| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |
+| Retries | none |
+| Largest body | 10 MiB |
+| Rate limit | 7200 requests a minute per sender (<mark>120</mark> a second, counted over a minute) |
+| Copies | 9 production, 1 staging |
+| Memory limit | 640Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/tambrel/k8s/production/configmap.yaml:10</code></div><div>Section: data</div><div>Value: <code>7200</code></div><pre>data:
+  INTAKE_REQUEST_DEADLINE: 40s
+  RETRY_LIMIT: &quot;0&quot;
+  MAX_BODY_SIZE: 10Mi
+  RATE_LIMIT_PER_MINUTE: &quot;<mark>7200</mark>&quot;
+  LOG_LEVEL: warn
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131
+</pre></div></div><p>Finding <code>e3dba1dc661077473c51f0d65b1f597427e83ca955a4751d1ba1180ac8b828f3</code></p></section>
+<section class="alert medium"><h3>22. Medium: Differs from its probable source</h3><p>rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/staging/configmap.yaml:10</p><div class="sides"><div><strong>Here</strong><div><code>wiki/services/tambrel.md:30</code></div><div>Section: tambrel: intake service</div><div>Value: <code>120</code></div><pre>| | |
+|---|---|
+| Owner | crew-lantern |
+| Port | 8110 |
+| Release | 1.14.2 |
+| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |
+| Retries | none |
+| Largest body | 10 MiB |
+| Rate limit | 7200 requests a minute per sender (<mark>120</mark> a second, counted over a minute) |
+| Copies | 9 production, 1 staging |
+| Memory limit | 640Mi per copy |
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/tambrel/k8s/staging/configmap.yaml:10</code></div><div>Section: data</div><div>Value: <code>7200</code></div><pre>data:
+  INTAKE_REQUEST_DEADLINE: 90s
+  RETRY_LIMIT: &quot;0&quot;
+  MAX_BODY_SIZE: 10Mi
+  RATE_LIMIT_PER_MINUTE: &quot;<mark>7200</mark>&quot;
+  LOG_LEVEL: debug
+  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131
+</pre></div></div><p>Finding <code>ea0bdb88edfc8444a6a090e17909fd881251523be77d569d1c5139a00403bd0e</code></p></section>
+<section class="alert low"><h3>23. Low: Two passages disagree (probable link)</h3><p>&#x27;2 copies&#x27; here; &#x27;7 copies&#x27; in a near copy of this passage, dunmere/docs/operations.md:13; which is right is not known; 1 more difference</p><ul><li><code>2 copies</code> here; <code>7 copies</code> there</li><li><code>limit is 2304Mi</code> here; <code>limit is 576Mi</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>fenwright/docs/operations.md:13</code></div><div>Section: Operations &gt; Size</div><div>Value: <code>2 copies</code></div><pre><mark>2 copies</mark> run in production. The memory limit is 2304Mi per copy, and it has been reached twice, both times because of a leak and not because of traffic.
+</pre></div><div><strong>Other side</strong><div><code>dunmere/docs/operations.md:13</code></div><div>Section: Operations &gt; Size</div><div>Value: <code>7 copies</code></div><pre><mark>7 copies</mark> run in production. The memory limit is 576Mi per copy, and it has been reached twice, both times because of a leak and not because of traffic.
+</pre></div></div><p>Finding <code>d7d183fd93b60931e8b84d0f730bd6ade87720196c6643eb5ecf48b832d85147</code></p></section>
+<section class="alert low"><h3>24. Low: Two passages disagree (probable link)</h3><p>&#x27;up the Thimble crew&#x27; here; &#x27;up the Gannet crew&#x27; in a near copy of this passage, field-work/services/mossop/doc/when-it-breaks.md:11; which is right is not known</p><ul><li><code>up the Thimble crew</code> here; <code>up the Gannet crew</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>field-work/services/lathby/doc/when-it-breaks.md:11</code></div><div>Value: <code>up the Thimble crew</code></div><pre>If you are stuck, wake <mark>up the Thimble crew</mark>.
+</pre></div><div><strong>Other side</strong><div><code>field-work/services/mossop/doc/when-it-breaks.md:11</code></div><div>Value: <code>up the Gannet crew</code></div><pre>If you are stuck, wake <mark>up the Gannet crew</mark>.
+</pre></div></div><p>Finding <code>e16a7f83b35b874966a5b758cf7e472ac86cba2ea9797ebe8f93918abdad3a39</code></p></section>
+<section class="alert low"><h3>25. Low: Two passages disagree (probable link)</h3><p>&#x27;three in the afternoon&#x27; here; &#x27;15:00&#x27; in a near copy of this passage, wiki/releases.md:49; which is right is not known</p><ul><li><code>three in the afternoon</code> here; <code>15:00</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>platform/handbook/releases.md:9</code></div><div>Section: Releases</div><div>Value: <code>three in the afternoon</code></div><pre>Anyone may release on any working day before <mark>three in the afternoon</mark>.
+</pre></div><div><strong>Other side</strong><div><code>wiki/releases.md:49</code></div><div>Section: Releases &gt; When you may release</div><div>Value: <code>15:00</code></div><pre>Anyone may release, on any working day, **before <mark>15:00</mark>**.
+</pre></div></div><p>Finding <code>7b25745b02e47673c9dd40905dbc32c2c6ddbad0551a0db3866529cb2051a2de</code></p></section>
+<section class="alert low"><h3>26. Low: Two passages disagree (probable link)</h3><p>&#x27;Production has 4 copies&#x27; here; &#x27;Production has 9 copies&#x27; in a near copy of this passage, telemetry/apps/tambrel/OPERATIONS.md:9; which is right is not known; 1 more difference</p><ul><li><code>Production has 4 copies</code> here; <code>Production has 9 copies</code> there</li><li><code>limit of 6144Mi</code> here; <code>limit of 640Mi</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>telemetry/apps/ostwick/OPERATIONS.md:7</code></div><div>Section: Operating ostwick &gt; Settings that matter</div><div>Value: <code>Production has 4 copies</code></div><pre><mark>Production has 4 copies</mark> with a memory limit of 6144Mi each.
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/tambrel/OPERATIONS.md:9</code></div><div>Section: Operating tambrel &gt; Settings that matter</div><div>Value: <code>Production has 9 copies</code></div><pre><mark>Production has 9 copies</mark> with a memory limit of 640Mi each.
+</pre></div></div><p>Finding <code>b34b9623cde145fb2cb67576ac98370121b51d1161f7e55426a61fb42accf23f</code></p></section>
+<section class="alert low"><h3>27. Low: Two passages disagree (probable link)</h3><p>&#x27;Production has 4 copies&#x27; here; &#x27;Production has 3 copies&#x27; in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference</p><ul><li><code>Production has 4 copies</code> here; <code>Production has 3 copies</code> there</li><li><code>limit of 6144Mi</code> here; <code>limit of 1792Mi</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>telemetry/apps/ostwick/OPERATIONS.md:7</code></div><div>Section: Operating ostwick &gt; Settings that matter</div><div>Value: <code>Production has 4 copies</code></div><pre><mark>Production has 4 copies</mark> with a memory limit of 6144Mi each.
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/skerrow/OPERATIONS.md:9</code></div><div>Section: Operating skerrow &gt; Settings that matter</div><div>Value: <code>Production has 3 copies</code></div><pre><mark>Production has 3 copies</mark> with a memory limit of 1792Mi each.
+</pre></div></div><p>Finding <code>cb6f48759466f51b4fed56e50ec3b2f8acadfab1b8faf33ce7723a41a60e3593</code></p></section>
+<section class="alert low"><h3>28. Low: Two passages disagree (probable link)</h3><p>&#x27;40s&#x27; here; &#x27;2s&#x27; in a near copy of this passage, telemetry/apps/ostwick/OPERATIONS.md:5; which is right is not known; 2 more differences</p><ul><li><code>40s</code> here; <code>2s</code> there</li><li><code>90s</code> here; <code>6s</code> there</li><li><code>setting is `INTAKE_REQUEST_DEADLINE` in</code> here; <code>setting is `ARCHIVE_QUERY_DEADLINE` in</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>telemetry/apps/tambrel/OPERATIONS.md:5</code></div><div>Section: Operating tambrel &gt; Settings that matter</div><div>Value: <code>40s</code></div><pre>A request may take <mark>40s</mark> in production. In staging it may take 90s. The setting is `INTAKE_REQUEST_DEADLINE` in the ConfigMap.
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/ostwick/OPERATIONS.md:5</code></div><div>Section: Operating ostwick &gt; Settings that matter</div><div>Value: <code>2s</code></div><pre>A request may take <mark>2s</mark> in production. In staging it may take 6s. The setting is `ARCHIVE_QUERY_DEADLINE` in the ConfigMap.
+</pre></div></div><p>Finding <code>7e203ed67ad64f845d7f5726ed3f33e3e036a30452e2dd578353c690809dc7ae</code></p></section>
+<section class="alert low"><h3>29. Low: Two passages disagree (probable link)</h3><p>&#x27;Production has 9 copies&#x27; here; &#x27;Production has 3 copies&#x27; in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference</p><ul><li><code>Production has 9 copies</code> here; <code>Production has 3 copies</code> there</li><li><code>limit of 640Mi</code> here; <code>limit of 1792Mi</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>telemetry/apps/tambrel/OPERATIONS.md:9</code></div><div>Section: Operating tambrel &gt; Settings that matter</div><div>Value: <code>Production has 9 copies</code></div><pre><mark>Production has 9 copies</mark> with a memory limit of 640Mi each.
+</pre></div><div><strong>Other side</strong><div><code>telemetry/apps/skerrow/OPERATIONS.md:9</code></div><div>Section: Operating skerrow &gt; Settings that matter</div><div>Value: <code>Production has 3 copies</code></div><pre><mark>Production has 3 copies</mark> with a memory limit of 1792Mi each.
+</pre></div></div><p>Finding <code>80882e072e5c388816463a6a54f36257169b991ce721eeb28fa2aa4363dc965f</code></p></section>
+<section class="alert low"><h3>30. Low: Two passages disagree (probable link)</h3><p>&#x27;1. No invoice run in the...&#x27; here; &#x27;A release changes&#x27; in a near copy of this passage, platform/handbook/releases.md:13; which is right is not known; 4 more differences</p><ul><li><code>1. No invoice run in the next 5 days, a working day, before 15:00.
+2. Change</code> here; <code>A release changes</code> there</li><li><code>all</code> here; <code>(nothing)</code> there</li><li><code>(nothing)</code> here; <code>and</code> there</li><li><code>3</code> here; <code>(nothing)</code> there</li><li><code>In `billing`, two reviewers are required</code> here; <code>(nothing)</code> there</li></ul><div class="sides"><div><strong>Here</strong><div><code>wiki/releases.md:55</code></div><div>Section: Releases &gt; Checklist</div><div>Value: <code>1. No invoice run in the next 5 days, a working day, before 15:00. 2. Change</code></div><pre>1. No invoice run in the next 5 days, a working day, before 15:00.
+2. Change the version in all three places:
+   - the package or image,
+   - the API description,
+   - the README.
+3. The reviewer checks all three. In `billing`, two reviewers are required.
+</pre></div><div><strong>Other side</strong><div><code>platform/handbook/releases.md:13</code></div><div>Section: Releases</div><div>Value: <code>A release changes</code></div><pre><mark>A release changes</mark> the version in three places: the package or image, the API description and the README. The reviewer checks all three.
+</pre></div></div><p>Finding <code>be9ee738cfbf9e9f149a022512dabfeb91eef6296462e3ca071a05f9760adc41</code></p></section>
+<h2>Versions</h2><p>No document has a version or date that relates it to another document.</p>
+<h2>System map</h2><table><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody><tr><td>config key</td><td>22</td></tr><tr><td>endpoint</td><td>18</td></tr><tr><td>error string</td><td>22</td></tr><tr><td>owner</td><td>5</td></tr><tr><td>path</td><td>11</td></tr><tr><td>port</td><td>11</td></tr><tr><td>repository</td><td>7</td></tr><tr><td>service</td><td>23</td></tr><tr><td>connections between them</td><td>291</td></tr><tr><td>names that fit several of them</td><td>2</td></tr></tbody></table>
+</body></html>

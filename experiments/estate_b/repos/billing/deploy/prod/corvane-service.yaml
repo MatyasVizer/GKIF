@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: corvane
+  namespace: billing-prod
+spec:
+  selector:
+    app.kubernetes.io/name: corvane
+  ports:
+    - name: http
+      port: 8242
+      targetPort: http

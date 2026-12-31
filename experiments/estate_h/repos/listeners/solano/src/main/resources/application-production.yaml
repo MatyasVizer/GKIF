@@ -1,0 +1,4 @@
+ktor:
+  development: false
+solano:
+  screenLoadMaxWait: 8s

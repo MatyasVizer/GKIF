@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: booking
+resources:
+  - ../../base
+images:
+  - name: cr.tolvanes.example/reservation-api
+    newTag: "8.2.1"
+replicas:
+  - name: reservation-api
+    count: 1
+configMapGenerator:
+  - name: reservation-api-settings
+    literals:
+      - RESERVATION_HOLD_TIMEOUT_SECONDS=30
+      - HTTP_RETRIES=3
+      - FARE_API_BASE=http://fare-api.booking:10255
+      - TIMETABLE_API_BASE=http://timetable-api.sailing-platform:10117
+      - LOG_LEVEL=debug

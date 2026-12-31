@@ -1,0 +1,106 @@
+[
+ {
+  "id": "Q37",
+  "answer": "2.16.0",
+  "confidence": "high",
+  "files": [
+   "repos/specimen-services/tube-tracker/gradle.properties",
+   "repos/delivery/apps/tube-tracker/values.yaml"
+  ]
+ },
+ {
+  "id": "Q38",
+  "answer": "REVIEW_STEP_TIMED_OUT",
+  "confidence": "high",
+  "files": [
+   "repos/clinical/src/ReviewQueue/Program.cs"
+  ]
+ },
+ {
+  "id": "Q39",
+  "answer": "SHELF_COUNT_TIMED_OUT",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/packages/reagent-stock/src/main.ts"
+  ]
+ },
+ {
+  "id": "Q40",
+  "answer": "RACK_SCAN_TIME_LIMIT",
+  "confidence": "high",
+  "files": [
+   "repos/specimen-services/tube-tracker/src/main/java/example/quillhaven/tubetracker/TubeTrackerApplication.java",
+   "repos/delivery/apps/tube-tracker/values-production.yaml"
+  ]
+ },
+ {
+  "id": "Q41",
+  "answer": "GET /v4/reports/{reportId}/document",
+  "confidence": "high",
+  "files": [
+   "repos/report-composer/src/main.ts",
+   "repos/report-composer/docs/openapi.json"
+  ]
+ },
+ {
+  "id": "Q42",
+  "answer": "6110",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/sample-registration/values.yaml",
+   "repos/specimen-services/sample-registration/README.md"
+  ]
+ },
+ {
+  "id": "Q43",
+  "answer": "832 MiB",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/review-queue/values.yaml"
+  ]
+ },
+ {
+  "id": "Q44",
+  "answer": "640 MiB",
+  "confidence": "high",
+  "files": [
+   "repos/delivery/apps/tube-tracker/values.yaml"
+  ]
+ },
+ {
+  "id": "Q45",
+  "answer": "practice-portal",
+  "confidence": "high",
+  "files": [
+   "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+   "repos/clinical/src/ResultStore/README.md"
+  ]
+ },
+ {
+  "id": "Q46",
+  "answer": "5.4.3",
+  "confidence": "high",
+  "files": [
+   "repos/specimen-services/analyser-bridge/gradle.properties",
+   "repos/delivery/apps/analyser-bridge/values.yaml"
+  ]
+ },
+ {
+  "id": "Q47",
+  "answer": "tube-tracker",
+  "confidence": "high",
+  "files": [
+   "repos/back-office/packages/test-billing/README.md",
+   "repos/engineering-docs/docs/service-map.md"
+  ]
+ },
+ {
+  "id": "Q48",
+  "answer": "POST /v1/normal-ranges",
+  "confidence": "high",
+  "files": [
+   "repos/clinical/proto/reference_ranges.proto",
+   "repos/clinical/src/ReferenceRanges/Program.cs"
+  ]
+ }
+]

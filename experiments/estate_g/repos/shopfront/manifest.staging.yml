@@ -1,0 +1,13 @@
+applications:
+  - name: chapati
+    instances: 1
+    memory: 1536M
+    docker:
+      image: registry.wrenbury.example/chapati:18.3.0
+    routes:
+      - route: shops-staging.wrenbury.example
+    env:
+      APP_ENV: staging
+    metadata:
+      labels:
+        squad: sq-nene

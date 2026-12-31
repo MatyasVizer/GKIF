@@ -1,0 +1,81 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "sellerpay",
+    "description": "Pays the sellers once the buyers have paid, less our commission.",
+    "version": "2.10.0"
+  },
+  "servers": [
+    {
+      "url": "http://sellerpay.apps.everscombe.example:9071"
+    }
+  ],
+  "paths": {
+    "/v2/payouts": {
+      "post": {
+        "tags": [
+          "payout"
+        ],
+        "summary": "Add a payout",
+        "responses": {
+          "201": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BankTransferTimedOut, the time budget was used up"
+          }
+        }
+      }
+    },
+    "/v2/payouts/{payoutId}": {
+      "get": {
+        "tags": [
+          "payout"
+        ],
+        "summary": "Return a payout",
+        "parameters": [
+          {
+            "name": "payoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BankTransferTimedOut, the time budget was used up"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "payout"
+        ],
+        "summary": "Withdraw a payout",
+        "parameters": [
+          {
+            "name": "payoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BankTransferTimedOut, the time budget was used up"
+          }
+        }
+      }
+    }
+  }
+}

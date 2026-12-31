@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: invoice-press
+team: money-eng
+application: accounts
+description: Turns finished and running contracts into invoices and hands them to the bookkeeping package.
+type: web
+languages:
+  - python
+contacts:
+  - type: email
+    contact: money-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/invoice-post-timed-out

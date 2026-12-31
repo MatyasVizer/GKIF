@@ -1,0 +1,367 @@
+{
+  "$schema": "https://www.krakend.io/schema/v2.7/krakend.json",
+  "version": 3,
+  "name": "wrenbury gateway",
+  "endpoints": [
+    {
+      "endpoint": "/v4/shop-orders",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://bannock.wrenbury.internal:17110"
+          ],
+          "url_pattern": "/v4/shop-orders"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 5200,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v4/shop-orders/{order_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://bannock.wrenbury.internal:17110"
+          ],
+          "url_pattern": "/v4/shop-orders/{order_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 5200,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v3/bake-plans",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://focaccia.wrenbury.internal:17210"
+          ],
+          "url_pattern": "/v3/bake-plans"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 310,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v3/bake-plans/{plan_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://focaccia.wrenbury.internal:17210"
+          ],
+          "url_pattern": "/v3/bake-plans/{plan_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 310,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v6/recipes",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://lavash.wrenbury.internal:17220"
+          ],
+          "url_pattern": "/v6/recipes"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 4700,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v6/recipes/{recipe_no}/current",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://lavash.wrenbury.internal:17220"
+          ],
+          "url_pattern": "/v6/recipes/{recipe_no}/current"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 4700,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/goods-in",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://stollen.wrenbury.internal:17230"
+          ],
+          "url_pattern": "/v1/goods-in"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 450,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/goods-in/{delivery_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://stollen.wrenbury.internal:17230"
+          ],
+          "url_pattern": "/v1/goods-in/{delivery_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 450,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v2/labels",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://challah.wrenbury.internal:17240"
+          ],
+          "url_pattern": "/v2/labels"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 1350,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v2/labels/{label_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://challah.wrenbury.internal:17240"
+          ],
+          "url_pattern": "/v2/labels/{label_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 1350,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/round-drafts",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://injera.wrenbury.internal:17410"
+          ],
+          "url_pattern": "/v1/round-drafts"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 240,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/delivery-rounds/{round_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://injera.wrenbury.internal:17410"
+          ],
+          "url_pattern": "/v1/delivery-rounds/{round_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 240,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/delivery-rounds/{round_no}",
+      "method": "DELETE",
+      "backend": [
+        {
+          "host": [
+            "http://injera.wrenbury.internal:17410"
+          ],
+          "url_pattern": "/v1/delivery-rounds/{round_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 240,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v3/crate-scans",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://farinata.wrenbury.internal:17460"
+          ],
+          "url_pattern": "/v3/crate-scans"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 1800,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v3/crate-scans/{scan_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://farinata.wrenbury.internal:17460"
+          ],
+          "url_pattern": "/v3/crate-scans/{scan_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 1800,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/standing-orders",
+      "method": "POST",
+      "backend": [
+        {
+          "host": [
+            "http://chapati.wrenbury.internal:17510"
+          ],
+          "url_pattern": "/v1/standing-orders"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 3600,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/standing-orders/{standing_order_no}",
+      "method": "GET",
+      "backend": [
+        {
+          "host": [
+            "http://chapati.wrenbury.internal:17510"
+          ],
+          "url_pattern": "/v1/standing-orders/{standing_order_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 3600,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    },
+    {
+      "endpoint": "/v1/standing-orders/{standing_order_no}",
+      "method": "DELETE",
+      "backend": [
+        {
+          "host": [
+            "http://chapati.wrenbury.internal:17510"
+          ],
+          "url_pattern": "/v1/standing-orders/{standing_order_no}"
+        }
+      ],
+      "extra_config": {
+        "qos/ratelimit/router": {
+          "client_max_rate": 3600,
+          "every": "1m",
+          "strategy": "header",
+          "key": "X-Client-Id"
+        }
+      }
+    }
+  ]
+}

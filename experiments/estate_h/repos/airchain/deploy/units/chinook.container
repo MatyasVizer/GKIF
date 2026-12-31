@@ -1,0 +1,18 @@
+[Unit]
+Description=Playout desk
+After=network-online.target
+
+[Container]
+Image=registry.calderwick.example/airchain/chinook:10.3.2
+ContainerName=chinook
+PublishPort=21110:21110
+Environment=MAX_RETRIES=2
+Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210
+Environment=BORA_ADDRESS=http://bora.calderwick.lan:21120
+
+[Service]
+Restart=always
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

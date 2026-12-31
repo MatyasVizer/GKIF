@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "1.22.7", "confidence": "high", "files": ["repos/night-jobs/ciabatta/cloudformation.yaml", "repos/night-jobs/ciabatta/pyproject.toml", "repos/night-jobs/ciabatta/README.md"]},
+  {"id": "Q50", "answer": "POST /v6/recipes", "confidence": "high", "files": ["repos/bakehouse/lavash/openapi.json", "repos/bakehouse/lavash/src/lavash/app.py"]},
+  {"id": "Q51", "answer": "2", "confidence": "high", "files": ["repos/dispatch/injera/cloudformation.yaml"]},
+  {"id": "Q52", "answer": "chapati", "confidence": "high", "files": ["repos/bakehouse/README.md", "repos/notebook/src/settled/recipes-stay-in-the-house.md"]},
+  {"id": "Q53", "answer": "1024 MiB", "confidence": "high", "files": ["repos/orders-and-accounts/panettone/cloudformation.yaml"]},
+  {"id": "Q54", "answer": "crate-scan-timeout", "confidence": "high", "files": ["repos/dispatch/farinata/config/production.toml", "repos/dispatch/farinata/config/staging.toml", "repos/dispatch/farinata/README.md"]},
+  {"id": "Q55", "answer": "26 seconds", "confidence": "high", "files": ["repos/orders-and-accounts/panettone/src/main/resources/application.properties", "repos/orders-and-accounts/panettone/README.md"]},
+  {"id": "Q56", "answer": "90 seconds", "confidence": "high", "files": ["repos/bakehouse/focaccia/settings.toml"]},
+  {"id": "Q57", "answer": "40 hours", "confidence": "high", "files": ["repos/notebook/src/doing/release.md"]},
+  {"id": "Q58", "answer": "DELETE /v1/delivery-rounds/{round_no}", "confidence": "high", "files": ["repos/dispatch/injera/api/main.tsp", "repos/dispatch/injera/src/main.rs"]},
+  {"id": "Q59", "answer": "LABEL-504", "confidence": "high", "files": ["repos/bakehouse/challah/src/challah/problems.py"]},
+  {"id": "Q60", "answer": "POST /v1/round-drafts", "confidence": "high", "files": ["repos/dispatch/injera/api/main.tsp", "repos/dispatch/injera/src/main.rs"]}
+]

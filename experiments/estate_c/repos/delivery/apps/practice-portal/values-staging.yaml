@@ -1,0 +1,4 @@
+replicaCount: 1
+
+# The variables are in the repository practice-web, folder config.
+envFromConfigMap: practice-portal-env

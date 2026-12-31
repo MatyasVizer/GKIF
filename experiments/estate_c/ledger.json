@@ -1,0 +1,6127 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "sample-registration.timeout.production",
+      "service": "sample-registration",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 8,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 4,
+          "text": "8s",
+          "form": "go"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 9,
+          "text": "8 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 26,
+          "text": "8 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.timeout.staging",
+      "service": "sample-registration",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 15,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 24,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 4,
+          "text": "15s",
+          "form": "go"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 9,
+          "text": "15 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 27,
+          "text": "15 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.retries",
+      "service": "sample-registration",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 5,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 29,
+          "text": "2 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.port",
+      "service": "sample-registration",
+      "key": "port",
+      "type": "port",
+      "value": 6110,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 13,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 13,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values.yaml",
+          "line": 10,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 6,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 15,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 5,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 5,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 7,
+          "text": "6110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 7,
+          "text": "6110",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.replicas.production",
+      "service": "sample-registration",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 1,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 25,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.memory_limit",
+      "service": "sample-registration",
+      "key": "memory limit",
+      "type": "size",
+      "value": 960,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values.yaml",
+          "line": 16,
+          "text": "960Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 28,
+          "text": "960 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.payload_limit",
+      "service": "sample-registration",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 12,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values.yaml",
+          "line": 21,
+          "text": "12m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 17,
+          "text": "12 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.rate_limit",
+      "service": "sample-registration",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1300,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values.yaml",
+          "line": 22,
+          "text": "1300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 25,
+          "text": "1300 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 17,
+          "text": "1300 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.version",
+      "service": "sample-registration",
+      "key": "service version",
+      "type": "version",
+      "value": "7.4.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "7.3.1",
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values.yaml",
+          "line": 6,
+          "text": "7.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 15,
+          "text": "7.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 5,
+          "text": "7.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 6,
+          "text": "7.4.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/gradle.properties",
+          "line": 2,
+          "text": "7.4.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.create",
+      "service": "sample-registration",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/samples",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 10,
+          "text": "/v2/samples",
+          "form": "path"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 14,
+          "text": "POST /v2/samples",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java",
+          "line": 18,
+          "text": "/v2/samples",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.read",
+      "service": "sample-registration",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/samples/{sampleId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 19,
+          "text": "/v2/samples/{sampleId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 15,
+          "text": "GET /v2/samples/{sampleId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java",
+          "line": 23,
+          "text": "/v2/samples/{sampleId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.cancel",
+      "service": "sample-registration",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "POST /v2/samples/{sampleId}/withdrawal",
+      "stated_in": []
+    },
+    {
+      "id": "sample-registration.owner",
+      "service": "sample-registration",
+      "key": "owning team",
+      "type": "owner",
+      "value": "specimen-desk",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 9,
+          "text": "specimen-desk",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 33,
+          "text": "Specimen Desk",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 5,
+          "text": "Specimen Desk",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/catalog-info.yaml",
+          "line": 12,
+          "text": "specimen-desk",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.error_code",
+      "service": "sample-registration",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "REGISTRATION_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 29,
+          "text": "REGISTRATION_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 5,
+          "text": "REGISTRATION_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 18,
+          "text": "REGISTRATION_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+          "line": 27,
+          "text": "REGISTRATION_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java",
+          "line": 30,
+          "text": "REGISTRATION_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.config_key",
+      "service": "sample-registration",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "REGISTRATION_TIME_LIMIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 4,
+          "text": "REGISTRATION_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 4,
+          "text": "REGISTRATION_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 9,
+          "text": "REGISTRATION_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/sample-registration.md",
+          "line": 7,
+          "text": "REGISTRATION_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java",
+          "line": 12,
+          "text": "REGISTRATION_TIME_LIMIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.dependencies",
+      "service": "sample-registration",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "result-store",
+        "test-billing"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 7,
+          "text": "test-billing",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 7,
+          "text": "test-billing",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 3,
+          "text": "result-store and test-billing",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 21,
+          "text": "result-store and test-billing",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/catalog-info.yaml",
+          "line": 17,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/catalog-info.yaml",
+          "line": 18,
+          "text": "test-billing",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.forbidden_caller",
+      "service": "sample-registration",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "analyser-bridge",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 17,
+          "text": "analyser-bridge",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md",
+          "line": 15,
+          "text": "analyser-bridge",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/sample-registration/README.md",
+          "line": 21,
+          "text": "analyser-bridge",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.timeout.production",
+      "service": "tube-tracker",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 50,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 4,
+          "text": "50s",
+          "form": "go"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 10,
+          "text": "50 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 26,
+          "text": "50 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.retries",
+      "service": "tube-tracker",
+      "key": "retry count",
+      "type": "count",
+      "value": 5,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 5,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 29,
+          "text": "5 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.port",
+      "service": "tube-tracker",
+      "key": "port",
+      "type": "port",
+      "value": 6125,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values.yaml",
+          "line": 10,
+          "text": "6125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 17,
+          "text": "6125",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/README.md",
+          "line": 7,
+          "text": "6125",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.replicas.production",
+      "service": "tube-tracker",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 1,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 25,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.memory_limit",
+      "service": "tube-tracker",
+      "key": "memory limit",
+      "type": "size",
+      "value": 640,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 480,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values.yaml",
+          "line": 16,
+          "text": "640Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 28,
+          "text": "640 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.version",
+      "service": "tube-tracker",
+      "key": "service version",
+      "type": "version",
+      "value": "2.16.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values.yaml",
+          "line": 6,
+          "text": "2.16.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 17,
+          "text": "2.16.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/README.md",
+          "line": 6,
+          "text": "2.16.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/gradle.properties",
+          "line": 2,
+          "text": "2.16.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.owner",
+      "service": "tube-tracker",
+      "key": "owning team",
+      "type": "owner",
+      "value": "specimen-desk",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 9,
+          "text": "specimen-desk",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 33,
+          "text": "Specimen Desk",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/README.md",
+          "line": 5,
+          "text": "Specimen Desk",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/catalog-info.yaml",
+          "line": 12,
+          "text": "specimen-desk",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.error_code",
+      "service": "tube-tracker",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "RACK_SCAN_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 31,
+          "text": "RACK_SCAN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 5,
+          "text": "RACK_SCAN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/src/main/java/example/quillhaven/tubetracker/TubeTrackerApplication.java",
+          "line": 20,
+          "text": "RACK_SCAN_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.config_key",
+      "service": "tube-tracker",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "RACK_SCAN_TIME_LIMIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 4,
+          "text": "RACK_SCAN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 10,
+          "text": "RACK_SCAN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/tube-tracker.md",
+          "line": 7,
+          "text": "RACK_SCAN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/src/main/java/example/quillhaven/tubetracker/TubeTrackerApplication.java",
+          "line": 12,
+          "text": "RACK_SCAN_TIME_LIMIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.dependencies",
+      "service": "tube-tracker",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sample-registration",
+        "analyser-bridge"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "sample-registration"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 6,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 7,
+          "text": "analyser-bridge",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 4,
+          "text": "sample-registration and analyser-bridge",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/README.md",
+          "line": 12,
+          "text": "sample-registration and analyser-bridge",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/catalog-info.yaml",
+          "line": 15,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/specimen-services/tube-tracker/catalog-info.yaml",
+          "line": 16,
+          "text": "analyser-bridge",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.timeout.production",
+      "service": "analyser-bridge",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 200,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 120,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 4,
+          "text": "200s",
+          "form": "go"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 11,
+          "text": "200 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 26,
+          "text": "200 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.timeout.staging",
+      "service": "analyser-bridge",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 180,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 4,
+          "text": "180s",
+          "form": "go"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 11,
+          "text": "180 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 27,
+          "text": "3 minutes",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.retries",
+      "service": "analyser-bridge",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 5,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 5,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md",
+          "line": 13,
+          "text": "no retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 29,
+          "text": "no retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.port",
+      "service": "analyser-bridge",
+      "key": "port",
+      "type": "port",
+      "value": 6140,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values.yaml",
+          "line": 10,
+          "text": "6140",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/tube-tracker/values-production.yaml",
+          "line": 7,
+          "text": "6140",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 7,
+          "text": "6140",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 7,
+          "text": "6140",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 7,
+          "text": "6140",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.replicas.production",
+      "service": "analyser-bridge",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 1,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 25,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.memory_limit",
+      "service": "analyser-bridge",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1344,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values.yaml",
+          "line": 16,
+          "text": "1344Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 28,
+          "text": "1344 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.payload_limit",
+      "service": "analyser-bridge",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 25,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values.yaml",
+          "line": 21,
+          "text": "25m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0013-each-service-sets-its-own-body-limit.md",
+          "line": 13,
+          "text": "25 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 17,
+          "text": "25 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.rate_limit",
+      "service": "analyser-bridge",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 3600,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values.yaml",
+          "line": 22,
+          "text": "3600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 26,
+          "text": "3600 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 17,
+          "text": "3600 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.version",
+      "service": "analyser-bridge",
+      "key": "service version",
+      "type": "version",
+      "value": "5.4.3",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values.yaml",
+          "line": 6,
+          "text": "5.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 7,
+          "text": "5.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 6,
+          "text": "5.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/gradle.properties",
+          "line": 2,
+          "text": "5.4.3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 5,
+          "text": "5.4.3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.endpoint.create",
+      "service": "analyser-bridge",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/instrument-runs",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 14,
+          "text": "POST /v5/instrument-runs",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+          "line": 18,
+          "text": "/v5/instrument-runs",
+          "form": "path"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 10,
+          "text": "/v5/instrument-runs",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.endpoint.read",
+      "service": "analyser-bridge",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/instrument-runs/{runId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 15,
+          "text": "GET /v5/instrument-runs/{runId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+          "line": 23,
+          "text": "/v5/instrument-runs/{runId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 19,
+          "text": "/v5/instrument-runs/{runId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.owner",
+      "service": "analyser-bridge",
+      "key": "owning team",
+      "type": "owner",
+      "value": "clinical-data",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "specimen-desk",
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 15,
+          "text": "clinical-data",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 33,
+          "text": "Clinical Data",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 5,
+          "text": "Clinical Data",
+          "form": "title"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/catalog-info.yaml",
+          "line": 12,
+          "text": "clinical-data",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.error_code",
+      "service": "analyser-bridge",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "INSTRUMENT_RUN_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 21,
+          "text": "INSTRUMENT_RUN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 5,
+          "text": "INSTRUMENT_RUN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+          "line": 30,
+          "text": "INSTRUMENT_RUN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 18,
+          "text": "INSTRUMENT_RUN_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/contracts/analyser-bridge.openapi.yaml",
+          "line": 27,
+          "text": "INSTRUMENT_RUN_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.config_key",
+      "service": "analyser-bridge",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "INSTRUMENT_RUN_TIME_LIMIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 4,
+          "text": "INSTRUMENT_RUN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 4,
+          "text": "INSTRUMENT_RUN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 11,
+          "text": "INSTRUMENT_RUN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/analyser-bridge.md",
+          "line": 7,
+          "text": "INSTRUMENT_RUN_TIME_LIMIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+          "line": 12,
+          "text": "INSTRUMENT_RUN_TIME_LIMIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.dependencies",
+      "service": "analyser-bridge",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "result-store",
+        "reagent-stock"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 7,
+          "text": "reagent-stock",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 7,
+          "text": "reagent-stock",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 5,
+          "text": "result-store and reagent-stock",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/README.md",
+          "line": 21,
+          "text": "result-store and reagent-stock",
+          "form": "list"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/catalog-info.yaml",
+          "line": 17,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/specimen-services/analyser-bridge/catalog-info.yaml",
+          "line": 18,
+          "text": "reagent-stock",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "result-store.timeout.production",
+      "service": "result-store",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1500,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/result-store/values-production.yaml",
+          "line": 4,
+          "text": "1500",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 12,
+          "text": "1500 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+          "line": 17,
+          "text": "1500 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 26,
+          "text": "1500 milliseconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "result-store.timeout.staging",
+      "service": "result-store",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 4000,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/result-store/values-staging.yaml",
+          "line": 4,
+          "text": "4000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 12,
+          "text": "4000 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 27,
+          "text": "4000 milliseconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "result-store.port",
+      "service": "result-store",
+      "key": "port",
+      "type": "port",
+      "value": 5210,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 14,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 14,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/Program.cs",
+          "line": 9,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 9,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values.yaml",
+          "line": 10,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 6,
+          "text": "5210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 13,
+          "text": "5210",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.replicas.production",
+      "service": "result-store",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/result-store/values-production.yaml",
+          "line": 1,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 25,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.memory_limit",
+      "service": "result-store",
+      "key": "memory limit",
+      "type": "size",
+      "value": 7168,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 5120,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/result-store/values.yaml",
+          "line": 16,
+          "text": "7168Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 28,
+          "text": "7168 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "result-store.payload_limit",
+      "service": "result-store",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 9,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 14,
+          "text": "9 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values.yaml",
+          "line": 21,
+          "text": "9m",
+          "form": "small_mebi"
+        }
+      ]
+    },
+    {
+      "id": "result-store.rate_limit",
+      "service": "result-store",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 6600,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 14,
+          "text": "6600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values.yaml",
+          "line": 22,
+          "text": "6600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 27,
+          "text": "6600 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "result-store.version",
+      "service": "result-store",
+      "key": "service version",
+      "type": "version",
+      "value": "9.1.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 22,
+          "text": "9.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/ResultStore.csproj",
+          "line": 6,
+          "text": "9.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values.yaml",
+          "line": 6,
+          "text": "9.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 13,
+          "text": "9.1.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.endpoint.create",
+      "service": "result-store",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/result-sheets",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/result_store.proto",
+          "line": 12,
+          "text": "/v3/result-sheets",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/Program.cs",
+          "line": 7,
+          "text": "/v3/result-sheets",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 11,
+          "text": "POST /v3/result-sheets",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.endpoint.read",
+      "service": "result-store",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/result-sheets/{sheet_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/result_store.proto",
+          "line": 19,
+          "text": "/v3/result-sheets/{sheet_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/Program.cs",
+          "line": 8,
+          "text": "/v3/result-sheets/{sheet_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 12,
+          "text": "GET /v3/result-sheets/{sheet_id}",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.owner",
+      "service": "result-store",
+      "key": "owning team",
+      "type": "owner",
+      "value": "clinical-data",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 5,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/catalog-info.yaml",
+          "line": 12,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 15,
+          "text": "clinical-data",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 32,
+          "text": "Clinical Data",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "result-store.error_code",
+      "service": "result-store",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "RESULT_QUERY_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/result_store.proto",
+          "line": 8,
+          "text": "RESULT_QUERY_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ResultStore/Program.cs",
+          "line": 14,
+          "text": "RESULT_QUERY_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 27,
+          "text": "RESULT_QUERY_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 20,
+          "text": "RESULT_QUERY_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 5,
+          "text": "RESULT_QUERY_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.config_key",
+      "service": "result-store",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "RESULT_QUERY_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/Program.cs",
+          "line": 3,
+          "text": "RESULT_QUERY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values-production.yaml",
+          "line": 4,
+          "text": "RESULT_QUERY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/result-store/values-staging.yaml",
+          "line": 4,
+          "text": "RESULT_QUERY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 12,
+          "text": "RESULT_QUERY_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/result-store.md",
+          "line": 7,
+          "text": "RESULT_QUERY_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "result-store.forbidden_caller",
+      "service": "result-store",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "practice-portal",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ResultStore/README.md",
+          "line": 18,
+          "text": "practice-portal",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 18,
+          "text": "practice-portal",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+          "line": 13,
+          "text": "practice-portal",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.timeout.production",
+      "service": "reference-ranges",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 600,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/reference-ranges/values-production.yaml",
+          "line": 4,
+          "text": "600",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 13,
+          "text": "600 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 26,
+          "text": "600 milliseconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.timeout.staging",
+      "service": "reference-ranges",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1800,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/reference-ranges/values-staging.yaml",
+          "line": 4,
+          "text": "1800",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 13,
+          "text": "1800 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 27,
+          "text": "1800 milliseconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.port",
+      "service": "reference-ranges",
+      "key": "port",
+      "type": "port",
+      "value": 5261,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 5224,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/Program.cs",
+          "line": 9,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 9,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values.yaml",
+          "line": 10,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 7,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 7,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 7,
+          "text": "5261",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 11,
+          "text": "5261",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.replicas.production",
+      "service": "reference-ranges",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/reference-ranges/values-production.yaml",
+          "line": 1,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 25,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.memory_limit",
+      "service": "reference-ranges",
+      "key": "memory limit",
+      "type": "size",
+      "value": 352,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/reference-ranges/values.yaml",
+          "line": 16,
+          "text": "352Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 28,
+          "text": "352 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.payload_limit",
+      "service": "reference-ranges",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 14,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values.yaml",
+          "line": 21,
+          "text": "1m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/engineering-docs/rfcs/0013-each-service-sets-its-own-body-limit.md",
+          "line": 14,
+          "text": "1 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.rate_limit",
+      "service": "reference-ranges",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 8400,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 14,
+          "text": "8400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values.yaml",
+          "line": 22,
+          "text": "8400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 28,
+          "text": "8400 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.version",
+      "service": "reference-ranges",
+      "key": "service version",
+      "type": "version",
+      "value": "1.28.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 22,
+          "text": "1.28.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/ReferenceRanges.csproj",
+          "line": 6,
+          "text": "1.28.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values.yaml",
+          "line": 6,
+          "text": "1.28.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 11,
+          "text": "1.28.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.endpoint.create",
+      "service": "reference-ranges",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/normal-ranges",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/reference_ranges.proto",
+          "line": 12,
+          "text": "/v1/normal-ranges",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/Program.cs",
+          "line": 7,
+          "text": "/v1/normal-ranges",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 11,
+          "text": "POST /v1/normal-ranges",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.endpoint.read",
+      "service": "reference-ranges",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/normal-ranges/{range_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/reference_ranges.proto",
+          "line": 19,
+          "text": "/v1/normal-ranges/{range_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/Program.cs",
+          "line": 8,
+          "text": "/v1/normal-ranges/{range_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 12,
+          "text": "GET /v1/normal-ranges/{range_id}",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.owner",
+      "service": "reference-ranges",
+      "key": "owning team",
+      "type": "owner",
+      "value": "clinical-data",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/README.md",
+          "line": 5,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/catalog-info.yaml",
+          "line": 12,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 15,
+          "text": "clinical-data",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 32,
+          "text": "Clinical Data",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.error_code",
+      "service": "reference-ranges",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "RANGE_LOOKUP_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/proto/reference_ranges.proto",
+          "line": 8,
+          "text": "RANGE_LOOKUP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReferenceRanges/Program.cs",
+          "line": 14,
+          "text": "RANGE_LOOKUP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 25,
+          "text": "RANGE_LOOKUP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 5,
+          "text": "RANGE_LOOKUP_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.config_key",
+      "service": "reference-ranges",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "RANGE_LOOKUP_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReferenceRanges/Program.cs",
+          "line": 3,
+          "text": "RANGE_LOOKUP_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values-production.yaml",
+          "line": 4,
+          "text": "RANGE_LOOKUP_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/reference-ranges/values-staging.yaml",
+          "line": 4,
+          "text": "RANGE_LOOKUP_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 13,
+          "text": "RANGE_LOOKUP_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reference-ranges.md",
+          "line": 7,
+          "text": "RANGE_LOOKUP_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.timeout.production",
+      "service": "review-queue",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 75,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 4,
+          "text": "75000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 14,
+          "text": "75 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 18,
+          "text": "75 seconds",
+          "form": "clock"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 26,
+          "text": "75 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.retries",
+      "service": "review-queue",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/README.md",
+          "line": 15,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 5,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 18,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 29,
+          "text": "3 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.port",
+      "service": "review-queue",
+      "key": "port",
+      "type": "port",
+      "value": 5238,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/Program.cs",
+          "line": 7,
+          "text": "5238",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReviewQueue/README.md",
+          "line": 9,
+          "text": "5238",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values.yaml",
+          "line": 10,
+          "text": "5238",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 14,
+          "text": "5238",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.replicas.production",
+      "service": "review-queue",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 1,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 25,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.memory_limit",
+      "service": "review-queue",
+      "key": "memory limit",
+      "type": "size",
+      "value": 832,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/review-queue/values.yaml",
+          "line": 16,
+          "text": "832Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 28,
+          "text": "832 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.version",
+      "service": "review-queue",
+      "key": "service version",
+      "type": "version",
+      "value": "0.17.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/README.md",
+          "line": 19,
+          "text": "0.17.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReviewQueue/ReviewQueue.csproj",
+          "line": 6,
+          "text": "0.17.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values.yaml",
+          "line": 6,
+          "text": "0.17.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 14,
+          "text": "0.17.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.owner",
+      "service": "review-queue",
+      "key": "owning team",
+      "type": "owner",
+      "value": "clinical-data",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/README.md",
+          "line": 5,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/clinical/src/ReviewQueue/catalog-info.yaml",
+          "line": 12,
+          "text": "clinical-data",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 15,
+          "text": "clinical-data",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 33,
+          "text": "Clinical Data",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.error_code",
+      "service": "review-queue",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "REVIEW_STEP_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/Program.cs",
+          "line": 12,
+          "text": "REVIEW_STEP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 28,
+          "text": "REVIEW_STEP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 12,
+          "text": "REVIEW_STEP_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 5,
+          "text": "REVIEW_STEP_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.config_key",
+      "service": "review-queue",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "REVIEW_CASE_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "REVIEW_STEP_TIMEOUT_MS",
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/Program.cs",
+          "line": 3,
+          "text": "REVIEW_CASE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 4,
+          "text": "REVIEW_CASE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 14,
+          "text": "REVIEW_CASE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/review-queue.md",
+          "line": 7,
+          "text": "REVIEW_CASE_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.dependencies",
+      "service": "review-queue",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "result-store",
+        "reference-ranges"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/clinical/src/ReviewQueue/README.md",
+          "line": 13,
+          "text": "result-store and reference-ranges",
+          "form": "list"
+        },
+        {
+          "file": "repos/clinical/src/ReviewQueue/catalog-info.yaml",
+          "line": 15,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/clinical/src/ReviewQueue/catalog-info.yaml",
+          "line": 16,
+          "text": "reference-ranges",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/review-queue/values-production.yaml",
+          "line": 7,
+          "text": "reference-ranges",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 6,
+          "text": "result-store and reference-ranges",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.timeout.production",
+      "service": "practice-portal",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 14,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 15,
+          "text": "14 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 26,
+          "text": "14 seconds",
+          "form": "clock"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 19,
+          "text": "14000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 3,
+          "text": "14000",
+          "form": "millis"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.timeout.staging",
+      "service": "practice-portal",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 36,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 15,
+          "text": "36 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 27,
+          "text": "36 seconds",
+          "form": "clock"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 19,
+          "text": "36000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 3,
+          "text": "36000",
+          "form": "millis"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.retries",
+      "service": "practice-portal",
+      "key": "retry count",
+      "type": "count",
+      "value": 1,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 29,
+          "text": "1 retry",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 20,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 4,
+          "text": "1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 4,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.port",
+      "service": "practice-portal",
+      "key": "port",
+      "type": "port",
+      "value": 4300,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values.yaml",
+          "line": 10,
+          "text": "4300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 9,
+          "text": "4300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 10,
+          "text": "4300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 10,
+          "text": "4300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 19,
+          "text": "4300",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.replicas.production",
+      "service": "practice-portal",
+      "key": "replicas",
+      "type": "count",
+      "value": 8,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values-production.yaml",
+          "line": 1,
+          "text": "8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 25,
+          "text": "8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.memory_limit",
+      "service": "practice-portal",
+      "key": "memory limit",
+      "type": "size",
+      "value": 672,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values.yaml",
+          "line": 16,
+          "text": "672Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 28,
+          "text": "672 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.payload_limit",
+      "service": "practice-portal",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 15,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values.yaml",
+          "line": 21,
+          "text": "15m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 32,
+          "text": "15 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.rate_limit",
+      "service": "practice-portal",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 2700,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2100,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values.yaml",
+          "line": 22,
+          "text": "2700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 29,
+          "text": "2700 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 32,
+          "text": "2700",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.version",
+      "service": "practice-portal",
+      "key": "service version",
+      "type": "version",
+      "value": "12.6.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/practice-portal/values.yaml",
+          "line": 6,
+          "text": "12.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 9,
+          "text": "12.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 13,
+          "text": "12.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 6,
+          "text": "12.6.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/package.json",
+          "line": 3,
+          "text": "12.6.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.create",
+      "service": "practice-portal",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/practice-sessions",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 27,
+          "text": "POST /v1/practice-sessions",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 15,
+          "text": "/v1/practice-sessions",
+          "form": "path"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 15,
+          "text": "/v1/practice-sessions",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.read",
+      "service": "practice-portal",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/practice-sessions/{sessionId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 28,
+          "text": "GET /v1/practice-sessions/{sessionId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 29,
+          "text": "/v1/practice-sessions/{sessionId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 16,
+          "text": "/v1/practice-sessions/{sessionId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.cancel",
+      "service": "practice-portal",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v1/practice-sessions/{sessionId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 29,
+          "text": "DELETE /v1/practice-sessions/{sessionId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 29,
+          "text": "/v1/practice-sessions/{sessionId}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 17,
+          "text": "/v1/practice-sessions/{sessionId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.owner",
+      "service": "practice-portal",
+      "key": "owning team",
+      "type": "owner",
+      "value": "practice-experience",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 21,
+          "text": "practice-experience",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 33,
+          "text": "Practice Experience",
+          "form": "title"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 42,
+          "text": "Practice Experience",
+          "form": "title"
+        },
+        {
+          "file": "repos/practice-web/catalog-info.yaml",
+          "line": 12,
+          "text": "practice-experience",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.error_code",
+      "service": "practice-portal",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PORTAL_PAGE_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 23,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 5,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 24,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 38,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/docs/openapi.json",
+          "line": 50,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 7,
+          "text": "PORTAL_PAGE_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.config_key",
+      "service": "practice-portal",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "PORTAL_PAGE_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 15,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/practice-portal.md",
+          "line": 7,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 19,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 3,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 3,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/src/main.ts",
+          "line": 3,
+          "text": "PORTAL_PAGE_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.dependencies",
+      "service": "practice-portal",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sample-registration",
+        "report-composer"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "sample-registration",
+        "report-composer",
+        "courier-booking"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 7,
+          "text": "sample-registration and report-composer",
+          "form": "list"
+        },
+        {
+          "file": "repos/practice-web/README.md",
+          "line": 36,
+          "text": "sample-registration and report-composer",
+          "form": "list"
+        },
+        {
+          "file": "repos/practice-web/catalog-info.yaml",
+          "line": 17,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/practice-web/catalog-info.yaml",
+          "line": 18,
+          "text": "report-composer",
+          "form": "member"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 5,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 6,
+          "text": "report-composer",
+          "form": "member"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 5,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 6,
+          "text": "report-composer",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.timeout.production",
+      "service": "report-composer",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 90,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 65,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 4,
+          "text": "90000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 16,
+          "text": "90 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 26,
+          "text": "90 seconds",
+          "form": "clock"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 19,
+          "text": "90000",
+          "form": "millis"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.timeout.staging",
+      "service": "report-composer",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 150,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 4,
+          "text": "150000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 16,
+          "text": "150 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 27,
+          "text": "150 seconds",
+          "form": "clock"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 19,
+          "text": "150000",
+          "form": "millis"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.retries",
+      "service": "report-composer",
+      "key": "retry count",
+      "type": "count",
+      "value": 4,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 5,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 5,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 29,
+          "text": "4 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 20,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.port",
+      "service": "report-composer",
+      "key": "port",
+      "type": "port",
+      "value": 4415,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 13,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 13,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values.yaml",
+          "line": 10,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 12,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/production.env",
+          "line": 6,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/practice-web/config/staging.env",
+          "line": 6,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 10,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 10,
+          "text": "4415",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/src/main.ts",
+          "line": 18,
+          "text": "4415",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.replicas.production",
+      "service": "report-composer",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 1,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 25,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.memory_limit",
+      "service": "report-composer",
+      "key": "memory limit",
+      "type": "size",
+      "value": 3072,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values.yaml",
+          "line": 16,
+          "text": "3072Mi",
+          "form": "mebi"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 28,
+          "text": "3072 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.payload_limit",
+      "service": "report-composer",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 6,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values.yaml",
+          "line": 21,
+          "text": "6m",
+          "form": "small_mebi"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 31,
+          "text": "6 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.rate_limit",
+      "service": "report-composer",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 300,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 420,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values.yaml",
+          "line": 22,
+          "text": "300",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 30,
+          "text": "300 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 31,
+          "text": "300",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.version",
+      "service": "report-composer",
+      "key": "service version",
+      "type": "version",
+      "value": "4.0.9",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values.yaml",
+          "line": 6,
+          "text": "4.0.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 12,
+          "text": "4.0.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 13,
+          "text": "4.0.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 6,
+          "text": "4.0.9",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/package.json",
+          "line": 3,
+          "text": "4.0.9",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.endpoint.create",
+      "service": "report-composer",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/reports",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 27,
+          "text": "POST /v4/reports",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 15,
+          "text": "/v4/reports",
+          "form": "path"
+        },
+        {
+          "file": "repos/report-composer/src/main.ts",
+          "line": 15,
+          "text": "/v4/reports",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.endpoint.read",
+      "service": "report-composer",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/reports/{reportId}/document",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": "GET /v4/reports/{reportId}",
+      "stated_in": [
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 28,
+          "text": "GET /v4/reports/{reportId}/document",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 29,
+          "text": "/v4/reports/{reportId}/document",
+          "form": "path"
+        },
+        {
+          "file": "repos/report-composer/src/main.ts",
+          "line": 16,
+          "text": "/v4/reports/{reportId}/document",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.owner",
+      "service": "report-composer",
+      "key": "owning team",
+      "type": "owner",
+      "value": "practice-experience",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 21,
+          "text": "practice-experience",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 33,
+          "text": "Practice Experience",
+          "form": "title"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 41,
+          "text": "Practice Experience",
+          "form": "title"
+        },
+        {
+          "file": "repos/report-composer/catalog-info.yaml",
+          "line": 12,
+          "text": "practice-experience",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.error_code",
+      "service": "report-composer",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "REPORT_BUILD_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 26,
+          "text": "REPORT_BUILD_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 5,
+          "text": "REPORT_BUILD_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 24,
+          "text": "REPORT_BUILD_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/docs/openapi.json",
+          "line": 38,
+          "text": "REPORT_BUILD_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/src/main.ts",
+          "line": 7,
+          "text": "REPORT_BUILD_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.config_key",
+      "service": "report-composer",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "REPORT_BUILD_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 4,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 4,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 16,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/report-composer.md",
+          "line": 7,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 19,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/report-composer/src/main.ts",
+          "line": 3,
+          "text": "REPORT_BUILD_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.dependencies",
+      "service": "report-composer",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "result-store",
+        "reference-ranges"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-production.yaml",
+          "line": 7,
+          "text": "reference-ranges",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 6,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/delivery/apps/report-composer/values-staging.yaml",
+          "line": 7,
+          "text": "reference-ranges",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 8,
+          "text": "result-store and reference-ranges",
+          "form": "list"
+        },
+        {
+          "file": "repos/report-composer/README.md",
+          "line": 35,
+          "text": "result-store and reference-ranges",
+          "form": "list"
+        },
+        {
+          "file": "repos/report-composer/catalog-info.yaml",
+          "line": 17,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/report-composer/catalog-info.yaml",
+          "line": 18,
+          "text": "reference-ranges",
+          "form": "member"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.timeout.production",
+      "service": "test-billing",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 22,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 11,
+          "text": "22000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 17,
+          "text": "22 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 26,
+          "text": "22 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.timeout.staging",
+      "service": "test-billing",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 45,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 11,
+          "text": "45000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 17,
+          "text": "45 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 27,
+          "text": "45 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.retries",
+      "service": "test-billing",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 12,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 15,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 29,
+          "text": "3 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.port",
+      "service": "test-billing",
+      "key": "port",
+      "type": "port",
+      "value": 7710,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 13,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 6,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 13,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 6,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 9,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 7,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/src/main.ts",
+          "line": 18,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-production.yaml",
+          "line": 7,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/sample-registration/values-staging.yaml",
+          "line": 7,
+          "text": "7710",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 16,
+          "text": "7710",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.replicas.production",
+      "service": "test-billing",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 25,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.memory_limit",
+      "service": "test-billing",
+      "key": "memory limit",
+      "type": "size",
+      "value": 544,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 8,
+          "text": "544",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 8,
+          "text": "544",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 28,
+          "text": "544 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.payload_limit",
+      "service": "test-billing",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 16,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 16,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 9,
+          "text": "3 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.version",
+      "service": "test-billing",
+      "key": "service version",
+      "type": "version",
+      "value": "2026.12.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "2026.11.1",
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 5,
+          "text": "2026.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 5,
+          "text": "2026.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 19,
+          "text": "2026.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 5,
+          "text": "2026.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/package.json",
+          "line": 3,
+          "text": "2026.12.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 16,
+          "text": "2026.12.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.endpoint.create",
+      "service": "test-billing",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/account-lines",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 9,
+          "text": "POST /v2/account-lines",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 10,
+          "text": "/v2/account-lines",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/src/main.ts",
+          "line": 15,
+          "text": "/v2/account-lines",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.endpoint.read",
+      "service": "test-billing",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/account-lines/{lineId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 9,
+          "text": "GET /v2/account-lines/{lineId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 19,
+          "text": "/v2/account-lines/{lineId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/src/main.ts",
+          "line": 16,
+          "text": "/v2/account-lines/{lineId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.owner",
+      "service": "test-billing",
+      "key": "owning team",
+      "type": "owner",
+      "value": "finance-systems",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 19,
+          "text": "Finance Systems",
+          "form": "title"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/catalog-info.yaml",
+          "line": 12,
+          "text": "finance-systems",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 27,
+          "text": "finance-systems",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 33,
+          "text": "Finance Systems",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.error_code",
+      "service": "test-billing",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ACCOUNT_POSTING_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 18,
+          "text": "ACCOUNT_POSTING_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/openapi.yaml",
+          "line": 27,
+          "text": "ACCOUNT_POSTING_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/src/main.ts",
+          "line": 7,
+          "text": "ACCOUNT_POSTING_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 30,
+          "text": "ACCOUNT_POSTING_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 5,
+          "text": "ACCOUNT_POSTING_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.config_key",
+      "service": "test-billing",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "ACCOUNT_POSTING_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 11,
+          "text": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 11,
+          "text": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/src/main.ts",
+          "line": 3,
+          "text": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 17,
+          "text": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/test-billing.md",
+          "line": 7,
+          "text": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.dependencies",
+      "service": "test-billing",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "report-composer",
+        "result-store"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "report-composer"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 13,
+          "text": "report-composer",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/infra/production/test-billing.tf",
+          "line": 14,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 13,
+          "text": "report-composer",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/infra/staging/test-billing.tf",
+          "line": 14,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 13,
+          "text": "report-composer and result-store",
+          "form": "list"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/catalog-info.yaml",
+          "line": 17,
+          "text": "report-composer",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/packages/test-billing/catalog-info.yaml",
+          "line": 18,
+          "text": "result-store",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 9,
+          "text": "report-composer and result-store",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.forbidden_caller",
+      "service": "test-billing",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "tube-tracker",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/test-billing/README.md",
+          "line": 13,
+          "text": "tube-tracker",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 19,
+          "text": "tube-tracker",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.timeout.production",
+      "service": "courier-booking",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 18,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 28,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 11,
+          "text": "18000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 18,
+          "text": "18 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 26,
+          "text": "18 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.timeout.staging",
+      "service": "courier-booking",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 80,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 11,
+          "text": "80000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 18,
+          "text": "80 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 27,
+          "text": "80 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.retries",
+      "service": "courier-booking",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 6,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 12,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 12,
+          "text": "0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 15,
+          "text": "no retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 29,
+          "text": "no retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.port",
+      "service": "courier-booking",
+      "key": "port",
+      "type": "port",
+      "value": 7726,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 6,
+          "text": "7726",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 6,
+          "text": "7726",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "7726",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 7,
+          "text": "7726",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 19,
+          "text": "7726",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 8,
+          "text": "7726",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.replicas.production",
+      "service": "courier-booking",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 7,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 25,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.memory_limit",
+      "service": "courier-booking",
+      "key": "memory limit",
+      "type": "size",
+      "value": 416,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 8,
+          "text": "416",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 8,
+          "text": "416",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 28,
+          "text": "416 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.payload_limit",
+      "service": "courier-booking",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 15,
+          "text": "2097152",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 15,
+          "text": "2097152",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "2 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.rate_limit",
+      "service": "courier-booking",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 150,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 16,
+          "text": "150",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 16,
+          "text": "150",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "150 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 32,
+          "text": "150 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.version",
+      "service": "courier-booking",
+      "key": "service version",
+      "type": "version",
+      "value": "2026.9.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 5,
+          "text": "2026.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 5,
+          "text": "2026.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 19,
+          "text": "2026.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 5,
+          "text": "2026.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/package.json",
+          "line": 3,
+          "text": "2026.9.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 8,
+          "text": "2026.9.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.create",
+      "service": "courier-booking",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/pickup-requests",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": "POST /v3/pickups",
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "POST /v3/pickup-requests",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 10,
+          "text": "/v3/pickup-requests",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 15,
+          "text": "/v3/pickup-requests",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.read",
+      "service": "courier-booking",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/pickups/{pickupId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "GET /v3/pickups/{pickupId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 19,
+          "text": "/v3/pickups/{pickupId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 16,
+          "text": "/v3/pickups/{pickupId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.cancel",
+      "service": "courier-booking",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v3/pickups/{pickupId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 9,
+          "text": "DELETE /v3/pickups/{pickupId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 19,
+          "text": "/v3/pickups/{pickupId}",
+          "form": "noted"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 17,
+          "text": "/v3/pickups/{pickupId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.owner",
+      "service": "courier-booking",
+      "key": "owning team",
+      "type": "owner",
+      "value": "site-logistics",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 19,
+          "text": "Site Logistics",
+          "form": "title"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/catalog-info.yaml",
+          "line": 12,
+          "text": "site-logistics",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 33,
+          "text": "site-logistics",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 33,
+          "text": "Site Logistics",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.error_code",
+      "service": "courier-booking",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PICKUP_CONFIRM_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 18,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 27,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/openapi.yaml",
+          "line": 35,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 7,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 22,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 5,
+          "text": "PICKUP_CONFIRM_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.config_key",
+      "service": "courier-booking",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "PICKUP_CONFIRM_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 11,
+          "text": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 11,
+          "text": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/src/main.ts",
+          "line": 3,
+          "text": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 18,
+          "text": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/courier-booking.md",
+          "line": 7,
+          "text": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.dependencies",
+      "service": "courier-booking",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sample-registration"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/courier-booking.tf",
+          "line": 13,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/infra/staging/courier-booking.tf",
+          "line": 13,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 13,
+          "text": "sample-registration",
+          "form": "list"
+        },
+        {
+          "file": "repos/back-office/packages/courier-booking/catalog-info.yaml",
+          "line": 17,
+          "text": "sample-registration",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 10,
+          "text": "sample-registration",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.forbidden_caller",
+      "service": "courier-booking",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "review-queue",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/courier-booking/README.md",
+          "line": 13,
+          "text": "review-queue",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 20,
+          "text": "review-queue",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.timeout.production",
+      "service": "reagent-stock",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 11,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 11,
+          "text": "11000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 19,
+          "text": "11 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 26,
+          "text": "11 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.timeout.staging",
+      "service": "reagent-stock",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 33,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 11,
+          "text": "33000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 19,
+          "text": "33 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 27,
+          "text": "33 seconds",
+          "form": "clock"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.retries",
+      "service": "reagent-stock",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 15,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 29,
+          "text": "2 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.port",
+      "service": "reagent-stock",
+      "key": "port",
+      "type": "port",
+      "value": 7741,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 6,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 6,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 9,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 7,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/src/main.ts",
+          "line": 18,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-production.yaml",
+          "line": 7,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+          "line": 7,
+          "text": "7741",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 10,
+          "text": "7741",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.replicas.production",
+      "service": "reagent-stock",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 7,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 25,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.memory_limit",
+      "service": "reagent-stock",
+      "key": "memory limit",
+      "type": "size",
+      "value": 288,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 8,
+          "text": "288",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 8,
+          "text": "288",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 28,
+          "text": "288 MiB",
+          "form": "short"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.rate_limit",
+      "service": "reagent-stock",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 540,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 15,
+          "text": "540",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 15,
+          "text": "540",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 9,
+          "text": "540 req/min",
+          "form": "req_min"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 33,
+          "text": "540 req/min",
+          "form": "req_min"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.version",
+      "service": "reagent-stock",
+      "key": "service version",
+      "type": "version",
+      "value": "2026.10.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 5,
+          "text": "2026.10.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 5,
+          "text": "2026.10.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 19,
+          "text": "2026.10.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 5,
+          "text": "2026.10.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/package.json",
+          "line": 3,
+          "text": "2026.10.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 10,
+          "text": "2026.10.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.endpoint.create",
+      "service": "reagent-stock",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/reagent-batches",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 9,
+          "text": "POST /v1/reagent-batches",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 10,
+          "text": "/v1/reagent-batches",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/src/main.ts",
+          "line": 15,
+          "text": "/v1/reagent-batches",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.endpoint.read",
+      "service": "reagent-stock",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/reagent-batches/{batchId}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 9,
+          "text": "GET /v1/reagent-batches/{batchId}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 19,
+          "text": "/v1/reagent-batches/{batchId}",
+          "form": "path"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/src/main.ts",
+          "line": 16,
+          "text": "/v1/reagent-batches/{batchId}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.owner",
+      "service": "reagent-stock",
+      "key": "owning team",
+      "type": "owner",
+      "value": "finance-systems",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "site-logistics",
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 19,
+          "text": "Finance Systems",
+          "form": "title"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+          "line": 12,
+          "text": "finance-systems",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/teams.md",
+          "line": 27,
+          "text": "finance-systems",
+          "form": "noted"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 33,
+          "text": "Finance Systems",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.error_code",
+      "service": "reagent-stock",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "SHELF_COUNT_TIMED_OUT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 18,
+          "text": "SHELF_COUNT_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/openapi.yaml",
+          "line": 27,
+          "text": "SHELF_COUNT_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/src/main.ts",
+          "line": 7,
+          "text": "SHELF_COUNT_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-catalogue.md",
+          "line": 24,
+          "text": "SHELF_COUNT_TIMED_OUT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 5,
+          "text": "SHELF_COUNT_TIMED_OUT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.config_key",
+      "service": "reagent-stock",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "SHELF_COUNT_TIMEOUT_MS",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 11,
+          "text": "SHELF_COUNT_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 11,
+          "text": "SHELF_COUNT_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/src/main.ts",
+          "line": 3,
+          "text": "SHELF_COUNT_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/docs/timeouts-and-quotas.md",
+          "line": 19,
+          "text": "SHELF_COUNT_TIMEOUT_MS",
+          "form": "plain"
+        },
+        {
+          "file": "repos/engineering-docs/runbooks/reagent-stock.md",
+          "line": 7,
+          "text": "SHELF_COUNT_TIMEOUT_MS",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.dependencies",
+      "service": "reagent-stock",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "test-billing"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/back-office/infra/production/reagent-stock.tf",
+          "line": 13,
+          "text": "test-billing",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/infra/staging/reagent-stock.tf",
+          "line": 13,
+          "text": "test-billing",
+          "form": "member"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/README.md",
+          "line": 13,
+          "text": "test-billing",
+          "form": "list"
+        },
+        {
+          "file": "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+          "line": 17,
+          "text": "test-billing",
+          "form": "member"
+        },
+        {
+          "file": "repos/engineering-docs/docs/service-map.md",
+          "line": 11,
+          "text": "test-billing",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "platform.page_reply",
+      "service": "platform",
+      "key": "page acknowledgement time",
+      "type": "duration",
+      "value": 8,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/support-rota.md",
+          "line": 7,
+          "text": "8 minutes",
+          "form": "long"
+        },
+        {
+          "file": "repos/engineering-docs/postmortems/2026-03-17-the-quiet-review-queue.md",
+          "line": 13,
+          "text": "8 minutes",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.rota_length",
+      "service": "platform",
+      "key": "support rota turn",
+      "type": "duration",
+      "value": 7,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/support-rota.md",
+          "line": 3,
+          "text": "7 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.audit_retention",
+      "service": "platform",
+      "key": "audit trail retention",
+      "type": "duration",
+      "value": 400,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/support-rota.md",
+          "line": 14,
+          "text": "400 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.staging_soak",
+      "service": "platform",
+      "key": "staging soak time",
+      "type": "duration",
+      "value": 36,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/engineering-docs/docs/shipping-a-release.md",
+          "line": 4,
+          "text": "36 hours",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

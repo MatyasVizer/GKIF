@@ -1,0 +1,15 @@
+[default]
+port = 17230
+max-body-bytes = 5242880
+max-retries = 2
+
+[default.services]
+lavash = "http://lavash.wrenbury.internal:17220"
+
+[production]
+shelf-count-timeout = 18  # seconds
+log-level = "info"
+
+[staging]
+shelf-count-timeout = 29  # seconds
+log-level = "debug"

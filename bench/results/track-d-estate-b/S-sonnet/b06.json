@@ -1,0 +1,53 @@
+[
+ {
+  "id": "T01",
+  "answer": "Production wendle; crew-bramble. Time limit 90s (MATCH_BATCH_DEADLINE); the batch closed at 118s with 342 payments left. Failed calls are retried, up to three times (RETRY_LIMIT 3; the wiki's 'none' is wrong).\nCheck in order:\n1. Confirm the next batch picks up the 342 remaining payments.\n2. If all of the day's payments are open, the bank has changed its file format: do not match by hand; ask the bank for the old format first.\n3. Find what was slow, especially wendle's calls to corvane (port 8242) and fenwright (port 8460), including retries; look for CRV-E60 and FEN-E33.\n4. Check the 2 copies and whether any was stopped at the 704Mi memory limit.\n5. Only then consider changing the limit. There is no staging copy to test in.",
+  "confidence": "high",
+  "files": [
+   "repos/billing/docs/ops/wendle.md",
+   "repos/billing/wendle/README.md",
+   "repos/billing/deploy/prod/wendle-settings.yaml",
+   "repos/platform/handbook/who-calls-whom.md",
+   "repos/billing/.github/CODEOWNERS"
+  ]
+ },
+ {
+  "id": "T02",
+  "answer": "OST-E12 is a data problem, not a program fault: leave the ostwick pods alone. Crew: crew-cobalt (the wiki's crew-lantern is wrong).\nWriting service: tambrel passes readings into ostwick, on port 8131 (POST /api/v3/archive-entries).\nCheck in order:\n1. Fetch e-3310087 (GET /api/v3/archive-entries/e-3310087) and see what it says about its reference; a corrected reading is a new entry pointing to the old one.\n2. Fetch e-3298114 to confirm it is really missing.\n3. Trace how e-3310087 arrived: check tambrel's logs around its arrival for failed or timed-out writes (TAM-E17).\n4. If an entry has been lost, ask early for a backup (kept 35 days; fetching takes most of a morning).\n5. If skerrow's bookmark has stopped moving on this entry, skip it and note its number.",
+  "confidence": "high",
+  "files": [
+   "repos/telemetry/apps/ostwick/OPERATIONS.md",
+   "repos/telemetry/apps/ostwick/README.md",
+   "repos/telemetry/apps/tambrel/README.md",
+   "repos/platform/handbook/who-does-what.md",
+   "repos/telemetry/.github/CODEOWNERS",
+   "repos/platform/handbook/on-duty.md",
+   "repos/telemetry/apps/skerrow/OPERATIONS.md"
+  ]
+ },
+ {
+  "id": "T03",
+  "answer": "tambrel (crew-lantern) notices it (TAM-E31). Its production time limit is 40s. It may not call mossop, the alarm service: this is explicitly forbidden. skerrow raises alarms about readings today, by reading ostwick and calling mossop.\nWhat to change:\n- Preferred: have tambrel record the signature failure through its allowed call to ostwick (telemetry/apps/tambrel), and add a rule in skerrow (telemetry/apps/skerrow) that raises it with mossop. ostwick's API may need to represent such a record.\n- This is not strictly immediate: skerrow works in order of arrival and can lag after a stop.\n- If a direct tambrel to mossop call is truly required, first write a new decision in platform/decisions and update who-calls-whom.md; do not just add MOSSOP_ADDR to tambrel's settings. Then change tambrel's code and both ConfigMaps, and agree the interface with crew-gannet (mossop has no API description). Make the call so that it cannot hold up intake.",
+  "confidence": "high",
+  "files": [
+   "repos/platform/handbook/who-calls-whom.md",
+   "repos/telemetry/apps/tambrel/main.go",
+   "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+   "repos/telemetry/apps/skerrow/README.md",
+   "repos/field-work/services/mossop/cmd/mossop/main.go"
+  ]
+ },
+ {
+  "id": "T04",
+  "answer": "Change corvane (crew-bramble). The existing call that starts a run is POST /api/v4/invoice-runs (port 8242); its description shows no way to limit it to a household.\nChanges:\n- billing/corvane: add an optional household field to that call, limit the run to it, and update openapi.json.\n- Bump the version in the package/image, API description and README.\n- Give the office a way to send the request; none is described in the repositories.\nTariff lookup: brackle, port 8236, set in corvane's ConfigMap as BRACKLE_ADDR (brackle's own time limit is TARIFF_PRICE_TIMEOUT). The run also calls ostwick and fenwright.\nyarrick must never call corvane, so it must not trigger the run.\nCautions: invoice numbers must stay without gaps; a household without a class stops a run (CRV-E67); production limit is 25s; releases freeze 5 days before an invoice run.",
+  "confidence": "high",
+  "files": [
+   "repos/billing/corvane/README.md",
+   "repos/billing/corvane/openapi.json",
+   "repos/billing/deploy/prod/corvane-settings.yaml",
+   "repos/billing/brackle/README.md",
+   "repos/platform/handbook/who-calls-whom.md",
+   "repos/platform/handbook/releases.md"
+  ]
+ }
+]

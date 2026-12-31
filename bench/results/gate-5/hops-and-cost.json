@@ -1,0 +1,83 @@
+{
+ "G1": {
+  "batches": 5,
+  "hops_per_batch": 15.2,
+  "distinct_files_per_batch": 8.6,
+  "wiki_files": 8,
+  "source_files": 0.6,
+  "searches_or_bulk_reads": 1.8,
+  "layer_calls_total": {
+   "layer:check": 7,
+   "layer:facts": 12,
+   "layer:find": 4,
+   "layer:evidence": 1
+  },
+  "tool_calls_per_batch": 13.6,
+  "tokens_processed_per_batch_k": 729,
+  "seconds_per_batch": 273
+ },
+ "G2": {
+  "batches": 5,
+  "hops_per_batch": 11,
+  "distinct_files_per_batch": 4.6,
+  "wiki_files": 4.6,
+  "source_files": 0,
+  "searches_or_bulk_reads": 1.8,
+  "layer_calls_total": {
+   "layer:check": 9,
+   "layer:facts": 9,
+   "layer:find": 5
+  },
+  "tool_calls_per_batch": 13.2,
+  "tokens_processed_per_batch_k": 803,
+  "seconds_per_batch": 489
+ },
+ "S1": {
+  "batches": 5,
+  "hops_per_batch": 24,
+  "distinct_files_per_batch": 18.4,
+  "wiki_files": 7.4,
+  "source_files": 11,
+  "searches_or_bulk_reads": 5.6,
+  "layer_calls_total": {},
+  "tool_calls_per_batch": 26.2,
+  "tokens_processed_per_batch_k": 771,
+  "seconds_per_batch": 386
+ },
+ "S2": {
+  "batches": 5,
+  "hops_per_batch": 16.8,
+  "distinct_files_per_batch": 8.8,
+  "wiki_files": 3.2,
+  "source_files": 5.6,
+  "searches_or_bulk_reads": 8,
+  "layer_calls_total": {},
+  "tool_calls_per_batch": 23.2,
+  "tokens_processed_per_batch_k": 813,
+  "seconds_per_batch": 331
+ },
+ "W1": {
+  "batches": 5,
+  "hops_per_batch": 9.2,
+  "distinct_files_per_batch": 7.6,
+  "wiki_files": 7.6,
+  "source_files": 0,
+  "searches_or_bulk_reads": 1.4,
+  "layer_calls_total": {},
+  "tool_calls_per_batch": 13.2,
+  "tokens_processed_per_batch_k": 340,
+  "seconds_per_batch": 185
+ },
+ "W2": {
+  "batches": 5,
+  "hops_per_batch": 11,
+  "distinct_files_per_batch": 9.4,
+  "wiki_files": 9.4,
+  "source_files": 0,
+  "searches_or_bulk_reads": 1.6,
+  "layer_calls_total": {},
+  "tool_calls_per_batch": 14.6,
+  "tokens_processed_per_batch_k": 383,
+  "seconds_per_batch": 252
+ }
+}

@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-billing
+  title: Test billing service
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/test-billing.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:finance-systems
+  system: back-office
+  providesApis:
+    - test-billing-api
+  dependsOn:
+    - component:report-composer
+    - component:result-store

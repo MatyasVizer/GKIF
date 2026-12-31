@@ -1,0 +1,35 @@
+FORMAT: 1A
+HOST: http://invoice-press.service.consul:4810
+
+# invoice-press
+
+Turns finished and running contracts into invoices and hands them to the bookkeeping package.
+
+# Group Hire invoices
+
+## Create a hire invoice [POST /v1/hire-invoices]
+
++ Request (application/json)
+
+        {"remark": "by hand"}
+
++ Response 201 (application/json)
+
+        {"state": "ok"}
+
++ Response 504 (application/problem+json)
+
+        {"type": "invoice_post_timed_out"}
+
+## Fetch a hire invoice [GET /v1/hire-invoices/{invoiceNo}]
+
++ Parameters
+    + invoiceNo (string, required)
+
++ Response 200 (application/json)
+
+        {"state": "ok"}
+
++ Response 504 (application/problem+json)
+
+        {"type": "invoice_post_timed_out"}

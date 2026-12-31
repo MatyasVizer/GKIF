@@ -1,0 +1,14 @@
+[
+{"id":"Q01","answer":"36 hours","confidence":"high","files":["repos/engineering-docs/docs/shipping-a-release.md"]},
+{"id":"Q02","answer":"POST /v3/pickup-requests","confidence":"high","files":["repos/back-office/packages/courier-booking/openapi.yaml","repos/back-office/packages/courier-booking/src/main.ts"]},
+{"id":"Q03","answer":"400 days","confidence":"high","files":["repos/engineering-docs/docs/support-rota.md"]},
+{"id":"Q04","answer":"7168 MiB","confidence":"high","files":["repos/delivery/apps/result-store/values.yaml","repos/delivery/apps/result-store/values-production.yaml"]},
+{"id":"Q05","answer":"0","confidence":"high","files":["repos/back-office/infra/production/courier-booking.tf","repos/back-office/packages/courier-booking/README.md"]},
+{"id":"Q06","answer":"DELETE /v3/pickups/{pickupId}","confidence":"high","files":["repos/back-office/packages/courier-booking/openapi.yaml","repos/back-office/packages/courier-booking/src/main.ts"]},
+{"id":"Q07","answer":"POST /v1/reagent-batches","confidence":"high","files":["repos/back-office/packages/reagent-stock/openapi.yaml","repos/back-office/packages/reagent-stock/src/main.ts"]},
+{"id":"Q08","answer":"2700 requests per minute","confidence":"high","files":["repos/delivery/apps/practice-portal/values.yaml","repos/practice-web/README.md"]},
+{"id":"Q09","answer":"5238","confidence":"high","files":["repos/delivery/apps/review-queue/values.yaml","repos/clinical/src/ReviewQueue/Program.cs"]},
+{"id":"Q10","answer":"1800 ms","confidence":"high","files":["repos/delivery/apps/reference-ranges/values-staging.yaml","repos/clinical/src/ReferenceRanges/Program.cs"]},
+{"id":"Q11","answer":"POST /v2/samples","confidence":"high","files":["repos/specimen-services/contracts/sample-registration.openapi.yaml","repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java"]},
+{"id":"Q12","answer":"150000 ms","confidence":"high","files":["repos/delivery/apps/report-composer/values-staging.yaml","repos/report-composer/src/main.ts"]}
+]

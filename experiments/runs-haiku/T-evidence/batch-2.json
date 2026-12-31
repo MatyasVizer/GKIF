@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "900 requests per minute", "confidence": "high", "files": ["repos/money-flows/services/marrow-ledger/openapi.yaml", "repos/money-flows/services/marrow-ledger/README.md"]},
+  {"id": "Q14", "answer": "GET /v2/notices/{noticeId}", "confidence": "high", "files": ["repos/fulfilment/services/ospry-notify/openapi.json", "repos/fulfilment/services/ospry-notify/README.md"]},
+  {"id": "Q15", "answer": "GET /v2/order-drafts/{draftId}", "confidence": "high", "files": ["repos/order-core/services/brindle-orders/openapi.yaml", "repos/order-core/services/brindle-orders/README.md"]},
+  {"id": "Q16", "answer": "VRN_QUOTE_DEADLINE_MS", "confidence": "high", "files": ["repos/order-core/services/varnholt-pricing/deploy/docker-compose.production.yml", "repos/order-core/services/varnholt-pricing/deploy/docker-compose.staging.yml"]},
+  {"id": "Q17", "answer": "GET /v1/return-slips/{slipId}/status", "confidence": "high", "files": ["repos/fulfilment/services/wexel-returns/openapi.yaml", "repos/fulfilment/services/wexel-returns/README.md"]},
+  {"id": "Q18", "answer": "MRW_BOOKING_DEADLINE_MS", "confidence": "high", "files": ["repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml", "repos/money-flows/services/marrow-ledger/deploy/staging/deployment.yaml"]},
+  {"id": "Q19", "answer": "casselyn-refunds", "confidence": "high", "files": ["repos/fulfilment/services/wexel-returns/deploy/production/deployment.yaml", "repos/fulfilment/services/wexel-returns/src/calls.py", "repos/fulfilment/services/wexel-returns/README.md", "repos/platform-docs/service-directory.md", "repos/platform-docs/adr/0011-who-may-write-to-the-ledger.md"]},
+  {"id": "Q20", "answer": "11 seconds (11000 ms)", "confidence": "high", "files": ["repos/order-core/services/brindle-orders/deploy/production/deployment.yaml", "repos/platform-docs/limits-and-timeouts.md"]},
+  {"id": "Q21", "answer": "8 replicas", "confidence": "high", "files": ["repos/edge-access/services/thrushgate/deploy/production/deployment.yaml"]},
+  {"id": "Q22", "answer": "0", "confidence": "high", "files": ["repos/fulfilment/services/ospry-notify/deploy/docker-compose.production.yml", "repos/fulfilment/services/ospry-notify/README.md", "repos/platform-docs/limits-and-timeouts.md"]},
+  {"id": "Q23", "answer": "7491", "confidence": "high", "files": ["repos/money-flows/services/marrow-ledger/README.md", "repos/money-flows/services/marrow-ledger/openapi.yaml", "repos/money-flows/services/marrow-ledger/deploy/production/deployment.yaml", "repos/money-flows/services/marrow-ledger/deploy/production/service.yaml"]},
+  {"id": "Q24", "answer": "35 seconds (35000 ms)", "confidence": "high", "files": ["repos/fulfilment/services/wexel-returns/deploy/staging/deployment.yaml", "repos/fulfilment/services/wexel-returns/src/handler.py", "repos/platform-docs/limits-and-timeouts.md"]}
+]

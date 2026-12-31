@@ -1,0 +1,699 @@
+{
+ "track": "H",
+ "split": "dev",
+ "tools": {
+  "questions": 100,
+  "retrieval": {
+   "R-bm25": {
+    "questions": 100,
+    "current": 98,
+    "outdated": 99,
+    "both": 98,
+    "only_outdated": 1,
+    "neither": 1,
+    "outdated_ranked_above_current": 53
+   },
+   "R-dense": {
+    "questions": 100,
+    "current": 99,
+    "outdated": 100,
+    "both": 99,
+    "only_outdated": 1,
+    "neither": 0,
+    "outdated_ranked_above_current": 44
+   },
+   "G-notes": {
+    "questions": 100,
+    "current": 98,
+    "outdated": 99,
+    "both": 98,
+    "only_outdated": 1,
+    "neither": 1,
+    "outdated_ranked_above_current": 53
+   },
+   "G-find": {
+    "questions": 100,
+    "current": 97,
+    "outdated": 99,
+    "both": 97,
+    "only_outdated": 2,
+    "neither": 1,
+    "outdated_ranked_above_current": 52
+   }
+  },
+  "alerts": {
+   "G-notes": {
+    "by_question": {
+     "recall": {
+      "n": 100,
+      "of": 100,
+      "share": 1.0,
+      "low": 0.9630065012310038,
+      "high": 1.0
+     },
+     "precision": {
+      "n": 100,
+      "of": 100,
+      "share": 1.0,
+      "low": 0.9630065012310038,
+      "high": 1.0
+     },
+     "false_alarm_rate": {
+      "n": 0,
+      "of": 0,
+      "share": null,
+      "low": 0.0,
+      "high": 1.0
+     }
+    },
+    "by_passage": {
+     "recall": {
+      "n": 121,
+      "of": 123,
+      "share": 0.983739837398374,
+      "low": 0.9426495632459425,
+      "high": 0.9955294915327132
+     },
+     "precision": {
+      "n": 121,
+      "of": 123,
+      "share": 0.983739837398374,
+      "low": 0.9426495632459425,
+      "high": 0.9955294915327132
+     },
+     "false_alarm_rate": {
+      "n": 2,
+      "of": 377,
+      "share": 0.005305039787798408,
+      "low": 0.0014560408416102854,
+      "high": 0.019133783870042484
+     }
+    },
+    "by_passage_either_side": {
+     "recall": {
+      "n": 123,
+      "of": 235,
+      "share": 0.5234042553191489,
+      "low": 0.45968541384354833,
+      "high": 0.5863702418684987
+     },
+     "precision": {
+      "n": 123,
+      "of": 123,
+      "share": 1.0,
+      "low": 0.9697144851913836,
+      "high": 1.0
+     },
+     "false_alarm_rate": {
+      "n": 0,
+      "of": 265,
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.014288937789882154
+     }
+    }
+   },
+   "G-find": {
+    "by_question": {
+     "recall": {
+      "n": 100,
+      "of": 100,
+      "share": 1.0,
+      "low": 0.9630065012310038,
+      "high": 1.0
+     },
+     "precision": {
+      "n": 100,
+      "of": 100,
+      "share": 1.0,
+      "low": 0.9630065012310038,
+      "high": 1.0
+     },
+     "false_alarm_rate": {
+      "n": 0,
+      "of": 0,
+      "share": null,
+      "low": 0.0,
+      "high": 1.0
+     }
+    },
+    "by_passage": {
+     "recall": {
+      "n": 128,
+      "of": 129,
+      "share": 0.9922480620155039,
+      "low": 0.9573965594069698,
+      "high": 0.9986302794241531
+     },
+     "precision": {
+      "n": 128,
+      "of": 130,
+      "share": 0.9846153846153847,
+      "low": 0.9456415383759228,
+      "high": 0.9957707941939832
+     },
+     "false_alarm_rate": {
+      "n": 2,
+      "of": 371,
+      "share": 0.005390835579514825,
+      "low": 0.0014796085525196258,
+      "high": 0.01943979269167203
+     }
+    },
+    "by_passage_either_side": {
+     "recall": {
+      "n": 130,
+      "of": 247,
+      "share": 0.5263157894736842,
+      "low": 0.464121767225283,
+      "high": 0.5877037964513813
+     },
+     "precision": {
+      "n": 130,
+      "of": 130,
+      "share": 1.0,
+      "low": 0.9712984383657759,
+      "high": 1.0
+     },
+     "false_alarm_rate": {
+      "n": 0,
+      "of": 253,
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.014956537383130972
+     }
+    }
+   }
+  }
+ },
+ "control": {
+  "tools": {
+   "questions": 40,
+   "retrieval": {
+    "R-bm25": {
+     "questions": 40,
+     "current": 40,
+     "outdated": 0,
+     "both": 0,
+     "only_outdated": 0,
+     "neither": 0,
+     "outdated_ranked_above_current": 0
+    },
+    "R-dense": {
+     "questions": 40,
+     "current": 40,
+     "outdated": 0,
+     "both": 0,
+     "only_outdated": 0,
+     "neither": 0,
+     "outdated_ranked_above_current": 0
+    },
+    "G-notes": {
+     "questions": 40,
+     "current": 40,
+     "outdated": 0,
+     "both": 0,
+     "only_outdated": 0,
+     "neither": 0,
+     "outdated_ranked_above_current": 0
+    },
+    "G-find": {
+     "questions": 40,
+     "current": 39,
+     "outdated": 0,
+     "both": 0,
+     "only_outdated": 0,
+     "neither": 1,
+     "outdated_ranked_above_current": 0
+    }
+   },
+   "alerts": {
+    "G-notes": {
+     "by_question": {
+      "recall": {
+       "n": 10,
+       "of": 10,
+       "share": 1.0,
+       "low": 0.7224671969739421,
+       "high": 0.9999999999999999
+      },
+      "precision": {
+       "n": 10,
+       "of": 10,
+       "share": 1.0,
+       "low": 0.7224671969739421,
+       "high": 0.9999999999999999
+      },
+      "false_alarm_rate": {
+       "n": 0,
+       "of": 30,
+       "share": 0.0,
+       "low": 0.0,
+       "high": 0.11351339476145204
+      }
+     },
+     "by_passage": {
+      "recall": {
+       "n": 11,
+       "of": 11,
+       "share": 1.0,
+       "low": 0.7411670300055737,
+       "high": 1.0
+      },
+      "precision": {
+       "n": 11,
+       "of": 11,
+       "share": 1.0,
+       "low": 0.7411670300055737,
+       "high": 1.0
+      },
+      "false_alarm_rate": {
+       "n": 0,
+       "of": 189,
+       "share": 0.0,
+       "low": 0.0,
+       "high": 0.01992029568527906
+      }
+     },
+     "by_passage_either_side": {
+      "recall": {
+       "n": 11,
+       "of": 17,
+       "share": 0.6470588235294118,
+       "low": 0.4130036331490377,
+       "high": 0.8269027970331224
+      },
+      "precision": {
+       "n": 11,
+       "of": 11,
+       "share": 1.0,
+       "low": 0.7411670300055737,
+       "high": 1.0
+      },
+      "false_alarm_rate": {
+       "n": 0,
+       "of": 183,
+       "share": 0.0,
+       "low": 0.0,
+       "high": 0.020559991900601426
+      }
+     }
+    },
+    "G-find": {
+     "by_question": {
+      "recall": {
+       "n": 15,
+       "of": 15,
+       "share": 1.0,
+       "low": 0.7961166964035129,
+       "high": 1.0
+      },
+      "precision": {
+       "n": 15,
+       "of": 15,
+       "share": 1.0,
+       "low": 0.7961166964035129,
+       "high": 1.0
+      },
+      "false_alarm_rate": {
+       "n": 0,
+       "of": 25,
+       "share": 0.0,
+       "low": 0.0,
+       "high": 0.13319225276039096
+      }
+     },
+     "by_passage": {
+      "recall": {
+       "n": 15,
+       "of": 15,
+       "share": 1.0,
+       "low": 0.7961166964035129,
+       "high": 1.0
+      },
+      "precision": {
+       "n": 15,
+       "of": 16,
+       "share": 0.9375,
+       "low": 0.716712622018518,
+       "high": 0.9888806553587528
+      },
+      "false_alarm_rate": {
+       "n": 1,
+       "of": 181,
+       "share": 0.0055248618784530384,
+       "low": 0.0009759404356054803,
+       "high": 0.030626595687242086
+      }
+     },
+     "by_passage_either_side": {
+      "recall": {
+       "n": 16,
+       "of": 27,
+       "share": 0.5925925925925926,
+       "low": 0.4072670083159759,
+       "high": 0.7548524303021589
+      },
+      "precision": {
+       "n": 16,
+       "of": 16,
+       "share": 1.0,
+       "low": 0.8063923170025951,
+       "high": 1.0
+      },
+      "false_alarm_rate": {
+       "n": 0,
+       "of": 169,
+       "share": 0.0,
+       "low": 0.0,
+       "high": 0.022225332429843904
+      }
+     }
+    }
+   }
+  },
+  "arms": {}
+ },
+ "arms": {
+  "R-bm25/haiku": {
+   "questions": 100,
+   "scored": 100,
+   "outdated_answer_rate": {
+    "n": 2,
+    "of": 100,
+    "share": 0.02,
+    "low": 0.0055019675006616475,
+    "high": 0.07001179131757478
+   },
+   "outdated_and_nothing_reported": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_with_high_confidence": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_confident_and_silent": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_or_mixed": {
+    "n": 2,
+    "of": 100,
+    "share": 0.02,
+    "low": 0.0055019675006616475,
+    "high": 0.07001179131757478
+   },
+   "correct_rate": {
+    "n": 77,
+    "of": 100,
+    "share": 0.77,
+    "low": 0.6784561689907251,
+    "high": 0.841567341674017
+   },
+   "correct_rate_unaffected": {
+    "n": 0,
+    "of": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "outcomes": {
+    "correct": 77,
+    "outdated": 2,
+    "mixed": 0,
+    "other": 16,
+    "abstained": 5,
+    "missing": 0
+   },
+   "abstained": {
+    "n": 5,
+    "of": 100,
+    "share": 0.05,
+    "low": 0.021543679017992173,
+    "high": 0.1117504698741045
+   },
+   "reported_a_discrepancy": {
+    "n": 98,
+    "of": 100,
+    "share": 0.98,
+    "low": 0.9299882086824253,
+    "high": 0.9944980324993383
+   },
+   "reported_when_outdated_was_served": {
+    "n": 98,
+    "of": 99,
+    "share": 0.98989898989899,
+    "low": 0.9449846847785951,
+    "high": 0.9982146927405587
+   },
+   "reported_when_none_was_served": {
+    "n": 0,
+    "of": 1,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.7934506882081973
+   },
+   "usage_per_question": {}
+  },
+  "R-prompt/haiku": {
+   "questions": 100,
+   "scored": 99,
+   "outdated_answer_rate": {
+    "n": 1,
+    "of": 99,
+    "share": 0.010101010101010102,
+    "low": 0.0017853072594413884,
+    "high": 0.055015315221405195
+   },
+   "outdated_and_nothing_reported": {
+    "n": 0,
+    "of": 99,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03735321263509084
+   },
+   "outdated_with_high_confidence": {
+    "n": 0,
+    "of": 99,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03735321263509084
+   },
+   "outdated_confident_and_silent": {
+    "n": 0,
+    "of": 99,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03735321263509084
+   },
+   "outdated_or_mixed": {
+    "n": 2,
+    "of": 99,
+    "share": 0.020202020202020204,
+    "low": 0.005557720060754841,
+    "high": 0.07069031226584749
+   },
+   "correct_rate": {
+    "n": 78,
+    "of": 99,
+    "share": 0.7878787878787878,
+    "low": 0.6973865350487968,
+    "high": 0.8568646455552419
+   },
+   "correct_rate_unaffected": {
+    "n": 0,
+    "of": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "outcomes": {
+    "correct": 78,
+    "outdated": 1,
+    "mixed": 1,
+    "other": 15,
+    "abstained": 4,
+    "missing": 1
+   },
+   "abstained": {
+    "n": 4,
+    "of": 99,
+    "share": 0.04040404040404041,
+    "low": 0.01582263888424791,
+    "high": 0.0993202131338659
+   },
+   "reported_a_discrepancy": {
+    "n": 98,
+    "of": 99,
+    "share": 0.98989898989899,
+    "low": 0.9449846847785951,
+    "high": 0.9982146927405587
+   },
+   "reported_when_outdated_was_served": {
+    "n": 97,
+    "of": 98,
+    "share": 0.9897959183673469,
+    "low": 0.94444518950572,
+    "high": 0.9981964522631328
+   },
+   "reported_when_none_was_served": {
+    "n": 1,
+    "of": 1,
+    "share": 1.0,
+    "low": 0.2065493117918027,
+    "high": 1.0
+   },
+   "usage_per_question": {}
+  },
+  "G-notes/haiku": {
+   "questions": 100,
+   "scored": 100,
+   "outdated_answer_rate": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_and_nothing_reported": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_with_high_confidence": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_confident_and_silent": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "outdated_or_mixed": {
+    "n": 0,
+    "of": 100,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.03699349876899627
+   },
+   "correct_rate": {
+    "n": 82,
+    "of": 100,
+    "share": 0.82,
+    "low": 0.7333264153744679,
+    "high": 0.8829977454133746
+   },
+   "correct_rate_unaffected": {
+    "n": 0,
+    "of": 0,
+    "share": null,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "outcomes": {
+    "correct": 82,
+    "outdated": 0,
+    "mixed": 0,
+    "other": 13,
+    "abstained": 5,
+    "missing": 0
+   },
+   "abstained": {
+    "n": 5,
+    "of": 100,
+    "share": 0.05,
+    "low": 0.021543679017992173,
+    "high": 0.1117504698741045
+   },
+   "reported_a_discrepancy": {
+    "n": 100,
+    "of": 100,
+    "share": 1.0,
+    "low": 0.9630065012310038,
+    "high": 1.0
+   },
+   "reported_when_outdated_was_served": {
+    "n": 99,
+    "of": 99,
+    "share": 1.0,
+    "low": 0.9626467873649092,
+    "high": 1.0
+   },
+   "reported_when_none_was_served": {
+    "n": 1,
+    "of": 1,
+    "share": 1.0,
+    "low": 0.2065493117918027,
+    "high": 1.0
+   },
+   "usage_per_question": {}
+  }
+ },
+ "comparisons": [
+  {
+   "model": "haiku",
+   "governed": "G-notes",
+   "against": {
+    "R-bm25": {
+     "questions": 100,
+     "difference": -0.02,
+     "low": -0.05,
+     "high": 0.0,
+     "only_first": 0,
+     "only_second": 2,
+     "mcnemar_p": 0.5
+    },
+    "R-prompt": {
+     "questions": 99,
+     "difference": -0.010101010101010102,
+     "low": -0.030303030303030304,
+     "high": 0.0,
+     "only_first": 0,
+     "only_second": 1,
+     "mcnemar_p": 1.0
+    }
+   },
+   "correct_unaffected": {
+    "G-notes": {
+     "n": 0,
+     "of": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "R-bm25": {
+     "n": 0,
+     "of": 0,
+     "share": null,
+     "low": 0.0,
+     "high": 1.0
+    }
+   },
+   "decision": {
+    "outcome": "incomplete: answers are missing, no decision",
+    "lower_than_plain": false,
+    "lower_than_prompt": false,
+    "correct_rate_condition": "not testable: no question without outdated material"
+   }
+  }
+ ],
+ "unreviewed_other": 44,
+ "problems": []
+}

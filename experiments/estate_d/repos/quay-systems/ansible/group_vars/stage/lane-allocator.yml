@@ -1,0 +1,10 @@
+lane_allocator:
+  version: "1.15.6"
+  port: 15425
+  instances: 1
+  memory_max: 896M
+  environment:
+    LANE_PLAN_TIMEOUT_SECONDS: 60
+    HTTP_RETRIES: 2
+    TIMETABLE_API_BASE: http://timetable-api.shore.tolvanes.example:10117
+    LOG_LEVEL: debug

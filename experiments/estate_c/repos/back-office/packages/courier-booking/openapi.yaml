@@ -1,0 +1,35 @@
+openapi: 3.0.1
+info:
+  title: Courier booking service API
+  description: Books the van that fetches cool boxes from the practices, with our own drivers or with a carrier.
+  version: "2026.9.4"
+servers:
+  - url: http://localhost:7726
+    description: On your own machine
+paths:
+  /v3/pickup-requests:
+    post:
+      operationId: createCourierBookingEntry
+      summary: Add an entry
+      responses:
+        "201":
+          description: Done
+        "504":
+          description: Problem document with code PICKUP_CONFIRM_TIMED_OUT
+  /v3/pickups/{pickupId}:
+    get:
+      operationId: getCourierBookingEntry
+      summary: Return one entry
+      responses:
+        "200":
+          description: Done
+        "504":
+          description: Problem document with code PICKUP_CONFIRM_TIMED_OUT
+    delete:
+      operationId: closeCourierBookingEntry
+      summary: Close an entry
+      responses:
+        "204":
+          description: Done
+        "504":
+          description: Problem document with code PICKUP_CONFIRM_TIMED_OUT

@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Hire desk API
+  version: 10.5.0
+  contact:
+    name: Rental Engineering
+servers:
+  - url: http://hire-desk.service.consul:4610
+paths:
+  /v2/hire-contracts:
+    post:
+      summary: Create a hire contract
+      operationId: createHireContract
+      responses:
+        "201":
+          description: OK
+        "504":
+          description: Gave up, the problem type is contract_save_timed_out
+  /v2/hire-contracts/{contractNo}:
+    parameters:
+      - in: path
+        name: contractNo
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Fetch a hire contract
+      operationId: fetchHireContract
+      responses:
+        "200":
+          description: OK
+        "504":
+          description: Gave up, the problem type is contract_save_timed_out
+  /v2/hire-contracts/{contractNo}/off-hire:
+    parameters:
+      - in: path
+        name: contractNo
+        required: true
+        schema:
+          type: string
+    post:
+      summary: End a hire contract
+      operationId: endHireContract
+      responses:
+        "202":
+          description: OK
+        "504":
+          description: Gave up, the problem type is contract_save_timed_out

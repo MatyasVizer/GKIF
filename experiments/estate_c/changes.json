@@ -1,0 +1,345 @@
+[
+  {
+    "fact_id": "analyser-bridge.timeout.production",
+    "kind": "timeout raised",
+    "service": "analyser-bridge",
+    "key": "request timeout",
+    "old_value": 120,
+    "new_value": 200,
+    "unit": "s",
+    "files": [
+      "repos/delivery/apps/analyser-bridge/values-production.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/analyser-bridge.md"
+    ]
+  },
+  {
+    "fact_id": "report-composer.timeout.production",
+    "kind": "timeout raised",
+    "service": "report-composer",
+    "key": "request timeout",
+    "old_value": 65,
+    "new_value": 90,
+    "unit": "s",
+    "files": [
+      "repos/delivery/apps/report-composer/values-production.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/report-composer.md",
+      "repos/report-composer/README.md"
+    ]
+  },
+  {
+    "fact_id": "courier-booking.timeout.production",
+    "kind": "timeout lowered",
+    "service": "courier-booking",
+    "key": "request timeout",
+    "old_value": 28,
+    "new_value": 18,
+    "unit": "s",
+    "files": [
+      "repos/back-office/infra/production/courier-booking.tf",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/courier-booking.md"
+    ]
+  },
+  {
+    "fact_id": "sample-registration.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "sample-registration",
+    "key": "request timeout",
+    "old_value": 24,
+    "new_value": 15,
+    "unit": "s",
+    "files": [
+      "repos/delivery/apps/sample-registration/values-staging.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/sample-registration.md"
+    ]
+  },
+  {
+    "fact_id": "reference-ranges.port",
+    "kind": "port moved",
+    "service": "reference-ranges",
+    "key": "port",
+    "old_value": 5224,
+    "new_value": 5261,
+    "unit": null,
+    "files": [
+      "repos/clinical/src/ReferenceRanges/Program.cs",
+      "repos/clinical/src/ReferenceRanges/README.md",
+      "repos/delivery/apps/reference-ranges/values.yaml",
+      "repos/delivery/apps/report-composer/values-production.yaml",
+      "repos/delivery/apps/report-composer/values-staging.yaml",
+      "repos/delivery/apps/review-queue/values-production.yaml",
+      "repos/engineering-docs/docs/service-catalogue.md"
+    ]
+  },
+  {
+    "fact_id": "courier-booking.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "courier-booking",
+    "key": "write endpoint",
+    "old_value": "POST /v3/pickups",
+    "new_value": "POST /v3/pickup-requests",
+    "unit": null,
+    "files": [
+      "repos/back-office/packages/courier-booking/README.md",
+      "repos/back-office/packages/courier-booking/openapi.yaml",
+      "repos/back-office/packages/courier-booking/src/main.ts"
+    ]
+  },
+  {
+    "fact_id": "report-composer.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "report-composer",
+    "key": "read endpoint",
+    "old_value": "GET /v4/reports/{reportId}",
+    "new_value": "GET /v4/reports/{reportId}/document",
+    "unit": null,
+    "files": [
+      "repos/report-composer/README.md",
+      "repos/report-composer/docs/openapi.json",
+      "repos/report-composer/src/main.ts"
+    ]
+  },
+  {
+    "fact_id": "sample-registration.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "sample-registration",
+    "key": "cancel endpoint",
+    "old_value": "POST /v2/samples/{sampleId}/withdrawal",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+      "repos/specimen-services/sample-registration/README.md",
+      "repos/specimen-services/sample-registration/src/main/java/example/quillhaven/sampleregistration/SampleRegistrationApplication.java"
+    ]
+  },
+  {
+    "fact_id": "practice-portal.dependencies",
+    "kind": "dependency removed",
+    "service": "practice-portal",
+    "key": "dependencies",
+    "old_value": [
+      "sample-registration",
+      "report-composer",
+      "courier-booking"
+    ],
+    "new_value": [
+      "sample-registration",
+      "report-composer"
+    ],
+    "unit": null,
+    "files": [
+      "repos/engineering-docs/docs/service-map.md",
+      "repos/practice-web/README.md",
+      "repos/practice-web/catalog-info.yaml",
+      "repos/practice-web/config/production.env",
+      "repos/practice-web/config/staging.env"
+    ]
+  },
+  {
+    "fact_id": "tube-tracker.dependencies",
+    "kind": "dependency added",
+    "service": "tube-tracker",
+    "key": "dependencies",
+    "old_value": [
+      "sample-registration"
+    ],
+    "new_value": [
+      "sample-registration",
+      "analyser-bridge"
+    ],
+    "unit": null,
+    "files": [
+      "repos/delivery/apps/tube-tracker/values-production.yaml",
+      "repos/engineering-docs/docs/service-map.md",
+      "repos/specimen-services/tube-tracker/README.md",
+      "repos/specimen-services/tube-tracker/catalog-info.yaml"
+    ]
+  },
+  {
+    "fact_id": "test-billing.dependencies",
+    "kind": "dependency added",
+    "service": "test-billing",
+    "key": "dependencies",
+    "old_value": [
+      "report-composer"
+    ],
+    "new_value": [
+      "report-composer",
+      "result-store"
+    ],
+    "unit": null,
+    "files": [
+      "repos/back-office/infra/production/test-billing.tf",
+      "repos/back-office/infra/staging/test-billing.tf",
+      "repos/back-office/packages/test-billing/README.md",
+      "repos/back-office/packages/test-billing/catalog-info.yaml",
+      "repos/engineering-docs/docs/service-map.md"
+    ]
+  },
+  {
+    "fact_id": "analyser-bridge.owner",
+    "kind": "owner changed",
+    "service": "analyser-bridge",
+    "key": "owning team",
+    "old_value": "specimen-desk",
+    "new_value": "clinical-data",
+    "unit": null,
+    "files": [
+      "repos/engineering-docs/docs/teams.md",
+      "repos/engineering-docs/runbooks/analyser-bridge.md",
+      "repos/specimen-services/analyser-bridge/README.md",
+      "repos/specimen-services/analyser-bridge/catalog-info.yaml"
+    ]
+  },
+  {
+    "fact_id": "reagent-stock.owner",
+    "kind": "owner changed",
+    "service": "reagent-stock",
+    "key": "owning team",
+    "old_value": "site-logistics",
+    "new_value": "finance-systems",
+    "unit": null,
+    "files": [
+      "repos/back-office/packages/reagent-stock/README.md",
+      "repos/back-office/packages/reagent-stock/catalog-info.yaml",
+      "repos/engineering-docs/docs/teams.md",
+      "repos/engineering-docs/runbooks/reagent-stock.md"
+    ]
+  },
+  {
+    "fact_id": "courier-booking.retries",
+    "kind": "retries removed",
+    "service": "courier-booking",
+    "key": "retry count",
+    "old_value": 6,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/back-office/infra/production/courier-booking.tf",
+      "repos/back-office/infra/staging/courier-booking.tf",
+      "repos/back-office/packages/courier-booking/README.md",
+      "repos/engineering-docs/runbooks/courier-booking.md"
+    ]
+  },
+  {
+    "fact_id": "test-billing.retries",
+    "kind": "retries introduced",
+    "service": "test-billing",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 3,
+    "unit": "retries",
+    "files": [
+      "repos/back-office/infra/production/test-billing.tf",
+      "repos/back-office/infra/staging/test-billing.tf",
+      "repos/back-office/packages/test-billing/README.md",
+      "repos/engineering-docs/runbooks/test-billing.md"
+    ]
+  },
+  {
+    "fact_id": "result-store.memory_limit",
+    "kind": "limit raised",
+    "service": "result-store",
+    "key": "memory limit",
+    "old_value": 5120,
+    "new_value": 7168,
+    "unit": "MiB",
+    "files": [
+      "repos/delivery/apps/result-store/values.yaml",
+      "repos/engineering-docs/runbooks/result-store.md"
+    ]
+  },
+  {
+    "fact_id": "tube-tracker.memory_limit",
+    "kind": "limit raised",
+    "service": "tube-tracker",
+    "key": "memory limit",
+    "old_value": 480,
+    "new_value": 640,
+    "unit": "MiB",
+    "files": [
+      "repos/delivery/apps/tube-tracker/values.yaml",
+      "repos/engineering-docs/runbooks/tube-tracker.md"
+    ]
+  },
+  {
+    "fact_id": "report-composer.rate_limit",
+    "kind": "limit lowered",
+    "service": "report-composer",
+    "key": "rate limit",
+    "old_value": 420,
+    "new_value": 300,
+    "unit": "requests per minute",
+    "files": [
+      "repos/delivery/apps/report-composer/values.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/report-composer/README.md"
+    ]
+  },
+  {
+    "fact_id": "practice-portal.rate_limit",
+    "kind": "limit raised",
+    "service": "practice-portal",
+    "key": "rate limit",
+    "old_value": 2100,
+    "new_value": 2700,
+    "unit": "requests per minute",
+    "files": [
+      "repos/delivery/apps/practice-portal/values.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/practice-web/README.md"
+    ]
+  },
+  {
+    "fact_id": "sample-registration.version",
+    "kind": "version released",
+    "service": "sample-registration",
+    "key": "service version",
+    "old_value": "7.3.1",
+    "new_value": "7.4.0",
+    "unit": null,
+    "files": [
+      "repos/delivery/apps/sample-registration/values.yaml",
+      "repos/engineering-docs/docs/service-catalogue.md",
+      "repos/specimen-services/contracts/sample-registration.openapi.yaml",
+      "repos/specimen-services/sample-registration/README.md",
+      "repos/specimen-services/sample-registration/gradle.properties"
+    ]
+  },
+  {
+    "fact_id": "test-billing.version",
+    "kind": "version released",
+    "service": "test-billing",
+    "key": "service version",
+    "old_value": "2026.11.1",
+    "new_value": "2026.12.0",
+    "unit": null,
+    "files": [
+      "repos/back-office/infra/production/test-billing.tf",
+      "repos/back-office/infra/staging/test-billing.tf",
+      "repos/back-office/packages/test-billing/README.md",
+      "repos/back-office/packages/test-billing/openapi.yaml",
+      "repos/back-office/packages/test-billing/package.json",
+      "repos/engineering-docs/docs/service-catalogue.md"
+    ]
+  },
+  {
+    "fact_id": "review-queue.config_key",
+    "kind": "configuration key renamed",
+    "service": "review-queue",
+    "key": "timeout configuration key",
+    "old_value": "REVIEW_STEP_TIMEOUT_MS",
+    "new_value": "REVIEW_CASE_TIMEOUT_MS",
+    "unit": null,
+    "files": [
+      "repos/clinical/src/ReviewQueue/Program.cs",
+      "repos/delivery/apps/review-queue/values-production.yaml",
+      "repos/engineering-docs/docs/timeouts-and-quotas.md",
+      "repos/engineering-docs/runbooks/review-queue.md"
+    ]
+  }
+]

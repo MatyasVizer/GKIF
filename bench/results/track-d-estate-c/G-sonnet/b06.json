@@ -1,0 +1,45 @@
+[
+ {
+  "id": "T01",
+  "confidence": "high",
+  "answer": "Staging limit: 15 s (REGISTRATION_TIME_LIMIT in delivery/apps/sample-registration/values-staging.yaml). The wiki's 24 s is wrong. The log's 39 s exceeds 15 s; I found nothing that explains this, so confirm the deployed value.\n\nCheck in order:\n1. result-store (port 5210), named as silent: its dashboard, then its database dashboard. Its staging limit is 4000 ms (RESULT_QUERY_TIMEOUT_MS); look for RESULT_QUERY_TIMED_OUT.\n2. If result-store is slow, check whether the university export is running; stop the export, not the store.\n3. test-billing, the other dependency (and report-composer behind it).\n4. If that does not help, call Specimen Desk.\n\nThe sample was not saved, so it has to be registered again. Do not raise the limit during the incident. sample-registration makes 2 retries.",
+  "files": [
+   "wiki/services/sample-registration.md",
+   "wiki/services/result-store.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/service-dependencies.md"
+  ]
+ },
+ {
+  "id": "T02",
+  "confidence": "medium",
+  "answer": "Change analyser-bridge (port 6140, repository specimen-services): on POST /v5/instrument-runs, look up the run's reagent batch and hold the run if it has expired.\n\nCall: GET /v1/reagent-batches/{batchId} on reagent-stock, port 7741 (http://reagent-stock.ecs.quillhaven.internal:7741). The call direction is already allowed, and REAGENT_STOCK_URL is already set for analyser-bridge.\n\nCheck or add: the run must carry the batch ID, and the batch response must give the expiry date. I saw neither field in the contracts. reagent-stock (back-office) already has SHELF_BATCH_EXPIRED.\n\nBatch data owner: Finance Systems (catalog-info and teams.md; the wiki's Site Logistics is wrong). analyser-bridge itself is listed as Clinical Data in its catalog-info, not Specimen Desk as the wiki says.\n\nProduction limit: the run must be accepted within 200 s (INSTRUMENT_RUN_TIME_LIMIT; the wiki's 120 s is wrong). The bridge never retries (RFC 9); the instrument keeps and resends an unaccepted run, so decide how a held run is answered or stored to avoid endless resends.",
+  "files": [
+   "wiki/services/analyser-bridge.md",
+   "wiki/services/reagent-stock.md",
+   "wiki/api-reference.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ },
+ {
+  "id": "T03",
+  "confidence": "high",
+  "answer": "Production limit: 18 s (PICKUP_CONFIRM_TIMEOUT_MS in back-office/infra/production/courier-booking.tf). Retries: 0 (OUTBOUND_RETRIES). The wiki's 28 s and 6 retries are wrong. The logged 47 s exceeds 18 s; I found nothing that explains this, so confirm what is deployed.\n\nCheck in order:\n1. The dashboard of the service it depends on, sample-registration (port 6110); if it is slow, follow on to result-store and test-billing.\n2. The carrier: whether coldline is responding, and whether pickup pk-5590 was confirmed (GET /v3/pickups/pk-5590). If coldline rejects everything, check our contract number (posted in the depot).\n3. Call in Site Logistics if this does not help.\n\nDo not raise the limit during the incident. Open a ticket for Site Logistics afterwards.",
+  "files": [
+   "wiki/services/courier-booking.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "T04",
+  "confidence": "medium",
+  "answer": "Services and request body limits:\n- practice-portal (4300): 15 MiB\n- sample-registration (6110): 12 MiB\n- Behind it: result-store 9 MiB, test-billing 3 MiB\n\nExisting call: POST /v2/samples on sample-registration, port 6110.\n\nChanges:\n1. practice-web: add the photo upload to sample registration on the website and send it to sample-registration. The portal's listed API has only session calls.\n2. specimen-services: extend POST /v2/samples and its contract to accept and store the photo.\n3. Send it as binary (multipart): 10 MiB fits under 15 and 12 MiB. Base64 would be about 13.4 MiB, over sample-registration's limit; then raise nginx.ingress.kubernetes.io/proxy-body-size in delivery/apps/sample-registration/values.yaml and explain why in the pull request (RFC 13).\n4. Do not forward the photo to result-store or test-billing, which would be too small.\n\nAlso test upload time against the limits: sample-registration 8 s and portal 14 s in production.",
+  "files": [
+   "wiki/services/practice-portal.md",
+   "wiki/services/sample-registration.md",
+   "wiki/limits-and-timeouts.md",
+   "wiki/api-reference.md"
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: timetable-api
+  version: "3.12.0"
+  summary: Knows every departure of the season, with the ship, the crossing and the hour, and says which of them are late.
+servers:
+  - url: http://timetable-api.sailing-platform:10117
+paths:
+  /v3/sailings:
+    post:
+      operationId: addSailing
+      tags:
+        - timetable-api
+      summary: Add a sailing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Sailing"
+      responses:
+        "201":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sailing"
+        "503":
+          description: Out of time, with ERR_SAILING_LOOKUP_TIMEOUT in the field code
+  /v3/sailings/{sailingCode}:
+    get:
+      operationId: showSailing
+      tags:
+        - timetable-api
+      summary: Show one sailing
+      parameters:
+        - name: sailingCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sailing"
+        "503":
+          description: Out of time, with ERR_SAILING_LOOKUP_TIMEOUT in the field code
+    delete:
+      operationId: dropSailing
+      tags:
+        - timetable-api
+      summary: Give up a sailing
+      parameters:
+        - name: sailingCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Done
+        "503":
+          description: Out of time, with ERR_SAILING_LOOKUP_TIMEOUT in the field code
+components:
+  schemas:
+    Sailing:
+      type: object
+      properties:
+        id:
+          type: string
+        remark:
+          type: string
+        changedAt:
+          type: string
+          format: date-time

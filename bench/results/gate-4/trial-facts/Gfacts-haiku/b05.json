@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "1.22.7", "confidence": "high", "files": ["wiki/services/ciabatta.md", "wiki/releases.md", "night-jobs/ciabatta/pyproject.toml"]},
+  {"id": "Q50", "answer": "POST /v6/recipes", "confidence": "high", "files": ["wiki/services/lavash.md", "wiki/api-reference.md", "bakehouse/lavash/openapi.json"]},
+  {"id": "Q51", "answer": "2 copies", "confidence": "high", "files": ["wiki/services/injera.md", "wiki/limits-and-timeouts.md", "dispatch/injera/cloudformation.yaml"]},
+  {"id": "Q52", "answer": "chapati", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/lavash.md"]},
+  {"id": "Q53", "answer": "1024 MiB", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/panettone.md", "orders-and-accounts/panettone/cloudformation.yaml"]},
+  {"id": "Q54", "answer": "crate-scan-timeout", "confidence": "high", "files": ["wiki/limits-and-timeouts.md", "wiki/services/farinata.md", "dispatch/farinata/config/production.toml"]},
+  {"id": "Q55", "answer": "26 s", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/panettone.md", "orders-and-accounts/panettone/src/main/resources/application.properties"]},
+  {"id": "Q56", "answer": "90 s", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/focaccia.md", "bakehouse/focaccia/settings.toml"]},
+  {"id": "Q57", "answer": "40 hours", "confidence": "medium", "files": ["wiki/releases.md"]},
+  {"id": "Q58", "answer": "DELETE /v1/delivery-rounds/{round_no}", "confidence": "high", "files": ["wiki/services/injera.md", "wiki/api-reference.md", "dispatch/injera/api/main.tsp"]},
+  {"id": "Q59", "answer": "LABEL-504", "confidence": "high", "files": ["wiki/services/challah.md", "wiki/limits-and-timeouts.md", "bakehouse/challah/openapi.json"]},
+  {"id": "Q60", "answer": "POST /v1/round-drafts", "confidence": "medium", "files": ["wiki/services/injera.md", "wiki/api-reference.md", "dispatch/injera/api/main.tsp"]}
+]

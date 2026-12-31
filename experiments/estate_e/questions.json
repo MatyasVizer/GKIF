@@ -1,0 +1,1281 @@
+{
+  "seed": 20270314,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "Which of the company's other services does the workshop queue (workshop-queue) call? Give the complete list and nothing else.",
+      "ledger_id": "workshop-queue.dependencies",
+      "service": "workshop-queue",
+      "type": "service_list",
+      "accepted": [
+        "machine-register",
+        "yard-board"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "What is the setting called that holds the time limit of the web counter (web-counter)?",
+      "ledger_id": "web-counter.config_key",
+      "service": "web-counter",
+      "type": "identifier",
+      "accepted": "backend_reply_timeout_sec",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "Which error code does the hire desk (hire-desk) write when its time is up?",
+      "ledger_id": "hire-desk.error_code",
+      "service": "hire-desk",
+      "type": "identifier",
+      "accepted": "contract_save_timed_out",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "With which request (method and path) does one create something new in the web counter (web-counter)?",
+      "ledger_id": "web-counter.endpoint.create",
+      "service": "web-counter",
+      "type": "endpoint",
+      "accepted": "POST /v1/hire-enquiries",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "In staging, after how long does the machine register (machine-register) give up on one piece of work?",
+      "ledger_id": "machine-register.timeout.staging",
+      "service": "machine-register",
+      "type": "duration",
+      "accepted": 14,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "On which port can the credit watch (credit-watch) be reached?",
+      "ledger_id": "credit-watch.port",
+      "service": "credit-watch",
+      "type": "port",
+      "accepted": 4830,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "What is the live version of the haulage planner (haulage-planner)?",
+      "ledger_id": "haulage-planner.version",
+      "service": "haulage-planner",
+      "type": "version",
+      "accepted": "4.5.0",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "Which team owns the price list (price-list)?",
+      "ledger_id": "price-list.owner",
+      "service": "price-list",
+      "type": "owner",
+      "accepted": "money-eng",
+      "unit": null,
+      "outdated": "rental-eng",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "Which of the company's other services does the web counter (web-counter) call? Give the complete list and nothing else.",
+      "ledger_id": "web-counter.dependencies",
+      "service": "web-counter",
+      "type": "service_list",
+      "accepted": [
+        "hire-desk",
+        "price-list"
+      ],
+      "unit": null,
+      "outdated": [
+        "hire-desk",
+        "price-list",
+        "yard-board"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "What is the live version of the machine pulse (machine-pulse)?",
+      "ledger_id": "machine-pulse.version",
+      "service": "machine-pulse",
+      "type": "version",
+      "accepted": "0.43.0",
+      "unit": null,
+      "outdated": "0.42.3",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "Which of the company's other services does the credit watch (credit-watch) call? Give the complete list and nothing else.",
+      "ledger_id": "credit-watch.dependencies",
+      "service": "credit-watch",
+      "type": "service_list",
+      "accepted": [
+        "hire-desk",
+        "invoice-press"
+      ],
+      "unit": null,
+      "outdated": [
+        "hire-desk"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "Which error code does the machine register (machine-register) write when its time is up?",
+      "ledger_id": "machine-register.error_code",
+      "service": "machine-register",
+      "type": "identifier",
+      "accepted": "register_lookup_timed_out",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "Which error code does the machine pulse (machine-pulse) write when its time is up?",
+      "ledger_id": "machine-pulse.error_code",
+      "service": "machine-pulse",
+      "type": "identifier",
+      "accepted": "pulse_batch_timed_out",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "What is the setting called that holds the time limit of the workshop queue (workshop-queue)?",
+      "ledger_id": "workshop-queue.config_key",
+      "service": "workshop-queue",
+      "type": "identifier",
+      "accepted": "job_booking_timeout",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "How large may the body of a request to the machine register (machine-register) be at most?",
+      "ledger_id": "machine-register.payload_limit",
+      "service": "machine-register",
+      "type": "size",
+      "accepted": 12,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "How many instances of the yard board (yard-board) run in production?",
+      "ledger_id": "yard-board.replicas.production",
+      "service": "yard-board",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "How many retries does the invoice press (invoice-press) make after one of its calls has failed? Answer 0 if it makes none.",
+      "ledger_id": "invoice-press.retries",
+      "service": "invoice-press",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "On which port can the yard board (yard-board) be reached?",
+      "ledger_id": "yard-board.port",
+      "service": "yard-board",
+      "type": "port",
+      "accepted": 4716,
+      "unit": null,
+      "outdated": 4710,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "How long do the old and the new person on call overlap at a handover?",
+      "ledger_id": "platform.handover_overlap",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 30,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "How long are database backups kept?",
+      "ledger_id": "platform.backup_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 45,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "In staging, after how long does the web counter (web-counter) give up on one piece of work?",
+      "ledger_id": "web-counter.timeout.staging",
+      "service": "web-counter",
+      "type": "duration",
+      "accepted": 17,
+      "unit": "s",
+      "outdated": 26,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "How many retries does the workshop queue (workshop-queue) make after one of its calls has failed? Answer 0 if it makes none.",
+      "ledger_id": "workshop-queue.retries",
+      "service": "workshop-queue",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 4,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "How much memory may one instance of the haulage planner (haulage-planner) use?",
+      "ledger_id": "haulage-planner.memory_limit",
+      "service": "haulage-planner",
+      "type": "size",
+      "accepted": 1664,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "How large may the body of a request to the deposit box (deposit-box) be at most?",
+      "ledger_id": "deposit-box.payload_limit",
+      "service": "deposit-box",
+      "type": "size",
+      "accepted": 4,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "What is the setting called that holds the time limit of the price list (price-list)?",
+      "ledger_id": "price-list.config_key",
+      "service": "price-list",
+      "type": "identifier",
+      "accepted": "price_answer_timeout_ms",
+      "unit": null,
+      "outdated": "price_lookup_timeout_ms",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "In staging, after how long does the yard board (yard-board) give up on one piece of work?",
+      "ledger_id": "yard-board.timeout.staging",
+      "service": "yard-board",
+      "type": "duration",
+      "accepted": 22,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "With which request (method and path) does one end or withdraw an entry in the hire desk (hire-desk)?",
+      "ledger_id": "hire-desk.endpoint.cancel",
+      "service": "hire-desk",
+      "type": "endpoint",
+      "accepted": "POST /v2/hire-contracts/{contractNo}/off-hire",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "How many requests per minute does the gateway let one client send to the price list (price-list)?",
+      "ledger_id": "price-list.rate_limit",
+      "service": "price-list",
+      "type": "rate",
+      "accepted": 5600,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "What is the live version of the hire desk (hire-desk)?",
+      "ledger_id": "hire-desk.version",
+      "service": "hire-desk",
+      "type": "version",
+      "accepted": "10.5.0",
+      "unit": null,
+      "outdated": "10.4.2",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "How many retries does the hire desk (hire-desk) make after one of its calls has failed? Answer 0 if it makes none.",
+      "ledger_id": "hire-desk.retries",
+      "service": "hire-desk",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "How many instances of the machine pulse (machine-pulse) run in production?",
+      "ledger_id": "machine-pulse.replicas.production",
+      "service": "machine-pulse",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "How much memory may one instance of the credit watch (credit-watch) use?",
+      "ledger_id": "credit-watch.memory_limit",
+      "service": "credit-watch",
+      "type": "size",
+      "accepted": 384,
+      "unit": "MiB",
+      "outdated": 256,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "How much memory may one instance of the machine register (machine-register) use?",
+      "ledger_id": "machine-register.memory_limit",
+      "service": "machine-register",
+      "type": "size",
+      "accepted": 3072,
+      "unit": "MiB",
+      "outdated": 2048,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "On which port can the web counter (web-counter) be reached?",
+      "ledger_id": "web-counter.port",
+      "service": "web-counter",
+      "type": "port",
+      "accepted": 3905,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "How many requests per minute does the gateway let one client send to the workshop queue (workshop-queue)?",
+      "ledger_id": "workshop-queue.rate_limit",
+      "service": "workshop-queue",
+      "type": "rate",
+      "accepted": 220,
+      "unit": "requests per minute",
+      "outdated": 340,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "Which service is forbidden to call the machine register (machine-register)?",
+      "ledger_id": "machine-register.forbidden_caller",
+      "service": "machine-register",
+      "type": "service",
+      "accepted": "web-counter",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "In production, after how long does the hire desk (hire-desk) give up on one piece of work?",
+      "ledger_id": "hire-desk.timeout.production",
+      "service": "hire-desk",
+      "type": "duration",
+      "accepted": 9,
+      "unit": "s",
+      "outdated": 15,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "What is the setting called that holds the time limit of the credit watch (credit-watch)?",
+      "ledger_id": "credit-watch.config_key",
+      "service": "credit-watch",
+      "type": "identifier",
+      "accepted": "score_fetch_timeout_sec",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "With which request (method and path) does one fetch a single entry from the hire desk (hire-desk)?",
+      "ledger_id": "hire-desk.endpoint.read",
+      "service": "hire-desk",
+      "type": "endpoint",
+      "accepted": "GET /v2/hire-contracts/{contractNo}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "In staging, after how long does the invoice press (invoice-press) give up on one piece of work?",
+      "ledger_id": "invoice-press.timeout.staging",
+      "service": "invoice-press",
+      "type": "duration",
+      "accepted": 95,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Which service is forbidden to call the invoice press (invoice-press)?",
+      "ledger_id": "invoice-press.forbidden_caller",
+      "service": "invoice-press",
+      "type": "service",
+      "accepted": "yard-board",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "Which service is forbidden to call the haulage planner (haulage-planner)?",
+      "ledger_id": "haulage-planner.forbidden_caller",
+      "service": "haulage-planner",
+      "type": "service",
+      "accepted": "web-counter",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which team owns the deposit box (deposit-box)?",
+      "ledger_id": "deposit-box.owner",
+      "service": "deposit-box",
+      "type": "owner",
+      "accepted": "money-eng",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "With which request (method and path) does one fetch a single entry from the price list (price-list)?",
+      "ledger_id": "price-list.endpoint.read",
+      "service": "price-list",
+      "type": "endpoint",
+      "accepted": "GET /v6/hire-prices/{priceCode}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "With which request (method and path) does one create something new in the deposit box (deposit-box)?",
+      "ledger_id": "deposit-box.endpoint.create",
+      "service": "deposit-box",
+      "type": "endpoint",
+      "accepted": "POST /v4/card-holds",
+      "unit": null,
+      "outdated": "POST /v4/deposit-holds",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "How many instances of the deposit box (deposit-box) run in production?",
+      "ledger_id": "deposit-box.replicas.production",
+      "service": "deposit-box",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "What is the live version of the credit watch (credit-watch)?",
+      "ledger_id": "credit-watch.version",
+      "service": "credit-watch",
+      "type": "version",
+      "accepted": "0.16.4",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "How long does a session on a depot tablet last before one has to sign in again?",
+      "ledger_id": "platform.tablet_session",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 10,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "Which of the company's other services does the invoice press (invoice-press) call? Give the complete list and nothing else.",
+      "ledger_id": "invoice-press.dependencies",
+      "service": "invoice-press",
+      "type": "service_list",
+      "accepted": [
+        "hire-desk",
+        "price-list",
+        "deposit-box"
+      ],
+      "unit": null,
+      "outdated": [
+        "hire-desk",
+        "price-list"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "How large may the body of a request to the price list (price-list) be at most?",
+      "ledger_id": "price-list.payload_limit",
+      "service": "price-list",
+      "type": "size",
+      "accepted": 2,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "Which team owns the haulage planner (haulage-planner)?",
+      "ledger_id": "haulage-planner.owner",
+      "service": "haulage-planner",
+      "type": "owner",
+      "accepted": "rental-eng",
+      "unit": null,
+      "outdated": "depot-eng",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "In production, after how long does the machine pulse (machine-pulse) give up on one piece of work?",
+      "ledger_id": "machine-pulse.timeout.production",
+      "service": "machine-pulse",
+      "type": "duration",
+      "accepted": 140,
+      "unit": "s",
+      "outdated": 80,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "With which request (method and path) does one end or withdraw an entry in the yard board (yard-board)?",
+      "ledger_id": "yard-board.endpoint.cancel",
+      "service": "yard-board",
+      "type": "endpoint",
+      "accepted": "DELETE /v3/yard-slots/{slotId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "With which request (method and path) does one fetch a single entry from the workshop queue (workshop-queue)?",
+      "ledger_id": "workshop-queue.endpoint.read",
+      "service": "workshop-queue",
+      "type": "endpoint",
+      "accepted": "GET /v1/repair-jobs/{jobNo}/progress",
+      "unit": null,
+      "outdated": "GET /v1/repair-jobs/{jobNo}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "With which request (method and path) does one create something new in the invoice press (invoice-press)?",
+      "ledger_id": "invoice-press.endpoint.create",
+      "service": "invoice-press",
+      "type": "endpoint",
+      "accepted": "POST /v1/hire-invoices",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "With which request (method and path) does one end or withdraw an entry in the deposit box (deposit-box)?",
+      "ledger_id": "deposit-box.endpoint.cancel",
+      "service": "deposit-box",
+      "type": "endpoint",
+      "accepted": "DELETE /v4/deposit-holds/{holdRef}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "How many requests per minute does the gateway let one client send to the yard board (yard-board)?",
+      "ledger_id": "yard-board.rate_limit",
+      "service": "yard-board",
+      "type": "rate",
+      "accepted": 3300,
+      "unit": "requests per minute",
+      "outdated": 2600,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "In production, after how long does the haulage planner (haulage-planner) give up on one piece of work?",
+      "ledger_id": "haulage-planner.timeout.production",
+      "service": "haulage-planner",
+      "type": "duration",
+      "accepted": 85,
+      "unit": "s",
+      "outdated": 55,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "How much memory may one instance of the machine pulse (machine-pulse) use?",
+      "ledger_id": "machine-pulse.memory_limit",
+      "service": "machine-pulse",
+      "type": "size",
+      "accepted": 320,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "For how long after a release may it be rolled back without asking anybody?",
+      "ledger_id": "platform.rollback_window",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 90,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_add",
+      "question": "When a machine comes back damaged, part of the deposit should be kept. What must change, and where? Say whether the workshop may ask for this directly, which service holds the deposit and on which port, the request that reserves a deposit today, and the service through which it has to go.",
+      "rubric": {
+        "services": [
+          "workshop-queue",
+          "deposit-box",
+          "hire-desk"
+        ],
+        "facts": [
+          {
+            "ledger_id": "deposit-box.forbidden_caller",
+            "type": "service",
+            "value": "workshop-queue",
+            "unit": null
+          },
+          {
+            "ledger_id": "deposit-box.port",
+            "type": "port",
+            "value": 4820,
+            "unit": null
+          },
+          {
+            "ledger_id": "deposit-box.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v4/card-holds",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "deposit-box.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v4/deposit-holds",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "Customers want to see on the web pages when the lorry with their machine will arrive. What must change, and where? Say which service knows the trips, whether the web pages may call it, the request that returns one trip, the port it is served on, and the team that has to agree.",
+      "rubric": {
+        "services": [
+          "web-counter",
+          "haulage-planner"
+        ],
+        "facts": [
+          {
+            "ledger_id": "haulage-planner.forbidden_caller",
+            "type": "service",
+            "value": "web-counter",
+            "unit": null
+          },
+          {
+            "ledger_id": "haulage-planner.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v2/haulage-trips/{tripId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "haulage-planner.port",
+            "type": "port",
+            "value": 4730,
+            "unit": null
+          },
+          {
+            "ledger_id": "haulage-planner.owner",
+            "type": "owner",
+            "value": "rental-eng",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "haulage-planner.owner",
+            "type": "owner",
+            "value": "depot-eng",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_add",
+      "question": "Invoices should charge for the engine hours that were really used. What must change, and where? Name the service that collects the hours and the one that writes the invoices, the services the latter calls today, how many retries it makes, and the team that looks after it.",
+      "rubric": {
+        "services": [
+          "machine-pulse",
+          "invoice-press"
+        ],
+        "facts": [
+          {
+            "ledger_id": "invoice-press.dependencies",
+            "type": "service_list",
+            "value": [
+              "hire-desk",
+              "price-list",
+              "deposit-box"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "invoice-press.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "invoice-press.owner",
+            "type": "owner",
+            "value": "money-eng",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "invoice-press.dependencies",
+            "type": "service_list",
+            "value": [
+              "hire-desk",
+              "price-list"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "invoice-press.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] haulage-planner trip_plan_timed_out: trip t-30982 has no route yet, stopped after 127s\n\nWhat should be checked, and in what order? Include the time limit in force, the name of its setting, and the port of the service that knows the yards.",
+      "rubric": {
+        "services": [
+          "haulage-planner",
+          "yard-board"
+        ],
+        "facts": [
+          {
+            "ledger_id": "haulage-planner.timeout.production",
+            "type": "duration",
+            "value": 85,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "haulage-planner.config_key",
+            "type": "identifier",
+            "value": "trip_plan_timeout",
+            "unit": null
+          },
+          {
+            "ledger_id": "yard-board.port",
+            "type": "port",
+            "value": 4716,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "haulage-planner.timeout.production",
+            "type": "duration",
+            "value": 55,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "yard-board.port",
+            "type": "port",
+            "value": 4710,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] hire-desk contract_save_timed_out: contract k-558214 was not saved, stopped after 22s\n\nWhat should be checked, and in what order? Include the time limit in force, the name of its setting, and the port of the service that knows the prices.",
+      "rubric": {
+        "services": [
+          "hire-desk",
+          "price-list"
+        ],
+        "facts": [
+          {
+            "ledger_id": "hire-desk.timeout.production",
+            "type": "duration",
+            "value": 9,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "hire-desk.config_key",
+            "type": "identifier",
+            "value": "contract_save_timeout_sec",
+            "unit": null
+          },
+          {
+            "ledger_id": "price-list.port",
+            "type": "port",
+            "value": 4630,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "hire-desk.timeout.production",
+            "type": "duration",
+            "value": 15,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "Price changes should be announced to customers with a running contract. What must change, and where? Name the service with the prices, the team that owns it, the request that adds a price, and how long the service with the contracts may take in production.",
+      "rubric": {
+        "services": [
+          "price-list",
+          "hire-desk"
+        ],
+        "facts": [
+          {
+            "ledger_id": "price-list.owner",
+            "type": "owner",
+            "value": "money-eng",
+            "unit": null
+          },
+          {
+            "ledger_id": "price-list.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v6/hire-prices",
+            "unit": null
+          },
+          {
+            "ledger_id": "hire-desk.timeout.production",
+            "type": "duration",
+            "value": 9,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "price-list.owner",
+            "type": "owner",
+            "value": "rental-eng",
+            "unit": null
+          },
+          {
+            "ledger_id": "hire-desk.timeout.production",
+            "type": "duration",
+            "value": 15,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_add",
+      "question": "Builders should be able to attach a site plan of about 5 MiB to an enquiry, and it should end up in the contract. What must change, and where? Name the services involved, the largest body each of them takes, and the request that creates a contract with the port it is served on.",
+      "rubric": {
+        "services": [
+          "web-counter",
+          "hire-desk"
+        ],
+        "facts": [
+          {
+            "ledger_id": "web-counter.payload_limit",
+            "type": "size",
+            "value": 6,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "hire-desk.payload_limit",
+            "type": "size",
+            "value": 7,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "hire-desk.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/hire-contracts",
+            "unit": null
+          },
+          {
+            "ledger_id": "hire-desk.port",
+            "type": "port",
+            "value": 4610,
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "The big screen in the yard should show how far the repair of a machine has got. What must change, and where? Name the services, the request that returns the state of a repair and its port, the number of requests per minute this traffic counts against, and the present port of the service behind the screen.",
+      "rubric": {
+        "services": [
+          "yard-board",
+          "workshop-queue"
+        ],
+        "facts": [
+          {
+            "ledger_id": "workshop-queue.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/repair-jobs/{jobNo}/progress",
+            "unit": null
+          },
+          {
+            "ledger_id": "workshop-queue.port",
+            "type": "port",
+            "value": 4720,
+            "unit": null
+          },
+          {
+            "ledger_id": "workshop-queue.rate_limit",
+            "type": "rate",
+            "value": 220,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "yard-board.port",
+            "type": "port",
+            "value": 4716,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "workshop-queue.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/repair-jobs/{jobNo}",
+            "unit": null
+          },
+          {
+            "ledger_id": "workshop-queue.rate_limit",
+            "type": "rate",
+            "value": 340,
+            "unit": "requests per minute"
+          },
+          {
+            "ledger_id": "yard-board.port",
+            "type": "port",
+            "value": 4710,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] machine-pulse pulse_batch_timed_out: batch b-7741 was only half read, stopped after 203s\n\nWhat should be checked, and in what order? Include the time limit in force, the number of retries, and the team to call.",
+      "rubric": {
+        "services": [
+          "machine-pulse"
+        ],
+        "facts": [
+          {
+            "ledger_id": "machine-pulse.timeout.production",
+            "type": "duration",
+            "value": 140,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "machine-pulse.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "machine-pulse.owner",
+            "type": "owner",
+            "value": "fleet-eng",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "machine-pulse.timeout.production",
+            "type": "duration",
+            "value": 80,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] web-counter backend_reply_timed_out: page excavators was sent without data, stopped after 38s\n\nWhat should be checked, and in what order? Include the time limit in force, all services it calls, and the port of the one that keeps the contracts.",
+      "rubric": {
+        "services": [
+          "web-counter",
+          "hire-desk"
+        ],
+        "facts": [
+          {
+            "ledger_id": "web-counter.timeout.staging",
+            "type": "duration",
+            "value": 17,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "web-counter.dependencies",
+            "type": "service_list",
+            "value": [
+              "hire-desk",
+              "price-list"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "hire-desk.port",
+            "type": "port",
+            "value": 4610,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "web-counter.timeout.staging",
+            "type": "duration",
+            "value": 26,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "web-counter.dependencies",
+            "type": "service_list",
+            "value": [
+              "hire-desk",
+              "price-list",
+              "yard-board"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] price-list price_lookup_timed_out: price mini-digger-week was not worked out, stopped after 2750ms\n\nWhat should be checked, and in what order? Include the time limit in force, the name of its setting, and the team to call.",
+      "rubric": {
+        "services": [
+          "price-list"
+        ],
+        "facts": [
+          {
+            "ledger_id": "price-list.timeout.production",
+            "type": "duration",
+            "value": 650,
+            "unit": "ms"
+          },
+          {
+            "ledger_id": "price-list.config_key",
+            "type": "identifier",
+            "value": "price_answer_timeout_ms",
+            "unit": null
+          },
+          {
+            "ledger_id": "price-list.owner",
+            "type": "owner",
+            "value": "money-eng",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "price-list.config_key",
+            "type": "identifier",
+            "value": "price_lookup_timeout_ms",
+            "unit": null
+          },
+          {
+            "ledger_id": "price-list.owner",
+            "type": "owner",
+            "value": "rental-eng",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] workshop-queue job_part_missing: job j-61120 waits for part hyd-204\n\nWhat should be checked, and in what order? Include the request and the port with which the state of the job can be fetched, and the team to call.",
+      "rubric": {
+        "services": [
+          "workshop-queue"
+        ],
+        "facts": [
+          {
+            "ledger_id": "workshop-queue.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/repair-jobs/{jobNo}/progress",
+            "unit": null
+          },
+          {
+            "ledger_id": "workshop-queue.port",
+            "type": "port",
+            "value": 4720,
+            "unit": null
+          },
+          {
+            "ledger_id": "workshop-queue.owner",
+            "type": "owner",
+            "value": "depot-eng",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "workshop-queue.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/repair-jobs/{jobNo}",
+            "unit": null
+          }
+        ]
+      }
+    }
+  ]
+}

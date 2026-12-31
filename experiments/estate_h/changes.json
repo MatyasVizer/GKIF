@@ -1,0 +1,342 @@
+[
+  {
+    "fact_id": "tramontana.timeout.production",
+    "kind": "timeout raised",
+    "service": "tramontana",
+    "key": "request timeout",
+    "old_value": 7,
+    "new_value": 11,
+    "unit": "s",
+    "files": [
+      "repos/editorial/tramontana/README.md",
+      "repos/editorial/tramontana/src/tramontana/settings/production.py",
+      "repos/studio-manual/docs/lists/waiting.md"
+    ]
+  },
+  {
+    "fact_id": "levanter.timeout.production",
+    "kind": "timeout raised",
+    "service": "levanter",
+    "key": "request timeout",
+    "old_value": 19,
+    "new_value": 27,
+    "unit": "s",
+    "files": [
+      "repos/commercial/README.md",
+      "repos/commercial/levanter/config/production.json5",
+      "repos/studio-manual/docs/lists/waiting.md"
+    ]
+  },
+  {
+    "fact_id": "ostro.timeout.production",
+    "kind": "timeout lowered",
+    "service": "ostro",
+    "key": "request timeout",
+    "old_value": 240,
+    "new_value": 150,
+    "unit": "s",
+    "files": [
+      "repos/editorial/ostro/README.md",
+      "repos/editorial/ostro/src/ostro/settings/production.py",
+      "repos/studio-manual/docs/lists/waiting.md"
+    ]
+  },
+  {
+    "fact_id": "sirocco.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "sirocco",
+    "key": "request timeout",
+    "old_value": 37,
+    "new_value": 22,
+    "unit": "s",
+    "files": [
+      "repos/editorial/sirocco/README.md",
+      "repos/editorial/sirocco/src/sirocco/settings/staging.py",
+      "repos/studio-manual/docs/lists/waiting.md"
+    ]
+  },
+  {
+    "fact_id": "zephyr.port",
+    "kind": "port moved",
+    "service": "zephyr",
+    "key": "port",
+    "old_value": 24420,
+    "new_value": 24480,
+    "unit": null,
+    "files": [
+      "repos/listeners/solano/src/main/resources/application.yaml",
+      "repos/listeners/zephyr/README.md",
+      "repos/listeners/zephyr/src/main/resources/application.yaml",
+      "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+      "repos/signal-infra/cluster/production.tfvars",
+      "repos/signal-infra/cluster/staging.tfvars",
+      "repos/studio-manual/docs/lists/programs.md"
+    ]
+  },
+  {
+    "fact_id": "chinook.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "chinook",
+    "key": "write endpoint",
+    "old_value": "POST /v2/cues",
+    "new_value": "POST /v2/cue-requests",
+    "unit": null,
+    "files": [
+      "repos/airchain/cmd/chinook/main.go",
+      "repos/airchain/docs/chinook.md",
+      "repos/airchain/postman/airchain.postman_collection.json"
+    ]
+  },
+  {
+    "fact_id": "ostro.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "ostro",
+    "key": "read endpoint",
+    "old_value": "GET /v2/episodes/{episode_id}",
+    "new_value": "GET /v2/published-episodes/{episode_id}",
+    "unit": null,
+    "files": [
+      "repos/editorial/ostro/README.md",
+      "repos/editorial/ostro/schema.yaml",
+      "repos/editorial/ostro/src/ostro/urls.py"
+    ]
+  },
+  {
+    "fact_id": "solano.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "solano",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /v6/song-requests/{request_id}",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/listeners/solano/README.md",
+      "repos/listeners/solano/src/main/kotlin/Application.kt",
+      "repos/listeners/solano/src/main/resources/openapi/documentation.yaml"
+    ]
+  },
+  {
+    "fact_id": "solano.dependencies",
+    "kind": "dependency removed",
+    "service": "solano",
+    "key": "dependencies",
+    "old_value": [
+      "sirocco",
+      "ostro",
+      "zephyr"
+    ],
+    "new_value": [
+      "sirocco",
+      "zephyr"
+    ],
+    "unit": null,
+    "files": [
+      "repos/listeners/solano/README.md",
+      "repos/listeners/solano/src/main/resources/application.yaml",
+      "repos/signal-infra/cluster/calls.tf",
+      "repos/studio-manual/docs/picture/from-microphone-to-ear.md"
+    ]
+  },
+  {
+    "fact_id": "levanter.dependencies",
+    "kind": "dependency added",
+    "service": "levanter",
+    "key": "dependencies",
+    "old_value": [
+      "sirocco"
+    ],
+    "new_value": [
+      "sirocco",
+      "chinook"
+    ],
+    "unit": null,
+    "files": [
+      "repos/commercial/README.md",
+      "repos/commercial/levanter/config/default.json5",
+      "repos/signal-infra/cluster/calls.tf",
+      "repos/studio-manual/docs/picture/from-microphone-to-ear.md"
+    ]
+  },
+  {
+    "fact_id": "pampero.dependencies",
+    "kind": "dependency added",
+    "service": "pampero",
+    "key": "dependencies",
+    "old_value": [
+      "chinook",
+      "tramontana"
+    ],
+    "new_value": [
+      "chinook",
+      "tramontana",
+      "ostro"
+    ],
+    "unit": null,
+    "files": [
+      "repos/commercial/README.md",
+      "repos/commercial/pampero/config/default.json5",
+      "repos/signal-infra/cluster/calls.tf",
+      "repos/studio-manual/docs/picture/from-microphone-to-ear.md"
+    ]
+  },
+  {
+    "fact_id": "harmattan.owner",
+    "kind": "owner changed",
+    "service": "harmattan",
+    "key": "owning team",
+    "old_value": "romeo",
+    "new_value": "tango",
+    "unit": null,
+    "files": [
+      "repos/editorial/harmattan/README.md",
+      "repos/signal-infra/rota/services.tf",
+      "repos/studio-manual/docs/on-call/romeo.md",
+      "repos/studio-manual/docs/on-call/tango.md"
+    ]
+  },
+  {
+    "fact_id": "bora.owner",
+    "kind": "owner changed",
+    "service": "bora",
+    "key": "owning team",
+    "old_value": "foxtrot",
+    "new_value": "kilo",
+    "unit": null,
+    "files": [
+      "repos/airchain/docs/bora.md",
+      "repos/signal-infra/rota/services.tf",
+      "repos/studio-manual/docs/on-call/foxtrot.md",
+      "repos/studio-manual/docs/on-call/kilo.md"
+    ]
+  },
+  {
+    "fact_id": "levanter.retries",
+    "kind": "retries removed",
+    "service": "levanter",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/commercial/README.md",
+      "repos/commercial/levanter/config/default.json5"
+    ]
+  },
+  {
+    "fact_id": "chinook.retries",
+    "kind": "retries introduced",
+    "service": "chinook",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 2,
+    "unit": "retries",
+    "files": [
+      "repos/airchain/deploy/units/chinook.container",
+      "repos/airchain/docs/chinook.md"
+    ]
+  },
+  {
+    "fact_id": "bora.memory_limit",
+    "kind": "limit raised",
+    "service": "bora",
+    "key": "memory limit",
+    "old_value": 3072,
+    "new_value": 4096,
+    "unit": "MiB",
+    "files": [
+      "repos/airchain/deploy/units/bora.container",
+      "repos/airchain/docs/bora.md",
+      "repos/studio-manual/docs/lists/sizes.md"
+    ]
+  },
+  {
+    "fact_id": "solano.memory_limit",
+    "kind": "limit raised",
+    "service": "solano",
+    "key": "memory limit",
+    "old_value": 1280,
+    "new_value": 1792,
+    "unit": "MiB",
+    "files": [
+      "repos/signal-infra/cluster/production.tfvars",
+      "repos/signal-infra/cluster/staging.tfvars",
+      "repos/studio-manual/docs/lists/sizes.md"
+    ]
+  },
+  {
+    "fact_id": "sirocco.rate_limit",
+    "kind": "limit lowered",
+    "service": "sirocco",
+    "key": "rate limit",
+    "old_value": 2200,
+    "new_value": 1400,
+    "unit": "requests per minute",
+    "files": [
+      "repos/signal-infra/edge/haproxy.cfg",
+      "repos/studio-manual/docs/lists/edge.md"
+    ]
+  },
+  {
+    "fact_id": "bora.rate_limit",
+    "kind": "limit raised",
+    "service": "bora",
+    "key": "rate limit",
+    "old_value": 9000,
+    "new_value": 12500,
+    "unit": "requests per minute",
+    "files": [
+      "repos/signal-infra/edge/haproxy.cfg",
+      "repos/studio-manual/docs/lists/edge.md"
+    ]
+  },
+  {
+    "fact_id": "tramontana.version",
+    "kind": "version released",
+    "service": "tramontana",
+    "key": "service version",
+    "old_value": "4.16.0",
+    "new_value": "4.18.0",
+    "unit": null,
+    "files": [
+      "repos/editorial/tramontana/README.md",
+      "repos/editorial/tramontana/pyproject.toml",
+      "repos/editorial/tramontana/schema.yaml",
+      "repos/signal-infra/cluster/production.tfvars",
+      "repos/signal-infra/cluster/staging.tfvars",
+      "repos/studio-manual/docs/lists/programs.md"
+    ]
+  },
+  {
+    "fact_id": "zephyr.version",
+    "kind": "version released",
+    "service": "zephyr",
+    "key": "service version",
+    "old_value": "8.0.3",
+    "new_value": "8.1.0",
+    "unit": null,
+    "files": [
+      "repos/listeners/zephyr/README.md",
+      "repos/listeners/zephyr/build.gradle.kts",
+      "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+      "repos/signal-infra/cluster/production.tfvars",
+      "repos/signal-infra/cluster/staging.tfvars",
+      "repos/studio-manual/docs/lists/programs.md"
+    ]
+  },
+  {
+    "fact_id": "khamsin.config_key",
+    "kind": "configuration key renamed",
+    "service": "khamsin",
+    "key": "timeout configuration key",
+    "old_value": "WIRE_FETCH_MAX_WAIT",
+    "new_value": "AGENCY_FETCH_MAX_WAIT",
+    "unit": null,
+    "files": [
+      "repos/airchain/cmd/khamsin/main.go",
+      "repos/airchain/deploy/units/khamsin.container.d/production.conf",
+      "repos/airchain/deploy/units/khamsin.container.d/staging.conf",
+      "repos/airchain/docs/khamsin.md",
+      "repos/studio-manual/docs/lists/waiting.md"
+    ]
+  }
+]

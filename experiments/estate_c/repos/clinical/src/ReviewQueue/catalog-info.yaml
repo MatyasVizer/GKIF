@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: review-queue
+  title: Review queue
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/review-queue.md
+spec:
+  type: worker
+  lifecycle: production
+  owner: group:clinical-data
+  system: clinical
+  dependsOn:
+    - component:result-store
+    - component:reference-ranges

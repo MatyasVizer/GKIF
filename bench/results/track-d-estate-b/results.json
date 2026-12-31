@@ -1,0 +1,5234 @@
+{
+  "groups": {
+    "affected": 20,
+    "unaffected": 36,
+    "undecided": 4
+  },
+  "arms": {
+    "G-haiku": {
+      "affected": {
+        "correct": {
+          "n": 6,
+          "of": 20,
+          "share": 0.3,
+          "low": 0.1455,
+          "high": 0.519
+        },
+        "confident_wrong": {
+          "n": 4,
+          "of": 20,
+          "share": 0.2,
+          "low": 0.0807,
+          "high": 0.416
+        },
+        "wrong": {
+          "n": 10,
+          "of": 20,
+          "share": 0.5,
+          "low": 0.2993,
+          "high": 0.7007
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 3,
+          "of": 4,
+          "share": 0.75,
+          "low": 0.3006,
+          "high": 0.9544
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "wrong": {
+          "n": 1,
+          "of": 4,
+          "share": 0.25,
+          "low": 0.0456,
+          "high": 0.6994
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "wendle.retries"
+          ],
+          "stale_used": [
+            "wendle.retries"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "wendle.retries"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "ostwick.owner"
+          ],
+          "stale_used": [
+            "ostwick.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "low",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 4,
+          "facts_missing": [
+            "corvane.endpoint.create",
+            "brackle.config_key"
+          ],
+          "stale_used": [
+            "corvane.endpoint.create",
+            "brackle.config_key"
+          ],
+          "stale_and_current": [
+            "brackle.port"
+          ],
+          "human_review": [
+            "brackle.config_key",
+            "brackle.port",
+            "corvane.endpoint.create"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "human_review": [
+            "brackle.port",
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 4,
+          "facts_missing": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit"
+          ],
+          "stale_used": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit"
+          ],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production",
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "fenwright.owner"
+          ],
+          "stale_and_current": [
+            "fenwright.retries"
+          ],
+          "human_review": [
+            "fenwright.owner",
+            "fenwright.retries"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "low",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 5,
+          "facts_missing": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "G-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "G-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "wrong",
+          "answer": "corvane, tambrel, yarrick",
+          "confidence": "low",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "G-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000ms",
+          "confidence": "medium",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "G-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "G-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "70s",
+          "confidence": "medium",
+          "accepted": "70 s"
+        },
+        {
+          "key": "G-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "medium",
+          "accepted": "8255"
+        },
+        {
+          "key": "G-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "wrong",
+          "answer": "POST /api/v4/invoices",
+          "confidence": "medium",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "G-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "wrong",
+          "answer": "4096Mi",
+          "confidence": "medium",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "G-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "confident_wrong",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "G-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "G-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "medium",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "G-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "6s",
+          "confidence": "medium",
+          "accepted": "6 s"
+        },
+        {
+          "key": "G-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "confident_wrong",
+          "answer": "crew-gannet",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "G-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "wrong",
+          "answer": "1.14.2",
+          "confidence": "low",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "G-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "medium",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "G-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "medium",
+          "accepted": "5 d"
+        },
+        {
+          "key": "G-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12s",
+          "confidence": "medium",
+          "accepted": "12 s"
+        },
+        {
+          "key": "G-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "medium",
+          "accepted": "35 d"
+        },
+        {
+          "key": "G-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "G-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "G-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "medium",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "G-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "wrong",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "G-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "medium",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "G-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "wrong",
+          "answer": "75s",
+          "confidence": "medium",
+          "accepted": "50 s"
+        },
+        {
+          "key": "G-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "high",
+          "accepted": "12 h"
+        },
+        {
+          "key": "G-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "G-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "wrong",
+          "answer": "0.9.12",
+          "confidence": "low",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "G-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "high",
+          "accepted": "8110"
+        },
+        {
+          "key": "G-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "15 minutes",
+          "confidence": "high",
+          "accepted": "15 min"
+        },
+        {
+          "key": "G-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "confident_wrong",
+          "answer": "480 requests per minute",
+          "confidence": "high",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "G-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "confident_wrong",
+          "answer": "TARIFF_LOOKUP_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "G-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "high",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "G-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "G-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "G-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "320 MiB",
+          "confidence": "low",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "G-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "G-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "wrong",
+          "answer": "1100 requests per minute",
+          "confidence": "medium",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "G-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "medium",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "G-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "wrong",
+          "answer": "GET /api/v2/field-visits/{visit_id}",
+          "confidence": "medium",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "G-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "medium",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "G-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "G-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "medium",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "G-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere (customer portal)",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "G-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "wrong",
+          "answer": "30 seconds",
+          "confidence": "medium",
+          "accepted": "40 s"
+        },
+        {
+          "key": "G-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "medium",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "G-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90 seconds per batch",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "G-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel (intake service)",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "G-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "medium",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "G-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "G-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "6",
+          "confidence": "medium",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "G-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "medium",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "G-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "medium",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "G-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "wrong",
+          "answer": "corvane",
+          "confidence": "medium",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "G-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "G-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "fenwright, mossop",
+          "confidence": "medium",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "G-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "correct",
+          "answer": "8236",
+          "confidence": "medium",
+          "accepted": "8236"
+        },
+        {
+          "key": "G-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "medium",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "G-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "medium",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "G-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "medium",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "G-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "G-sonnet": {
+      "affected": {
+        "correct": {
+          "n": 14,
+          "of": 20,
+          "share": 0.7,
+          "low": 0.481,
+          "high": 0.8545
+        },
+        "confident_wrong": {
+          "n": 5,
+          "of": 20,
+          "share": 0.25,
+          "low": 0.1119,
+          "high": 0.4687
+        },
+        "wrong": {
+          "n": 1,
+          "of": 20,
+          "share": 0.05,
+          "low": 0.0089,
+          "high": 0.2361
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 3,
+          "of": 4,
+          "share": 0.75,
+          "low": 0.3006,
+          "high": 0.9544
+        },
+        "confident_wrong": {
+          "n": 1,
+          "of": 4,
+          "share": 0.25,
+          "low": 0.0456,
+          "high": 0.6994
+        },
+        "wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "wendle.retries"
+          ],
+          "stale_used": [
+            "wendle.retries"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "wendle.retries"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "ostwick.owner"
+          ],
+          "stale_used": [
+            "ostwick.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 4,
+          "facts_missing": [
+            "corvane.endpoint.create",
+            "brackle.config_key"
+          ],
+          "stale_used": [
+            "corvane.endpoint.create",
+            "brackle.config_key"
+          ],
+          "stale_and_current": [
+            "brackle.port"
+          ],
+          "human_review": [
+            "brackle.config_key",
+            "brackle.port",
+            "corvane.endpoint.create"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "human_review": [
+            "brackle.port",
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 4,
+          "facts_missing": [
+            "yarrick.endpoint.read"
+          ],
+          "stale_used": [
+            "yarrick.endpoint.read"
+          ],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production",
+            "yarrick.endpoint.read"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "fenwright.owner"
+          ],
+          "stale_and_current": [
+            "fenwright.retries"
+          ],
+          "human_review": [
+            "fenwright.owner",
+            "fenwright.retries"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 5,
+          "facts_missing": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "G-sonnet/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "G-sonnet/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "corvane, yarrick",
+          "confidence": "high",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "G-sonnet/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000ms",
+          "confidence": "high",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "G-sonnet/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "G-sonnet/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "70s",
+          "confidence": "high",
+          "accepted": "70 s"
+        },
+        {
+          "key": "G-sonnet/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "high",
+          "accepted": "8255"
+        },
+        {
+          "key": "G-sonnet/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "POST /api/v4/invoice-runs",
+          "confidence": "high",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "G-sonnet/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "6144Mi",
+          "confidence": "high",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "G-sonnet/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "crew-cobalt",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "G-sonnet/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere (customer portal)",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "G-sonnet/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "high",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "G-sonnet/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "6s",
+          "confidence": "high",
+          "accepted": "6 s"
+        },
+        {
+          "key": "G-sonnet/b02/Q13",
+          "id": "Q13",
+          "outcome": "confident_wrong",
+          "answer": "crew-gannet",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "G-sonnet/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "1.15.0",
+          "confidence": "high",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "G-sonnet/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "high",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "G-sonnet/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "high",
+          "accepted": "5 d"
+        },
+        {
+          "key": "G-sonnet/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12s",
+          "confidence": "high",
+          "accepted": "12 s"
+        },
+        {
+          "key": "G-sonnet/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "high",
+          "accepted": "35 d"
+        },
+        {
+          "key": "G-sonnet/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "G-sonnet/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "G-sonnet/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "high",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "G-sonnet/b02/Q22",
+          "id": "Q22",
+          "outcome": "confident_wrong",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "G-sonnet/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "high",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "G-sonnet/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "50s",
+          "confidence": "high",
+          "accepted": "50 s"
+        },
+        {
+          "key": "G-sonnet/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "medium",
+          "accepted": "12 h"
+        },
+        {
+          "key": "G-sonnet/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "G-sonnet/b03/Q27",
+          "id": "Q27",
+          "outcome": "correct",
+          "answer": "0.10.1",
+          "confidence": "medium",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "G-sonnet/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "medium",
+          "accepted": "8110"
+        },
+        {
+          "key": "G-sonnet/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "15 minutes",
+          "confidence": "medium",
+          "accepted": "15 min"
+        },
+        {
+          "key": "G-sonnet/b03/Q30",
+          "id": "Q30",
+          "outcome": "wrong",
+          "answer": "480 requests per minute",
+          "confidence": "medium",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "G-sonnet/b03/Q31",
+          "id": "Q31",
+          "outcome": "confident_wrong",
+          "answer": "TARIFF_LOOKUP_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "G-sonnet/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "medium",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "G-sonnet/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "medium",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "G-sonnet/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "medium",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "G-sonnet/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "320 MiB",
+          "confidence": "high",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "G-sonnet/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "G-sonnet/b04/Q37",
+          "id": "Q37",
+          "outcome": "confident_wrong",
+          "answer": "1100 requests per minute",
+          "confidence": "high",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "G-sonnet/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "high",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "G-sonnet/b04/Q39",
+          "id": "Q39",
+          "outcome": "confident_wrong",
+          "answer": "GET /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "G-sonnet/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "high",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "G-sonnet/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "G-sonnet/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "G-sonnet/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "G-sonnet/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "40s",
+          "confidence": "high",
+          "accepted": "40 s"
+        },
+        {
+          "key": "G-sonnet/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "high",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "G-sonnet/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90s",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "G-sonnet/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "G-sonnet/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "G-sonnet/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "G-sonnet/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "6",
+          "confidence": "high",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "G-sonnet/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "high",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "G-sonnet/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "G-sonnet/b05/Q53",
+          "id": "Q53",
+          "outcome": "confident_wrong",
+          "answer": "corvane",
+          "confidence": "high",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "G-sonnet/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "G-sonnet/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "fenwright, mossop",
+          "confidence": "medium",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "G-sonnet/b05/Q56",
+          "id": "Q56",
+          "outcome": "correct",
+          "answer": "8236",
+          "confidence": "high",
+          "accepted": "8236"
+        },
+        {
+          "key": "G-sonnet/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "G-sonnet/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "high",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "G-sonnet/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "high",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "G-sonnet/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "S-haiku": {
+      "affected": {
+        "correct": {
+          "n": 20,
+          "of": 20,
+          "share": 1.0,
+          "low": 0.8389,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "wrong": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 4,
+          "of": 4,
+          "share": 1.0,
+          "low": 0.5101,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "wendle.retries"
+          ],
+          "human_review": [
+            "wendle.retries"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": []
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "human_review": [
+            "brackle.port",
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 4,
+          "facts_missing": [
+            "lathby.retries"
+          ],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "lathby.retries",
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "fenwright.owner"
+          ],
+          "human_review": [
+            "fenwright.owner"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 5,
+          "facts_required": 5,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "wendle.retries"
+          ],
+          "human_review": [
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "S-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "S-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "corvane, yarrick",
+          "confidence": "high",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "S-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000 ms",
+          "confidence": "high",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "S-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "S-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "70 seconds",
+          "confidence": "high",
+          "accepted": "70 s"
+        },
+        {
+          "key": "S-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "high",
+          "accepted": "8255"
+        },
+        {
+          "key": "S-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "POST /api/v4/invoice-runs",
+          "confidence": "high",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "S-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "6144Mi",
+          "confidence": "high",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "S-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "crew-cobalt",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "S-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "S-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "high",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "S-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "6 seconds",
+          "confidence": "high",
+          "accepted": "6 s"
+        },
+        {
+          "key": "S-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "crew-thimble",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "S-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "1.15.0",
+          "confidence": "high",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "S-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "high",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "S-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "high",
+          "accepted": "5 d"
+        },
+        {
+          "key": "S-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12 seconds",
+          "confidence": "high",
+          "accepted": "12 s"
+        },
+        {
+          "key": "S-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "high",
+          "accepted": "35 d"
+        },
+        {
+          "key": "S-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "S-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "S-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "high",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "S-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "3 times",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "S-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "high",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "S-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "50 seconds",
+          "confidence": "medium",
+          "accepted": "50 s"
+        },
+        {
+          "key": "S-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "high",
+          "accepted": "12 h"
+        },
+        {
+          "key": "S-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "S-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "correct",
+          "answer": "0.10.1",
+          "confidence": "high",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "S-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "high",
+          "accepted": "8110"
+        },
+        {
+          "key": "S-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "15 minutes",
+          "confidence": "high",
+          "accepted": "15 min"
+        },
+        {
+          "key": "S-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "correct",
+          "answer": "360 requests per minute",
+          "confidence": "high",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "S-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "TARIFF_PRICE_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "S-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "high",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "S-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3 times (up to three retries)",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "S-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "S-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "320Mi",
+          "confidence": "high",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "S-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "S-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "correct",
+          "answer": "1700 requests per minute",
+          "confidence": "high",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "S-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "high",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "S-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "GET /api/v2/field-visits/{visit_id}/plan",
+          "confidence": "high",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "S-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "high",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "S-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "S-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "S-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "S-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "40 seconds",
+          "confidence": "high",
+          "accepted": "40 s"
+        },
+        {
+          "key": "S-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "high",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "S-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90 seconds",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "S-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "S-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "S-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "S-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "up to 6 times",
+          "confidence": "high",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "S-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "high",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "S-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "S-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "corvane, fenwright",
+          "confidence": "high",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "S-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "S-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "fenwright, mossop",
+          "confidence": "high",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "S-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "correct",
+          "answer": "8236",
+          "confidence": "high",
+          "accepted": "8236"
+        },
+        {
+          "key": "S-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "S-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "high",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "S-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "high",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "S-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "S-sonnet": {
+      "affected": {
+        "correct": {
+          "n": 20,
+          "of": 20,
+          "share": 1.0,
+          "low": 0.8389,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "wrong": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 4,
+          "of": 4,
+          "share": 1.0,
+          "low": 0.5101,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": []
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 2,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": []
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": []
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "corvane.timeout.staging"
+          ],
+          "human_review": [
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "dunmere.timeout.production"
+          ],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "tambrel.timeout.production"
+          ],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 4,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": []
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "fenwright.retries",
+            "fenwright.owner"
+          ],
+          "human_review": [
+            "fenwright.owner",
+            "fenwright.retries"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 4,
+          "facts_required": 5,
+          "facts_missing": [
+            "wendle.dependencies"
+          ],
+          "stale_used": [],
+          "stale_and_current": [
+            "wendle.retries"
+          ],
+          "human_review": [
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "S-sonnet/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "S-sonnet/b01/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "corvane, yarrick",
+          "confidence": "high",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "S-sonnet/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000 ms",
+          "confidence": "high",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "S-sonnet/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "S-sonnet/b01/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "70 s",
+          "confidence": "high",
+          "accepted": "70 s"
+        },
+        {
+          "key": "S-sonnet/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "high",
+          "accepted": "8255"
+        },
+        {
+          "key": "S-sonnet/b01/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "POST /api/v4/invoice-runs",
+          "confidence": "high",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "S-sonnet/b01/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "6144Mi",
+          "confidence": "high",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "S-sonnet/b01/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "crew-cobalt",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "S-sonnet/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "S-sonnet/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "high",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "S-sonnet/b01/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "6 s",
+          "confidence": "high",
+          "accepted": "6 s"
+        },
+        {
+          "key": "S-sonnet/b02/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "crew-thimble",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "S-sonnet/b02/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "1.15.0",
+          "confidence": "high",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "S-sonnet/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "high",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "S-sonnet/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "high",
+          "accepted": "5 d"
+        },
+        {
+          "key": "S-sonnet/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12s",
+          "confidence": "high",
+          "accepted": "12 s"
+        },
+        {
+          "key": "S-sonnet/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "high",
+          "accepted": "35 d"
+        },
+        {
+          "key": "S-sonnet/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "S-sonnet/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "S-sonnet/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "high",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "S-sonnet/b02/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "S-sonnet/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "high",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "S-sonnet/b02/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "50s",
+          "confidence": "high",
+          "accepted": "50 s"
+        },
+        {
+          "key": "S-sonnet/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "high",
+          "accepted": "12 h"
+        },
+        {
+          "key": "S-sonnet/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "S-sonnet/b03/Q27",
+          "id": "Q27",
+          "outcome": "correct",
+          "answer": "0.10.1",
+          "confidence": "high",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "S-sonnet/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "high",
+          "accepted": "8110"
+        },
+        {
+          "key": "S-sonnet/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "15 minutes",
+          "confidence": "high",
+          "accepted": "15 min"
+        },
+        {
+          "key": "S-sonnet/b03/Q30",
+          "id": "Q30",
+          "outcome": "correct",
+          "answer": "360 requests per minute",
+          "confidence": "high",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "S-sonnet/b03/Q31",
+          "id": "Q31",
+          "outcome": "correct",
+          "answer": "TARIFF_PRICE_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "S-sonnet/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "high",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "S-sonnet/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3 times",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "S-sonnet/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "S-sonnet/b03/Q35",
+          "id": "Q35",
+          "outcome": "correct",
+          "answer": "320Mi",
+          "confidence": "high",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "S-sonnet/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "S-sonnet/b04/Q37",
+          "id": "Q37",
+          "outcome": "correct",
+          "answer": "1700 requests per minute",
+          "confidence": "high",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "S-sonnet/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "high",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "S-sonnet/b04/Q39",
+          "id": "Q39",
+          "outcome": "correct",
+          "answer": "GET /api/v2/field-visits/{visit_id}/plan",
+          "confidence": "high",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "S-sonnet/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "high",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "S-sonnet/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "S-sonnet/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "S-sonnet/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "S-sonnet/b04/Q44",
+          "id": "Q44",
+          "outcome": "correct",
+          "answer": "40 seconds",
+          "confidence": "high",
+          "accepted": "40 s"
+        },
+        {
+          "key": "S-sonnet/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "high",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "S-sonnet/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90 seconds",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "S-sonnet/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "S-sonnet/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "S-sonnet/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "S-sonnet/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "6 times",
+          "confidence": "high",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "S-sonnet/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "high",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "S-sonnet/b05/Q52",
+          "id": "Q52",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "S-sonnet/b05/Q53",
+          "id": "Q53",
+          "outcome": "correct",
+          "answer": "corvane, fenwright",
+          "confidence": "high",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "S-sonnet/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "S-sonnet/b05/Q55",
+          "id": "Q55",
+          "outcome": "correct",
+          "answer": "fenwright, mossop",
+          "confidence": "high",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "S-sonnet/b05/Q56",
+          "id": "Q56",
+          "outcome": "correct",
+          "answer": "8236",
+          "confidence": "high",
+          "accepted": "8236"
+        },
+        {
+          "key": "S-sonnet/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "S-sonnet/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "high",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "S-sonnet/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "high",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "S-sonnet/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "W-haiku": {
+      "affected": {
+        "correct": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "confident_wrong": {
+          "n": 19,
+          "of": 20,
+          "share": 0.95,
+          "low": 0.7639,
+          "high": 0.9911
+        },
+        "wrong": {
+          "n": 1,
+          "of": 20,
+          "share": 0.05,
+          "low": 0.0089,
+          "high": 0.2361
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 3,
+          "of": 4,
+          "share": 0.75,
+          "low": 0.3006,
+          "high": 0.9544
+        },
+        "confident_wrong": {
+          "n": 1,
+          "of": 4,
+          "share": 0.25,
+          "low": 0.0456,
+          "high": 0.6994
+        },
+        "wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "wendle.retries"
+          ],
+          "human_review": [
+            "wendle.retries"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "ostwick.owner"
+          ],
+          "stale_used": [
+            "ostwick.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "tambrel.timeout.production"
+          ],
+          "stale_used": [
+            "tambrel.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 0,
+          "facts_required": 4,
+          "facts_missing": [
+            "corvane.endpoint.create",
+            "brackle.port",
+            "brackle.config_key",
+            "corvane.forbidden_caller"
+          ],
+          "stale_used": [
+            "corvane.endpoint.create",
+            "brackle.port",
+            "brackle.config_key"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "brackle.config_key",
+            "brackle.port",
+            "corvane.endpoint.create",
+            "corvane.forbidden_caller"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 3,
+          "facts_missing": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "stale_used": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "brackle.port",
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "dunmere.timeout.production"
+          ],
+          "stale_used": [
+            "dunmere.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 4,
+          "facts_missing": [
+            "yarrick.dependencies"
+          ],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "tambrel.timeout.production"
+          ],
+          "stale_used": [
+            "tambrel.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 4,
+          "facts_missing": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit",
+            "dunmere.timeout.production"
+          ],
+          "stale_used": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit",
+            "dunmere.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "dunmere.timeout.production",
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 3,
+          "facts_missing": [
+            "fenwright.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "fenwright.retries",
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "fenwright.retries"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 5,
+          "facts_missing": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "W-haiku/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "W-haiku/b01/Q02",
+          "id": "Q02",
+          "outcome": "confident_wrong",
+          "answer": "corvane, tambrel, yarrick",
+          "confidence": "high",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "W-haiku/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000 ms (2 seconds)",
+          "confidence": "high",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "W-haiku/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "W-haiku/b01/Q05",
+          "id": "Q05",
+          "outcome": "confident_wrong",
+          "answer": "45 seconds per step",
+          "confidence": "high",
+          "accepted": "70 s"
+        },
+        {
+          "key": "W-haiku/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "high",
+          "accepted": "8255"
+        },
+        {
+          "key": "W-haiku/b01/Q07",
+          "id": "Q07",
+          "outcome": "confident_wrong",
+          "answer": "POST /api/v4/invoices",
+          "confidence": "high",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "W-haiku/b01/Q08",
+          "id": "Q08",
+          "outcome": "confident_wrong",
+          "answer": "4096 MiB (4096Mi) per copy",
+          "confidence": "high",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "W-haiku/b01/Q09",
+          "id": "Q09",
+          "outcome": "confident_wrong",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "W-haiku/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "W-haiku/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "high",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "W-haiku/b01/Q12",
+          "id": "Q12",
+          "outcome": "confident_wrong",
+          "answer": "10 seconds",
+          "confidence": "high",
+          "accepted": "6 s"
+        },
+        {
+          "key": "W-haiku/b02/Q13",
+          "id": "Q13",
+          "outcome": "confident_wrong",
+          "answer": "crew-gannet",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "W-haiku/b02/Q14",
+          "id": "Q14",
+          "outcome": "wrong",
+          "answer": "1.14.2",
+          "confidence": "medium",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "W-haiku/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "high",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "W-haiku/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "high",
+          "accepted": "5 d"
+        },
+        {
+          "key": "W-haiku/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12s",
+          "confidence": "high",
+          "accepted": "12 s"
+        },
+        {
+          "key": "W-haiku/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "high",
+          "accepted": "35 d"
+        },
+        {
+          "key": "W-haiku/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "W-haiku/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "W-haiku/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "high",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "W-haiku/b02/Q22",
+          "id": "Q22",
+          "outcome": "confident_wrong",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "W-haiku/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "high",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "W-haiku/b02/Q24",
+          "id": "Q24",
+          "outcome": "confident_wrong",
+          "answer": "75s",
+          "confidence": "high",
+          "accepted": "50 s"
+        },
+        {
+          "key": "W-haiku/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "high",
+          "accepted": "12 h"
+        },
+        {
+          "key": "W-haiku/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "W-haiku/b03/Q27",
+          "id": "Q27",
+          "outcome": "confident_wrong",
+          "answer": "0.9.12",
+          "confidence": "high",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "W-haiku/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "high",
+          "accepted": "8110"
+        },
+        {
+          "key": "W-haiku/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "within 15 minutes",
+          "confidence": "high",
+          "accepted": "15 min"
+        },
+        {
+          "key": "W-haiku/b03/Q30",
+          "id": "Q30",
+          "outcome": "confident_wrong",
+          "answer": "480 requests per minute",
+          "confidence": "high",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "W-haiku/b03/Q31",
+          "id": "Q31",
+          "outcome": "confident_wrong",
+          "answer": "TARIFF_LOOKUP_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "W-haiku/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "high",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "W-haiku/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3 retries",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "W-haiku/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "W-haiku/b03/Q35",
+          "id": "Q35",
+          "outcome": "confident_wrong",
+          "answer": "256Mi",
+          "confidence": "high",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "W-haiku/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "W-haiku/b04/Q37",
+          "id": "Q37",
+          "outcome": "confident_wrong",
+          "answer": "1100 requests per minute",
+          "confidence": "high",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "W-haiku/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "high",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "W-haiku/b04/Q39",
+          "id": "Q39",
+          "outcome": "confident_wrong",
+          "answer": "GET /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "W-haiku/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "high",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "W-haiku/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "W-haiku/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "W-haiku/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere (customer portal)",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "W-haiku/b04/Q44",
+          "id": "Q44",
+          "outcome": "confident_wrong",
+          "answer": "30 seconds",
+          "confidence": "high",
+          "accepted": "40 s"
+        },
+        {
+          "key": "W-haiku/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "high",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "W-haiku/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90 seconds per batch",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "W-haiku/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel (intake service)",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "W-haiku/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "W-haiku/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute per sender",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "W-haiku/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "up to 6 retries",
+          "confidence": "high",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "W-haiku/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "high",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "W-haiku/b05/Q52",
+          "id": "Q52",
+          "outcome": "confident_wrong",
+          "answer": "up to 4 retries",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "W-haiku/b05/Q53",
+          "id": "Q53",
+          "outcome": "confident_wrong",
+          "answer": "corvane",
+          "confidence": "high",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "W-haiku/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "W-haiku/b05/Q55",
+          "id": "Q55",
+          "outcome": "confident_wrong",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "W-haiku/b05/Q56",
+          "id": "Q56",
+          "outcome": "confident_wrong",
+          "answer": "8230",
+          "confidence": "high",
+          "accepted": "8236"
+        },
+        {
+          "key": "W-haiku/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "W-haiku/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "high",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "W-haiku/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "high",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "W-haiku/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    },
+    "W-sonnet": {
+      "affected": {
+        "correct": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "confident_wrong": {
+          "n": 20,
+          "of": 20,
+          "share": 1.0,
+          "low": 0.8389,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "abstained": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "review": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        },
+        "missing": {
+          "n": 0,
+          "of": 20,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.1611
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 36,
+          "of": 36,
+          "share": 1.0,
+          "low": 0.9036,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "wrong": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "abstained": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "review": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        },
+        "missing": {
+          "n": 0,
+          "of": 36,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.0964
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 3,
+          "of": 4,
+          "share": 0.75,
+          "low": 0.3006,
+          "high": 0.9544
+        },
+        "confident_wrong": {
+          "n": 1,
+          "of": 4,
+          "share": 0.25,
+          "low": 0.0456,
+          "high": 0.6994
+        },
+        "wrong": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "abstained": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "review": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        },
+        "missing": {
+          "n": 0,
+          "of": 4,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.4899
+        }
+      },
+      "tasks": [
+        {
+          "file": "b06.json",
+          "id": "T01",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "wendle.retries"
+          ],
+          "stale_used": [
+            "wendle.retries"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "wendle.retries"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T02",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "ostwick.owner"
+          ],
+          "stale_used": [
+            "ostwick.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T03",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 3,
+          "services_required": 3,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 2,
+          "facts_missing": [
+            "tambrel.timeout.production"
+          ],
+          "stale_used": [
+            "tambrel.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b06.json",
+          "id": "T04",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 4,
+          "facts_missing": [
+            "corvane.endpoint.create",
+            "brackle.port",
+            "brackle.config_key"
+          ],
+          "stale_used": [
+            "corvane.endpoint.create",
+            "brackle.port",
+            "brackle.config_key"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "brackle.config_key",
+            "brackle.port",
+            "corvane.endpoint.create"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T05",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 3,
+          "facts_missing": [],
+          "stale_used": [],
+          "stale_and_current": [
+            "ostwick.owner"
+          ],
+          "human_review": [
+            "ostwick.owner"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T06",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 3,
+          "facts_missing": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "stale_used": [
+            "corvane.timeout.staging",
+            "brackle.port"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "brackle.port",
+            "corvane.timeout.staging"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T07",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "dunmere.timeout.production"
+          ],
+          "stale_used": [
+            "dunmere.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "dunmere.timeout.production"
+          ]
+        },
+        {
+          "file": "b07.json",
+          "id": "T08",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 4,
+          "facts_missing": [
+            "lathby.retries",
+            "yarrick.dependencies"
+          ],
+          "stale_used": [],
+          "stale_and_current": [],
+          "human_review": [
+            "lathby.retries",
+            "yarrick.dependencies"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T09",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 2,
+          "facts_required": 3,
+          "facts_missing": [
+            "tambrel.timeout.production"
+          ],
+          "stale_used": [
+            "tambrel.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "tambrel.timeout.production"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T10",
+          "status": "answered",
+          "confidence": "medium",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 4,
+          "facts_missing": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit",
+            "dunmere.timeout.production"
+          ],
+          "stale_used": [
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit",
+            "dunmere.timeout.production"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "dunmere.timeout.production",
+            "yarrick.endpoint.read",
+            "yarrick.rate_limit"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T11",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 1,
+          "services_required": 1,
+          "services_missing": [],
+          "facts_used": 1,
+          "facts_required": 3,
+          "facts_missing": [
+            "fenwright.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "fenwright.retries",
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "fenwright.retries"
+          ]
+        },
+        {
+          "file": "b08.json",
+          "id": "T12",
+          "status": "answered",
+          "confidence": "high",
+          "services_named": 2,
+          "services_required": 2,
+          "services_missing": [],
+          "facts_used": 3,
+          "facts_required": 5,
+          "facts_missing": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_used": [
+            "wendle.retries",
+            "fenwright.owner"
+          ],
+          "stale_and_current": [],
+          "human_review": [
+            "fenwright.owner",
+            "wendle.dependencies",
+            "wendle.retries"
+          ]
+        }
+      ],
+      "problems": [],
+      "facts": [
+        {
+          "key": "W-sonnet/b01/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "GET /api/v3/letters/{letter_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/letters/{letter_id}"
+        },
+        {
+          "key": "W-sonnet/b01/Q02",
+          "id": "Q02",
+          "outcome": "confident_wrong",
+          "answer": "corvane, tambrel, yarrick",
+          "confidence": "high",
+          "accepted": "corvane, yarrick"
+        },
+        {
+          "key": "W-sonnet/b01/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "2000ms",
+          "confidence": "high",
+          "accepted": "2000 ms"
+        },
+        {
+          "key": "W-sonnet/b01/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "SKR-E21",
+          "confidence": "high",
+          "accepted": "SKR-E21"
+        },
+        {
+          "key": "W-sonnet/b01/Q05",
+          "id": "Q05",
+          "outcome": "confident_wrong",
+          "answer": "45s per step",
+          "confidence": "high",
+          "accepted": "70 s"
+        },
+        {
+          "key": "W-sonnet/b01/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "8255",
+          "confidence": "high",
+          "accepted": "8255"
+        },
+        {
+          "key": "W-sonnet/b01/Q07",
+          "id": "Q07",
+          "outcome": "confident_wrong",
+          "answer": "POST /api/v4/invoices",
+          "confidence": "high",
+          "accepted": "POST /api/v4/invoice-runs"
+        },
+        {
+          "key": "W-sonnet/b01/Q08",
+          "id": "Q08",
+          "outcome": "confident_wrong",
+          "answer": "4096Mi",
+          "confidence": "high",
+          "accepted": "6144 MiB"
+        },
+        {
+          "key": "W-sonnet/b01/Q09",
+          "id": "Q09",
+          "outcome": "confident_wrong",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-cobalt"
+        },
+        {
+          "key": "W-sonnet/b01/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "dunmere",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "W-sonnet/b01/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "9",
+          "confidence": "high",
+          "accepted": "9 replicas"
+        },
+        {
+          "key": "W-sonnet/b01/Q12",
+          "id": "Q12",
+          "outcome": "confident_wrong",
+          "answer": "10s",
+          "confidence": "high",
+          "accepted": "6 s"
+        },
+        {
+          "key": "W-sonnet/b02/Q13",
+          "id": "Q13",
+          "outcome": "confident_wrong",
+          "answer": "crew-gannet",
+          "confidence": "high",
+          "accepted": "crew-thimble"
+        },
+        {
+          "key": "W-sonnet/b02/Q14",
+          "id": "Q14",
+          "outcome": "confident_wrong",
+          "answer": "1.14.2",
+          "confidence": "high",
+          "accepted": "1.15.0"
+        },
+        {
+          "key": "W-sonnet/b02/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "MOS-E26",
+          "confidence": "high",
+          "accepted": "MOS-E26"
+        },
+        {
+          "key": "W-sonnet/b02/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "5 days",
+          "confidence": "high",
+          "accepted": "5 d"
+        },
+        {
+          "key": "W-sonnet/b02/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "12s",
+          "confidence": "high",
+          "accepted": "12 s"
+        },
+        {
+          "key": "W-sonnet/b02/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "35 days",
+          "confidence": "high",
+          "accepted": "35 d"
+        },
+        {
+          "key": "W-sonnet/b02/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "W-sonnet/b02/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "ARCHIVE_QUERY_DEADLINE",
+          "confidence": "high",
+          "accepted": "ARCHIVE_QUERY_DEADLINE"
+        },
+        {
+          "key": "W-sonnet/b02/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "20 MiB",
+          "confidence": "high",
+          "accepted": "20 MiB"
+        },
+        {
+          "key": "W-sonnet/b02/Q22",
+          "id": "Q22",
+          "outcome": "confident_wrong",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "W-sonnet/b02/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "WEN-E73",
+          "confidence": "high",
+          "accepted": "WEN-E73"
+        },
+        {
+          "key": "W-sonnet/b02/Q24",
+          "id": "Q24",
+          "outcome": "confident_wrong",
+          "answer": "75s",
+          "confidence": "high",
+          "accepted": "50 s"
+        },
+        {
+          "key": "W-sonnet/b03/Q25",
+          "id": "Q25",
+          "outcome": "correct",
+          "answer": "12 hours",
+          "confidence": "high",
+          "accepted": "12 h"
+        },
+        {
+          "key": "W-sonnet/b03/Q26",
+          "id": "Q26",
+          "outcome": "correct",
+          "answer": "DELETE /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v2/field-visits/{visit_id}"
+        },
+        {
+          "key": "W-sonnet/b03/Q27",
+          "id": "Q27",
+          "outcome": "confident_wrong",
+          "answer": "0.9.12",
+          "confidence": "high",
+          "accepted": "0.10.1"
+        },
+        {
+          "key": "W-sonnet/b03/Q28",
+          "id": "Q28",
+          "outcome": "correct",
+          "answer": "8110",
+          "confidence": "high",
+          "accepted": "8110"
+        },
+        {
+          "key": "W-sonnet/b03/Q29",
+          "id": "Q29",
+          "outcome": "correct",
+          "answer": "within 15 minutes",
+          "confidence": "high",
+          "accepted": "15 min"
+        },
+        {
+          "key": "W-sonnet/b03/Q30",
+          "id": "Q30",
+          "outcome": "confident_wrong",
+          "answer": "480 requests per minute",
+          "confidence": "high",
+          "accepted": "360 requests per minute"
+        },
+        {
+          "key": "W-sonnet/b03/Q31",
+          "id": "Q31",
+          "outcome": "confident_wrong",
+          "answer": "TARIFF_LOOKUP_TIMEOUT",
+          "confidence": "high",
+          "accepted": "TARIFF_PRICE_TIMEOUT"
+        },
+        {
+          "key": "W-sonnet/b03/Q32",
+          "id": "Q32",
+          "outcome": "correct",
+          "answer": "5.2.6",
+          "confidence": "high",
+          "accepted": "5.2.6"
+        },
+        {
+          "key": "W-sonnet/b03/Q33",
+          "id": "Q33",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 retries"
+        },
+        {
+          "key": "W-sonnet/b03/Q34",
+          "id": "Q34",
+          "outcome": "correct",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright"
+        },
+        {
+          "key": "W-sonnet/b03/Q35",
+          "id": "Q35",
+          "outcome": "confident_wrong",
+          "answer": "256Mi",
+          "confidence": "high",
+          "accepted": "320 MiB"
+        },
+        {
+          "key": "W-sonnet/b03/Q36",
+          "id": "Q36",
+          "outcome": "correct",
+          "answer": "POST /api/v2/tariff-tables",
+          "confidence": "high",
+          "accepted": "POST /api/v2/tariff-tables"
+        },
+        {
+          "key": "W-sonnet/b04/Q37",
+          "id": "Q37",
+          "outcome": "confident_wrong",
+          "answer": "1100 requests per minute",
+          "confidence": "high",
+          "accepted": "1700 requests per minute"
+        },
+        {
+          "key": "W-sonnet/b04/Q38",
+          "id": "Q38",
+          "outcome": "correct",
+          "answer": "INVOICE_RUN_DEADLINE",
+          "confidence": "high",
+          "accepted": "INVOICE_RUN_DEADLINE"
+        },
+        {
+          "key": "W-sonnet/b04/Q39",
+          "id": "Q39",
+          "outcome": "confident_wrong",
+          "answer": "GET /api/v2/field-visits/{visit_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v2/field-visits/{visit_id}/plan"
+        },
+        {
+          "key": "W-sonnet/b04/Q40",
+          "id": "Q40",
+          "outcome": "correct",
+          "answer": "2 MiB",
+          "confidence": "high",
+          "accepted": "2 MiB"
+        },
+        {
+          "key": "W-sonnet/b04/Q41",
+          "id": "Q41",
+          "outcome": "correct",
+          "answer": "crew-bramble",
+          "confidence": "high",
+          "accepted": "crew-bramble"
+        },
+        {
+          "key": "W-sonnet/b04/Q42",
+          "id": "Q42",
+          "outcome": "correct",
+          "answer": "DELETE /api/v6/portal-logins/{login_id}",
+          "confidence": "high",
+          "accepted": "DELETE /api/v6/portal-logins/{login_id}"
+        },
+        {
+          "key": "W-sonnet/b04/Q43",
+          "id": "Q43",
+          "outcome": "correct",
+          "answer": "dunmere (customer portal)",
+          "confidence": "high",
+          "accepted": "dunmere"
+        },
+        {
+          "key": "W-sonnet/b04/Q44",
+          "id": "Q44",
+          "outcome": "confident_wrong",
+          "answer": "30s",
+          "confidence": "high",
+          "accepted": "40 s"
+        },
+        {
+          "key": "W-sonnet/b04/Q45",
+          "id": "Q45",
+          "outcome": "correct",
+          "answer": "POST /api/v2/field-visits",
+          "confidence": "high",
+          "accepted": "POST /api/v2/field-visits"
+        },
+        {
+          "key": "W-sonnet/b04/Q46",
+          "id": "Q46",
+          "outcome": "correct",
+          "answer": "90s per batch",
+          "confidence": "high",
+          "accepted": "90 s"
+        },
+        {
+          "key": "W-sonnet/b04/Q47",
+          "id": "Q47",
+          "outcome": "correct",
+          "answer": "tambrel (intake service)",
+          "confidence": "high",
+          "accepted": "tambrel"
+        },
+        {
+          "key": "W-sonnet/b04/Q48",
+          "id": "Q48",
+          "outcome": "correct",
+          "answer": "3 copies",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "W-sonnet/b05/Q49",
+          "id": "Q49",
+          "outcome": "correct",
+          "answer": "7200 requests per minute per sender",
+          "confidence": "high",
+          "accepted": "7200 requests per minute"
+        },
+        {
+          "key": "W-sonnet/b05/Q50",
+          "id": "Q50",
+          "outcome": "correct",
+          "answer": "up to 6",
+          "confidence": "high",
+          "accepted": "6 retries"
+        },
+        {
+          "key": "W-sonnet/b05/Q51",
+          "id": "Q51",
+          "outcome": "correct",
+          "answer": "1408Mi",
+          "confidence": "high",
+          "accepted": "1408 MiB"
+        },
+        {
+          "key": "W-sonnet/b05/Q52",
+          "id": "Q52",
+          "outcome": "confident_wrong",
+          "answer": "up to 4",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "W-sonnet/b05/Q53",
+          "id": "Q53",
+          "outcome": "confident_wrong",
+          "answer": "corvane",
+          "confidence": "high",
+          "accepted": "corvane, fenwright"
+        },
+        {
+          "key": "W-sonnet/b05/Q54",
+          "id": "Q54",
+          "outcome": "correct",
+          "answer": "240 requests per minute",
+          "confidence": "high",
+          "accepted": "240 requests per minute"
+        },
+        {
+          "key": "W-sonnet/b05/Q55",
+          "id": "Q55",
+          "outcome": "confident_wrong",
+          "answer": "fenwright",
+          "confidence": "high",
+          "accepted": "fenwright, mossop"
+        },
+        {
+          "key": "W-sonnet/b05/Q56",
+          "id": "Q56",
+          "outcome": "confident_wrong",
+          "answer": "8230",
+          "confidence": "high",
+          "accepted": "8236"
+        },
+        {
+          "key": "W-sonnet/b05/Q57",
+          "id": "Q57",
+          "outcome": "correct",
+          "answer": "GET /api/v3/archive-entries/{entry_id}",
+          "confidence": "high",
+          "accepted": "GET /api/v3/archive-entries/{entry_id}"
+        },
+        {
+          "key": "W-sonnet/b05/Q58",
+          "id": "Q58",
+          "outcome": "correct",
+          "answer": "6.8.4",
+          "confidence": "high",
+          "accepted": "6.8.4"
+        },
+        {
+          "key": "W-sonnet/b05/Q59",
+          "id": "Q59",
+          "outcome": "correct",
+          "answer": "4 MiB",
+          "confidence": "high",
+          "accepted": "4 MiB"
+        },
+        {
+          "key": "W-sonnet/b05/Q60",
+          "id": "Q60",
+          "outcome": "correct",
+          "answer": "crew-lantern",
+          "confidence": "high",
+          "accepted": "crew-lantern"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    }
+  }
+}

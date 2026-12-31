@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "1100 requests per minute", "confidence": "medium", "files": ["wiki/services/dunmere.md"]},
+  {"id": "Q38", "answer": "INVOICE_RUN_DEADLINE", "confidence": "medium", "files": ["wiki/services/corvane.md"]},
+  {"id": "Q39", "answer": "GET /api/v2/field-visits/{visit_id}", "confidence": "medium", "files": ["wiki/services/yarrick.md"]},
+  {"id": "Q40", "answer": "2 MiB", "confidence": "medium", "files": ["wiki/services/lathby.md"]},
+  {"id": "Q41", "answer": "crew-bramble", "confidence": "high", "files": ["wiki/services/brackle.md", "wiki/services/corvane.md", "wiki/services/wendle.md"]},
+  {"id": "Q42", "answer": "DELETE /api/v6/portal-logins/{login_id}", "confidence": "medium", "files": ["wiki/services/dunmere.md"]},
+  {"id": "Q43", "answer": "dunmere (customer portal)", "confidence": "high", "files": ["wiki/services/lathby.md", "wiki/services/dunmere.md", "wiki/service-dependencies.md", "wiki/faq.md"]},
+  {"id": "Q44", "answer": "30 seconds", "confidence": "medium", "files": ["wiki/services/tambrel.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q45", "answer": "POST /api/v2/field-visits", "confidence": "medium", "files": ["wiki/services/yarrick.md"]},
+  {"id": "Q46", "answer": "90 seconds per batch", "confidence": "high", "files": ["wiki/services/wendle.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q47", "answer": "tambrel (intake service)", "confidence": "high", "files": ["wiki/services/mossop.md", "wiki/services/tambrel.md", "wiki/faq.md"]},
+  {"id": "Q48", "answer": "3 copies", "confidence": "medium", "files": ["wiki/services/lathby.md"]}
+]

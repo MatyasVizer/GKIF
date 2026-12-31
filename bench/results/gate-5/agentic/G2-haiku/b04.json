@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "APP4207", "confidence": "high", "files": ["wiki/services/solano.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q38", "answer": "6", "confidence": "high", "files": ["wiki/services/khamsin.md", "airchain/deploy/units/khamsin.container"]},
+  {"id": "Q39", "answer": "2", "confidence": "high", "files": ["wiki/services/pampero.md", "signal-infra/cluster/production.tfvars"]},
+  {"id": "Q40", "answer": "3", "confidence": "high", "files": ["wiki/services/solano.md", "listeners/solano/src/main/resources/application.yaml"]},
+  {"id": "Q41", "answer": "AGENCY_FETCH_MAX_WAIT", "confidence": "medium", "files": ["wiki/services/khamsin.md", "airchain/deploy/units/khamsin.container.d/production.conf"]},
+  {"id": "Q42", "answer": "4096 MiB", "confidence": "medium", "files": ["wiki/services/bora.md", "wiki/limits-and-timeouts.md", "airchain/deploy/units/bora.container"]},
+  {"id": "Q43", "answer": "250 MiB", "confidence": "high", "files": ["wiki/services/ostro.md", "signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q44", "answer": "7", "confidence": "high", "files": ["wiki/services/solano.md", "signal-infra/cluster/production.tfvars"]},
+  {"id": "Q45", "answer": "1792 MiB", "confidence": "medium", "files": ["wiki/services/solano.md", "signal-infra/cluster/production.tfvars"]},
+  {"id": "Q46", "answer": "27 s", "confidence": "medium", "files": ["wiki/services/levanter.md", "commercial/levanter/config/production.json5"]},
+  {"id": "Q47", "answer": "1500 s", "confidence": "high", "files": ["wiki/services/harmattan.md", "editorial/harmattan/src/harmattan/settings/staging.py"]},
+  {"id": "Q48", "answer": "22 s", "confidence": "medium", "files": ["wiki/services/sirocco.md", "editorial/sirocco/src/sirocco/settings/staging.py"]}
+]

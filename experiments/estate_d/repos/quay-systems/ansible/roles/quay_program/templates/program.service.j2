@@ -1,0 +1,14 @@
+[Unit]
+Description={{ program }}
+After=network-online.target
+
+[Service]
+ExecStart=/opt/quay/{{ program }} --port {{ settings.port }}
+MemoryMax={{ settings.memory_max }}
+Restart=always
+{% for key, value in settings.environment.items() %}
+Environment={{ key }}={{ value }}
+{% endfor %}
+
+[Install]
+WantedBy=multi-user.target

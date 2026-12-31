@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fare-api
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fare-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fare-api
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/fare-api
+          ports:
+            - name: http
+              containerPort: 10255
+          envFrom:
+            - configMapRef:
+                name: fare-api-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 576Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fare-api
+spec:
+  selector:
+    app.kubernetes.io/name: fare-api
+  ports:
+    - name: http
+      port: 10255
+      targetPort: http

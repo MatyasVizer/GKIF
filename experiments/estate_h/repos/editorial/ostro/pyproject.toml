@@ -1,0 +1,13 @@
+[project]
+name = "ostro"
+version = "3.2.8"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1",
+    "djangorestframework>=3.15",
+    "drf-spectacular>=0.28",
+    "gunicorn>=23",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

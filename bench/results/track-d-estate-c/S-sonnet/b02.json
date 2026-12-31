@@ -1,0 +1,14 @@
+[
+ {"id":"Q13","answer":"7.4.0","confidence":"high","files":["repos/specimen-services/sample-registration/gradle.properties","repos/delivery/apps/sample-registration/values.yaml"]},
+ {"id":"Q14","answer":"Practice Experience","confidence":"high","files":["repos/report-composer/catalog-info.yaml","repos/engineering-docs/docs/teams.md"]},
+ {"id":"Q15","answer":"300 requests per minute","confidence":"high","files":["repos/delivery/apps/report-composer/values.yaml","repos/report-composer/README.md"]},
+ {"id":"Q16","answer":"Clinical Data","confidence":"high","files":["repos/specimen-services/analyser-bridge/catalog-info.yaml","repos/engineering-docs/docs/teams.md"]},
+ {"id":"Q17","answer":"90 s","confidence":"high","files":["repos/delivery/apps/report-composer/values-production.yaml","repos/report-composer/src/main.ts"]},
+ {"id":"Q18","answer":"75 s","confidence":"high","files":["repos/delivery/apps/review-queue/values-production.yaml","repos/clinical/src/ReviewQueue/Program.cs"]},
+ {"id":"Q19","answer":"DELETE /v1/practice-sessions/{sessionId}","confidence":"high","files":["repos/practice-web/docs/openapi.json","repos/practice-web/src/main.ts"]},
+ {"id":"Q20","answer":"GET /v1/normal-ranges/{range_id}","confidence":"high","files":["repos/clinical/proto/reference_ranges.proto","repos/clinical/src/ReferenceRanges/Program.cs"]},
+ {"id":"Q21","answer":"200 s","confidence":"high","files":["repos/delivery/apps/analyser-bridge/values-production.yaml"]},
+ {"id":"Q22","answer":"8 minutes","confidence":"high","files":["repos/engineering-docs/docs/support-rota.md"]},
+ {"id":"Q23","answer":"RESULT_QUERY_TIMED_OUT","confidence":"high","files":["repos/clinical/src/ResultStore/Program.cs","repos/engineering-docs/runbooks/result-store.md"]},
+ {"id":"Q24","answer":"3","confidence":"high","files":["repos/back-office/infra/production/test-billing.tf","repos/back-office/packages/test-billing/src/main.ts"]}
+]

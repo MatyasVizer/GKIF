@@ -1,0 +1,4796 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 133,
+    "outdated": 20,
+    "wrong": 4,
+    "lost": 3,
+    "unclear": 0
+  },
+  "questions": {
+    "affected": [
+      "Q01",
+      "Q02",
+      "Q04",
+      "Q05",
+      "Q08",
+      "Q13",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q21",
+      "Q24",
+      "Q26",
+      "Q27",
+      "Q28",
+      "Q32",
+      "Q36",
+      "Q41",
+      "Q44",
+      "Q47",
+      "Q49",
+      "Q54",
+      "Q56",
+      "Q59"
+    ],
+    "unaffected": [
+      "Q03",
+      "Q06",
+      "Q07",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q14",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q22",
+      "Q23",
+      "Q25",
+      "Q29",
+      "Q30",
+      "Q31",
+      "Q33",
+      "Q34",
+      "Q35",
+      "Q37",
+      "Q38",
+      "Q39",
+      "Q40",
+      "Q42",
+      "Q43",
+      "Q45",
+      "Q46",
+      "Q48",
+      "Q50",
+      "Q51",
+      "Q52",
+      "Q53",
+      "Q55",
+      "Q57",
+      "Q58",
+      "Q60"
+    ],
+    "undecided": []
+  },
+  "to_confirm": [
+    "tube-tracker.dependencies",
+    "analyser-bridge.dependencies",
+    "review-queue.dependencies",
+    "practice-portal.dependencies",
+    "test-billing.forbidden_caller",
+    "courier-booking.forbidden_caller",
+    "platform.staging_soak"
+  ],
+  "facts": [
+    {
+      "id": "sample-registration.timeout.production",
+      "service": "sample-registration",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "8s",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "8 s",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "8 s; 24 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 8 s in production, 24 s in staging (`REGISTRATION_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.timeout.staging",
+      "service": "sample-registration",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "outdated",
+          "found": "24s",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 51,
+          "outcome": "outdated",
+          "found": "24 s",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "8 s; 24 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 8 s in production, 24 s in staging (`REGISTRATION_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.retries",
+      "service": "sample-registration",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 8 s | 24 s | 2 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 2 |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.port",
+      "service": "sample-registration",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "6110",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "6110",
+          "why": "one value for this service and key",
+          "text": "Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port 6110."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "6110",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 6110 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "6110",
+          "why": "one value for this service and key",
+          "text": "| Port | 6110 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "6110",
+          "why": "one value for this service and key",
+          "text": "Inside the cluster the address is `http://sample-registration.specimen-services.svc:6110`."
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.replicas.production",
+      "service": "sample-registration",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| sample-registration | 6 | 1 | 960 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.memory_limit",
+      "service": "sample-registration",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 91,
+          "outcome": "correct",
+          "found": "960 MiB",
+          "why": "one value for this service and key",
+          "text": "| sample-registration | 6 | 1 | 960 MiB |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "960 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 960 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.payload_limit",
+      "service": "sample-registration",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| sample-registration | 1300 | 12 MiB |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "12 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 12 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.rate_limit",
+      "service": "sample-registration",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "1300",
+          "why": "one value for this service and key",
+          "text": "| sample-registration | 1300 | 12 MiB |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "1300 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 1300 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.version",
+      "service": "sample-registration",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "7.3.1",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 7.3.1 | `specimen-services` |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 29,
+          "outcome": "outdated",
+          "found": "7.3.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 7.3.1 |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.create",
+      "service": "sample-registration",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "POST /v2/samples",
+          "why": "exact and unique",
+          "text": "| [sample-registration](services/sample-registration.md) | 6110 | `POST /v2/samples` | Register a sample | 201 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v2/samples",
+          "why": "exact and unique",
+          "text": "| `POST /v2/samples` | Register a sample (201) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.read",
+      "service": "sample-registration",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "GET /v2/samples/{sampleId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/samples/{sampleId}` | Read a sample | 200 |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v2/samples/{sampleId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/samples/{sampleId}` | Read a sample (200) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.endpoint.cancel",
+      "service": "sample-registration",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "POST /v2/samples/{sampleId}/withdrawal",
+          "why": "exact and unique",
+          "text": "| | | `POST /v2/samples/{sampleId}/withdrawal` | Take a sample back before testing begins | 204 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "POST /v2/samples/{sampleId}/withdrawal",
+          "why": "exact and unique",
+          "text": "Call `POST /v2/samples/{sampleId}/withdrawal` on [sample-registration](services/sample-registration.md), port 6110."
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "POST /v2/samples/{sampleId}/withdrawal",
+          "why": "exact and unique",
+          "text": "| `POST /v2/samples/{sampleId}/withdrawal` | Take a sample back (204); only possible until the first test has begun |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.owner",
+      "service": "sample-registration",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "Specimen Desk",
+          "why": "one value for this service and key",
+          "text": "| [sample-registration](services/sample-registration.md) | 6110 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Specimen Desk; specimen-desk",
+          "why": "one value for this service and key",
+          "text": "| Owner | Specimen Desk (`specimen-desk`) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.error_code",
+      "service": "sample-registration",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 73,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| sample-registration | `REGISTRATION_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `REGISTRATION_TIMED_OUT` | [sample-registration](services/sample-registration.md) | 8 s | result-store, test-billing | Specimen Desk |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `REGISTRATION_TIMED_OUT`."
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`REGISTRATION_TIMED_OUT`**: the sample was not saved."
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.config_key",
+      "service": "sample-registration",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| [sample-registration](services/sample-registration.md) | `REGISTRATION_TIME_LIMIT` | `8s` | `24s` |"
+        },
+        {
+          "page": "services/sample-registration.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "REGISTRATION_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| Request timeout | 8 s in production, 24 s in staging (`REGISTRATION_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.dependencies",
+      "service": "sample-registration",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 18,
+          "outcome": "correct",
+          "found": "result-store, test-billing",
+          "why": "set of called services",
+          "text": "| [sample-registration](services/sample-registration.md) | result-store, test-billing | tube-tracker, practice-portal, courier-booking |"
+        }
+      ]
+    },
+    {
+      "id": "sample-registration.forbidden_caller",
+      "service": "sample-registration",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/test-billing.md",
+          "line": 52,
+          "outcome": "undecided",
+          "found": "reagent-stock; reagent-stock; tube-tracker; tube-tracker",
+          "why": "several values",
+          "text": "It is called by [sample-registration](sample-registration.md) and [reagent-stock](reagent-stock.md). [tube-tracker](tube-tracker.md) must not call it."
+        }
+      ],
+      "found_by_reviewer": "analyser-bridge (service-dependencies.md:37)"
+    },
+    {
+      "id": "tube-tracker.timeout.production",
+      "service": "tube-tracker",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "50s",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "50 s",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "50 s",
+          "why": "one value for this service and key",
+          "text": "| Time limit per scan | 50 s in production (`RACK_SCAN_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.retries",
+      "service": "tube-tracker",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) | 50 s | not deployed | 5 |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 5 |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.port",
+      "service": "tube-tracker",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "6125",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) (worker) | 6125 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "6125",
+          "why": "one value for this service and key",
+          "text": "| Port | 6125 |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.replicas.production",
+      "service": "tube-tracker",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| tube-tracker | 2 | – | 480 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.memory_limit",
+      "service": "tube-tracker",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 92,
+          "outcome": "outdated",
+          "found": "480 MiB",
+          "why": "one value for this service and key",
+          "text": "| tube-tracker | 2 | – | 480 MiB |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "480 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 480 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.version",
+      "service": "tube-tracker",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "2.16.0",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) | 2.16.0 | `specimen-services` |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2.16.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.16.0 |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.owner",
+      "service": "tube-tracker",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "Specimen Desk",
+          "why": "one value for this service and key",
+          "text": "| [tube-tracker](services/tube-tracker.md) (worker) | 6125 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Specimen Desk; specimen-desk",
+          "why": "one value for this service and key",
+          "text": "| Owner | Specimen Desk (`specimen-desk`) |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.error_code",
+      "service": "tube-tracker",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "RACK_SCAN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `RACK_SCAN_TIMED_OUT` | [tube-tracker](services/tube-tracker.md) | 50 s | sample-registration | Specimen Desk |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "RACK_SCAN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`RACK_SCAN_TIMED_OUT`**: a rack was given up with some positions unread; the log line gives the rack and the number of positions."
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.config_key",
+      "service": "tube-tracker",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "RACK_SCAN_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| [tube-tracker](services/tube-tracker.md) | `RACK_SCAN_TIME_LIMIT` | `50s` | – |"
+        },
+        {
+          "page": "services/tube-tracker.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "RACK_SCAN_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| Time limit per scan | 50 s in production (`RACK_SCAN_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "tube-tracker.dependencies",
+      "service": "tube-tracker",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 19,
+          "outcome": "outdated",
+          "found": "sample-registration",
+          "why": "set of called services",
+          "text": "| [tube-tracker](services/tube-tracker.md) | sample-registration | – |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 38,
+          "outcome": "wrong",
+          "found": "test-billing",
+          "why": "set of called services",
+          "text": "| tube-tracker | test-billing | No reason recorded |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.timeout.production",
+      "service": "analyser-bridge",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "outdated",
+          "found": "120s",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "outdated",
+          "found": "120 s",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 120 s | 180 s | none |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "120 s; 180 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 120 s in production, 180 s in staging (`INSTRUMENT_RUN_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.timeout.staging",
+      "service": "analyser-bridge",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "180s",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "180 s",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 120 s | 180 s | none |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "120 s; 180 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 120 s in production, 180 s in staging (`INSTRUMENT_RUN_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.retries",
+      "service": "analyser-bridge",
+      "key": "retry count",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 148,
+          "outcome": "undecided",
+          "found": "one; three; 9",
+          "why": "several values",
+          "text": "When both repeated, one run was stored three times (RFC 9)."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "no retries",
+          "why": "one value for this service and key",
+          "text": "Since then [analyser-bridge](services/analyser-bridge.md) makes no retries."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "undecided",
+          "found": "once",
+          "why": "another value in running text",
+          "text": "analyser-bridge leaves repeating to the instruments, since retries once stored a run several times."
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "does not retry",
+          "why": "one value for this service and key",
+          "text": "Why it does not retry"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "once; one; three",
+          "why": "several values",
+          "text": "A network fault once caused one run to be stored three times, by the instrument and by our own retries."
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 56,
+          "outcome": "undecided",
+          "found": "9",
+          "why": "another value in running text",
+          "text": "RFC 9 settled it: the instrument keeps a run until it is accepted and sends it again itself, and the bridge never repeats."
+        }
+      ],
+      "found_by_reviewer": "no retries"
+    },
+    {
+      "id": "analyser-bridge.port",
+      "service": "analyser-bridge",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "6140",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "6140",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 6140 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "6140",
+          "why": "one value for this service and key",
+          "text": "| Port | 6140 |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.replicas.production",
+      "service": "analyser-bridge",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 93,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| analyser-bridge | 3 | 1 | 1344 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.memory_limit",
+      "service": "analyser-bridge",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 93,
+          "outcome": "correct",
+          "found": "1344 MiB",
+          "why": "one value for this service and key",
+          "text": "| analyser-bridge | 3 | 1 | 1344 MiB |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "1344 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 1344 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.payload_limit",
+      "service": "analyser-bridge",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "25 MiB",
+          "why": "one value for this service and key",
+          "text": "| analyser-bridge | 3600 | 25 MiB |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "25 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 25 MiB, the largest on the platform, because instruments may send curves |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.rate_limit",
+      "service": "analyser-bridge",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "3600",
+          "why": "one value for this service and key",
+          "text": "| analyser-bridge | 3600 | 25 MiB |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "3600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 3600 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.version",
+      "service": "analyser-bridge",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "5.4.3",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 5.4.3 | `specimen-services` |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "5.4.3",
+          "why": "one value for this service and key",
+          "text": "| Version | 5.4.3 |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.endpoint.create",
+      "service": "analyser-bridge",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "POST /v5/instrument-runs",
+          "why": "exact and unique",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 6140 | `POST /v5/instrument-runs` | Deliver a run | 201 |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v5/instrument-runs",
+          "why": "exact and unique",
+          "text": "| `POST /v5/instrument-runs` | Deliver a run (201) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.endpoint.read",
+      "service": "analyser-bridge",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "GET /v5/instrument-runs/{runId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v5/instrument-runs/{runId}` | Read a run | 200 |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v5/instrument-runs/{runId}",
+          "why": "exact and unique",
+          "text": "| `GET /v5/instrument-runs/{runId}` | Read a run (200) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.owner",
+      "service": "analyser-bridge",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 38,
+          "outcome": "outdated",
+          "found": "Specimen Desk",
+          "why": "one value for this service and key",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | 6140 | Specimen Desk | `specimen-services` | Kubernetes |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 25,
+          "outcome": "outdated",
+          "found": "Specimen Desk; specimen-desk",
+          "why": "one value for this service and key",
+          "text": "| Owner | Specimen Desk (`specimen-desk`) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.error_code",
+      "service": "analyser-bridge",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 74,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| analyser-bridge | `INSTRUMENT_RUN_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `INSTRUMENT_RUN_TIMED_OUT` | [analyser-bridge](services/analyser-bridge.md) | 2 min | result-store, reagent-stock | Specimen Desk |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `INSTRUMENT_RUN_TIMED_OUT`."
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`INSTRUMENT_RUN_TIMED_OUT`**: the run was not accepted in time."
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.config_key",
+      "service": "analyser-bridge",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | `INSTRUMENT_RUN_TIME_LIMIT` | `120s` | `180s` |"
+        },
+        {
+          "page": "services/analyser-bridge.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "INSTRUMENT_RUN_TIME_LIMIT",
+          "why": "exact and unique",
+          "text": "| Request timeout | 120 s in production, 180 s in staging (`INSTRUMENT_RUN_TIME_LIMIT`) |"
+        }
+      ]
+    },
+    {
+      "id": "analyser-bridge.dependencies",
+      "service": "analyser-bridge",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 20,
+          "outcome": "correct",
+          "found": "reagent-stock, result-store",
+          "why": "set of called services",
+          "text": "| [analyser-bridge](services/analyser-bridge.md) | result-store, reagent-stock | instruments |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 37,
+          "outcome": "wrong",
+          "found": "sample-registration",
+          "why": "set of called services",
+          "text": "| analyser-bridge | sample-registration | An instrument must not create samples; unknown numbers go to a person (RFC 9) |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.timeout.production",
+      "service": "result-store",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 82,
+          "outcome": "undecided",
+          "found": "1500 ms; 4000 ms",
+          "why": "environment not clear",
+          "text": "For result-store it is 1500 ms against 4000 ms."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "1500 ms",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "1500 ms; 4000 ms",
+          "why": "environment not clear",
+          "text": "| Request timeout | 1500 ms in production, 4000 ms in staging (`RESULT_QUERY_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.timeout.staging",
+      "service": "result-store",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 82,
+          "outcome": "undecided",
+          "found": "1500 ms; 4000 ms",
+          "why": "environment not clear",
+          "text": "For result-store it is 1500 ms against 4000 ms."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "4000 ms",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 1500 ms | 4000 ms | makes no calls |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 49,
+          "outcome": "undecided",
+          "found": "1500 ms; 4000 ms",
+          "why": "environment not clear",
+          "text": "| Request timeout | 1500 ms in production, 4000 ms in staging (`RESULT_QUERY_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.port",
+      "service": "result-store",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "5210",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |"
+        },
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "5210; 5224",
+          "why": "several services in one sentence",
+          "text": "The same calls are open over HTTP, on ports 5210 and 5224."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "5210",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 5210 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "5210",
+          "why": "one value for this service and key",
+          "text": "| Port | 5210 |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "5210",
+          "why": "one value for this service and key",
+          "text": "The address inside the cluster is `http://result-store.clinical.svc:5210`."
+        }
+      ]
+    },
+    {
+      "id": "result-store.replicas.production",
+      "service": "result-store",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 94,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| result-store | 5 | 1 | 5120 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.memory_limit",
+      "service": "result-store",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 94,
+          "outcome": "outdated",
+          "found": "5120 MiB",
+          "why": "one value for this service and key",
+          "text": "| result-store | 5 | 1 | 5120 MiB |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "5120 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 5120 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.payload_limit",
+      "service": "result-store",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "9 MiB",
+          "why": "one value for this service and key",
+          "text": "| result-store | 6600 | 9 MiB |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "9 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 9 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.rate_limit",
+      "service": "result-store",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "6600",
+          "why": "one value for this service and key",
+          "text": "| result-store | 6600 | 9 MiB |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "6600 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 6600 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.version",
+      "service": "result-store",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "9.1.0",
+          "why": "one value for this service and key",
+          "text": "The version in the path belongs to the API, not to the release: result-store 9.1.0 serves `/v3`."
+        },
+        {
+          "page": "releases.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "9.1.0",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 9.1.0 | `clinical` |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "9.1.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 9.1.0 |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.endpoint.create",
+      "service": "result-store",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v3/result-sheets",
+          "why": "exact and unique",
+          "text": "| [result-store](services/result-store.md) | 5210 | `POST /v3/result-sheets` | Store a sheet | see contract |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v3/result-sheets",
+          "why": "exact and unique",
+          "text": "| `CreateResultSheet` | `POST /v3/result-sheets` | Store a sheet |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.endpoint.read",
+      "service": "result-store",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v3/result-sheets/{sheet_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v3/result-sheets/{sheet_id}` | Read a sheet | see contract |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v3/result-sheets/{sheet_id}",
+          "why": "exact and unique",
+          "text": "| `GetResultSheet` | `GET /v3/result-sheets/{sheet_id}` | Read a sheet |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.owner",
+      "service": "result-store",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "Clinical Data",
+          "why": "one value for this service and key",
+          "text": "| [result-store](services/result-store.md) | 5210 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Clinical Data; clinical-data",
+          "why": "one value for this service and key",
+          "text": "| Owner | Clinical Data (`clinical-data`) |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.error_code",
+      "service": "result-store",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 75,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| result-store | `RESULT_QUERY_TIMED_OUT` |"
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- The alert came from review-queue, but the cause was in the result-store log, full of `RESULT_QUERY_TIMED_OUT`."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `RESULT_QUERY_TIMED_OUT` | [result-store](services/result-store.md) | 1500 ms | its database, the university export | Clinical Data |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time ends with `DEADLINE_EXCEEDED` and the reason `RESULT_QUERY_TIMED_OUT`."
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`RESULT_QUERY_TIMED_OUT`**: open the database dashboard."
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "Look for `RESULT_QUERY_TIMED_OUT` in the result-store log; that was the cause in [March 2026](../lessons-from-incidents.md)."
+        }
+      ]
+    },
+    {
+      "id": "result-store.config_key",
+      "service": "result-store",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [result-store](services/result-store.md) | `RESULT_QUERY_TIMEOUT_MS` | `1500` | `4000` |"
+        },
+        {
+          "page": "services/result-store.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "RESULT_QUERY_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 1500 ms in production, 4000 ms in staging (`RESULT_QUERY_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "result-store.forbidden_caller",
+      "service": "result-store",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "practice-portal; practice-portal",
+          "why": "one value for this service and key",
+          "text": "Since then [practice-portal](services/practice-portal.md) must not call result-store."
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.timeout.production",
+      "service": "reference-ranges",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "600 ms",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "600 ms; 1800 ms",
+          "why": "environment not clear",
+          "text": "| Request timeout | 600 ms in production, 1800 ms in staging (`RANGE_LOOKUP_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.timeout.staging",
+      "service": "reference-ranges",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "1800 ms",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 600 ms | 1800 ms | makes no calls |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "600 ms; 1800 ms",
+          "why": "environment not clear",
+          "text": "| Request timeout | 600 ms in production, 1800 ms in staging (`RANGE_LOOKUP_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.port",
+      "service": "reference-ranges",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "5224",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 5224 | `POST /v1/normal-ranges` | Store a range | see contract |"
+        },
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "5210; 5224",
+          "why": "several services in one sentence",
+          "text": "The same calls are open over HTTP, on ports 5210 and 5224."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "5224",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 5224 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "5224",
+          "why": "one value for this service and key",
+          "text": "| Port | 5224 |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "5224",
+          "why": "one value for this service and key",
+          "text": "The address inside the cluster is `http://reference-ranges.clinical.svc:5224`."
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.replicas.production",
+      "service": "reference-ranges",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 95,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| reference-ranges | 4 | 1 | 352 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.memory_limit",
+      "service": "reference-ranges",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 95,
+          "outcome": "correct",
+          "found": "352 MiB",
+          "why": "one value for this service and key",
+          "text": "| reference-ranges | 4 | 1 | 352 MiB |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "352 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 352 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.payload_limit",
+      "service": "reference-ranges",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| reference-ranges | 8400 | 1 MiB |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 1 MiB; tables are text, so RFC 13 keeps it small |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.rate_limit",
+      "service": "reference-ranges",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "8400",
+          "why": "one value for this service and key",
+          "text": "| reference-ranges | 8400 | 1 MiB |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "8400 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 8400 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.version",
+      "service": "reference-ranges",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "1.28.2",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 1.28.2 | `clinical` |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "1.28.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 1.28.2 |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.endpoint.create",
+      "service": "reference-ranges",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v1/normal-ranges",
+          "why": "exact and unique",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 5224 | `POST /v1/normal-ranges` | Store a range | see contract |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v1/normal-ranges",
+          "why": "exact and unique",
+          "text": "| `CreateNormalRange` | `POST /v1/normal-ranges` | Store a range |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.endpoint.read",
+      "service": "reference-ranges",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v1/normal-ranges/{range_id}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/normal-ranges/{range_id}` | Read a range | see contract |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v1/normal-ranges/{range_id}",
+          "why": "exact and unique",
+          "text": "| `GetNormalRange` | `GET /v1/normal-ranges/{range_id}` | Read a range |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.owner",
+      "service": "reference-ranges",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "Clinical Data",
+          "why": "one value for this service and key",
+          "text": "| [reference-ranges](services/reference-ranges.md) | 5224 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Clinical Data; clinical-data",
+          "why": "one value for this service and key",
+          "text": "| Owner | Clinical Data (`clinical-data`) |"
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.error_code",
+      "service": "reference-ranges",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| reference-ranges | `RANGE_LOOKUP_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `RANGE_LOOKUP_TIMED_OUT` | [reference-ranges](services/reference-ranges.md) | 600 ms | its database | Clinical Data |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time ends with `DEADLINE_EXCEEDED` and the reason `RANGE_LOOKUP_TIMED_OUT`."
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`RANGE_LOOKUP_TIMED_OUT`**: open the database dashboard."
+        }
+      ]
+    },
+    {
+      "id": "reference-ranges.config_key",
+      "service": "reference-ranges",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [reference-ranges](services/reference-ranges.md) | `RANGE_LOOKUP_TIMEOUT_MS` | `600` | `1800` |"
+        },
+        {
+          "page": "services/reference-ranges.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "RANGE_LOOKUP_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 600 ms in production, 1800 ms in staging (`RANGE_LOOKUP_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.timeout.production",
+      "service": "review-queue",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 23,
+          "outcome": "undecided",
+          "found": "75 seconds",
+          "why": "environment not clear",
+          "text": "**Why it stalled.** Each step may take 75 seconds and is retried 3 times, each time just as slowly."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "75 s",
+          "why": "one value for this service and key",
+          "text": "| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 107,
+          "outcome": "undecided",
+          "found": "75 s; five minutes",
+          "why": "environment not clear",
+          "text": "- **Multiply timeouts by attempts.** review-queue has 75 s and 3 retries, so one bad step can hold a replica for about five minutes."
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "75 s",
+          "why": "one value for this service and key",
+          "text": "| Time limit per step | 75 s in production (`REVIEW_STEP_TIMEOUT_MS`, set to 75000) |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.retries",
+      "service": "review-queue",
+      "key": "retry count",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "**Why it stalled.** Each step may take 75 seconds and is retried 3 times, each time just as slowly."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 30,
+          "outcome": "undecided",
+          "found": "one",
+          "why": "another value in running text",
+          "text": "Work out timeout times attempts before you change either one."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| [review-queue](services/review-queue.md) | 75 s | not deployed | 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 107,
+          "outcome": "undecided",
+          "found": "3; one",
+          "why": "several values",
+          "text": "- **Multiply timeouts by attempts.** review-queue has 75 s and 3 retries, so one bad step can hold a replica for about five minutes."
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 3, then the error is logged |"
+        }
+      ],
+      "found_by_reviewer": "3"
+    },
+    {
+      "id": "review-queue.port",
+      "service": "review-queue",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "5238",
+          "why": "one value for this service and key",
+          "text": "Port 5238 of review-queue serves only its health check."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "5238",
+          "why": "one value for this service and key",
+          "text": "| [review-queue](services/review-queue.md) (worker) | 5238 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "5238",
+          "why": "one value for this service and key",
+          "text": "| Port | 5238, health check only |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.replicas.production",
+      "service": "review-queue",
+      "key": "replicas",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "2; two",
+          "why": "one value for this service and key",
+          "text": "With 2 replicas, two difficult cases blocked all the others."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 96,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| review-queue | 2 | – | 832 MiB |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 107,
+          "outcome": "undecided",
+          "found": "3; one",
+          "why": "several values",
+          "text": "- **Multiply timeouts by attempts.** review-queue has 75 s and 3 retries, so one bad step can hold a replica for about five minutes."
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "Two",
+          "why": "one value for this service and key",
+          "text": "Two slow cases can occupy both replicas, and everything else waits, urgent cases included."
+        }
+      ],
+      "found_by_reviewer": "2"
+    },
+    {
+      "id": "review-queue.memory_limit",
+      "service": "review-queue",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 96,
+          "outcome": "correct",
+          "found": "832 MiB",
+          "why": "one value for this service and key",
+          "text": "| review-queue | 2 | – | 832 MiB |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "832 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 832 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.version",
+      "service": "review-queue",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "0.17.5",
+          "why": "one value for this service and key",
+          "text": "| [review-queue](services/review-queue.md) | 0.17.5 | `clinical` |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "0.17.5",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.17.5 |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.owner",
+      "service": "review-queue",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "Clinical Data",
+          "why": "one value for this service and key",
+          "text": "| [review-queue](services/review-queue.md) (worker) | 5238 | Clinical Data | `clinical` | Kubernetes |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Clinical Data; clinical-data",
+          "why": "one value for this service and key",
+          "text": "| Owner | Clinical Data (`clinical-data`) |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.error_code",
+      "service": "review-queue",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 19,
+          "outcome": "correct",
+          "found": "REVIEW_STEP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "**What happened.** Shortly after ten in the evening the export to the university started and [result-store](services/result-store.md) slowed down. [review-queue](services/review-queue.md) began to log `REVIEW_STEP_TIMED_OUT`."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "REVIEW_STEP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `REVIEW_STEP_TIMED_OUT` | [review-queue](services/review-queue.md) | 75 s | result-store, reference-ranges | Clinical Data |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "REVIEW_STEP_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`REVIEW_STEP_TIMED_OUT`**: a case was put back with a step unfinished."
+        }
+      ]
+    },
+    {
+      "id": "review-queue.config_key",
+      "service": "review-queue",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 64,
+          "outcome": "outdated",
+          "found": "REVIEW_STEP_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [review-queue](services/review-queue.md) | `REVIEW_STEP_TIMEOUT_MS` | `75000` | – |"
+        },
+        {
+          "page": "services/review-queue.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "REVIEW_STEP_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Time limit per step | 75 s in production (`REVIEW_STEP_TIMEOUT_MS`, set to 75000) |"
+        }
+      ]
+    },
+    {
+      "id": "review-queue.dependencies",
+      "service": "review-queue",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "reference-ranges, result-store",
+          "why": "set of called services",
+          "text": "| [review-queue](services/review-queue.md) | result-store, reference-ranges | – |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 39,
+          "outcome": "wrong",
+          "found": "courier-booking",
+          "why": "set of called services",
+          "text": "| review-queue | courier-booking | No reason recorded |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.timeout.production",
+      "service": "practice-portal",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "14 s",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 108,
+          "outcome": "undecided",
+          "found": "14 s; 65 s",
+          "why": "environment not clear",
+          "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "14 s; 36 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 14 s in production, 36 s in staging (`PORTAL_PAGE_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.timeout.staging",
+      "service": "practice-portal",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "36 s",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 108,
+          "outcome": "undecided",
+          "found": "14 s; 65 s",
+          "why": "environment not clear",
+          "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 47,
+          "outcome": "undecided",
+          "found": "14 s; 36 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 14 s in production, 36 s in staging (`PORTAL_PAGE_TIMEOUT_MS`) |"
+        }
+      ],
+      "found_by_reviewer": "36 s"
+    },
+    {
+      "id": "practice-portal.retries",
+      "service": "practice-portal",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "1",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 14 s | 36 s | 1 |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "1",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 1 |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.port",
+      "service": "practice-portal",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "4300",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "4300",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 4300 | Practice Experience | `practice-web` | Kubernetes |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4300",
+          "why": "one value for this service and key",
+          "text": "| Port | 4300 |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.replicas.production",
+      "service": "practice-portal",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "| practice-portal | 8 | 1 | 672 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.memory_limit",
+      "service": "practice-portal",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 97,
+          "outcome": "correct",
+          "found": "672 MiB",
+          "why": "one value for this service and key",
+          "text": "| practice-portal | 8 | 1 | 672 MiB |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "672 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 672 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.payload_limit",
+      "service": "practice-portal",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "15 MiB",
+          "why": "one value for this service and key",
+          "text": "| practice-portal | 2100 | 15 MiB |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "15 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 15 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.rate_limit",
+      "service": "practice-portal",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 77,
+          "outcome": "outdated",
+          "found": "2100",
+          "why": "one value for this service and key",
+          "text": "| practice-portal | 2100 | 15 MiB |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "2100 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 2100 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.version",
+      "service": "practice-portal",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "12.6.0",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 12.6.0 | `practice-web` |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "12.6.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 12.6.0 |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.create",
+      "service": "practice-portal",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v1/practice-sessions",
+          "why": "exact and unique",
+          "text": "| [practice-portal](services/practice-portal.md) | 4300 | `POST /v1/practice-sessions` | Open a session | 201 |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v1/practice-sessions",
+          "why": "exact and unique",
+          "text": "| `POST /v1/practice-sessions` | Open a session (201) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.read",
+      "service": "practice-portal",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v1/practice-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/practice-sessions/{sessionId}` | Read a session | 200 |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "GET /v1/practice-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/practice-sessions/{sessionId}` | Read a session (200) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.endpoint.cancel",
+      "service": "practice-portal",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "DELETE /v1/practice-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v1/practice-sessions/{sessionId}` | Close a session | 204 |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "DELETE /v1/practice-sessions/{sessionId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/practice-sessions/{sessionId}` | Close a session (204) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.owner",
+      "service": "practice-portal",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "Practice Experience",
+          "why": "one value for this service and key",
+          "text": "| [practice-portal](services/practice-portal.md) | 4300 | Practice Experience | `practice-web` | Kubernetes |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Practice Experience; practice-experience",
+          "why": "one value for this service and key",
+          "text": "| Owner | Practice Experience (`practice-experience`) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.error_code",
+      "service": "practice-portal",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 77,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| practice-portal | `PORTAL_PAGE_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `PORTAL_PAGE_TIMED_OUT` | [practice-portal](services/practice-portal.md) | 14 s | sample-registration, report-composer, courier-booking | Practice Experience |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `PORTAL_PAGE_TIMED_OUT`."
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`PORTAL_PAGE_TIMED_OUT`**: the log line names the upstream service that did not reply."
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.config_key",
+      "service": "practice-portal",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [practice-portal](services/practice-portal.md) | `PORTAL_PAGE_TIMEOUT_MS` | `14000` | `36000` |"
+        },
+        {
+          "page": "services/practice-portal.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "PORTAL_PAGE_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 14 s in production, 36 s in staging (`PORTAL_PAGE_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "practice-portal.dependencies",
+      "service": "practice-portal",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 24,
+          "outcome": "outdated",
+          "found": "courier-booking, report-composer, sample-registration",
+          "why": "set of called services",
+          "text": "| [practice-portal](services/practice-portal.md) | sample-registration, report-composer, courier-booking | practices |"
+        },
+        {
+          "page": "service-dependencies.md",
+          "line": 36,
+          "outcome": "wrong",
+          "found": "result-store",
+          "why": "set of called services",
+          "text": "| practice-portal | result-store | The store holds unsigned values, and practices may only see signed ones (RFC 4) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.timeout.production",
+      "service": "report-composer",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "outdated",
+          "found": "65 s",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 108,
+          "outcome": "undecided",
+          "found": "14 s; 65 s",
+          "why": "environment not clear",
+          "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "65 s; 150 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 65 s in production, 150 s in staging (`REPORT_BUILD_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.timeout.staging",
+      "service": "report-composer",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "150 s",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 108,
+          "outcome": "undecided",
+          "found": "14 s; 65 s",
+          "why": "environment not clear",
+          "text": "- **Compare with the caller.** The portal gives up after 14 s, while report-composer may work for 65 s."
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 48,
+          "outcome": "undecided",
+          "found": "65 s; 150 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 65 s in production, 150 s in staging (`REPORT_BUILD_TIMEOUT_MS`) |"
+        }
+      ],
+      "found_by_reviewer": "150 s"
+    },
+    {
+      "id": "report-composer.retries",
+      "service": "report-composer",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 58,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 65 s | 150 s | 4 |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 4 |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.port",
+      "service": "report-composer",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "4415",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "4415",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 4415 | Practice Experience | `report-composer` | Kubernetes |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4415",
+          "why": "one value for this service and key",
+          "text": "| Port | 4415 |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "4415",
+          "why": "one value for this service and key",
+          "text": "Inside the cluster the address is `http://report-composer.report-composer.svc:4415`."
+        }
+      ]
+    },
+    {
+      "id": "report-composer.replicas.production",
+      "service": "report-composer",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| report-composer | 3 | 1 | 3072 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.memory_limit",
+      "service": "report-composer",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "3072 MiB",
+          "why": "one value for this service and key",
+          "text": "| report-composer | 3 | 1 | 3072 MiB |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "3072 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per replica | 3072 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.payload_limit",
+      "service": "report-composer",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| report-composer | 420 | 6 MiB |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "6 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 6 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.rate_limit",
+      "service": "report-composer",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 78,
+          "outcome": "outdated",
+          "found": "420",
+          "why": "one value for this service and key",
+          "text": "| report-composer | 420 | 6 MiB |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "420 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 420 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.version",
+      "service": "report-composer",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "4.0.9",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 4.0.9 | `report-composer` |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "4.0.9",
+          "why": "one value for this service and key",
+          "text": "| Version | 4.0.9 |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.endpoint.create",
+      "service": "report-composer",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v4/reports",
+          "why": "exact and unique",
+          "text": "| [report-composer](services/report-composer.md) | 4415 | `POST /v4/reports` | Create a report | 201 |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v4/reports",
+          "why": "exact and unique",
+          "text": "| `POST /v4/reports` | Create a report (201) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.endpoint.read",
+      "service": "report-composer",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "GET /v4/reports/{reportId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v4/reports/{reportId}` | Read a report | 200 |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "GET /v4/reports/{reportId}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/reports/{reportId}` | Read a report (200) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.owner",
+      "service": "report-composer",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "Practice Experience",
+          "why": "one value for this service and key",
+          "text": "| [report-composer](services/report-composer.md) | 4415 | Practice Experience | `report-composer` | Kubernetes |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Practice Experience; practice-experience",
+          "why": "one value for this service and key",
+          "text": "| Owner | Practice Experience (`practice-experience`) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.error_code",
+      "service": "report-composer",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 78,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| report-composer | `REPORT_BUILD_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `REPORT_BUILD_TIMED_OUT` | [report-composer](services/report-composer.md) | 65 s | result-store, reference-ranges | Practice Experience |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `REPORT_BUILD_TIMED_OUT`."
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`REPORT_BUILD_TIMED_OUT`**: the log line says in which section the build stopped."
+        }
+      ]
+    },
+    {
+      "id": "report-composer.config_key",
+      "service": "report-composer",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [report-composer](services/report-composer.md) | `REPORT_BUILD_TIMEOUT_MS` | `65000` | `150000` |"
+        },
+        {
+          "page": "services/report-composer.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "REPORT_BUILD_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 65 s in production, 150 s in staging (`REPORT_BUILD_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "report-composer.dependencies",
+      "service": "report-composer",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "reference-ranges, result-store",
+          "why": "set of called services",
+          "text": "| [report-composer](services/report-composer.md) | result-store, reference-ranges | practice-portal, test-billing |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.timeout.production",
+      "service": "test-billing",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "22 s",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 22 s | 45 s | none |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "22 s; 45 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 22 s in production, 45 s in staging (`ACCOUNT_POSTING_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.timeout.staging",
+      "service": "test-billing",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 59,
+          "outcome": "correct",
+          "found": "45 s",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 22 s | 45 s | none |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 44,
+          "outcome": "undecided",
+          "found": "22 s; 45 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 22 s in production, 45 s in staging (`ACCOUNT_POSTING_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.retries",
+      "service": "test-billing",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 64,
+          "outcome": "outdated",
+          "found": "no retries",
+          "why": "one value for this service and key",
+          "text": "Check whether the line exists first. [test-billing](services/test-billing.md) itself makes no retries for the same reason."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "undecided",
+          "found": "twice; twice",
+          "why": "another value in running text",
+          "text": "In test-billing, a line posted twice is charged twice."
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 38,
+          "outcome": "undecided",
+          "found": "twice; twice",
+          "why": "another value in running text",
+          "text": "**Be careful with repeats.** A line posted twice is charged twice, and it tends to go unnoticed until the end of the month."
+        }
+      ]
+    },
+    {
+      "id": "test-billing.port",
+      "service": "test-billing",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "7710",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "7710",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 7710 | Finance Systems | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "7710",
+          "why": "one value for this service and key",
+          "text": "| Port | 7710 |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "7710",
+          "why": "one value for this service and key",
+          "text": "The address is `http://test-billing.ecs.quillhaven.internal:7710`."
+        }
+      ]
+    },
+    {
+      "id": "test-billing.replicas.production",
+      "service": "test-billing",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 99,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| test-billing | 2 | 1 | 544 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.memory_limit",
+      "service": "test-billing",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 99,
+          "outcome": "correct",
+          "found": "544 MiB",
+          "why": "one value for this service and key",
+          "text": "| test-billing | 2 | 1 | 544 MiB |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "544 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per task | 544 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.payload_limit",
+      "service": "test-billing",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| test-billing | no limit | 3 MiB |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 3 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.version",
+      "service": "test-billing",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 54,
+          "outcome": "outdated",
+          "found": "2026.11.1",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 2026.11.1 | `back-office` |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "2026.11.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 2026.11.1 |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.endpoint.create",
+      "service": "test-billing",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "POST /v2/account-lines",
+          "why": "exact and unique",
+          "text": "| [test-billing](services/test-billing.md) | 7710 | `POST /v2/account-lines` | Add a line | 201 |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "POST /v2/account-lines",
+          "why": "exact and unique",
+          "text": "| `POST /v2/account-lines` | Add a line (201) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.endpoint.read",
+      "service": "test-billing",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "GET /v2/account-lines/{lineId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/account-lines/{lineId}` | Read a line | 200 |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "GET /v2/account-lines/{lineId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/account-lines/{lineId}` | Read a line (200) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.owner",
+      "service": "test-billing",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 24,
+          "outcome": "undecided",
+          "found": "Finance Systems; Site Logistics",
+          "why": "several values",
+          "text": "The `back-office` repository is shared: test-billing belongs to Finance Systems, the other two services to Site Logistics."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "Finance Systems",
+          "why": "one value for this service and key",
+          "text": "| [test-billing](services/test-billing.md) | 7710 | Finance Systems | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "Finance Systems; finance-systems",
+          "why": "one value for this service and key",
+          "text": "| Owner | Finance Systems (`finance-systems`) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.error_code",
+      "service": "test-billing",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 79,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| test-billing | `ACCOUNT_POSTING_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `ACCOUNT_POSTING_TIMED_OUT` | [test-billing](services/test-billing.md) | 22 s | report-composer | Finance Systems |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `ACCOUNT_POSTING_TIMED_OUT`."
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`ACCOUNT_POSTING_TIMED_OUT`**: the line was not posted in time; the log line gives the line and the practice."
+        }
+      ]
+    },
+    {
+      "id": "test-billing.config_key",
+      "service": "test-billing",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [test-billing](services/test-billing.md) | `ACCOUNT_POSTING_TIMEOUT_MS` | `22000` | `45000` |"
+        },
+        {
+          "page": "services/test-billing.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "ACCOUNT_POSTING_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 22 s in production, 45 s in staging (`ACCOUNT_POSTING_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.dependencies",
+      "service": "test-billing",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 26,
+          "outcome": "outdated",
+          "found": "report-composer",
+          "why": "set of called services",
+          "text": "| [test-billing](services/test-billing.md) | report-composer | sample-registration, reagent-stock |"
+        }
+      ]
+    },
+    {
+      "id": "test-billing.forbidden_caller",
+      "service": "test-billing",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "courier-booking.timeout.production",
+      "service": "courier-booking",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "28 s",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "28 s; 80 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 28 s in production, 80 s in staging (`PICKUP_CONFIRM_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.timeout.staging",
+      "service": "courier-booking",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "80 s",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 42,
+          "outcome": "undecided",
+          "found": "28 s; 80 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 28 s in production, 80 s in staging (`PICKUP_CONFIRM_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.retries",
+      "service": "courier-booking",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 28 s | 80 s | 6 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 6, then the error is logged |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.port",
+      "service": "courier-booking",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "7726",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 7726 | `POST /v3/pickups` | Book a pickup | 201 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "7726",
+          "why": "one value for this service and key",
+          "text": "Call `DELETE /v3/pickups/{pickupId}` on [courier-booking](services/courier-booking.md), port 7726."
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "7726",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 7726 | Site Logistics | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "7726",
+          "why": "one value for this service and key",
+          "text": "| Port | 7726 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "7726",
+          "why": "one value for this service and key",
+          "text": "The address is `http://courier-booking.ecs.quillhaven.internal:7726`."
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.replicas.production",
+      "service": "courier-booking",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| courier-booking | 2 | 1 | 416 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.memory_limit",
+      "service": "courier-booking",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 100,
+          "outcome": "correct",
+          "found": "416 MiB",
+          "why": "one value for this service and key",
+          "text": "| courier-booking | 2 | 1 | 416 MiB |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "416 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per task | 416 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.payload_limit",
+      "service": "courier-booking",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| courier-booking | 150 | 2 MiB |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| Request body | 2 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.rate_limit",
+      "service": "courier-booking",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "150 requests per minute",
+          "why": "one value for this service and key",
+          "text": "The strictest is courier-booking with 150 requests per minute per client."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "150",
+          "why": "one value for this service and key",
+          "text": "| courier-booking | 150 | 2 MiB |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "150 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 150 requests per minute per client, the lowest on the platform |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.version",
+      "service": "courier-booking",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "2026.9.4",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 2026.9.4 | `back-office` |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2026.9.4",
+          "why": "one value for this service and key",
+          "text": "| Version | 2026.9.4 |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.create",
+      "service": "courier-booking",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "POST /v3/pickups",
+          "why": "exact and unique",
+          "text": "| [courier-booking](services/courier-booking.md) | 7726 | `POST /v3/pickups` | Book a pickup | 201 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "POST /v3/pickups",
+          "why": "exact and unique",
+          "text": "| `POST /v3/pickups` | Book a pickup (201) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.read",
+      "service": "courier-booking",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "GET /v3/pickups/{pickupId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v3/pickups/{pickupId}` | Read a pickup | 200 |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "GET /v3/pickups/{pickupId}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/pickups/{pickupId}` | Read a pickup (200) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.endpoint.cancel",
+      "service": "courier-booking",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "DELETE /v3/pickups/{pickupId}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v3/pickups/{pickupId}` | Cancel a pickup | 204 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "DELETE /v3/pickups/{pickupId}",
+          "why": "exact and unique",
+          "text": "Call `DELETE /v3/pickups/{pickupId}` on [courier-booking](services/courier-booking.md), port 7726."
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "DELETE /v3/pickups/{pickupId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v3/pickups/{pickupId}` | Cancel a pickup (204) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.owner",
+      "service": "courier-booking",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "Site Logistics",
+          "why": "one value for this service and key",
+          "text": "| [courier-booking](services/courier-booking.md) | 7726 | Site Logistics | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Site Logistics; site-logistics",
+          "why": "one value for this service and key",
+          "text": "| Owner | Site Logistics (`site-logistics`) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.error_code",
+      "service": "courier-booking",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| courier-booking | `PICKUP_CONFIRM_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `PICKUP_CONFIRM_TIMED_OUT` | [courier-booking](services/courier-booking.md) | 28 s | sample-registration | Site Logistics |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `PICKUP_CONFIRM_TIMED_OUT`."
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`PICKUP_CONFIRM_TIMED_OUT`**: a carrier did not confirm in time; the log line names the pickup and the carrier."
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.config_key",
+      "service": "courier-booking",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [courier-booking](services/courier-booking.md) | `PICKUP_CONFIRM_TIMEOUT_MS` | `28000` | `80000` |"
+        },
+        {
+          "page": "services/courier-booking.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "PICKUP_CONFIRM_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 28 s in production, 80 s in staging (`PICKUP_CONFIRM_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.dependencies",
+      "service": "courier-booking",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "sample-registration",
+          "why": "set of called services",
+          "text": "| [courier-booking](services/courier-booking.md) | sample-registration | practice-portal |"
+        }
+      ]
+    },
+    {
+      "id": "courier-booking.forbidden_caller",
+      "service": "courier-booking",
+      "key": "forbidden caller",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    },
+    {
+      "id": "reagent-stock.timeout.production",
+      "service": "reagent-stock",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "11 s; 33 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 11 s in production, 33 s in staging (`SHELF_COUNT_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.timeout.staging",
+      "service": "reagent-stock",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "33 s",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 41,
+          "outcome": "undecided",
+          "found": "11 s; 33 s",
+          "why": "environment not clear",
+          "text": "| Request timeout | 11 s in production, 33 s in staging (`SHELF_COUNT_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.retries",
+      "service": "reagent-stock",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 11 s | 33 s | 2 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| Retries on outgoing calls | 2, then the error is logged |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.port",
+      "service": "reagent-stock",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "7741",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |"
+        },
+        {
+          "page": "platform-overview.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "7741",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 7741 | Site Logistics | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "7741",
+          "why": "one value for this service and key",
+          "text": "| Port | 7741 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "7741",
+          "why": "one value for this service and key",
+          "text": "The address is `http://reagent-stock.ecs.quillhaven.internal:7741`."
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.replicas.production",
+      "service": "reagent-stock",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| reagent-stock | 3 | 1 | 288 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.memory_limit",
+      "service": "reagent-stock",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 101,
+          "outcome": "correct",
+          "found": "288 MiB",
+          "why": "one value for this service and key",
+          "text": "| reagent-stock | 3 | 1 | 288 MiB |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "288 MiB",
+          "why": "one value for this service and key",
+          "text": "| Memory per task | 288 MiB |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.rate_limit",
+      "service": "reagent-stock",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "540",
+          "why": "one value for this service and key",
+          "text": "| reagent-stock | 540 | none configured |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "540 requests per minute",
+          "why": "one value for this service and key",
+          "text": "| Rate limit | 540 requests per minute per client |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.version",
+      "service": "reagent-stock",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "2026.10.2",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 2026.10.2 | `back-office` |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "2026.10.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 2026.10.2 |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.endpoint.create",
+      "service": "reagent-stock",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "POST /v1/reagent-batches",
+          "why": "exact and unique",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 7741 | `POST /v1/reagent-batches` | Add a batch | 201 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "POST /v1/reagent-batches",
+          "why": "exact and unique",
+          "text": "| `POST /v1/reagent-batches` | Add a batch (201) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.endpoint.read",
+      "service": "reagent-stock",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "GET /v1/reagent-batches/{batchId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/reagent-batches/{batchId}` | Read a batch | 200 |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "GET /v1/reagent-batches/{batchId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/reagent-batches/{batchId}` | Read a batch (200) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.owner",
+      "service": "reagent-stock",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "platform-overview.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "Site Logistics",
+          "why": "one value for this service and key",
+          "text": "| [reagent-stock](services/reagent-stock.md) | 7741 | Site Logistics | `back-office` | Amazon ECS |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "Site Logistics; site-logistics",
+          "why": "one value for this service and key",
+          "text": "| Owner | Site Logistics (`site-logistics`) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.error_code",
+      "service": "reagent-stock",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| reagent-stock | `SHELF_COUNT_TIMED_OUT` |"
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "| `SHELF_COUNT_TIMED_OUT` | [reagent-stock](services/reagent-stock.md) | 11 s | test-billing | Site Logistics |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "A call that runs out of time returns 504 with the code `SHELF_COUNT_TIMED_OUT`."
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMED_OUT",
+          "why": "exact and unique",
+          "text": "- **`SHELF_COUNT_TIMED_OUT`**: the count of a shelf was abandoned."
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.config_key",
+      "service": "reagent-stock",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| [reagent-stock](services/reagent-stock.md) | `SHELF_COUNT_TIMEOUT_MS` | `11000` | `33000` |"
+        },
+        {
+          "page": "services/reagent-stock.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "SHELF_COUNT_TIMEOUT_MS",
+          "why": "exact and unique",
+          "text": "| Request timeout | 11 s in production, 33 s in staging (`SHELF_COUNT_TIMEOUT_MS`) |"
+        }
+      ]
+    },
+    {
+      "id": "reagent-stock.dependencies",
+      "service": "reagent-stock",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "service-dependencies.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "test-billing",
+          "why": "set of called services",
+          "text": "| [reagent-stock](services/reagent-stock.md) | test-billing | analyser-bridge |"
+        }
+      ]
+    },
+    {
+      "id": "platform.page_reply",
+      "service": "platform",
+      "key": "page acknowledgement time",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 118,
+          "outcome": "correct",
+          "found": "8 minutes",
+          "why": "one value for this service and key",
+          "text": "Within 8 minutes."
+        },
+        {
+          "page": "lessons-from-incidents.md",
+          "line": 19,
+          "outcome": "correct",
+          "found": "8 minutes",
+          "why": "one value for this service and key",
+          "text": "The page was not acknowledged within 8 minutes because the phone was on silent."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "8 minutes",
+          "why": "one value for this service and key",
+          "text": "**Acknowledge within 8 minutes.** The lab bench is standing still."
+        },
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "8 minutes",
+          "why": "one value for this service and key",
+          "text": "Pages are acknowledged within 8 minutes."
+        }
+      ]
+    },
+    {
+      "id": "platform.rota_length",
+      "service": "platform",
+      "key": "support rota turn",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership-and-contacts.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "7 days",
+          "why": "one value for this service and key",
+          "text": "A turn lasts 7 days and changes on Wednesday at noon, when both engineers are in the building."
+        }
+      ]
+    },
+    {
+      "id": "platform.audit_retention",
+      "service": "platform",
+      "key": "audit trail retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 130,
+          "outcome": "correct",
+          "found": "400 days",
+          "why": "one value for this service and key",
+          "text": "If you do, it is recorded in the audit trail for 400 days."
+        },
+        {
+          "page": "on-call-cheat-sheet.md",
+          "line": 106,
+          "outcome": "correct",
+          "found": "400 days",
+          "why": "one value for this service and key",
+          "text": "Every look at a patient record is written to the audit trail and kept for 400 days."
+        }
+      ]
+    },
+    {
+      "id": "platform.staging_soak",
+      "service": "platform",
+      "key": "staging soak time",
+      "label": "lost",
+      "why": "no value found beside this service and key",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": []
+    }
+  ]
+}

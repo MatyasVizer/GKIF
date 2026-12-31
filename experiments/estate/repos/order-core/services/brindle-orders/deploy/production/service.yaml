@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: brindle-orders
+  namespace: production
+spec:
+  selector:
+    app: brindle-orders
+  ports:
+    - name: http
+      port: 7415
+      targetPort: 7415

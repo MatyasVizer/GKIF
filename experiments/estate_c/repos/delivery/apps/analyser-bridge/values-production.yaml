@@ -1,0 +1,11 @@
+replicaCount: 3
+
+env:
+  INSTRUMENT_RUN_TIME_LIMIT: 200s
+  OUTBOUND_RETRIES: "0"
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REAGENT_STOCK_URL: http://reagent-stock.ecs.quillhaven.internal:7741
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

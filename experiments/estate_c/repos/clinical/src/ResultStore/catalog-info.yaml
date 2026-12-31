@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: result-store
+  title: Result store
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/result-store.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:clinical-data
+  system: clinical
+  providesApis:
+    - result-store-api

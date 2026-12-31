@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: lavash, recipe book
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues:
+      - production
+      - staging
+Mappings:
+  Size:
+    production:
+      Tasks: 4
+    staging:
+      Tasks: 1
+Resources:
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: lavash
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: 512
+      Memory: 1024
+      ContainerDefinitions:
+        - Name: lavash
+          Image: registry.wrenbury.example/lavash:12.1.6
+          PortMappings:
+            - ContainerPort: 17220
+          Environment:
+            - Name: STAGE
+              Value:
+                Ref: Stage
+      Tags:
+        - Key: squad
+          Value: sq-teme
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster:
+        Fn::Sub: wrenbury-${Stage}
+      TaskDefinition:
+        Ref: TaskDefinition
+      LaunchType: FARGATE
+      DesiredCount:
+        Fn::FindInMap:
+          - Size
+          - Ref: Stage
+          - Tasks
+      ServiceRegistries:
+        - RegistryArn:
+            Fn::ImportValue: wrenbury-names-lavash

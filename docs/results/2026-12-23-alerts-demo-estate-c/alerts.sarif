@@ -1,0 +1,3699 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "kblayer",
+          "version": "0.4.0.dev0",
+          "rules": [
+            {
+              "id": "kblayer/stale",
+              "name": "SupersededText",
+              "shortDescription": {
+                "text": "The text belongs to an older version, or matches an older version of its source."
+              },
+              "fullDescription": {
+                "text": "The text belongs to an older version, or matches an older version of its source."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "kblayer/value_differs",
+              "name": "DiffersFromSource",
+              "shortDescription": {
+                "text": "A value differs from the value in the text's source."
+              },
+              "fullDescription": {
+                "text": "A value differs from the value in the text's source."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "kblayer/contested",
+              "name": "ContestedText",
+              "shortDescription": {
+                "text": "Two passages disagree and it is not known which is right."
+              },
+              "fullDescription": {
+                "text": "Two passages disagree and it is not known which is right."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "kblayer/unverifiable",
+              "name": "SourceNotCaptured",
+              "shortDescription": {
+                "text": "The file is declared derived, but no source was captured."
+              },
+              "fullDescription": {
+                "text": "The file is declared derived, but no source was captured."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "ROOT1": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/back-office/"
+        },
+        "ROOT2": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/clinical/"
+        },
+        "ROOT3": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/delivery/"
+        },
+        "ROOT4": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/engineering-docs/"
+        },
+        "ROOT5": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/practice-web/"
+        },
+        "ROOT6": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/report-composer/"
+        },
+        "ROOT7": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_c/repos/specimen-services/"
+        },
+        "ROOT8": {
+          "uri": "file:///D:/Development/kbwork/tc-g/wiki/"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "level": "note",
+              "message": {
+                "text": "Files without an alert are unverified, not approved."
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Scan 1, finished 2026-12-23T13:08:41Z: 130 of 133 entries captured. Not captured: unsupported type 3."
+              }
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-reference.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "eb06d0fd723d21450ed6a45e885aaa5c253fe6fb59e54522826991676d367afa"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contracts/sample-registration.openapi.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-reference.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7f4808d60ac8cb033b11925ce69af10afa236fdcce848b56e4f2eeb25f8a79ee"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/openapi.json",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-reference.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d51482e6703d45e09b35a0cd0b5efae4fc02ddc627c11cc9e893e5b268aca83f"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/courier-booking/openapi.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. sample-registration, staging: 24s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9e03b50bc6f4091d8c069d71aa8b56a55b0b60489fca92667f5e5e42a3f62fe1"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "sample-registration, staging: 24s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/sample-registration/values-staging.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. analyser-bridge, production: 120s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 61
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "6695fb22be54d2666012c10c0b16398bf336ff934119d447afdfac0931a1a9ac"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "analyser-bridge, production: 120s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/analyser-bridge/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. review-queue, config_key: REVIEW_STEP_TIMEOUT_MS here; REVIEW_CASE_TIMEOUT_MS in declared source delivery/apps/review-queue/values-production.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "8086df05a242dad29a6aa4aafd74b08463e62d96190394e70182c3e6fb937843"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "review-queue, config_key: REVIEW_STEP_TIMEOUT_MS here; REVIEW_CASE_TIMEOUT_MS in declared source delivery/apps/review-queue/values-production.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/review-queue/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. report-composer, production: 65000 ms here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "31684bae4e94889d1034d9b4e1d6d58780a4d0a95206aacede7d49f778e419f0"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "report-composer, production: 65000 ms here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/report-composer/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 92
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9bed9b8834c4301a5251287ae63a2b086314922c283b17d3c76c8cd6acb998bf"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tube-tracker/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 94
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "4e6956ddf5fa9641df3d29a1605075fa337b2df5eb562b15567106dedcd6caab"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/result-store/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. analyser-bridge, owner: Specimen Desk here; clinical-data in declared source specimen-services/analyser-bridge/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "4e353b700e72b05401ecf48a5fe9d120a8bee45305d408c5b5b2b8957d04bcd4"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "analyser-bridge, owner: Specimen Desk here; clinical-data in declared source specimen-services/analyser-bridge/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyser-bridge/catalog-info.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. analyser-bridge, request timeout: 120 s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7dccc9ff5591d77b0a43d776678891badf31768498588a5b98dc754d97ccf96c"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "analyser-bridge, request timeout: 120 s here; 200s in declared source delivery/apps/analyser-bridge/values-production.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/analyser-bridge/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/courier-booking.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "5109e7af00e2944cae20733f866a58a77b4b3f32a1a6c36efabc68a82dc9d1c2"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "courier-booking, endpoint: POST /v3/pickups here; POST /v3/pickup-requests in declared source back-office/packages/courier-booking/openapi.yaml:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/courier-booking/openapi.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. practice-portal, dependencies: courier-booking here; no courier-booking in declared source practice-web/catalog-info.yaml."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/practice-portal.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "ba03f28733580a5ec32e25955a3f68e0bd9948db6516bd9733b71de9e7f494db"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "practice-portal, dependencies: courier-booking here; no courier-booking in declared source practice-web/catalog-info.yaml",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-info.yaml",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. reagent-stock, owner: Site Logistics here; finance-systems in declared source back-office/packages/reagent-stock/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reagent-stock.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "2650063d855416a5e1f421277a8e2179128df86d25a0ec8b95f85b666639ddc7"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "reagent-stock, owner: Site Logistics here; finance-systems in declared source back-office/packages/reagent-stock/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/catalog-info.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/report-composer.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "a8ede0f09aaa5101b50a0f461ae2dec82625fc16aecd2cb7e4028f63e2b2dd84"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "report-composer, endpoint: GET /v4/reports/{reportId} here; GET /v4/reports/{reportId}/document in declared source report-composer/docs/openapi.json:30",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/openapi.json",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. report-composer, request timeout: 65 s here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/report-composer.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "1cdcea241b6aa8a9a7cc9c2414a7066122a7d0ae9c88164f35483f134cabdb92"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "report-composer, request timeout: 65 s here; 90000 ms in declared source delivery/apps/report-composer/values-production.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/report-composer/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 52
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "a5c422c717557d112936ae8c791cd35bd8ac344695b6805a7864839b4f7e520d"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "result-store, memory per replica: 5120 MiB here; 7168 MiB in declared source delivery/apps/result-store/values.yaml:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/result-store/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "db6f6e0e0d42c7d0a43acb053687c444ea4d3daf7272a98577dedff355e5bb9b"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "sample-registration, endpoint: POST /v2/samples/{sampleId}/withdrawal here; no POST /v2/samples/{sampleId}/withdrawal in declared source specimen-services/contracts/sample-registration.openapi.yaml",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contracts/sample-registration.openapi.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. sample-registration, request timeout: 24 s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "eb0854f8a99ac33e6b83d3fb4e0bb0551197089191aa3eb47c49d080a43b21a3"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "sample-registration, request timeout: 24 s here; 15s in declared source delivery/apps/sample-registration/values-staging.yaml:4",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/sample-registration/values-staging.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tube-tracker.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "51d47700403dddf4a7507478da8b2273dac7311fa5d14c63a5e584c8536c3ed0"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "tube-tracker, memory per replica: 480 MiB here; 640 MiB in declared source delivery/apps/tube-tracker/values.yaml:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tube-tracker/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. reference ranges port: 5261 here; 5224 in wiki/api-reference.md:36; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/service-catalogue.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "db325f35672e8fb6a470fbc92a2ef0d4ce4e4126e897dae639b503ce81ed886b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "reference ranges port: 5261 here; 5224 in wiki/api-reference.md:36; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-reference.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. outbound retries staging: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "86909f3da1ac91bd99d23aca1217a882b693880b35275d352f709efdc7befc32"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "outbound retries staging: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. outbound retries production: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c25ecd7950d5ba29621851fd015e5758178b4f08fddfc69eeff9d53f697fc18a"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "outbound retries production: 4 here; 1 in practice-web/README.md:20; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "README.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "2a421d2378cf5a2a6de96fe5e060c0320128c8fc811ed8f467f886d49bcb2a8e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ReferenceRanges/README.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 7710 in probable source back-office/packages/test-billing/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "3bc8bd73350f5758b47fe0425b887b1f966b77d0eeb94dffbb696b9f41f49f6e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 7710 in probable source back-office/packages/test-billing/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/test-billing/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 7726 in probable source back-office/packages/courier-booking/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "50430a992746dd14cfce6e02bbb0efa2d5cb5bd9cf31ad211cc45dbef6f21cd4"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 7726 in probable source back-office/packages/courier-booking/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/courier-booking/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9f541957cff8416df762849064ffc1dda3c9793e4c713ec3ef8e7a11dd5f23e2"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/practice-portal/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 5210 in probable source clinical/src/ResultStore/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c5e715e6f9a8c0b0f8746b147005da5c308245f4676ea38e1fe0a1399eb95084"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 5210 in probable source clinical/src/ResultStore/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ResultStore/README.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 6110 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c7c14042f05e8e5f9adf578c74d4c8974b3ae4f4924f7030951fd2dd0a7107e3"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 6110 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "01f9f6532b3dc949beef886e342cbbc87554d663f1088c7079ff7c1265627e06"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 5261 in probable source clinical/src/ReferenceRanges/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ReferenceRanges/README.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 5210 in probable source clinical/src/ResultStore/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "22793e1d74caf22a9b594ab184b0d3fa7f41118f18d8778dfa1b5ea0a84ec3aa"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 5210 in probable source clinical/src/ResultStore/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ResultStore/README.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "349f7edd6ba44869ee8b9a24ee65b62bbd0f470ac12bd5e278d4625f9d5aa39a"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 4300 in probable source delivery/apps/practice-portal/values.yaml:10",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/practice-portal/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 7726 in probable source back-office/packages/courier-booking/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "58ff769051e4ec8aab06fd44b9d6f35e1f8fb4249360fe410eee8ab180677fd9"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 7726 in probable source back-office/packages/courier-booking/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/courier-booking/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "5c6c958d71b75e5708c990f245256df9c78d7afe0fc857d3d1cb150ea7071a77"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 7741 in probable source back-office/packages/reagent-stock/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5238 here; 7710 in probable source back-office/packages/test-billing/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "faq.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "6c9a940b0f819abcc68b1bdb909c4d469907ff2a9729ee8b8b1f4069725d949c"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5238 here; 7710 in probable source back-office/packages/test-billing/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/test-billing/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. sample registration staging: 24 s here; 15 s in probable source engineering-docs/docs/timeouts-and-quotas.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e4112d41d4a81780541050b57bd2a5520cb01c789368690745685cce8e4e60b5"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "sample registration staging: 24 s here; 15 s in probable source engineering-docs/docs/timeouts-and-quotas.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. analyser bridge production: 120 s here; 200 s in probable source engineering-docs/docs/timeouts-and-quotas.md:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "27dd4fc34b33f3836c2fc47eddafb8bf8ac680ca942d6d75b36af457afdabf21"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "analyser bridge production: 120 s here; 200 s in probable source engineering-docs/docs/timeouts-and-quotas.md:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. report composer production: 65 s here; 90 s in probable source engineering-docs/docs/timeouts-and-quotas.md:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "38b002188e6741631c344d1ddeb9613023ee042b08787e5a254d4495bd261ff3"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "report composer production: 65 s here; 90 s in probable source engineering-docs/docs/timeouts-and-quotas.md:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. courier booking production: 28 s here; 18 s in probable source engineering-docs/docs/timeouts-and-quotas.md:18."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "b8441dd93243717fb4b3290ce51021b764c62ba8675cdf2172000e7b75586717"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "courier booking production: 28 s here; 18 s in probable source engineering-docs/docs/timeouts-and-quotas.md:18",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. practice portal requests: 2100 here; 2700 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:29."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "22b5b77263f37481c0db647d105cbde4afa9b95193e3ced9b12c18ea0005f9e1"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "practice portal requests: 2100 here; 2700 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:29",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. report composer requests: 420 here; 300 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:30."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "ed39ad9bdaab12ded816aaf8e5b60096cefeadcbd919b791118c425be925e00e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "report composer requests: 420 here; 300 req/min in probable source engineering-docs/docs/timeouts-and-quotas.md:30",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/timeouts-and-quotas.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "on-call-cheat-sheet.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 55
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "02207f40e1ecb06a28e528e0deeb493be35b00257b1bdf19deb5fd11b5f6d2a6"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyser-bridge/catalog-info.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "on-call-cheat-sheet.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 63
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "161b2ebd1453b051190eab169c3047bf941b06365f62e51125c1c7869371f08f"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/catalog-info.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. owner: Specimen Desk for analyser-bridge here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ownership-and-contacts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c8e6ce209a7401c0dd3806f2f0ac00b5ce9d75675804992e3ccb1c140527cc0b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "owner: Specimen Desk for analyser-bridge here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyser-bridge/catalog-info.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. owner: Site Logistics for reagent-stock here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ownership-and-contacts.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "6fedec2fbfea374f74a08f0258deddf67b3416084b775292c980eaad64b2475e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "owner: Site Logistics for reagent-stock here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/catalog-info.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "platform-overview.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "f30c3b706edfd95d182f32342527475246eb3592e8e6bacf246e2c48283dcbc0"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "analyser-bridge, owner: Specimen Desk here; clinical-data in probable source specimen-services/analyser-bridge/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyser-bridge/catalog-info.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. reference ranges port: 5224 here; 5261 in probable source engineering-docs/docs/service-catalogue.md:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "platform-overview.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9a10ecb31bce176c8d397bdad62586c13ed14b71e4626e6678fb593884102233"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "reference ranges port: 5224 here; 5261 in probable source engineering-docs/docs/service-catalogue.md:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/service-catalogue.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "platform-overview.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7646737ad76b51f33730740fd822648b01f2b7995119add6ed874f2729aa4271"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "reagent-stock, owner: Site Logistics here; finance-systems in probable source back-office/packages/reagent-stock/catalog-info.yaml:12",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/reagent-stock/catalog-info.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. sample registration version: 7.3.1 here; 7.4.0 in probable source engineering-docs/docs/service-catalogue.md:15."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "releases.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c4e320b0f8e671d2fb91ab6ecdc823590212b3740fcc38f6177d8083d7aae0c1"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "sample registration version: 7.3.1 here; 7.4.0 in probable source engineering-docs/docs/service-catalogue.md:15",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/service-catalogue.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. test billing version: 2026.11.1 here; 2026.12.0 in probable source engineering-docs/docs/service-catalogue.md:16."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "releases.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "850916243a0ec8df4013fba92d243710ebae4474ed06b19dc92e0245f48b61f7"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "test billing version: 2026.11.1 here; 2026.12.0 in probable source engineering-docs/docs/service-catalogue.md:16",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/service-catalogue.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. tube-tracker, dependencies: no analyser-bridge here; analyser-bridge in probable source delivery/apps/tube-tracker/values-production.yaml:7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "service-dependencies.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "99f10a5083897f6b025744e99979dddbd072da5380d7af502595876989958ebc"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "tube-tracker, dependencies: no analyser-bridge here; analyser-bridge in probable source delivery/apps/tube-tracker/values-production.yaml:7",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tube-tracker/values-production.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. practice-portal, dependencies: courier-booking here; no courier-booking in probable source practice-web/catalog-info.yaml."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "service-dependencies.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e97a3798bb4893832f5a388faa1ce85a04bceea501fbd8ec5a2a59ec70c89a92"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "practice-portal, dependencies: courier-booking here; no courier-booking in probable source practice-web/catalog-info.yaml",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "catalog-info.yaml",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. test-billing, dependencies: no result-store here; result-store in probable source back-office/packages/test-billing/catalog-info.yaml:18."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "service-dependencies.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e81701c00a32d5778a4f955a04ef74ef987191f6142657e483b2bc32fb7dbd2e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "test-billing, dependencies: no result-store here; result-store in probable source back-office/packages/test-billing/catalog-info.yaml:18",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/test-billing/catalog-info.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 6140 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "2f4a62469949247eb9bd3b881167a227b3c2bea119f56acf0a294f5e233af21a"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 6140 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tube-tracker.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 5.4.3 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e476ff5e1d8db85769278e7c10da868760fc93faba9a62a943540f5436276256"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 5.4.3 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tube-tracker.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 7741 here; 7726 in wiki/services/courier-booking.md:24; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reagent-stock.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d09a16418bbcaa24901159bd20e2658c3e8637b2e15d2d85a6e801c2b8c6bc03"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 7741 here; 7726 in wiki/services/courier-booking.md:24; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/courier-booking.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 2026.10.2 here; 2026.9.4 in wiki/services/courier-booking.md:25; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reagent-stock.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "c6b66dbc22cd219026bdd2208782a4e004aa80ca2f5311a6ba67dbcf1f08e6ec"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 2026.10.2 here; 2026.9.4 in wiki/services/courier-booking.md:25; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/courier-booking.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 5224 here; 5261 in probable source delivery/apps/reference-ranges/values.yaml:10."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reference-ranges.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "10f36040fba74da3379e41073cb4cff01d36b300ae40529d61559a400cd9993e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 5224 here; 5261 in probable source delivery/apps/reference-ranges/values.yaml:10",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/reference-ranges/values.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 4415 here; 4300 in wiki/services/practice-portal.md:27; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/report-composer.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "ed2cb5ccc4dba4b446b9983438e71497c7b12a4d071470d661eaf27588587ef1"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 4415 here; 4300 in wiki/services/practice-portal.md:27; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/practice-portal.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 4.0.9 here; 12.6.0 in wiki/services/practice-portal.md:28; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/report-composer.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "63ed896ee4f53604deb8686d41055696a7f7fc36319f9afb6fb65fefeb67a557"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 4.0.9 here; 12.6.0 in wiki/services/practice-portal.md:28; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/practice-portal.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 5210 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "abd9079eb6f888a9b2502086303dacb4933c9cc99711b8cb4d98443b8f23827b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 5210 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reference-ranges.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 9.1.0 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "a97deafab4d53da93992e0324be1c2f90ca31853c741bb583cb3da182fc3613d"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 9.1.0 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reference-ranges.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. contract rpc: clinical/proto/result_store.proto here; proto/ in probable source clinical/src/ResultStore/README.md:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "fc54dd5e12f822bf9066d6073c0d19bac23205be2462c40c6b8449fdefe0606b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "contract rpc: clinical/proto/result_store.proto here; proto/ in probable source clinical/src/ResultStore/README.md:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ResultStore/README.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 5238 here; 5210 in wiki/services/result-store.md:28; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/review-queue.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "32f53060bdf6a8ccba1f76afc79089a308a6558dc1617cc10b81d865fdf9f32e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 5238 here; 5210 in wiki/services/result-store.md:28; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 5238 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/review-queue.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d38fdce94ade09ddc6320ed4b1a560c9068e8789e1211fa8f55a160283eb9e78"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 5238 here; 5224 in wiki/services/reference-ranges.md:27; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reference-ranges.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 0.17.5 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/review-queue.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "8ae61a849560b9513737aaba5c70632bfbecd6d086b76f38bd9b42bcedd178e5"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 0.17.5 here; 1.28.2 in wiki/services/reference-ranges.md:28; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/reference-ranges.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 0.17.5 here; 9.1.0 in wiki/services/result-store.md:29; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/review-queue.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "a9d37261197c011a8d5915725c65629d2757b4a17f504645c4e7220403ddaf0a"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 0.17.5 here; 9.1.0 in wiki/services/result-store.md:29; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/result-store.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 6110 here; 6140 in wiki/services/analyser-bridge.md:27; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "97120a94f75cb8ed9c471fee8ae9573ec25f951277f3aadbf4bc6ba71668547f"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 6110 here; 6140 in wiki/services/analyser-bridge.md:27; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. port: 6110 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "a471b6bc8aacfd523731ebfa71d6e63366dd801018449426441afd8f1b935dea"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "port: 6110 here; 6125 in wiki/services/tube-tracker.md:24; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tube-tracker.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 7.3.1 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "21b147214cd225c9760c436eabf840b28aa54349c9e782fe77db95416a457261"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 7.3.1 here; 2.16.0 in wiki/services/tube-tracker.md:25; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tube-tracker.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/README.md:6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "343297df0bcbb9edb303b5ea63e174a01a72058e71bd9d4fdc065e88f3f1fb81"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/README.md:6",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample-registration/README.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. version: 7.3.1 here; 7.4.0 in probable source specimen-services/contracts/sample-registration.openapi.yaml:5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7e1df2cab2a0046a58645ab5db0fa26801b50278812374ec6483a398496ca0db"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "version: 7.3.1 here; 7.4.0 in probable source specimen-services/contracts/sample-registration.openapi.yaml:5",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contracts/sample-registration.openapi.yaml",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Two passages disagree. version: 7.3.1 here; 5.4.3 in wiki/services/analyser-bridge.md:28; possible conflict, scope not established."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "86a2622f09f9eb77555bf4d809a989f89642862e57efe3a5b31fad5bfc35145b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": false,
+            "reason": "version: 7.3.1 here; 5.4.3 in wiki/services/analyser-bridge.md:28; possible conflict, scope not established",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/analyser-bridge.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/gradle.properties:2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/sample-registration.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "b96cf529012240a76284ce3b21d007e5107a453e65601456b0d564133115a5fd"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "version: 7.3.1 here; 7.4.0 in probable source specimen-services/sample-registration/gradle.properties:2",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample-registration/gradle.properties",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/openapi.yaml:5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/test-billing.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "438a40262b0c7df7013b6c259012b1b8efcd807cef9a0771fe5d4b71b4bcbf44"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/openapi.yaml:5",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/test-billing/openapi.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/README.md:19; the only version in both passages."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/test-billing.md",
+                  "uriBaseId": "ROOT8"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9d654ed1042c57f6dfa53d7e63954d3f731019a64f52fecb1de18a767a0ce565"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "version: 2026.11.1 here; 2026.12.0 in probable source back-office/packages/test-billing/README.md:19; the only version in both passages",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/test-billing/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

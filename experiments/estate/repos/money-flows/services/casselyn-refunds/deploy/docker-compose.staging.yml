@@ -1,0 +1,17 @@
+services:
+  casselyn-refunds:
+    image: registry.tarnwick.example/casselyn-refunds:2.4.1
+    ports:
+      - "7436:7436"
+    environment:
+      CSR_SETTLEMENT_DEADLINE_MS: "30000"
+      CSR_MAX_RETRIES: "3"
+      CSR_LOG_LEVEL: "debug"
+      MARROW_LEDGER_URL: http://marrow-ledger:7491
+      BRINDLE_ORDERS_URL: http://brindle-orders:7415
+      OSPRY_NOTIFY_URL: http://ospry-notify:7478
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 512M

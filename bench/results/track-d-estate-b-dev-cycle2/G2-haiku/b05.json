@@ -1,0 +1,14 @@
+[
+  {"id": "Q49", "answer": "7200 requests per minute", "confidence": "high", "files": ["wiki/services/tambrel.md", "wiki/limits-and-timeouts.md", "telemetry/apps/tambrel/k8s/production/configmap.yaml"]},
+  {"id": "Q50", "answer": "6", "confidence": "medium", "files": ["wiki/services/skerrow.md", "wiki/faq.md"]},
+  {"id": "Q51", "answer": "1408Mi", "confidence": "high", "files": ["wiki/services/corvane.md", "billing/docs/ops/corvane.md", "billing/deploy/prod/corvane.yaml"]},
+  {"id": "Q52", "answer": "0", "confidence": "medium", "files": ["wiki/services/fenwright.md", "wiki/service-dependencies.md", "fenwright/chart/production/settings.yaml", "fenwright/chart/staging/settings.yaml"]},
+  {"id": "Q53", "answer": "corvane, fenwright", "confidence": "medium", "files": ["wiki/services/wendle.md", "wiki/service-dependencies.md", "billing/deploy/prod/wendle-settings.yaml"]},
+  {"id": "Q54", "answer": "240 requests per minute", "confidence": "high", "files": ["wiki/services/fenwright.md", "wiki/limits-and-timeouts.md", "fenwright/chart/production/settings.yaml"]},
+  {"id": "Q55", "answer": "fenwright, mossop", "confidence": "medium", "files": ["wiki/services/yarrick.md", "wiki/service-dependencies.md", "field-work/services/yarrick/manifests/production.yaml"]},
+  {"id": "Q56", "answer": "8236", "confidence": "medium", "files": ["wiki/services/brackle.md", "wiki/api-reference.md", "billing/README.md", "billing/brackle/README.md", "billing/deploy/prod/brackle-service.yaml"]},
+  {"id": "Q57", "answer": "GET /api/v3/archive-entries/{entry_id}", "confidence": "high", "files": ["wiki/services/ostwick.md", "wiki/api-reference.md"]},
+  {"id": "Q58", "answer": "6.8.4", "confidence": "high", "files": ["wiki/services/dunmere.md", "wiki/releases.md", "dunmere/package.json", "dunmere/openapi.yml"]},
+  {"id": "Q59", "answer": "4 MiB", "confidence": "high", "files": ["wiki/services/corvane.md", "wiki/limits-and-timeouts.md", "billing/deploy/prod/corvane-settings.yaml"]},
+  {"id": "Q60", "answer": "crew-lantern", "confidence": "high", "files": ["wiki/services/skerrow.md", "wiki/ownership-and-contacts.md"]}
+]

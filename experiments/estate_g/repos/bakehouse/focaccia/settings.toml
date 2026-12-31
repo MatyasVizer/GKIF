@@ -1,0 +1,16 @@
+[default]
+port = 17210
+max-body-bytes = 10485760
+
+[default.services]
+bannock = "http://bannock.wrenbury.internal:17110"
+lavash = "http://lavash.wrenbury.internal:17220"
+stollen = "http://stollen.wrenbury.internal:17230"
+
+[production]
+bake-plan-timeout = 90  # seconds
+log-level = "info"
+
+[staging]
+bake-plan-timeout = 140  # seconds
+log-level = "debug"

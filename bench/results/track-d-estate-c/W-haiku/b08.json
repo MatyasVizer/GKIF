@@ -1,0 +1,56 @@
+[
+  {
+    "id": "T09",
+    "answer": "SHELF_BATCH_EXPIRED is a refusal, not a fault, so a restart will not help. Check in this order: (1) Confirm the batch in the log: bt-2096, shelf C3, expired 2026-12-10. Read it with GET /v1/reagent-batches/{batchId} on reagent-stock to check its record. (2) Check the shelf: the batch is blocked on purpose and must not be used. Remember that an opened bottle counts as empty once the date handwritten on it has passed, so the count and the shelf can disagree. (3) If the shelf count is below zero, someone took a bottle without scanning it: count the shelf and enter the total; do not correct single movements. (4) Ask why an expired batch was still on the shelf or was being added. The service that asks reagent-stock about batches is analyser-bridge (port 6140, which calls reagent-stock on port 7741 at http://reagent-stock.ecs.quillhaven.internal:7741). reagent-stock itself listens on port 7741. Team to call: Site Logistics (owner of reagent-stock). If the first steps do not help, call Site Logistics. Do not raise SHELF_COUNT_TIMEOUT_MS during an incident.",
+    "confidence": "high",
+    "files": [
+      "wiki/services/reagent-stock.md",
+      "wiki/api-reference.md",
+      "wiki/service-dependencies.md",
+      "wiki/on-call-cheat-sheet.md",
+      "wiki/ownership-and-contacts.md",
+      "wiki/services/analyser-bridge.md"
+    ]
+  },
+  {
+    "id": "T10",
+    "answer": "Change: practice-portal must not show unsigned results, so it must not call result-store (RFC 4 forbids that call). Results must be shown only through a report from report-composer, which is built only from signed sheets and refuses unsigned ones (REPORT_SHEET_UNSIGNED). Today the website may call report-composer, not result-store. The call for finished reports is GET /v4/reports/{reportId} on report-composer (port 4415); POST /v4/reports creates one. The change belongs in practice-portal (owner Practice Experience), in its calls to the report service. Only an RFC can lift the ban on calling result-store, so the team that has to agree is Clinical Data, which owns result-store, together with Practice Experience, which owns the portal and report-composer. Unsigned results are held in result-store (owner Clinical Data).",
+    "confidence": "high",
+    "files": [
+      "wiki/services/practice-portal.md",
+      "wiki/services/result-store.md",
+      "wiki/services/report-composer.md",
+      "wiki/service-dependencies.md",
+      "wiki/lessons-from-incidents.md",
+      "wiki/api-reference.md",
+      "wiki/faq.md"
+    ]
+  },
+  {
+    "id": "T11",
+    "answer": "RACK_SCAN_TIMED_OUT means rack R-17 was given up with 23 positions unread. Check in this order: (1) Look at sample-registration first, since it is the service tube-tracker calls and the cheat sheet points there. Check its health and its timeout (REGISTRATION_TIMED_OUT). (2) Check the rack's camera and wipe its lens before suspecting the software; a single dirty lens does not trigger a search, but a rack that vanishes from the map is a camera problem first. (3) Check for RACK_SCAN_DUPLICATE_TUBE in the log, which means one tube was seen in two racks; hand it to the people who can check them. Do not raise the limit during the incident. The timeout that applies is RACK_SCAN_TIME_LIMIT, 50 s in production. Note: the log says the rack was abandoned after 84 s, which does not match the documented 50 s, so check the deployed value. Retries: 5 on outgoing calls. Team to call: Specimen Desk (owner of tube-tracker). Call the on-call engineer and Specimen Desk if first steps do not help.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/tube-tracker.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/configuration.md",
+      "wiki/on-call-cheat-sheet.md",
+      "wiki/services/sample-registration.md",
+      "wiki/ownership-and-contacts.md"
+    ]
+  },
+  {
+    "id": "T12",
+    "answer": "Change: the statement from test-billing (owner Finance Systems) must show each test's normal range beside its charge. The range comes from reference-ranges (port 5224): call GetNormalRange, which is GET /v1/normal-ranges/{range_id} over HTTP (gRPC package quillhaven.clinical.referenceranges.v1). If a breed has no range, the response carries a remark that must be kept. Today test-billing depends only on report-composer (port 4415), which it calls and which itself calls result-store and reference-ranges. Services that depend on billing are sample-registration and reagent-stock. The retries test-billing makes when a call fails: none, because a line posted twice is charged twice. Change in test-billing; coordinate with Clinical Data (owner of reference-ranges) and Finance Systems. Note that tube-tracker must not call test-billing.",
+    "confidence": "medium",
+    "files": [
+      "wiki/services/test-billing.md",
+      "wiki/services/reference-ranges.md",
+      "wiki/services/report-composer.md",
+      "wiki/service-dependencies.md",
+      "wiki/limits-and-timeouts.md",
+      "wiki/api-reference.md",
+      "wiki/faq.md"
+    ]
+  }
+]

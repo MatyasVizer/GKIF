@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "17230", "confidence": "high", "files": ["repos/bakehouse/stollen/settings.toml", "repos/bakehouse/stollen/cloudformation.yaml", "repos/groundworks/gateway/krakend.json"]},
+  {"id": "Q14", "answer": "1024 MiB", "confidence": "high", "files": ["repos/dispatch/farinata/cloudformation.yaml"]},
+  {"id": "Q15", "answer": "1100 days", "confidence": "medium", "files": ["repos/notebook/src/doing/batch-records.md"]},
+  {"id": "Q16", "answer": "9.4.1", "confidence": "high", "files": ["repos/orders-and-accounts/bannock/build.gradle.kts", "repos/orders-and-accounts/bannock/cloudformation.yaml"]},
+  {"id": "Q17", "answer": "4700 requests per minute", "confidence": "high", "files": ["repos/groundworks/gateway/krakend.json"]},
+  {"id": "Q18", "answer": "12 MiB (12582912 bytes)", "confidence": "high", "files": ["repos/bakehouse/lavash/settings.toml", "repos/bakehouse/README.md"]},
+  {"id": "Q19", "answer": "1536 MiB", "confidence": "high", "files": ["repos/shopfront/manifest.production.yml", "repos/shopfront/manifest.staging.yml"]},
+  {"id": "Q20", "answer": "450 requests per minute", "confidence": "high", "files": ["repos/groundworks/gateway/krakend.json"]},
+  {"id": "Q21", "answer": "3.8.0", "confidence": "high", "files": ["repos/bakehouse/focaccia/cloudformation.yaml", "repos/bakehouse/README.md"]},
+  {"id": "Q22", "answer": "Wye squad (sq-wye)", "confidence": "high", "files": ["repos/bakehouse/challah/cloudformation.yaml", "repos/notebook/register/programs.csv"]},
+  {"id": "Q23", "answer": "5", "confidence": "high", "files": ["repos/night-jobs/pretzel/settings.toml", "repos/night-jobs/pretzel/src/pretzel/job.py", "repos/night-jobs/pretzel/README.md"]},
+  {"id": "Q24", "answer": "GET /v6/recipes/{recipe_no}/current", "confidence": "high", "files": ["repos/bakehouse/lavash/openapi.json", "repos/groundworks/gateway/krakend.json"]}
+]

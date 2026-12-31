@@ -1,0 +1,81 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "levanter API",
+    "version": "5.9.2",
+    "description": "Sells advertising breaks and makes sure that two rival garages are never in the same one."
+  },
+  "servers": [
+    {
+      "url": "http://levanter.calderwick.lan:23310"
+    }
+  ],
+  "paths": {
+    "/v4/airtime-bookings": {
+      "post": {
+        "operationId": "booking_create",
+        "tags": [
+          "booking"
+        ],
+        "responses": {
+          "201": {
+            "description": "Booking"
+          },
+          "503": {
+            "description": "The max wait is over (AIR3105)"
+          }
+        }
+      }
+    },
+    "/v4/airtime-bookings/{booking_id}": {
+      "get": {
+        "operationId": "booking_read",
+        "tags": [
+          "booking"
+        ],
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking"
+          },
+          "503": {
+            "description": "The max wait is over (AIR3105)"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "booking_cancel",
+        "tags": [
+          "booking"
+        ],
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Booking"
+          },
+          "503": {
+            "description": "The max wait is over (AIR3105)"
+          }
+        }
+      }
+    }
+  }
+}

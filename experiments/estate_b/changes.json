@@ -1,0 +1,343 @@
+[
+  {
+    "fact_id": "tambrel.timeout.production",
+    "kind": "timeout raised",
+    "service": "tambrel",
+    "key": "request timeout",
+    "old_value": 30,
+    "new_value": 40,
+    "unit": "s",
+    "files": [
+      "repos/platform/handbook/patience.md",
+      "repos/telemetry/apps/tambrel/OPERATIONS.md",
+      "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml"
+    ]
+  },
+  {
+    "fact_id": "skerrow.timeout.production",
+    "kind": "timeout raised",
+    "service": "skerrow",
+    "key": "request timeout",
+    "old_value": 45,
+    "new_value": 70,
+    "unit": "s",
+    "files": [
+      "repos/platform/handbook/patience.md",
+      "repos/telemetry/apps/skerrow/OPERATIONS.md",
+      "repos/telemetry/apps/skerrow/k8s/production/configmap.yaml"
+    ]
+  },
+  {
+    "fact_id": "dunmere.timeout.production",
+    "kind": "timeout lowered",
+    "service": "dunmere",
+    "key": "request timeout",
+    "old_value": 10,
+    "new_value": 6,
+    "unit": "s",
+    "files": [
+      "repos/dunmere/compose.yaml",
+      "repos/dunmere/docs/operations.md",
+      "repos/platform/handbook/patience.md"
+    ]
+  },
+  {
+    "fact_id": "corvane.timeout.staging",
+    "kind": "timeout lowered",
+    "service": "corvane",
+    "key": "request timeout",
+    "old_value": 75,
+    "new_value": 50,
+    "unit": "s",
+    "files": [
+      "repos/billing/deploy/staging/corvane-settings.yaml",
+      "repos/billing/docs/ops/corvane.md",
+      "repos/platform/handbook/patience.md"
+    ]
+  },
+  {
+    "fact_id": "brackle.port",
+    "kind": "port moved",
+    "service": "brackle",
+    "key": "port",
+    "old_value": 8230,
+    "new_value": 8236,
+    "unit": null,
+    "files": [
+      "repos/billing/README.md",
+      "repos/billing/brackle/README.md",
+      "repos/billing/deploy/prod/brackle-service.yaml",
+      "repos/billing/deploy/prod/brackle.yaml",
+      "repos/billing/deploy/prod/corvane-settings.yaml",
+      "repos/billing/deploy/staging/brackle-service.yaml",
+      "repos/billing/deploy/staging/brackle.yaml",
+      "repos/billing/deploy/staging/corvane-settings.yaml"
+    ]
+  },
+  {
+    "fact_id": "corvane.endpoint.create",
+    "kind": "endpoint renamed",
+    "service": "corvane",
+    "key": "write endpoint",
+    "old_value": "POST /api/v4/invoices",
+    "new_value": "POST /api/v4/invoice-runs",
+    "unit": null,
+    "files": [
+      "repos/billing/corvane/README.md",
+      "repos/billing/corvane/openapi.json",
+      "repos/billing/corvane/src/errors.py"
+    ]
+  },
+  {
+    "fact_id": "yarrick.endpoint.read",
+    "kind": "endpoint renamed",
+    "service": "yarrick",
+    "key": "read endpoint",
+    "old_value": "GET /api/v2/field-visits/{visit_id}",
+    "new_value": "GET /api/v2/field-visits/{visit_id}/plan",
+    "unit": null,
+    "files": [
+      "repos/field-work/services/yarrick/README.md",
+      "repos/field-work/services/yarrick/cmd/yarrick/main.go",
+      "repos/field-work/services/yarrick/doc/api.yaml"
+    ]
+  },
+  {
+    "fact_id": "corvane.endpoint.cancel",
+    "kind": "endpoint removed",
+    "service": "corvane",
+    "key": "cancel endpoint",
+    "old_value": "DELETE /api/v4/invoices/{invoice_no}/draft",
+    "new_value": null,
+    "unit": null,
+    "files": [
+      "repos/billing/corvane/README.md",
+      "repos/billing/corvane/openapi.json",
+      "repos/billing/corvane/src/errors.py"
+    ]
+  },
+  {
+    "fact_id": "dunmere.dependencies",
+    "kind": "dependency removed",
+    "service": "dunmere",
+    "key": "dependencies",
+    "old_value": [
+      "corvane",
+      "tambrel",
+      "yarrick"
+    ],
+    "new_value": [
+      "corvane",
+      "yarrick"
+    ],
+    "unit": null,
+    "files": [
+      "repos/dunmere/README.md",
+      "repos/dunmere/compose.staging.yaml",
+      "repos/dunmere/compose.yaml",
+      "repos/platform/handbook/who-calls-whom.md"
+    ]
+  },
+  {
+    "fact_id": "yarrick.dependencies",
+    "kind": "dependency added",
+    "service": "yarrick",
+    "key": "dependencies",
+    "old_value": [
+      "fenwright"
+    ],
+    "new_value": [
+      "fenwright",
+      "mossop"
+    ],
+    "unit": null,
+    "files": [
+      "repos/field-work/services/yarrick/README.md",
+      "repos/field-work/services/yarrick/manifests/production.yaml",
+      "repos/field-work/services/yarrick/manifests/staging.yaml",
+      "repos/platform/handbook/who-calls-whom.md"
+    ]
+  },
+  {
+    "fact_id": "wendle.dependencies",
+    "kind": "dependency added",
+    "service": "wendle",
+    "key": "dependencies",
+    "old_value": [
+      "corvane"
+    ],
+    "new_value": [
+      "corvane",
+      "fenwright"
+    ],
+    "unit": null,
+    "files": [
+      "repos/billing/deploy/prod/wendle-settings.yaml",
+      "repos/billing/wendle/README.md",
+      "repos/platform/handbook/who-calls-whom.md"
+    ]
+  },
+  {
+    "fact_id": "ostwick.owner",
+    "kind": "owner changed",
+    "service": "ostwick",
+    "key": "owning team",
+    "old_value": "crew-lantern",
+    "new_value": "crew-cobalt",
+    "unit": null,
+    "files": [
+      "repos/platform/handbook/who-does-what.md",
+      "repos/telemetry/.github/CODEOWNERS",
+      "repos/telemetry/apps/ostwick/README.md",
+      "repos/telemetry/apps/ostwick/api/openapi.yaml",
+      "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+      "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml"
+    ]
+  },
+  {
+    "fact_id": "fenwright.owner",
+    "kind": "owner changed",
+    "service": "fenwright",
+    "key": "owning team",
+    "old_value": "crew-gannet",
+    "new_value": "crew-thimble",
+    "unit": null,
+    "files": [
+      "repos/fenwright/.github/CODEOWNERS",
+      "repos/fenwright/README.md",
+      "repos/fenwright/chart/production/workload.yaml",
+      "repos/fenwright/chart/staging/workload.yaml",
+      "repos/fenwright/openapi.json",
+      "repos/platform/handbook/who-does-what.md"
+    ]
+  },
+  {
+    "fact_id": "fenwright.retries",
+    "kind": "retries removed",
+    "service": "fenwright",
+    "key": "retry count",
+    "old_value": 4,
+    "new_value": 0,
+    "unit": "retries",
+    "files": [
+      "repos/fenwright/chart/production/settings.yaml",
+      "repos/fenwright/chart/staging/settings.yaml",
+      "repos/fenwright/docs/operations.md",
+      "repos/platform/handbook/patience.md"
+    ]
+  },
+  {
+    "fact_id": "wendle.retries",
+    "kind": "retries introduced",
+    "service": "wendle",
+    "key": "retry count",
+    "old_value": 0,
+    "new_value": 3,
+    "unit": "retries",
+    "files": [
+      "repos/billing/deploy/prod/wendle-settings.yaml",
+      "repos/billing/wendle/README.md",
+      "repos/platform/handbook/patience.md"
+    ]
+  },
+  {
+    "fact_id": "ostwick.memory_limit",
+    "kind": "limit raised",
+    "service": "ostwick",
+    "key": "memory limit",
+    "old_value": 4096,
+    "new_value": 6144,
+    "unit": "MiB",
+    "files": [
+      "repos/telemetry/apps/ostwick/OPERATIONS.md",
+      "repos/telemetry/apps/ostwick/k8s/production/deployment.yaml",
+      "repos/telemetry/apps/ostwick/k8s/staging/deployment.yaml"
+    ]
+  },
+  {
+    "fact_id": "lathby.memory_limit",
+    "kind": "limit raised",
+    "service": "lathby",
+    "key": "memory limit",
+    "old_value": 256,
+    "new_value": 320,
+    "unit": "MiB",
+    "files": [
+      "repos/field-work/services/lathby/doc/when-it-breaks.md",
+      "repos/field-work/services/lathby/manifests/production.yaml",
+      "repos/field-work/services/lathby/manifests/staging.yaml"
+    ]
+  },
+  {
+    "fact_id": "yarrick.rate_limit",
+    "kind": "limit lowered",
+    "service": "yarrick",
+    "key": "rate limit",
+    "old_value": 480,
+    "new_value": 360,
+    "unit": "requests per minute",
+    "files": [
+      "repos/field-work/services/yarrick/README.md",
+      "repos/field-work/services/yarrick/manifests/production.yaml",
+      "repos/field-work/services/yarrick/manifests/staging.yaml"
+    ]
+  },
+  {
+    "fact_id": "dunmere.rate_limit",
+    "kind": "limit raised",
+    "service": "dunmere",
+    "key": "rate limit",
+    "old_value": 1100,
+    "new_value": 1700,
+    "unit": "requests per minute",
+    "files": [
+      "repos/dunmere/README.md",
+      "repos/dunmere/compose.staging.yaml",
+      "repos/dunmere/compose.yaml"
+    ]
+  },
+  {
+    "fact_id": "tambrel.version",
+    "kind": "version released",
+    "service": "tambrel",
+    "key": "service version",
+    "old_value": "1.14.2",
+    "new_value": "1.15.0",
+    "unit": null,
+    "files": [
+      "repos/telemetry/apps/tambrel/README.md",
+      "repos/telemetry/apps/tambrel/api/openapi.yaml",
+      "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+      "repos/telemetry/apps/tambrel/k8s/staging/deployment.yaml"
+    ]
+  },
+  {
+    "fact_id": "mossop.version",
+    "kind": "version released",
+    "service": "mossop",
+    "key": "service version",
+    "old_value": "0.9.12",
+    "new_value": "0.10.1",
+    "unit": null,
+    "files": [
+      "repos/field-work/services/mossop/README.md",
+      "repos/field-work/services/mossop/manifests/production.yaml",
+      "repos/field-work/services/mossop/manifests/staging.yaml"
+    ]
+  },
+  {
+    "fact_id": "brackle.config_key",
+    "kind": "configuration key renamed",
+    "service": "brackle",
+    "key": "timeout configuration key",
+    "old_value": "TARIFF_LOOKUP_TIMEOUT",
+    "new_value": "TARIFF_PRICE_TIMEOUT",
+    "unit": null,
+    "files": [
+      "repos/billing/brackle/src/errors.py",
+      "repos/billing/deploy/prod/brackle-settings.yaml",
+      "repos/billing/deploy/staging/brackle-settings.yaml",
+      "repos/billing/docs/ops/brackle.md"
+    ]
+  }
+]

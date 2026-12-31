@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: deposit-box
+team: money-eng
+application: accounts
+description: Reserves the deposit on the customer's card and lets go of it when the machine is back in one piece.
+type: web
+languages:
+  - python
+contacts:
+  - type: email
+    contact: money-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/card-hold-timed-out

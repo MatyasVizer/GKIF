@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Casselyn Refunds",
+    "version": "2.4.1",
+    "x-owner": "team-heron"
+  },
+  "servers": [
+    {
+      "url": "http://casselyn-refunds:7436"
+    }
+  ],
+  "x-rate-limit-per-minute": 600,
+  "x-max-request-bytes": 4194304,
+  "paths": {
+    "/v2/refund-requests": {
+      "post": {
+        "operationId": "createCasselynRecord",
+        "summary": "Create or replace a record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error CSR-4107."
+          }
+        }
+      }
+    },
+    "/v2/refund-claims/{claimId}": {
+      "get": {
+        "operationId": "readCasselynRecord",
+        "summary": "Read one record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error CSR-4107."
+          }
+        }
+      }
+    }
+  }
+}

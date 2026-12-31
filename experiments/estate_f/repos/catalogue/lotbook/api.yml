@@ -1,0 +1,34 @@
+openapi: 3.0.1
+info:
+  title: lotbook
+  description: Holds the description, the photographs and the condition report of everything we sell or have sold.
+  version: 7.0.5
+servers:
+  - url: http://lotbook.apps.everscombe.example:9050
+paths:
+  /v5/lots:
+    post:
+      tags:
+        - lot
+      summary: Add a lot
+      responses:
+        "201":
+          description: Done
+        "503":
+          description: LotQueryTimedOut, the time budget was used up
+  /v5/lots/{lotId}/full-entry:
+    get:
+      tags:
+        - lot
+      summary: Return a lot
+      parameters:
+        - name: lotId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Done
+        "503":
+          description: LotQueryTimedOut, the time budget was used up

@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: analyser-bridge
+  title: Analyser bridge
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/analyser-bridge.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:clinical-data
+  system: specimen-services
+  providesApis:
+    - analyser-bridge-api
+  dependsOn:
+    - component:result-store
+    - component:reagent-stock

@@ -1,0 +1,56 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "checkin-api",
+        "version": "2.20.1"
+    },
+    "host": "checkin-api.quay.tolvanes.example:15410",
+    "schemes": [
+        "http"
+    ],
+    "paths": {
+        "/v5/boarding-passes": {
+            "post": {
+                "operationId": "add_boarding_pass",
+                "summary": "Add a boarding pass",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [],
+                "responses": {
+                    "201": {
+                        "description": "ok"
+                    },
+                    "503": {
+                        "description": "ERR_GATE_SCAN_TIMEOUT"
+                    }
+                }
+            }
+        },
+        "/v5/boarding-passes/{passNo}": {
+            "get": {
+                "operationId": "show_boarding_pass",
+                "summary": "Show one boarding pass",
+                "produces": [
+                    "application/json"
+                ],
+                "parameters": [
+                    {
+                        "name": "passNo",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ok"
+                    },
+                    "503": {
+                        "description": "ERR_GATE_SCAN_TIMEOUT"
+                    }
+                }
+            }
+        }
+    }
+}

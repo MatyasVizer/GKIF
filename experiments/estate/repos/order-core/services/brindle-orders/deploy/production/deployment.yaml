@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brindle-orders
+  namespace: production
+  labels:
+    app: brindle-orders
+    team: team-osier
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: brindle-orders
+  template:
+    metadata:
+      labels:
+        app: brindle-orders
+    spec:
+      containers:
+        - name: brindle-orders
+          image: registry.tarnwick.example/brindle-orders:2.7.3
+          ports:
+            - containerPort: 7415
+          env:
+            - name: BRD_REQUEST_DEADLINE_MS
+              value: "11000"
+            - name: BRD_MAX_RETRIES
+              value: "3"
+            - name: BRD_LOG_LEVEL
+              value: "info"
+            - name: VARNHOLT_PRICING_URL
+              value: http://varnholt-pricing:7422
+            - name: MARROW_LEDGER_URL
+              value: http://marrow-ledger:7491
+          resources:
+            limits:
+              memory: 1024Mi

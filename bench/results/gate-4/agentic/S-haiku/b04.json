@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "lavash, stollen", "confidence": "high", "files": ["repos/bakehouse/challah/settings.toml", "repos/bakehouse/README.md", "repos/notebook/src/fits/calls.dot"]},
+  {"id": "Q38", "answer": "Wye (sq-wye)", "confidence": "high", "files": ["repos/bakehouse/focaccia/cloudformation.yaml", "repos/bakehouse/README.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q39", "answer": "6 MiB", "confidence": "high", "files": ["repos/dispatch/farinata/config/production.toml", "repos/dispatch/farinata/config/staging.toml"]},
+  {"id": "Q40", "answer": "18 s", "confidence": "high", "files": ["repos/bakehouse/stollen/settings.toml", "repos/bakehouse/README.md"]},
+  {"id": "Q41", "answer": "2", "confidence": "high", "files": ["repos/night-jobs/ciabatta/cloudformation.yaml"]},
+  {"id": "Q42", "answer": "OVEN-504", "confidence": "high", "files": ["repos/night-jobs/pretzel/src/pretzel/problems.py"]},
+  {"id": "Q43", "answer": "bannock, panettone", "confidence": "high", "files": ["repos/shopfront/config/services.yaml", "repos/shopfront/README.md", "repos/notebook/src/fits/calls.dot", "repos/notebook/src/fits/flour-to-van.md"]},
+  {"id": "Q44", "answer": "bannock", "confidence": "high", "files": ["repos/notebook/src/fits/keep-apart.md"]},
+  {"id": "Q45", "answer": "GET /v2/statements/{statement_no}", "confidence": "high", "files": ["repos/orders-and-accounts/panettone/src/main/resources/META-INF/openapi.yaml", "repos/orders-and-accounts/panettone/README.md"]},
+  {"id": "Q46", "answer": "3072 MiB", "confidence": "medium", "files": ["repos/orders-and-accounts/bannock/cloudformation.yaml"]},
+  {"id": "Q47", "answer": "17460", "confidence": "high", "files": ["repos/dispatch/farinata/config/production.toml", "repos/dispatch/farinata/cloudformation.yaml", "repos/dispatch/farinata/api/main.tsp"]},
+  {"id": "Q48", "answer": "0", "confidence": "high", "files": ["repos/bakehouse/challah/settings.toml", "repos/bakehouse/README.md"]}
+]

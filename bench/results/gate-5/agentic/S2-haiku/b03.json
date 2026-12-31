@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "POST /v2/cue-requests", "confidence": "high", "files": ["repos/airchain/cmd/chinook/main.go", "repos/airchain/docs/chinook.md"]},
+  {"id": "Q26", "answer": "GET /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["repos/commercial/levanter/src/main.ts", "repos/commercial/README.md"]},
+  {"id": "Q27", "answer": "DELETE /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["repos/commercial/levanter/src/main.ts", "repos/commercial/README.md"]},
+  {"id": "Q28", "answer": "sirocco, chinook", "confidence": "high", "files": ["repos/commercial/levanter/config/default.json5", "repos/commercial/README.md"]},
+  {"id": "Q29", "answer": "12500 requests per minute", "confidence": "high", "files": ["repos/signal-infra/edge/haproxy.cfg", "repos/studio-manual/docs/lists/edge.md"]},
+  {"id": "Q30", "answer": "sirocco", "confidence": "high", "files": ["repos/airchain/docs/khamsin.md", "repos/airchain/deploy/units/khamsin.container", "repos/airchain/cmd/khamsin/main.go"]},
+  {"id": "Q31", "answer": "3 MiB", "confidence": "high", "files": ["repos/editorial/sirocco/README.md", "repos/signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q32", "answer": "signInMaxWait", "confidence": "high", "files": ["repos/listeners/zephyr/src/main/resources/application-production.yaml", "repos/listeners/zephyr/src/main/resources/application-staging.yaml", "repos/listeners/zephyr/README.md"]},
+  {"id": "Q33", "answer": "2", "confidence": "high", "files": ["repos/airchain/deploy/units/chinook.container", "repos/airchain/docs/chinook.md"]},
+  {"id": "Q34", "answer": "0.11.6", "confidence": "high", "files": ["repos/editorial/harmattan/README.md", "repos/editorial/harmattan/pyproject.toml"]},
+  {"id": "Q35", "answer": "384 MiB", "confidence": "high", "files": ["repos/airchain/deploy/units/khamsin.container", "repos/airchain/docs/khamsin.md"]},
+  {"id": "Q36", "answer": "POST /v3/recordings", "confidence": "high", "files": ["repos/editorial/tramontana/README.md", "repos/editorial/tramontana/src/tramontana/urls.py"]}
+]

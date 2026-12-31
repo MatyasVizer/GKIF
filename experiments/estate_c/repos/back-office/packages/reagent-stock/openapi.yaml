@@ -1,0 +1,27 @@
+openapi: 3.0.1
+info:
+  title: Reagent stock service API
+  description: Counts what is on the shelves, warns before a reagent runs out and blocks batches past their date.
+  version: "2026.10.2"
+servers:
+  - url: http://localhost:7741
+    description: On your own machine
+paths:
+  /v1/reagent-batches:
+    post:
+      operationId: createReagentStockEntry
+      summary: Add an entry
+      responses:
+        "201":
+          description: Done
+        "504":
+          description: Problem document with code SHELF_COUNT_TIMED_OUT
+  /v1/reagent-batches/{batchId}:
+    get:
+      operationId: getReagentStockEntry
+      summary: Return one entry
+      responses:
+        "200":
+          description: Done
+        "504":
+          description: Problem document with code SHELF_COUNT_TIMED_OUT

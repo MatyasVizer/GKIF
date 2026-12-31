@@ -1,0 +1,503 @@
+{
+  "ok": false,
+  "message": "Incomplete: links, revisions, findings, conformance did not complete. Results that depend on these stages may be missing or left over from an earlier scan.",
+  "not_completed": [
+    "links",
+    "revisions",
+    "findings",
+    "conformance"
+  ],
+  "scan_id": 1,
+  "event_hash": "05837927fbcd3b5083ede6b65a7b562c59e46356350bf76b97df3fffe2e1e1a4",
+  "stages": {
+    "scan": {
+      "status": "completed",
+      "ms": 7043,
+      "summary": {
+        "scan_id": 1,
+        "entries": 1129,
+        "by_state": {
+          "hidden": 16,
+          "dir_not_entered": 3,
+          "captured": 981,
+          "unsupported_type": 120,
+          "excluded_by_rule": 9
+        },
+        "by_kind": {
+          "other": 139,
+          "doc": 44,
+          "code": 741,
+          "source": 205
+        },
+        "passages": 33750,
+        "reused": 7,
+        "withheld": 62
+      }
+    },
+    "atoms": {
+      "status": "completed",
+      "ms": 37053,
+      "summary": 13425
+    },
+    "sketches": {
+      "status": "completed",
+      "ms": 8930,
+      "summary": 13425
+    },
+    "sysmap": {
+      "status": "completed",
+      "ms": 14860,
+      "summary": {
+        "nodes": {
+          "config_key": 57,
+          "error_string": 297,
+          "port": 71,
+          "repository": 1,
+          "service": 130
+        },
+        "edges": 2450,
+        "mentions": 5943,
+        "ambiguous": 0,
+        "unparsed": [
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/configmap.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/rbac.yaml",
+            "reason": "line 1: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/secrets.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/service.yaml",
+            "reason": "line 5: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/serviceaccount.yaml",
+            "reason": "line 1: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/servicemonitor.yaml",
+            "reason": "line 1: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/mysql/templates/statefulset.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/nacos/templates/configmap.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/nacos/templates/secrets.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/nacos/templates/service.yaml",
+            "reason": "line 1: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/nacos/templates/statefulset.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/rabbitmq/templates/configmap.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/rabbitmq/templates/deployment.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/quickstart-k8s/charts/rabbitmq/templates/service.yaml",
+            "reason": "line 4: complex key"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-admin-basic-info-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-admin-basic-info-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-admin-order-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-admin-order-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-admin-route-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-admin-route-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-admin-travel-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-admin-travel-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-admin-user-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-admin-user-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-assurance-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-assurance-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-auth-service/src/main/resources/application.yaml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-auth-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-basic-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-basic-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-cancel-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-cancel-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-config-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-config-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-consign-price-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-consign-price-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-consign-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-consign-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-contacts-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-contacts-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-execute-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-execute-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-food-delivery-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-food-delivery-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-food-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-food-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-inside-payment-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-inside-payment-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-notification-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-notification-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-order-other-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-order-other-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-order-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-order-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-payment-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-payment-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-preserve-other-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-preserve-other-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-preserve-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-preserve-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-price-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-price-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-rebook-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-rebook-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-route-plan-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-route-plan-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-route-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-route-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-seat-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-seat-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-security-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-security-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-station-food-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-station-food-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-station-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-station-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-train-food-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-train-food-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-train-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-train-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-travel-plan-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-travel-plan-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-travel-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-travel-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-travel2-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-travel2-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-user-service/src/main/resources/application.yaml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-user-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-verification-code-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-verification-code-service"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-wait-order-service/src/main/resources/application.yml",
+            "reason": "OpenAPI document without info.title; endpoints attached to service ts-wait-order-service"
+          }
+        ],
+        "unrecognised": [
+          {
+            "root": "train-ticket",
+            "path": ".github/workflows/deploy-docker-images.yaml"
+          },
+          {
+            "root": "train-ticket",
+            "path": ".github/workflows/deploy-maven-packages.yaml"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/fault-inject-deployment/cleanup.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/fault-inject-deployment/deploy.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/efk-deployment/deleteEFK.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "deployment/kubernetes-manifests/efk-deployment/runEFK.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/build-image.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/clean-image.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/deploy/deploy.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/deploy/gen-mysql-secret.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/deploy/reset.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/deploy/utils.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "hack/push-image.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "jenkins-ci/clean.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "jenkins-ci/image-tag-push.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/build.gradle"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/gradlew.bat"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/settings.gradle"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/ts-large-sample/error-normal/cancel-1.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/ts-large-sample/error-normal/cancel-2.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/ts-large-sample/error-normal/login.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/ts-large-sample/error-normal/order-other.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/bin/ts-large-sample/error-normal/order.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/build.gradle"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/example/zipkin_log/case1/success/example.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/example/zipkin_log/case2/fail1/zipkin-upload.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/gradlew.bat"
+          },
+          {
+            "root": "train-ticket",
+            "path": "old-docs/Json2Shiviz/settings.gradle"
+          },
+          {
+            "root": "train-ticket",
+            "path": "script/publish-docker-images.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-notification-service/mvnw.cmd"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-payment-service/mvnw.cmd"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-ticket-office-service/bin/office.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-ticket-office-service/bin/region.json"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-ticket-office-service/test.sh"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-travel-service/mvnw.cmd"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-ui-dashboard/nginx.conf"
+          },
+          {
+            "root": "train-ticket",
+            "path": "ts-voucher-service/db.sql"
+          }
+        ]
+      }
+    },
+    "links": {
+      "status": "failed",
+      "ms": 25,
+      "error": "OperationalError: integer overflow"
+    },
+    "revisions": {
+      "status": "skipped",
+      "ms": 0,
+      "reason": "needs links, which did not complete"
+    },
+    "findings": {
+      "status": "skipped",
+      "ms": 0,
+      "reason": "needs links, which did not complete"
+    },
+    "conformance": {
+      "status": "skipped",
+      "ms": 0,
+      "reason": "needs links, findings, which did not complete"
+    }
+  },
+  "total_ms": 69465,
+  "state_dir": "D:/Development/kbwork/real2-train-ticket-state"
+}

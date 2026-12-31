@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Wexel Returns
+  version: 1.6.0
+  x-owner: team-sable
+servers:
+  - url: http://wexel-returns:7457
+x-rate-limit-per-minute: 350
+x-max-request-bytes: 5242880
+paths:
+  /v1/return-slips:
+    post:
+      operationId: createWexelRecord
+      summary: Create or replace a record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error WXL-9018.
+  /v1/return-slips/{slipId}/status:
+    get:
+      operationId: readWexelRecord
+      summary: Read one record
+      responses:
+        "200":
+          description: The request was handled.
+        "429":
+          description: The caller is over its rate limit.
+        "504":
+          description: No reply in time, error WXL-9018.

@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: berth-planner-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 260
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: berth-planner-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 4194304
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: berth-planner
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`berth-planner.tolvanes.example`)
+      middlewares:
+        - name: berth-planner-rate
+        - name: berth-planner-body
+      services:
+        - name: berth-planner
+          port: http

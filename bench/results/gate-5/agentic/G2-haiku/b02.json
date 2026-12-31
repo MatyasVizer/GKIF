@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "WIR1304", "confidence": "high", "files": ["airchain/internal/khamsin/faults.go", "wiki/services/khamsin.md"]},
+  {"id": "Q14", "answer": "1400 requests per minute", "confidence": "medium", "files": ["signal-infra/edge/haproxy.cfg", "wiki/services/sirocco.md"]},
+  {"id": "Q15", "answer": "GET /v2/published-episodes/{episode_id}", "confidence": "medium", "files": ["editorial/ostro/schema.yaml", "wiki/services/ostro.md"]},
+  {"id": "Q16", "answer": "Solano", "confidence": "high", "files": ["wiki/services/tramontana.md", "wiki/services/solano.md", "wiki/faq.md"]},
+  {"id": "Q17", "answer": "900 seconds", "confidence": "high", "files": ["editorial/harmattan/src/harmattan/settings/production.py", "wiki/services/harmattan.md"]},
+  {"id": "Q18", "answer": "2 MiB", "confidence": "high", "files": ["signal-infra/edge/haproxy.cfg", "wiki/services/bora.md"]},
+  {"id": "Q19", "answer": "Tango", "confidence": "high", "files": ["signal-infra/rota/services.tf", "wiki/services/tramontana.md"]},
+  {"id": "Q20", "answer": "30 hours", "confidence": "high", "files": ["wiki/releases.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q21", "answer": "20 seconds", "confidence": "high", "files": ["wiki/on-call-cheat-sheet.md", "wiki/services/chinook.md"]},
+  {"id": "Q22", "answer": "4.18.0", "confidence": "medium", "files": ["editorial/tramontana/pyproject.toml", "editorial/tramontana/README.md", "wiki/releases.md"]},
+  {"id": "Q23", "answer": "GET /v1/listeners/{listener_id}", "confidence": "high", "files": ["listeners/zephyr/src/main/kotlin/Application.kt", "wiki/services/zephyr.md"]},
+  {"id": "Q24", "answer": "chinook, ostro, tramontana", "confidence": "medium", "files": ["commercial/pampero/config/default.json5", "wiki/services/pampero.md"]}
+]

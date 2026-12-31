@@ -1,0 +1,1534 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "kblayer",
+          "version": "0.4.0.dev0",
+          "rules": [
+            {
+              "id": "kblayer/stale",
+              "name": "SupersededText",
+              "shortDescription": {
+                "text": "The text belongs to an older version, or matches an older version of its source."
+              },
+              "fullDescription": {
+                "text": "The text belongs to an older version, or matches an older version of its source."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "kblayer/value_differs",
+              "name": "DiffersFromSource",
+              "shortDescription": {
+                "text": "A value differs from the value in the text's source."
+              },
+              "fullDescription": {
+                "text": "A value differs from the value in the text's source."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "kblayer/contested",
+              "name": "ContestedText",
+              "shortDescription": {
+                "text": "Two passages disagree and it is not known which is right."
+              },
+              "fullDescription": {
+                "text": "Two passages disagree and it is not known which is right."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "kblayer/unverifiable",
+              "name": "SourceNotCaptured",
+              "shortDescription": {
+                "text": "The file is declared derived, but no source was captured."
+              },
+              "fullDescription": {
+                "text": "The file is declared derived, but no source was captured."
+              },
+              "help": {
+                "text": "Read both passages, decide which is right and correct the other, or declare which document is the original. Files without an alert are unverified, not approved."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "ROOT1": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/billing/"
+        },
+        "ROOT2": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/dunmere/"
+        },
+        "ROOT3": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/fenwright/"
+        },
+        "ROOT4": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/field-work/"
+        },
+        "ROOT5": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/platform/"
+        },
+        "ROOT6": {
+          "uri": "file:///D:/Development/GKIF/experiments/estate_b/repos/telemetry/"
+        },
+        "ROOT7": {
+          "uri": "file:///D:/Development/kbwork/tb-g/wiki/"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "level": "note",
+              "message": {
+                "text": "Files without an alert are unverified, not approved."
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Scan 1, finished 2026-12-23T12:03:13Z: 126 of 126 entries captured."
+              }
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. tambrel, production: 30s here; 40s in declared source telemetry/apps/tambrel/k8s/production/configmap.yaml:7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d9a8873e56d60325e5c1dc795304a72a8fc03bf2aa0e0964108fea51735d76e3"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "tambrel, production: 30s here; 40s in declared source telemetry/apps/tambrel/k8s/production/configmap.yaml:7",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/k8s/production/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. skerrow, production: 45s here; 70s in declared source telemetry/apps/skerrow/k8s/production/configmap.yaml:7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "3956d52175a43765c4bd7a01cae2cb30dd36f42f16d15de839d8469f65269db2"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "skerrow, production: 45s here; 70s in declared source telemetry/apps/skerrow/k8s/production/configmap.yaml:7",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/skerrow/k8s/production/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. corvane, staging: 75s here; 50s in declared source billing/deploy/staging/corvane-settings.yaml:7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "configuration.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "869bbee37ac85c16e135b765795fd7cf1f558aaf222a64f9fae5a43d517b18f0"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "corvane, staging: 75s here; 50s in declared source billing/deploy/staging/corvane-settings.yaml:7",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/staging/corvane-settings.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. lathby, memory limit: 256Mi here; 320 MiB in declared source field-work/services/lathby/manifests/production.yaml:46."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lathby.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "fb8b41a3cd7cc19bcff50cbf5661f2aceabcb0b6ac482918d6c85c1e603b17da"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "lathby, memory limit: 256Mi here; 320 MiB in declared source field-work/services/lathby/manifests/production.yaml:46",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lathby/manifests/production.yaml",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Differs from its declared source. yarrick, dependencies: no mossop here; mossop in declared source field-work/services/yarrick/manifests/production.yaml:13."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/yarrick.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "8f7f5f1a833f1495107c688628a415ddef9c46566c1c4ce86e1fba7a83d86c52"
+          },
+          "properties": {
+            "severity": "high",
+            "probable": false,
+            "reason": "yarrick, dependencies: no mossop here; mossop in declared source field-work/services/yarrick/manifests/production.yaml:13",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/yarrick/manifests/production.yaml",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api-reference.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "5841a650a37dd0ba7f0e213ba2d6f4e75e37aa2ba7b694a0171129df4f60aefd"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/prod/brackle-service.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. tambrel production: 30s here; 40s in probable source platform/handbook/patience.md:13."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 52
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "fb81c8695bfcb8dd9ad220c6a0e55a3dc4350f67098463c56dbfe4fabecccd54"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "tambrel production: 30s here; 40s in probable source platform/handbook/patience.md:13",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/patience.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. skerrow production: 45s here; 70s in probable source platform/handbook/patience.md:14."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "bb098a7c577985de3e2ae74ed30a4e22f279152207fc4d4f6858feea5f513c04"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "skerrow production: 45s here; 70s in probable source platform/handbook/patience.md:14",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/patience.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. corvane staging: 75s here; 50s in probable source platform/handbook/patience.md:17."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "62a5f42f9ec57a8dec3fe2ad24acda35f3e2cb73684c84098595882d79869b9b"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "corvane staging: 75s here; 50s in probable source platform/handbook/patience.md:17",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/patience.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. dunmere production: 10s here; 6s in probable source platform/handbook/patience.md:19."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "limits-and-timeouts.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "02cb6db519d767bb3e15b7a631267f3553f486c22d54d0b50e04b0be0d7e6c4c"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "dunmere production: 10s here; 6s in probable source platform/handbook/patience.md:19",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/patience.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "platform-overview.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "66bb92eae5340e7758632793c059a32b2382642545619bd3e615734f7f126c40"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/prod/brackle-service.yaml",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. yarrick, dependencies: no mossop here; mossop in probable source field-work/services/yarrick/manifests/production.yaml:13."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "service-dependencies.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "9b89b1f74845671ef3a54e9c8c41747929253ccb7536bc3cadd8eec8c6395cc4"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "yarrick, dependencies: no mossop here; mossop in probable source field-work/services/yarrick/manifests/production.yaml:13",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/yarrick/manifests/production.yaml",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. port: 8230 here; 8236 in probable source billing/brackle/README.md:13."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/brackle.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "0d9d212e1c37b189ca0c7e980a6c42548f67e9b377f15ae9a46cebdfeadc9815"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "port: 8230 here; 8236 in probable source billing/brackle/README.md:13",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "brackle/README.md",
+                  "uriBaseId": "ROOT1"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. retries: 4 here; 0 in probable source fenwright/chart/production/settings.yaml:8."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/fenwright.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "0e3bea17401a76a2c76d370f485f6aa4f82b39c5da843784fb8e11088ee73eec"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "retries: 4 here; 0 in probable source fenwright/chart/production/settings.yaml:8",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "chart/production/settings.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. retries: 4 here; 0 in probable source fenwright/chart/staging/settings.yaml:8."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/fenwright.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "f0b7f2cd5943b9f973b456032c835900d2cfea2f86431d1ca7ebe7f5ca4a30e9"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "retries: 4 here; 0 in probable source fenwright/chart/staging/settings.yaml:8",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "chart/staging/settings.yaml",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. release: 0.9.12 here; 0.10.1 in probable source field-work/services/mossop/README.md:8."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/mossop.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d2e384e55a12de03f4e389f56134e49eb41cb449dbf3bd7bd650d21ade71eba4"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "release: 0.9.12 here; 0.10.1 in probable source field-work/services/mossop/README.md:8",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/mossop/README.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/production/configmap.yaml:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/ostwick.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "10bdd4675a723302f831cafbba28f1b0264aaf6cb421a2d3361cde2e50b59e3a"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/production/configmap.yaml:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/ostwick/k8s/production/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/staging/configmap.yaml:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/ostwick.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e87f6c0a3bd9274677107f10e14f16a53f9b164551a6c6157603ad2a5f3715c0"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/staging/configmap.yaml:9",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/ostwick/k8s/staging/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. time limit check step: 45s here; 70s in probable source telemetry/apps/skerrow/OPERATIONS.md:5; the only duration in both passages."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/skerrow.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "3dd7aa69286c5404398a2b4cfdee1c9da307b92cca42646e42b567f65109d046"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "time limit check step: 45s here; 70s in probable source telemetry/apps/skerrow/OPERATIONS.md:5; the only duration in both passages",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/skerrow/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. release: 1.14.2 here; 1.15.0 in probable source telemetry/apps/tambrel/README.md:5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tambrel.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "270250014f4c1092847e60be84bf0ca9e961ce495ddb8fae2c650903cbaba721"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "release: 1.14.2 here; 1.15.0 in probable source telemetry/apps/tambrel/README.md:5",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/README.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/production/configmap.yaml:10."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tambrel.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e3dba1dc661077473c51f0d65b1f597427e83ca955a4751d1ba1180ac8b828f3"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/production/configmap.yaml:10",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/k8s/production/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/value_differs",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Differs from its probable source. rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/staging/configmap.yaml:10."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/tambrel.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "ea0bdb88edfc8444a6a090e17909fd881251523be77d569d1c5139a00403bd0e"
+          },
+          "properties": {
+            "severity": "medium",
+            "probable": true,
+            "reason": "rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/staging/configmap.yaml:10",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/k8s/staging/configmap.yaml",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). '2 copies' here; '7 copies' in a near copy of this passage, dunmere/docs/operations.md:13; which is right is not known; 1 more difference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/operations.md",
+                  "uriBaseId": "ROOT3"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "d7d183fd93b60931e8b84d0f730bd6ade87720196c6643eb5ecf48b832d85147"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'2 copies' here; '7 copies' in a near copy of this passage, dunmere/docs/operations.md:13; which is right is not known; 1 more difference",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/operations.md",
+                  "uriBaseId": "ROOT2"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). 'up the Thimble crew' here; 'up the Gannet crew' in a near copy of this passage, field-work/services/mossop/doc/when-it-breaks.md:11; which is right is not known."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/lathby/doc/when-it-breaks.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "e16a7f83b35b874966a5b758cf7e472ac86cba2ea9797ebe8f93918abdad3a39"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'up the Thimble crew' here; 'up the Gannet crew' in a near copy of this passage, field-work/services/mossop/doc/when-it-breaks.md:11; which is right is not known",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "services/mossop/doc/when-it-breaks.md",
+                  "uriBaseId": "ROOT4"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). 'three in the afternoon' here; '15:00' in a near copy of this passage, wiki/releases.md:49; which is right is not known."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/releases.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7b25745b02e47673c9dd40905dbc32c2c6ddbad0551a0db3866529cb2051a2de"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'three in the afternoon' here; '15:00' in a near copy of this passage, wiki/releases.md:49; which is right is not known",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "releases.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). 'Production has 4 copies' here; 'Production has 9 copies' in a near copy of this passage, telemetry/apps/tambrel/OPERATIONS.md:9; which is right is not known; 1 more difference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/ostwick/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "b34b9623cde145fb2cb67576ac98370121b51d1161f7e55426a61fb42accf23f"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'Production has 4 copies' here; 'Production has 9 copies' in a near copy of this passage, telemetry/apps/tambrel/OPERATIONS.md:9; which is right is not known; 1 more difference",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). 'Production has 4 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/ostwick/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "cb6f48759466f51b4fed56e50ec3b2f8acadfab1b8faf33ce7723a41a60e3593"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'Production has 4 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/skerrow/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). '40s' here; '2s' in a near copy of this passage, telemetry/apps/ostwick/OPERATIONS.md:5; which is right is not known; 2 more differences."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "7e203ed67ad64f845d7f5726ed3f33e3e036a30452e2dd578353c690809dc7ae"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'40s' here; '2s' in a near copy of this passage, telemetry/apps/ostwick/OPERATIONS.md:5; which is right is not known; 2 more differences",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/ostwick/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). 'Production has 9 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/tambrel/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "80882e072e5c388816463a6a54f36257169b991ce721eeb28fa2aa4363dc965f"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'Production has 9 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "apps/skerrow/OPERATIONS.md",
+                  "uriBaseId": "ROOT6"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "kblayer/contested",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Two passages disagree (probable link). '1. No invoice run in the...' here; 'A release changes' in a near copy of this passage, platform/handbook/releases.md:13; which is right is not known; 4 more differences."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "releases.md",
+                  "uriBaseId": "ROOT7"
+                },
+                "region": {
+                  "startLine": 55
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kblayerFinding/v1": "be9ee738cfbf9e9f149a022512dabfeb91eef6296462e3ca071a05f9760adc41"
+          },
+          "properties": {
+            "severity": "low",
+            "probable": true,
+            "reason": "'1. No invoice run in the...' here; 'A release changes' in a near copy of this passage, platform/handbook/releases.md:13; which is right is not known; 4 more differences",
+            "isNew": null
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "Other side"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "handbook/releases.md",
+                  "uriBaseId": "ROOT5"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

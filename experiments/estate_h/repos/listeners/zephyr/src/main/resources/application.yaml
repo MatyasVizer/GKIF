@@ -1,0 +1,8 @@
+ktor:
+  application:
+    modules:
+      - example.calderwick.zephyr.ApplicationKt.module
+  deployment:
+    port: 24480
+zephyr:
+  maxBodyBytes: 4194304

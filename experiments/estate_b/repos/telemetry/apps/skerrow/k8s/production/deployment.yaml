@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skerrow
+  namespace: telemetry-prod
+  annotations:
+    orlebeck.example/crew: crew-lantern
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: skerrow
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: skerrow
+        app.kubernetes.io/version: 0.23.0
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/telemetry/skerrow:0.23.0
+          envFrom:
+            - configMapRef:
+                name: skerrow-settings
+          ports:
+            - name: http
+              containerPort: 8124
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1792Mi

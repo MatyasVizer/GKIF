@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wexel-returns
+  namespace: staging
+  labels:
+    app: wexel-returns
+    team: team-sable
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wexel-returns
+  template:
+    metadata:
+      labels:
+        app: wexel-returns
+    spec:
+      containers:
+        - name: wexel-returns
+          image: registry.tarnwick.example/wexel-returns:1.6.0
+          ports:
+            - containerPort: 7457
+          env:
+            - name: WXL_INTAKE_DEADLINE_MS
+              value: "35000"
+            - name: WXL_MAX_RETRIES
+              value: "4"
+            - name: WXL_LOG_LEVEL
+              value: "debug"
+            - name: CASSELYN_REFUNDS_URL
+              value: http://casselyn-refunds:7436
+          resources:
+            limits:
+              memory: 448Mi

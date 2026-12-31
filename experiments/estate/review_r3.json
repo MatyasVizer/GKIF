@@ -1,0 +1,106 @@
+[
+  {
+    "id": "casselyn-refunds.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "lindrop-dispatch",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 43,
+        "outcome": "undecided",
+        "found": "returns service",
+        "why": "another value in running text",
+        "text": "**ADR 11: for claims, only casselyn-refunds asks the ledger to book money.** The returns service and the refund service once each booked a payment for the same parcel."
+      },
+      {
+        "page": "services/casselyn-refunds.md",
+        "line": 25,
+        "outcome": "correct",
+        "found": "lindrop-dispatch; lindrop-dispatch",
+        "why": "one value for this service and key",
+        "text": "| Must not be called by | [lindrop-dispatch](lindrop-dispatch.md) |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "ospry-notify.forbidden_caller",
+    "key": "forbidden caller",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "thrushgate",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "dependencies.md",
+        "line": 39,
+        "outcome": "undecided",
+        "found": "pellin-catalog",
+        "why": "another value in running text",
+        "text": "| ospry-notify | pellin-catalog | | None recorded |"
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 26,
+        "outcome": "correct",
+        "found": "thrushgate; thrushgate",
+        "why": "one value for this service and key",
+        "text": "| Must not be called by | [thrushgate](thrushgate.md) ([ADR 14](../dependencies.md#calls-that-are-not-allowed)) |"
+      },
+      {
+        "page": "services/ospry-notify.md",
+        "line": 27,
+        "outcome": "undecided",
+        "found": "pellin-catalog; pellin-catalog",
+        "why": "another value in running text",
+        "text": "| Must not call | [pellin-catalog](pellin-catalog.md) |"
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  },
+  {
+    "id": "platform.escalation_time",
+    "key": "escalation time",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "25 min",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "on-call.md",
+        "line": 50,
+        "outcome": "undecided",
+        "found": "10 minutes; 25 minutes",
+        "why": "several values",
+        "text": "**Acknowledge within 10 minutes.** After 25 minutes, the page goes to the owning team's lead."
+      },
+      {
+        "page": "on-call.md",
+        "line": 108,
+        "outcome": "undecided",
+        "found": "10 minutes",
+        "why": "another value in running text",
+        "text": "Nobody acknowledged the page within 10 minutes."
+      }
+    ],
+    "decision": null,
+    "found": null,
+    "decided_by": null
+  }
+]

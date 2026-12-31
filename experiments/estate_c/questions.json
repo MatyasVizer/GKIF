@@ -1,0 +1,1280 @@
+{
+  "seed": 20270108,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "How long must a release soak in staging before it is promoted?",
+      "ledger_id": "platform.staging_soak",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 36,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "Which HTTP method and path creates a new entry in the courier booking service (courier-booking)?",
+      "ledger_id": "courier-booking.endpoint.create",
+      "service": "courier-booking",
+      "type": "endpoint",
+      "accepted": "POST /v3/pickup-requests",
+      "unit": null,
+      "outdated": "POST /v3/pickups",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "How long is the audit trail kept?",
+      "ledger_id": "platform.audit_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 400,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "What is the memory cap for one replica of the result store (result-store)?",
+      "ledger_id": "result-store.memory_limit",
+      "service": "result-store",
+      "type": "size",
+      "accepted": 7168,
+      "unit": "MiB",
+      "outdated": 5120,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "How many retries does the courier booking service (courier-booking) make when an outgoing call fails? Answer 0 if it makes none.",
+      "ledger_id": "courier-booking.retries",
+      "service": "courier-booking",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 6,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "Which HTTP method and path cancels or closes an entry in the courier booking service (courier-booking)?",
+      "ledger_id": "courier-booking.endpoint.cancel",
+      "service": "courier-booking",
+      "type": "endpoint",
+      "accepted": "DELETE /v3/pickups/{pickupId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "Which HTTP method and path creates a new entry in the reagent stock service (reagent-stock)?",
+      "ledger_id": "reagent-stock.endpoint.create",
+      "service": "reagent-stock",
+      "type": "endpoint",
+      "accepted": "POST /v1/reagent-batches",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "How many requests per minute does the practice portal (practice-portal) accept before it throttles?",
+      "ledger_id": "practice-portal.rate_limit",
+      "service": "practice-portal",
+      "type": "rate",
+      "accepted": 2700,
+      "unit": "requests per minute",
+      "outdated": 2100,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "What is the port number of the review queue (review-queue)?",
+      "ledger_id": "review-queue.port",
+      "service": "review-queue",
+      "type": "port",
+      "accepted": 5238,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "After what time does the reference ranges service (reference-ranges) abort a request in staging?",
+      "ledger_id": "reference-ranges.timeout.staging",
+      "service": "reference-ranges",
+      "type": "duration",
+      "accepted": 1800,
+      "unit": "ms",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "Which HTTP method and path creates a new entry in the sample registration service (sample-registration)?",
+      "ledger_id": "sample-registration.endpoint.create",
+      "service": "sample-registration",
+      "type": "endpoint",
+      "accepted": "POST /v2/samples",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "After what time does the report composer (report-composer) abort a request in staging?",
+      "ledger_id": "report-composer.timeout.staging",
+      "service": "report-composer",
+      "type": "duration",
+      "accepted": 150,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "What is the current version of the sample registration service (sample-registration)?",
+      "ledger_id": "sample-registration.version",
+      "service": "sample-registration",
+      "type": "version",
+      "accepted": "7.4.0",
+      "unit": null,
+      "outdated": "7.3.1",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "Which team is the owner of the report composer (report-composer)?",
+      "ledger_id": "report-composer.owner",
+      "service": "report-composer",
+      "type": "owner",
+      "accepted": "practice-experience",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "How many requests per minute does the report composer (report-composer) accept before it throttles?",
+      "ledger_id": "report-composer.rate_limit",
+      "service": "report-composer",
+      "type": "rate",
+      "accepted": 300,
+      "unit": "requests per minute",
+      "outdated": 420,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "Which team is the owner of the analyser bridge (analyser-bridge)?",
+      "ledger_id": "analyser-bridge.owner",
+      "service": "analyser-bridge",
+      "type": "owner",
+      "accepted": "clinical-data",
+      "unit": null,
+      "outdated": "specimen-desk",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "After what time does the report composer (report-composer) abort a request or job in production?",
+      "ledger_id": "report-composer.timeout.production",
+      "service": "report-composer",
+      "type": "duration",
+      "accepted": 90,
+      "unit": "s",
+      "outdated": 65,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "After what time does the review queue (review-queue) abort a request or job in production?",
+      "ledger_id": "review-queue.timeout.production",
+      "service": "review-queue",
+      "type": "duration",
+      "accepted": 75,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "Which HTTP method and path cancels or closes an entry in the practice portal (practice-portal)?",
+      "ledger_id": "practice-portal.endpoint.cancel",
+      "service": "practice-portal",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/practice-sessions/{sessionId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "Which HTTP method and path retrieves one entry from the reference ranges service (reference-ranges)?",
+      "ledger_id": "reference-ranges.endpoint.read",
+      "service": "reference-ranges",
+      "type": "endpoint",
+      "accepted": "GET /v1/normal-ranges/{range_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "After what time does the analyser bridge (analyser-bridge) abort a request or job in production?",
+      "ledger_id": "analyser-bridge.timeout.production",
+      "service": "analyser-bridge",
+      "type": "duration",
+      "accepted": 200,
+      "unit": "s",
+      "outdated": 120,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "Within what time does a page have to be acknowledged?",
+      "ledger_id": "platform.page_reply",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 8,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "Which error code does the result store (result-store) write when it runs into its own timeout?",
+      "ledger_id": "result-store.error_code",
+      "service": "result-store",
+      "type": "identifier",
+      "accepted": "RESULT_QUERY_TIMED_OUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "How many retries does the test billing service (test-billing) make when an outgoing call fails? Answer 0 if it makes none.",
+      "ledger_id": "test-billing.retries",
+      "service": "test-billing",
+      "type": "count",
+      "accepted": 3,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "How long does one turn on the support rota last?",
+      "ledger_id": "platform.rota_length",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 7,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "On which of our services does the test billing service (test-billing) depend at run time? Name every one of them and no others.",
+      "ledger_id": "test-billing.dependencies",
+      "service": "test-billing",
+      "type": "service_list",
+      "accepted": [
+        "report-composer",
+        "result-store"
+      ],
+      "unit": null,
+      "outdated": [
+        "report-composer"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "On which of our services does the tube tracker (tube-tracker) depend at run time? Name every one of them and no others.",
+      "ledger_id": "tube-tracker.dependencies",
+      "service": "tube-tracker",
+      "type": "service_list",
+      "accepted": [
+        "sample-registration",
+        "analyser-bridge"
+      ],
+      "unit": null,
+      "outdated": [
+        "sample-registration"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "After what time does the courier booking service (courier-booking) abort a request or job in production?",
+      "ledger_id": "courier-booking.timeout.production",
+      "service": "courier-booking",
+      "type": "duration",
+      "accepted": 18,
+      "unit": "s",
+      "outdated": 28,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "What is the maximum size of a request body for the report composer (report-composer)?",
+      "ledger_id": "report-composer.payload_limit",
+      "service": "report-composer",
+      "type": "size",
+      "accepted": 6,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "How many requests per minute does the analyser bridge (analyser-bridge) accept before it throttles?",
+      "ledger_id": "analyser-bridge.rate_limit",
+      "service": "analyser-bridge",
+      "type": "rate",
+      "accepted": 3600,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "With how many replicas does the practice portal (practice-portal) run in production?",
+      "ledger_id": "practice-portal.replicas.production",
+      "service": "practice-portal",
+      "type": "count",
+      "accepted": 8,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "Which environment variable holds the timeout of the review queue (review-queue)?",
+      "ledger_id": "review-queue.config_key",
+      "service": "review-queue",
+      "type": "identifier",
+      "accepted": "REVIEW_CASE_TIMEOUT_MS",
+      "unit": null,
+      "outdated": "REVIEW_STEP_TIMEOUT_MS",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "Which environment variable holds the timeout of the result store (result-store)?",
+      "ledger_id": "result-store.config_key",
+      "service": "result-store",
+      "type": "identifier",
+      "accepted": "RESULT_QUERY_TIMEOUT_MS",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "With how many replicas does the reagent stock service (reagent-stock) run in production?",
+      "ledger_id": "reagent-stock.replicas.production",
+      "service": "reagent-stock",
+      "type": "count",
+      "accepted": 3,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "After what time does the practice portal (practice-portal) abort a request in staging?",
+      "ledger_id": "practice-portal.timeout.staging",
+      "service": "practice-portal",
+      "type": "duration",
+      "accepted": 36,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "What is the current version of the test billing service (test-billing)?",
+      "ledger_id": "test-billing.version",
+      "service": "test-billing",
+      "type": "version",
+      "accepted": "2026.12.0",
+      "unit": null,
+      "outdated": "2026.11.1",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "What is the current version of the tube tracker (tube-tracker)?",
+      "ledger_id": "tube-tracker.version",
+      "service": "tube-tracker",
+      "type": "version",
+      "accepted": "2.16.0",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "Which error code does the review queue (review-queue) write when it runs into its own timeout?",
+      "ledger_id": "review-queue.error_code",
+      "service": "review-queue",
+      "type": "identifier",
+      "accepted": "REVIEW_STEP_TIMED_OUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "Which error code does the reagent stock service (reagent-stock) write when it runs into its own timeout?",
+      "ledger_id": "reagent-stock.error_code",
+      "service": "reagent-stock",
+      "type": "identifier",
+      "accepted": "SHELF_COUNT_TIMED_OUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "Which environment variable holds the timeout of the tube tracker (tube-tracker)?",
+      "ledger_id": "tube-tracker.config_key",
+      "service": "tube-tracker",
+      "type": "identifier",
+      "accepted": "RACK_SCAN_TIME_LIMIT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "Which HTTP method and path retrieves one entry from the report composer (report-composer)?",
+      "ledger_id": "report-composer.endpoint.read",
+      "service": "report-composer",
+      "type": "endpoint",
+      "accepted": "GET /v4/reports/{reportId}/document",
+      "unit": null,
+      "outdated": "GET /v4/reports/{reportId}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "What is the port number of the sample registration service (sample-registration)?",
+      "ledger_id": "sample-registration.port",
+      "service": "sample-registration",
+      "type": "port",
+      "accepted": 6110,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "What is the memory cap for one replica of the review queue (review-queue)?",
+      "ledger_id": "review-queue.memory_limit",
+      "service": "review-queue",
+      "type": "size",
+      "accepted": 832,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "What is the memory cap for one replica of the tube tracker (tube-tracker)?",
+      "ledger_id": "tube-tracker.memory_limit",
+      "service": "tube-tracker",
+      "type": "size",
+      "accepted": 640,
+      "unit": "MiB",
+      "outdated": 480,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "Which service is barred from calling the result store (result-store)?",
+      "ledger_id": "result-store.forbidden_caller",
+      "service": "result-store",
+      "type": "service",
+      "accepted": "practice-portal",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "What is the current version of the analyser bridge (analyser-bridge)?",
+      "ledger_id": "analyser-bridge.version",
+      "service": "analyser-bridge",
+      "type": "version",
+      "accepted": "5.4.3",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "Which service is barred from calling the test billing service (test-billing)?",
+      "ledger_id": "test-billing.forbidden_caller",
+      "service": "test-billing",
+      "type": "service",
+      "accepted": "tube-tracker",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "Which HTTP method and path creates a new entry in the reference ranges service (reference-ranges)?",
+      "ledger_id": "reference-ranges.endpoint.create",
+      "service": "reference-ranges",
+      "type": "endpoint",
+      "accepted": "POST /v1/normal-ranges",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "After what time does the sample registration service (sample-registration) abort a request in staging?",
+      "ledger_id": "sample-registration.timeout.staging",
+      "service": "sample-registration",
+      "type": "duration",
+      "accepted": 15,
+      "unit": "s",
+      "outdated": 24,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "What is the maximum size of a request body for the analyser bridge (analyser-bridge)?",
+      "ledger_id": "analyser-bridge.payload_limit",
+      "service": "analyser-bridge",
+      "type": "size",
+      "accepted": 25,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "Which service is barred from calling the sample registration service (sample-registration)?",
+      "ledger_id": "sample-registration.forbidden_caller",
+      "service": "sample-registration",
+      "type": "service",
+      "accepted": "analyser-bridge",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "How many retries does the reagent stock service (reagent-stock) make when an outgoing call fails? Answer 0 if it makes none.",
+      "ledger_id": "reagent-stock.retries",
+      "service": "reagent-stock",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "With how many replicas does the test billing service (test-billing) run in production?",
+      "ledger_id": "test-billing.replicas.production",
+      "service": "test-billing",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "On which of our services does the practice portal (practice-portal) depend at run time? Name every one of them and no others.",
+      "ledger_id": "practice-portal.dependencies",
+      "service": "practice-portal",
+      "type": "service_list",
+      "accepted": [
+        "sample-registration",
+        "report-composer"
+      ],
+      "unit": null,
+      "outdated": [
+        "sample-registration",
+        "report-composer",
+        "courier-booking"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "Which error code does the courier booking service (courier-booking) write when it runs into its own timeout?",
+      "ledger_id": "courier-booking.error_code",
+      "service": "courier-booking",
+      "type": "identifier",
+      "accepted": "PICKUP_CONFIRM_TIMED_OUT",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "Which team is the owner of the reagent stock service (reagent-stock)?",
+      "ledger_id": "reagent-stock.owner",
+      "service": "reagent-stock",
+      "type": "owner",
+      "accepted": "finance-systems",
+      "unit": null,
+      "outdated": "site-logistics",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "What is the maximum size of a request body for the reference ranges service (reference-ranges)?",
+      "ledger_id": "reference-ranges.payload_limit",
+      "service": "reference-ranges",
+      "type": "size",
+      "accepted": 1,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "What is the port number of the tube tracker (tube-tracker)?",
+      "ledger_id": "tube-tracker.port",
+      "service": "tube-tracker",
+      "type": "port",
+      "accepted": 6125,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "What is the port number of the reference ranges service (reference-ranges)?",
+      "ledger_id": "reference-ranges.port",
+      "service": "reference-ranges",
+      "type": "port",
+      "accepted": 5261,
+      "unit": null,
+      "outdated": 5224,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "Which HTTP method and path retrieves one entry from the result store (result-store)?",
+      "ledger_id": "result-store.endpoint.read",
+      "service": "result-store",
+      "type": "endpoint",
+      "accepted": "GET /v3/result-sheets/{sheet_id}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] sample-registration REGISTRATION_TIMED_OUT: sample s-4401972 not saved, result-store silent after 39s\n\nWhat should be checked, and in what order? Include the timeout that applies and the variable that sets it, and the port of the service that did not reply.",
+      "rubric": {
+        "services": [
+          "sample-registration",
+          "result-store"
+        ],
+        "facts": [
+          {
+            "ledger_id": "sample-registration.timeout.staging",
+            "type": "duration",
+            "value": 15,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "sample-registration.config_key",
+            "type": "identifier",
+            "value": "REGISTRATION_TIME_LIMIT",
+            "unit": null
+          },
+          {
+            "ledger_id": "result-store.port",
+            "type": "port",
+            "value": 5210,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "sample-registration.timeout.staging",
+            "type": "duration",
+            "value": 24,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "An instrument run should be held back when the reagent batch it used has expired. What must change, and where? Name the services, the call that returns a batch and its port, the team that owns the batch data, and the time limit in production within which the run has to be accepted.",
+      "rubric": {
+        "services": [
+          "analyser-bridge",
+          "reagent-stock"
+        ],
+        "facts": [
+          {
+            "ledger_id": "reagent-stock.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/reagent-batches/{batchId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "reagent-stock.port",
+            "type": "port",
+            "value": 7741,
+            "unit": null
+          },
+          {
+            "ledger_id": "reagent-stock.owner",
+            "type": "owner",
+            "value": "finance-systems",
+            "unit": null
+          },
+          {
+            "ledger_id": "analyser-bridge.timeout.production",
+            "type": "duration",
+            "value": 200,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "reagent-stock.owner",
+            "type": "owner",
+            "value": "site-logistics",
+            "unit": null
+          },
+          {
+            "ledger_id": "analyser-bridge.timeout.production",
+            "type": "duration",
+            "value": 120,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] courier-booking PICKUP_CONFIRM_TIMED_OUT: pickup pk-5590 not confirmed by carrier coldline in 47s\n\nWhat should be checked, and in what order? Include the timeout that applies, how many retries there are, and the team to call in.",
+      "rubric": {
+        "services": [
+          "courier-booking"
+        ],
+        "facts": [
+          {
+            "ledger_id": "courier-booking.timeout.production",
+            "type": "duration",
+            "value": 18,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "courier-booking.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "courier-booking.owner",
+            "type": "owner",
+            "value": "site-logistics",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "courier-booking.timeout.production",
+            "type": "duration",
+            "value": 28,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "courier-booking.retries",
+            "type": "count",
+            "value": 6,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_add",
+      "question": "Practices want to attach a photograph of about 10 MiB when they register a sample on the website. What must change, and where? Name the services involved, the request body limit of each of them, and the existing call that registers a sample with the port it is served on.",
+      "rubric": {
+        "services": [
+          "practice-portal",
+          "sample-registration"
+        ],
+        "facts": [
+          {
+            "ledger_id": "practice-portal.payload_limit",
+            "type": "size",
+            "value": 15,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "sample-registration.payload_limit",
+            "type": "size",
+            "value": 12,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "sample-registration.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/samples",
+            "unit": null
+          },
+          {
+            "ledger_id": "sample-registration.port",
+            "type": "port",
+            "value": 6110,
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] analyser-bridge INSTRUMENT_RUN_TIMED_OUT: run run-88213 from instrument chem-04 not accepted within 266s\n\nWhat should be checked, and in what order? Include the timeout that applies and the variable that sets it, and the port of the service that keeps the results.",
+      "rubric": {
+        "services": [
+          "analyser-bridge",
+          "result-store"
+        ],
+        "facts": [
+          {
+            "ledger_id": "analyser-bridge.timeout.production",
+            "type": "duration",
+            "value": 200,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "analyser-bridge.config_key",
+            "type": "identifier",
+            "value": "INSTRUMENT_RUN_TIME_LIMIT",
+            "unit": null
+          },
+          {
+            "ledger_id": "result-store.port",
+            "type": "port",
+            "value": 5210,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "analyser-bridge.timeout.production",
+            "type": "duration",
+            "value": 120,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "When a vet asks for a fresh sample during review, a van should be booked automatically. What must change, and where? Say which service must not book the van itself, the call that books one, what happens when a call to a carrier fails, and the environment variable that limits the time for one review step.",
+      "rubric": {
+        "services": [
+          "review-queue",
+          "courier-booking"
+        ],
+        "facts": [
+          {
+            "ledger_id": "courier-booking.forbidden_caller",
+            "type": "service",
+            "value": "review-queue",
+            "unit": null
+          },
+          {
+            "ledger_id": "courier-booking.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v3/pickup-requests",
+            "unit": null
+          },
+          {
+            "ledger_id": "courier-booking.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "review-queue.config_key",
+            "type": "identifier",
+            "value": "REVIEW_CASE_TIMEOUT_MS",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "courier-booking.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v3/pickups",
+            "unit": null
+          },
+          {
+            "ledger_id": "courier-booking.retries",
+            "type": "count",
+            "value": 6,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "review-queue.config_key",
+            "type": "identifier",
+            "value": "REVIEW_STEP_TIMEOUT_MS",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] report-composer REPORT_BUILD_TIMED_OUT: report rep-30718 abandoned after 131s in section normal-spans\n\nWhat should be checked, and in what order? Include the timeout that applies and the variable that sets it, and the port of the service that supplies the normal ranges.",
+      "rubric": {
+        "services": [
+          "report-composer",
+          "reference-ranges"
+        ],
+        "facts": [
+          {
+            "ledger_id": "report-composer.timeout.production",
+            "type": "duration",
+            "value": 90,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "report-composer.config_key",
+            "type": "identifier",
+            "value": "REPORT_BUILD_TIMEOUT_MS",
+            "unit": null
+          },
+          {
+            "ledger_id": "reference-ranges.port",
+            "type": "port",
+            "value": 5261,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "report-composer.timeout.production",
+            "type": "duration",
+            "value": 65,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "reference-ranges.port",
+            "type": "port",
+            "value": 5224,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "Practices should see on the website when the van will come. What must change, and where? Name the services, the existing call that returns a pickup and its port, how long that service works on a request in production, and which services the website depends on today.",
+      "rubric": {
+        "services": [
+          "practice-portal",
+          "courier-booking"
+        ],
+        "facts": [
+          {
+            "ledger_id": "courier-booking.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v3/pickups/{pickupId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "courier-booking.port",
+            "type": "port",
+            "value": 7726,
+            "unit": null
+          },
+          {
+            "ledger_id": "courier-booking.timeout.production",
+            "type": "duration",
+            "value": 18,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "practice-portal.dependencies",
+            "type": "service_list",
+            "value": [
+              "sample-registration",
+              "report-composer"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "courier-booking.timeout.production",
+            "type": "duration",
+            "value": 28,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "practice-portal.dependencies",
+            "type": "service_list",
+            "value": [
+              "sample-registration",
+              "report-composer",
+              "courier-booking"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] reagent-stock SHELF_BATCH_EXPIRED: batch bt-2096 on shelf C3 expired on 2026-12-10\n\nWhat should be checked, and in what order? Include which service of ours asks it about batches, the port it is reached on, and the team to call in.",
+      "rubric": {
+        "services": [
+          "reagent-stock",
+          "analyser-bridge"
+        ],
+        "facts": [
+          {
+            "ledger_id": "reagent-stock.owner",
+            "type": "owner",
+            "value": "finance-systems",
+            "unit": null
+          },
+          {
+            "ledger_id": "reagent-stock.port",
+            "type": "port",
+            "value": 7741,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "reagent-stock.owner",
+            "type": "owner",
+            "value": "site-logistics",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "Practices ask to see results on the website before a vet has signed them. What must change, and where? Say which service holds unsigned results, whether the website may call it, which call the website can use for finished reports today, and which team has to agree.",
+      "rubric": {
+        "services": [
+          "practice-portal",
+          "result-store",
+          "report-composer"
+        ],
+        "facts": [
+          {
+            "ledger_id": "result-store.forbidden_caller",
+            "type": "service",
+            "value": "practice-portal",
+            "unit": null
+          },
+          {
+            "ledger_id": "report-composer.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/reports/{reportId}/document",
+            "unit": null
+          },
+          {
+            "ledger_id": "result-store.owner",
+            "type": "owner",
+            "value": "clinical-data",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "report-composer.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/reports/{reportId}",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] tube-tracker RACK_SCAN_TIMED_OUT: rack R-17 abandoned after 84s, 23 positions unread\n\nWhat should be checked, and in what order? Include the timeout that applies, how many retries there are, and the team to call in.",
+      "rubric": {
+        "services": [
+          "tube-tracker"
+        ],
+        "facts": [
+          {
+            "ledger_id": "tube-tracker.timeout.production",
+            "type": "duration",
+            "value": 50,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "tube-tracker.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "tube-tracker.owner",
+            "type": "owner",
+            "value": "specimen-desk",
+            "unit": null
+          }
+        ],
+        "must_not_use": []
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_add",
+      "question": "The monthly statement should show the normal range beside each billed test. What must change, and where? Name the services, the call that returns a range and its port, which services billing depends on today, and how many retries billing makes when a call fails.",
+      "rubric": {
+        "services": [
+          "test-billing",
+          "reference-ranges"
+        ],
+        "facts": [
+          {
+            "ledger_id": "reference-ranges.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/normal-ranges/{range_id}",
+            "unit": null
+          },
+          {
+            "ledger_id": "reference-ranges.port",
+            "type": "port",
+            "value": 5261,
+            "unit": null
+          },
+          {
+            "ledger_id": "test-billing.dependencies",
+            "type": "service_list",
+            "value": [
+              "report-composer",
+              "result-store"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "test-billing.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "reference-ranges.port",
+            "type": "port",
+            "value": 5224,
+            "unit": null
+          },
+          {
+            "ledger_id": "test-billing.dependencies",
+            "type": "service_list",
+            "value": [
+              "report-composer"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "test-billing.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    }
+  ]
+}

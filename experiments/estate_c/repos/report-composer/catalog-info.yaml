@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: report-composer
+  title: Report composer
+  annotations:
+    backstage.io/techdocs-ref: url:https://git.quillhaven.example/engineering-docs
+    quillhaven.example/runbook: runbooks/report-composer.md
+spec:
+  type: service
+  lifecycle: production
+  owner: group:practice-experience
+  system: report-composer
+  providesApis:
+    - report-composer-api
+  dependsOn:
+    - component:result-store
+    - component:reference-ranges

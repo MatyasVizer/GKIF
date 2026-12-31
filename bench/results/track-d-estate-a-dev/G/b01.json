@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "team-rook", "confidence": "low", "files": ["wiki/services/lindrop-dispatch.md", "wiki/ownership.md"]},
+  {"id": "Q02", "answer": "4.2.0", "confidence": "medium", "files": ["wiki/releases.md"]},
+  {"id": "Q03", "answer": "3", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/marrow-ledger.md"]},
+  {"id": "Q04", "answer": "CSR-4107", "confidence": "medium", "files": ["wiki/on-call.md", "wiki/services/casselyn-refunds.md"]},
+  {"id": "Q05", "answer": "1280 MiB", "confidence": "low", "files": ["wiki/limits-and-timeouts.md", "wiki/services/lindrop-dispatch.md"]},
+  {"id": "Q06", "answer": "PLN_READ_DEADLINE_MS", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/pellin-catalog.md"]},
+  {"id": "Q07", "answer": "1.9.4", "confidence": "medium", "files": ["wiki/releases.md"]},
+  {"id": "Q08", "answer": "384 MiB", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/quenby-identity.md"]},
+  {"id": "Q09", "answer": "640 MiB", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/varnholt-pricing.md"]},
+  {"id": "Q10", "answer": "ospry-notify", "confidence": "medium", "files": ["wiki/dependencies.md", "wiki/services/quenby-identity.md"]},
+  {"id": "Q11", "answer": "5", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/brindle-orders.md"]},
+  {"id": "Q12", "answer": "7 MiB", "confidence": "medium", "files": ["wiki/limits-and-timeouts.md", "wiki/services/ospry-notify.md"]}
+]

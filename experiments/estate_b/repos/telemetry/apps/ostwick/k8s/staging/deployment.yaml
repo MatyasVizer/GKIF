@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ostwick
+  namespace: telemetry-staging
+  annotations:
+    orlebeck.example/crew: crew-cobalt
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ostwick
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ostwick
+        app.kubernetes.io/version: 3.5.1
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/telemetry/ostwick:3.5.1
+          envFrom:
+            - configMapRef:
+                name: ostwick-settings
+          ports:
+            - name: http
+              containerPort: 8131
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 6144Mi

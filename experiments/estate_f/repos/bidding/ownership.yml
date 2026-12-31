@@ -1,0 +1,18 @@
+# Read by the pager and by the monthly cost report
+repository: bidding
+components:
+  - name: gavel
+    owner: ochre
+    kind: api
+    chat: "#ochre-help"
+    purpose: Takes bids from the room, the telephones and the internet, puts them in order and tells the auctioneer who leads.
+  - name: paddleroll
+    owner: ochre
+    kind: api
+    chat: "#ochre-help"
+    purpose: Knows who may bid, up to which sum, and which paddle number they hold today.
+  - name: wantlist
+    owner: madder
+    kind: worker
+    chat: "#madder-help"
+    purpose: Compares new lots with what collectors told us they are looking for, and writes to them.

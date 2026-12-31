@@ -1,0 +1,17 @@
+[Unit]
+Description=Wire reader
+After=network-online.target
+
+[Container]
+Image=registry.calderwick.example/airchain/khamsin:0.19.4
+ContainerName=khamsin
+PublishPort=21130:21130
+Environment=MAX_RETRIES=6
+Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210
+
+[Service]
+Restart=always
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

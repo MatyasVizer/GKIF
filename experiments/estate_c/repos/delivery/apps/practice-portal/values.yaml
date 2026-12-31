@@ -1,0 +1,22 @@
+# practice-portal: settings that are the same everywhere.
+nameOverride: practice-portal
+
+image:
+  repository: containers.quillhaven.example/practice-portal
+  tag: "12.6.0"
+
+service:
+  type: ClusterIP
+  port: 4300
+
+resources:
+  requests:
+    cpu: 150m
+  limits:
+    memory: 672Mi
+
+ingress:
+  className: nginx-internal
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 15m
+    nginx.ingress.kubernetes.io/limit-rpm: "2700"

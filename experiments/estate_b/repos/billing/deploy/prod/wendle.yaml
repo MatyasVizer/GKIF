@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wendle
+  namespace: billing-prod
+  annotations:
+    orlebeck.example/crew: crew-bramble
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: wendle
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: wendle
+        app.kubernetes.io/version: 1.1.7
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/billing/wendle:1.1.7
+          envFrom:
+            - configMapRef:
+                name: wendle-settings
+          ports:
+            - name: http
+              containerPort: 8255
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 704Mi

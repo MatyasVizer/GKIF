@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "forecast-run-timeout", "confidence": "high", "files": ["wiki/services/ciabatta.md", "night-jobs/ciabatta/settings.toml"]},
+  {"id": "Q02", "answer": "18.3.0", "confidence": "high", "files": ["wiki/services/chapati.md", "shopfront/composer.json", "shopfront/openapi.yaml", "shopfront/README.md", "notebook/src/lookup/running.md"]},
+  {"id": "Q03", "answer": "injera", "confidence": "high", "files": ["wiki/service-dependencies.md", "wiki/services/focaccia.md", "wiki/services/injera.md"]},
+  {"id": "Q04", "answer": "2", "confidence": "medium", "files": ["orders-and-accounts/panettone/src/main/resources/application.properties", "wiki/services/panettone.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q05", "answer": "shelf-count-timeout", "confidence": "high", "files": ["bakehouse/stollen/settings.toml", "wiki/services/stollen.md", "wiki/configuration.md"]},
+  {"id": "Q06", "answer": "GET /v4/shop-orders/{order_no}", "confidence": "high", "files": ["orders-and-accounts/bannock/src/main/resources/META-INF/openapi.yaml", "wiki/services/bannock.md"]},
+  {"id": "Q07", "answer": "sq-tamar", "confidence": "medium", "files": ["night-jobs/ciabatta/cloudformation.yaml", "notebook/register/programs.csv", "wiki/services/ciabatta.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q08", "answer": "31 s", "confidence": "medium", "files": ["notebook/src/lookup/time-limits.md", "wiki/services/chapati.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q09", "answer": "17210", "confidence": "high", "files": ["bakehouse/focaccia/cloudformation.yaml", "wiki/services/focaccia.md"]},
+  {"id": "Q10", "answer": "12 minutes", "confidence": "high", "files": ["wiki/on-call-cheat-sheet.md", "notebook/src/night/standby.md"]},
+  {"id": "Q11", "answer": "17310", "confidence": "high", "files": ["night-jobs/pretzel/cloudformation.yaml", "wiki/services/pretzel.md"]},
+  {"id": "Q12", "answer": "1 MiB", "confidence": "high", "files": ["bakehouse/challah/settings.toml", "wiki/services/challah.md"]}
+]

@@ -1,0 +1,1287 @@
+{
+  "seed": 20270422,
+  "source": "fact ledger only",
+  "questions": [
+    {
+      "id": "Q01",
+      "kind": "fact",
+      "question": "Which setting holds the time budget of the consignment desk (consigndesk)?",
+      "ledger_id": "consigndesk.config_key",
+      "service": "consigndesk",
+      "type": "identifier",
+      "accepted": "consignmentIntakeTimeoutSeconds",
+      "unit": null,
+      "outdated": "consignmentSaveTimeoutSeconds",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q02",
+      "kind": "fact",
+      "question": "What is the largest request body that the payout service (sellerpay) takes?",
+      "ledger_id": "sellerpay.payload_limit",
+      "service": "sellerpay",
+      "type": "size",
+      "accepted": 3,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q03",
+      "kind": "fact",
+      "question": "How much memory does one replica of the public site (frontroom) get?",
+      "ledger_id": "frontroom.memory_limit",
+      "service": "frontroom",
+      "type": "size",
+      "accepted": 1024,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q04",
+      "kind": "fact",
+      "question": "Which team is responsible for the provenance checker (provena)?",
+      "ledger_id": "provena.owner",
+      "service": "provena",
+      "type": "owner",
+      "accepted": "indigo",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q05",
+      "kind": "fact",
+      "question": "Which of the company's own services does the shipping planner (cratework) call? List all of them and no others.",
+      "ledger_id": "cratework.dependencies",
+      "service": "cratework",
+      "type": "service_list",
+      "accepted": [
+        "consigndesk",
+        "hammerbill",
+        "lotbook"
+      ],
+      "unit": null,
+      "outdated": [
+        "consigndesk",
+        "hammerbill"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q06",
+      "kind": "fact",
+      "question": "Which team is responsible for the collector alert service (wantlist)?",
+      "ledger_id": "wantlist.owner",
+      "service": "wantlist",
+      "type": "owner",
+      "accepted": "madder",
+      "unit": null,
+      "outdated": "ochre",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q07",
+      "kind": "fact",
+      "question": "Which service may not call the bidder register (paddleroll)?",
+      "ledger_id": "paddleroll.forbidden_caller",
+      "service": "paddleroll",
+      "type": "service",
+      "accepted": "cratework",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q08",
+      "kind": "fact",
+      "question": "What is the time budget of the provenance checker (provena) for one piece of work in production?",
+      "ledger_id": "provena.timeout.production",
+      "service": "provena",
+      "type": "duration",
+      "accepted": 160,
+      "unit": "s",
+      "outdated": 95,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q09",
+      "kind": "fact",
+      "question": "How many replicas does the provenance checker (provena) have in production?",
+      "ledger_id": "provena.replicas.production",
+      "service": "provena",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q10",
+      "kind": "fact",
+      "question": "Which service may not call the buyer billing (hammerbill)?",
+      "ledger_id": "hammerbill.forbidden_caller",
+      "service": "hammerbill",
+      "type": "service",
+      "accepted": "frontroom",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q11",
+      "kind": "fact",
+      "question": "Which request (method and path) withdraws an entry from the public site (frontroom)?",
+      "ledger_id": "frontroom.endpoint.cancel",
+      "service": "frontroom",
+      "type": "endpoint",
+      "accepted": "DELETE /v1/watchlists/{watchlistId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q12",
+      "kind": "fact",
+      "question": "Which team is responsible for the shipping planner (cratework)?",
+      "ledger_id": "cratework.owner",
+      "service": "cratework",
+      "type": "owner",
+      "accepted": "viridian",
+      "unit": null,
+      "outdated": "umber",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q13",
+      "kind": "fact",
+      "question": "Which port does the buyer billing (hammerbill) use?",
+      "ledger_id": "hammerbill.port",
+      "service": "hammerbill",
+      "type": "port",
+      "accepted": 9070,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q14",
+      "kind": "fact",
+      "question": "Which setting holds the time budget of the lot catalogue (lotbook)?",
+      "ledger_id": "lotbook.config_key",
+      "service": "lotbook",
+      "type": "identifier",
+      "accepted": "lotQueryTimeoutSeconds",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q15",
+      "kind": "fact",
+      "question": "How many replicas does the collector alert service (wantlist) have in production?",
+      "ledger_id": "wantlist.replicas.production",
+      "service": "wantlist",
+      "type": "count",
+      "accepted": 2,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q16",
+      "kind": "fact",
+      "question": "How long before a sale does the quiet period without releases begin?",
+      "ledger_id": "platform.quiet_period",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 18,
+      "unit": "h",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q17",
+      "kind": "fact",
+      "question": "How often does the shipping planner (cratework) retry a call that failed? Answer 0 if it does not retry.",
+      "ledger_id": "cratework.retries",
+      "service": "cratework",
+      "type": "count",
+      "accepted": 0,
+      "unit": "retries",
+      "outdated": 3,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q18",
+      "kind": "fact",
+      "question": "Which request (method and path) returns one entry of the shipping planner (cratework)?",
+      "ledger_id": "cratework.endpoint.read",
+      "service": "cratework",
+      "type": "endpoint",
+      "accepted": "GET /v1/shipments/{shipmentId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q19",
+      "kind": "fact",
+      "question": "Which error code does the buyer billing (hammerbill) log when its time budget is used up?",
+      "ledger_id": "hammerbill.error_code",
+      "service": "hammerbill",
+      "type": "identifier",
+      "accepted": "InvoiceIssueTimedOut",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q20",
+      "kind": "fact",
+      "question": "Which request (method and path) withdraws an entry from the consignment desk (consigndesk)?",
+      "ledger_id": "consigndesk.endpoint.cancel",
+      "service": "consigndesk",
+      "type": "endpoint",
+      "accepted": "POST /v2/consignments/{consignmentId}/withdrawal",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q21",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new entry to the estimate service (guideprice)?",
+      "ledger_id": "guideprice.endpoint.create",
+      "service": "guideprice",
+      "type": "endpoint",
+      "accepted": "POST /v1/estimates",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q22",
+      "kind": "fact",
+      "question": "Which error code does the bidding engine (gavel) log when its time budget is used up?",
+      "ledger_id": "gavel.error_code",
+      "service": "gavel",
+      "type": "identifier",
+      "accepted": "BidAcceptTimedOut",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q23",
+      "kind": "fact",
+      "question": "Which port does the bidder register (paddleroll) use?",
+      "ledger_id": "paddleroll.port",
+      "service": "paddleroll",
+      "type": "port",
+      "accepted": 9047,
+      "unit": null,
+      "outdated": 9041,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q24",
+      "kind": "fact",
+      "question": "Which service may not call the bidding engine (gavel)?",
+      "ledger_id": "gavel.forbidden_caller",
+      "service": "gavel",
+      "type": "service",
+      "accepted": "wantlist",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q25",
+      "kind": "fact",
+      "question": "How many replicas does the lot catalogue (lotbook) have in production?",
+      "ledger_id": "lotbook.replicas.production",
+      "service": "lotbook",
+      "type": "count",
+      "accepted": 5,
+      "unit": "replicas",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q26",
+      "kind": "fact",
+      "question": "Which setting holds the time budget of the provenance checker (provena)?",
+      "ledger_id": "provena.config_key",
+      "service": "provena",
+      "type": "identifier",
+      "accepted": "registerSearchTimeoutSeconds",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q27",
+      "kind": "fact",
+      "question": "Which error code does the public site (frontroom) log when its time budget is used up?",
+      "ledger_id": "frontroom.error_code",
+      "service": "frontroom",
+      "type": "identifier",
+      "accepted": "UpstreamAnswerTimedOut",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q28",
+      "kind": "fact",
+      "question": "What is the time budget of the buyer billing (hammerbill) for one piece of work in staging?",
+      "ledger_id": "hammerbill.timeout.staging",
+      "service": "hammerbill",
+      "type": "duration",
+      "accepted": 21,
+      "unit": "s",
+      "outdated": 34,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q29",
+      "kind": "fact",
+      "question": "What is the time budget of the consignment desk (consigndesk) for one piece of work in production?",
+      "ledger_id": "consigndesk.timeout.production",
+      "service": "consigndesk",
+      "type": "duration",
+      "accepted": 9,
+      "unit": "s",
+      "outdated": 16,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q30",
+      "kind": "fact",
+      "question": "Which version of the bidding engine (gavel) is in use?",
+      "ledger_id": "gavel.version",
+      "service": "gavel",
+      "type": "version",
+      "accepted": "11.3.0",
+      "unit": null,
+      "outdated": "11.2.4",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q31",
+      "kind": "fact",
+      "question": "How much memory does one replica of the bidder register (paddleroll) get?",
+      "ledger_id": "paddleroll.memory_limit",
+      "service": "paddleroll",
+      "type": "size",
+      "accepted": 1024,
+      "unit": "MiB",
+      "outdated": 512,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q32",
+      "kind": "fact",
+      "question": "What is the quota of one client at the lot catalogue (lotbook), in requests per minute?",
+      "ledger_id": "lotbook.rate_limit",
+      "service": "lotbook",
+      "type": "rate",
+      "accepted": 6200,
+      "unit": "requests per minute",
+      "outdated": 4400,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q33",
+      "kind": "fact",
+      "question": "How long are bid records kept?",
+      "ledger_id": "platform.bid_record_retention",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 800,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q34",
+      "kind": "fact",
+      "question": "Which error code does the collector alert service (wantlist) log when its time budget is used up?",
+      "ledger_id": "wantlist.error_code",
+      "service": "wantlist",
+      "type": "identifier",
+      "accepted": "AlertRunTimedOut",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q35",
+      "kind": "fact",
+      "question": "How often does the collector alert service (wantlist) retry a call that failed? Answer 0 if it does not retry.",
+      "ledger_id": "wantlist.retries",
+      "service": "wantlist",
+      "type": "count",
+      "accepted": 5,
+      "unit": "retries",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q36",
+      "kind": "fact",
+      "question": "Which of the company's own services does the public site (frontroom) call? List all of them and no others.",
+      "ledger_id": "frontroom.dependencies",
+      "service": "frontroom",
+      "type": "service_list",
+      "accepted": [
+        "lotbook",
+        "gavel"
+      ],
+      "unit": null,
+      "outdated": [
+        "lotbook",
+        "gavel",
+        "paddleroll"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q37",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new entry to the buyer billing (hammerbill)?",
+      "ledger_id": "hammerbill.endpoint.create",
+      "service": "hammerbill",
+      "type": "endpoint",
+      "accepted": "POST /v4/hammer-invoices",
+      "unit": null,
+      "outdated": "POST /v4/buyer-invoices",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q38",
+      "kind": "fact",
+      "question": "Which request (method and path) adds a new entry to the bidding engine (gavel)?",
+      "ledger_id": "gavel.endpoint.create",
+      "service": "gavel",
+      "type": "endpoint",
+      "accepted": "POST /v3/sales/{saleId}/bids",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q39",
+      "kind": "fact",
+      "question": "What is the time budget of the estimate service (guideprice) for one piece of work in production?",
+      "ledger_id": "guideprice.timeout.production",
+      "service": "guideprice",
+      "type": "duration",
+      "accepted": 38,
+      "unit": "s",
+      "outdated": 24,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q40",
+      "kind": "fact",
+      "question": "Which of the company's own services does the payout service (sellerpay) call? List all of them and no others.",
+      "ledger_id": "sellerpay.dependencies",
+      "service": "sellerpay",
+      "type": "service_list",
+      "accepted": [
+        "hammerbill",
+        "consigndesk",
+        "paddleroll"
+      ],
+      "unit": null,
+      "outdated": [
+        "hammerbill",
+        "consigndesk"
+      ],
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q41",
+      "kind": "fact",
+      "question": "How much memory does one replica of the lot catalogue (lotbook) get?",
+      "ledger_id": "lotbook.memory_limit",
+      "service": "lotbook",
+      "type": "size",
+      "accepted": 4096,
+      "unit": "MiB",
+      "outdated": 2560,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q42",
+      "kind": "fact",
+      "question": "Which of the company's own services does the provenance checker (provena) call? List all of them and no others.",
+      "ledger_id": "provena.dependencies",
+      "service": "provena",
+      "type": "service_list",
+      "accepted": [
+        "consigndesk",
+        "lotbook"
+      ],
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q43",
+      "kind": "fact",
+      "question": "Which request (method and path) returns one entry of the bidding engine (gavel)?",
+      "ledger_id": "gavel.endpoint.read",
+      "service": "gavel",
+      "type": "endpoint",
+      "accepted": "GET /v3/sales/{saleId}/bids/{bidId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q44",
+      "kind": "fact",
+      "question": "Which request (method and path) returns one entry of the consignment desk (consigndesk)?",
+      "ledger_id": "consigndesk.endpoint.read",
+      "service": "consigndesk",
+      "type": "endpoint",
+      "accepted": "GET /v2/consignments/{consignmentId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q45",
+      "kind": "fact",
+      "question": "How often does the payout service (sellerpay) retry a call that failed? Answer 0 if it does not retry.",
+      "ledger_id": "sellerpay.retries",
+      "service": "sellerpay",
+      "type": "count",
+      "accepted": 2,
+      "unit": "retries",
+      "outdated": 0,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q46",
+      "kind": "fact",
+      "question": "Which port does the estimate service (guideprice) use?",
+      "ledger_id": "guideprice.port",
+      "service": "guideprice",
+      "type": "port",
+      "accepted": 9051,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q47",
+      "kind": "fact",
+      "question": "Which version of the collector alert service (wantlist) is in use?",
+      "ledger_id": "wantlist.version",
+      "service": "wantlist",
+      "type": "version",
+      "accepted": "0.8.6",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q48",
+      "kind": "fact",
+      "question": "Which request (method and path) returns one entry of the lot catalogue (lotbook)?",
+      "ledger_id": "lotbook.endpoint.read",
+      "service": "lotbook",
+      "type": "endpoint",
+      "accepted": "GET /v5/lots/{lotId}/full-entry",
+      "unit": null,
+      "outdated": "GET /v5/lots/{lotId}",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q49",
+      "kind": "fact",
+      "question": "What is the largest request body that the consignment desk (consigndesk) takes?",
+      "ledger_id": "consigndesk.payload_limit",
+      "service": "consigndesk",
+      "type": "size",
+      "accepted": 30,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q50",
+      "kind": "fact",
+      "question": "What is the quota of one client at the estimate service (guideprice), in requests per minute?",
+      "ledger_id": "guideprice.rate_limit",
+      "service": "guideprice",
+      "type": "rate",
+      "accepted": 280,
+      "unit": "requests per minute",
+      "outdated": 420,
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q51",
+      "kind": "fact",
+      "question": "How long before a sale are the services warmed up?",
+      "ledger_id": "platform.warm_up",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 40,
+      "unit": "min",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q52",
+      "kind": "fact",
+      "question": "What is the quota of one client at the shipping planner (cratework), in requests per minute?",
+      "ledger_id": "cratework.rate_limit",
+      "service": "cratework",
+      "type": "rate",
+      "accepted": 270,
+      "unit": "requests per minute",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q53",
+      "kind": "fact",
+      "question": "Which port does the public site (frontroom) use?",
+      "ledger_id": "frontroom.port",
+      "service": "frontroom",
+      "type": "port",
+      "accepted": 3300,
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q54",
+      "kind": "fact",
+      "question": "What is the time budget of the estimate service (guideprice) for one piece of work in staging?",
+      "ledger_id": "guideprice.timeout.staging",
+      "service": "guideprice",
+      "type": "duration",
+      "accepted": 70,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q55",
+      "kind": "fact",
+      "question": "Which team is responsible for the bidder register (paddleroll)?",
+      "ledger_id": "paddleroll.owner",
+      "service": "paddleroll",
+      "type": "owner",
+      "accepted": "ochre",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q56",
+      "kind": "fact",
+      "question": "Which version of the payout service (sellerpay) is in use?",
+      "ledger_id": "sellerpay.version",
+      "service": "sellerpay",
+      "type": "version",
+      "accepted": "2.10.0",
+      "unit": null,
+      "outdated": "2.9.7",
+      "changed_by_change_set": true
+    },
+    {
+      "id": "Q57",
+      "kind": "fact",
+      "question": "What is the largest request body that the bidder register (paddleroll) takes?",
+      "ledger_id": "paddleroll.payload_limit",
+      "service": "paddleroll",
+      "type": "size",
+      "accepted": 8,
+      "unit": "MiB",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q58",
+      "kind": "fact",
+      "question": "Which request (method and path) withdraws an entry from the payout service (sellerpay)?",
+      "ledger_id": "sellerpay.endpoint.cancel",
+      "service": "sellerpay",
+      "type": "endpoint",
+      "accepted": "DELETE /v2/payouts/{payoutId}",
+      "unit": null,
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q59",
+      "kind": "fact",
+      "question": "What is the time budget of the payout service (sellerpay) for one piece of work in staging?",
+      "ledger_id": "sellerpay.timeout.staging",
+      "service": "sellerpay",
+      "type": "duration",
+      "accepted": 110,
+      "unit": "s",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "Q60",
+      "kind": "fact",
+      "question": "How long may a secret be used before it has to be replaced?",
+      "ledger_id": "platform.secret_lifetime",
+      "service": "platform",
+      "type": "duration",
+      "accepted": 120,
+      "unit": "d",
+      "outdated": null,
+      "changed_by_change_set": false
+    },
+    {
+      "id": "T01",
+      "kind": "task_add",
+      "question": "Visitors should see the estimate of an object on the website before the catalogue is printed. What must change, and where? Say which service works out the estimates, whether the website may call it, the request that returns one estimate, the port it is served on, and the quota that such calls count against.",
+      "rubric": {
+        "services": [
+          "frontroom",
+          "guideprice"
+        ],
+        "facts": [
+          {
+            "ledger_id": "guideprice.forbidden_caller",
+            "type": "service",
+            "value": "frontroom",
+            "unit": null
+          },
+          {
+            "ledger_id": "guideprice.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/estimates/{estimateId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "guideprice.port",
+            "type": "port",
+            "value": 9051,
+            "unit": null
+          },
+          {
+            "ledger_id": "guideprice.rate_limit",
+            "type": "rate",
+            "value": 280,
+            "unit": "requests per minute"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "guideprice.rate_limit",
+            "type": "rate",
+            "value": 420,
+            "unit": "requests per minute"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "task_add",
+      "question": "What a seller owes us as a buyer should be taken off the payout. What must change, and where? Name the service that pays the sellers, all services it calls today, the request that starts a payout and its port, and how often it retries.",
+      "rubric": {
+        "services": [
+          "sellerpay",
+          "hammerbill"
+        ],
+        "facts": [
+          {
+            "ledger_id": "sellerpay.dependencies",
+            "type": "service_list",
+            "value": [
+              "hammerbill",
+              "consigndesk",
+              "paddleroll"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "sellerpay.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/payouts",
+            "unit": null
+          },
+          {
+            "ledger_id": "sellerpay.port",
+            "type": "port",
+            "value": 9071,
+            "unit": null
+          },
+          {
+            "ledger_id": "sellerpay.retries",
+            "type": "count",
+            "value": 2,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "sellerpay.dependencies",
+            "type": "service_list",
+            "value": [
+              "hammerbill",
+              "consigndesk"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "sellerpay.retries",
+            "type": "count",
+            "value": 0,
+            "unit": "retries"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] consigndesk ConsignmentSaveTimedOut: consignment c-8830 was not saved, given up after 23s\n\nWhat should be checked, and in what order? Include the time budget in force, the setting that holds it, and the port of the service that works out estimates.",
+      "rubric": {
+        "services": [
+          "consigndesk",
+          "guideprice"
+        ],
+        "facts": [
+          {
+            "ledger_id": "consigndesk.timeout.production",
+            "type": "duration",
+            "value": 9,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "consigndesk.config_key",
+            "type": "identifier",
+            "value": "consignmentIntakeTimeoutSeconds",
+            "unit": null
+          },
+          {
+            "ledger_id": "guideprice.port",
+            "type": "port",
+            "value": 9051,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "consigndesk.timeout.production",
+            "type": "duration",
+            "value": 16,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "consigndesk.config_key",
+            "type": "identifier",
+            "value": "consignmentSaveTimeoutSeconds",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] frontroom UpstreamAnswerTimedOut: view sale-calendar was shown half empty, given up after 19s\n\nWhat should be checked, and in what order? Include the time budget in force, all services it calls, and the port of the one that holds the lots.",
+      "rubric": {
+        "services": [
+          "frontroom",
+          "lotbook"
+        ],
+        "facts": [
+          {
+            "ledger_id": "frontroom.timeout.production",
+            "type": "duration",
+            "value": 10,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "frontroom.dependencies",
+            "type": "service_list",
+            "value": [
+              "lotbook",
+              "gavel"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "lotbook.port",
+            "type": "port",
+            "value": 9050,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "frontroom.dependencies",
+            "type": "service_list",
+            "value": [
+              "lotbook",
+              "gavel",
+              "paddleroll"
+            ],
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] provena RegisterSearchTimedOut: search in register north-sea brought nothing, given up after 236s\n\nWhat should be checked, and in what order? Include the time budget in force, the number of retries, and all services it calls.",
+      "rubric": {
+        "services": [
+          "provena"
+        ],
+        "facts": [
+          {
+            "ledger_id": "provena.timeout.production",
+            "type": "duration",
+            "value": 160,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "provena.retries",
+            "type": "count",
+            "value": 3,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "provena.dependencies",
+            "type": "service_list",
+            "value": [
+              "consigndesk",
+              "lotbook"
+            ],
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "provena.timeout.production",
+            "type": "duration",
+            "value": 95,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "task_add",
+      "question": "Collectors should be told when bidding opens on a lot they are waiting for. What must change, and where? Say which service writes to collectors and which team looks after it, whether it may ask the bidding engine directly, and how often it retries a failed call.",
+      "rubric": {
+        "services": [
+          "wantlist",
+          "gavel"
+        ],
+        "facts": [
+          {
+            "ledger_id": "wantlist.owner",
+            "type": "owner",
+            "value": "madder",
+            "unit": null
+          },
+          {
+            "ledger_id": "gavel.forbidden_caller",
+            "type": "service",
+            "value": "wantlist",
+            "unit": null
+          },
+          {
+            "ledger_id": "wantlist.retries",
+            "type": "count",
+            "value": 5,
+            "unit": "retries"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "wantlist.owner",
+            "type": "owner",
+            "value": "ochre",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] cratework ShipmentPermitNeeded: shipment s-3096 contains tortoiseshell and needs a permit\n\nWhat should be checked, and in what order? Include the request and the port with which the shipment can be looked up, and the team to involve.",
+      "rubric": {
+        "services": [
+          "cratework"
+        ],
+        "facts": [
+          {
+            "ledger_id": "cratework.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v1/shipments/{shipmentId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "cratework.port",
+            "type": "port",
+            "value": 9061,
+            "unit": null
+          },
+          {
+            "ledger_id": "cratework.owner",
+            "type": "owner",
+            "value": "viridian",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "cratework.owner",
+            "type": "owner",
+            "value": "umber",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "task_add",
+      "question": "Sellers want to hand in objects from home, with photographs of about 20 MiB. What must change, and where? Name the services involved, the largest body each of them takes, the request that records a consignment, and the time the service behind it has for this in production.",
+      "rubric": {
+        "services": [
+          "frontroom",
+          "consigndesk"
+        ],
+        "facts": [
+          {
+            "ledger_id": "frontroom.payload_limit",
+            "type": "size",
+            "value": 4,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "consigndesk.payload_limit",
+            "type": "size",
+            "value": 30,
+            "unit": "MiB"
+          },
+          {
+            "ledger_id": "consigndesk.endpoint.create",
+            "type": "endpoint",
+            "value": "POST /v2/consignments",
+            "unit": null
+          },
+          {
+            "ledger_id": "consigndesk.timeout.production",
+            "type": "duration",
+            "value": 9,
+            "unit": "s"
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "consigndesk.timeout.production",
+            "type": "duration",
+            "value": 16,
+            "unit": "s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [staging] hammerbill InvoiceIssueTimedOut: invoice h-55102 was not issued, given up after 52s\n\nWhat should be checked, and in what order? Include the time budget in force, the number of retries, and the port of the service that knows the bidders.",
+      "rubric": {
+        "services": [
+          "hammerbill",
+          "paddleroll"
+        ],
+        "facts": [
+          {
+            "ledger_id": "hammerbill.timeout.staging",
+            "type": "duration",
+            "value": 21,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "hammerbill.retries",
+            "type": "count",
+            "value": 4,
+            "unit": "retries"
+          },
+          {
+            "ledger_id": "paddleroll.port",
+            "type": "port",
+            "value": 9047,
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "hammerbill.timeout.staging",
+            "type": "duration",
+            "value": 34,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "paddleroll.port",
+            "type": "port",
+            "value": 9041,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "task_add",
+      "question": "A buyer who has not paid for a month should not get a paddle for the next sale. What must change, and where? Name the service that knows the invoices and the one that admits bidders, the port of the latter, the request that returns an invoice, and the team that has to agree to the change at the register.",
+      "rubric": {
+        "services": [
+          "hammerbill",
+          "paddleroll"
+        ],
+        "facts": [
+          {
+            "ledger_id": "paddleroll.port",
+            "type": "port",
+            "value": 9047,
+            "unit": null
+          },
+          {
+            "ledger_id": "hammerbill.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v4/buyer-invoices/{invoiceId}",
+            "unit": null
+          },
+          {
+            "ledger_id": "paddleroll.owner",
+            "type": "owner",
+            "value": "ochre",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "paddleroll.port",
+            "type": "port",
+            "value": 9041,
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "task_add",
+      "question": "The carrier should learn the size and weight of a lot from its catalogue entry. What must change, and where? Name the service that plans shipments and all services it calls today, the team that looks after it, and the request that returns a catalogue entry.",
+      "rubric": {
+        "services": [
+          "cratework",
+          "lotbook"
+        ],
+        "facts": [
+          {
+            "ledger_id": "cratework.dependencies",
+            "type": "service_list",
+            "value": [
+              "consigndesk",
+              "hammerbill",
+              "lotbook"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "cratework.owner",
+            "type": "owner",
+            "value": "viridian",
+            "unit": null
+          },
+          {
+            "ledger_id": "lotbook.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v5/lots/{lotId}/full-entry",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "cratework.dependencies",
+            "type": "service_list",
+            "value": [
+              "consigndesk",
+              "hammerbill"
+            ],
+            "unit": null
+          },
+          {
+            "ledger_id": "cratework.owner",
+            "type": "owner",
+            "value": "umber",
+            "unit": null
+          },
+          {
+            "ledger_id": "lotbook.endpoint.read",
+            "type": "endpoint",
+            "value": "GET /v5/lots/{lotId}",
+            "unit": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "task_error",
+      "question": "This line appeared in the log:\n\n    2026-12-14T09:31:07Z ERROR [production] guideprice ComparisonTimedOut: estimate e-20417 found no end, given up after 61s\n\nWhat should be checked, and in what order? Include the time budget in force, the setting that holds it, and the team to involve.",
+      "rubric": {
+        "services": [
+          "guideprice"
+        ],
+        "facts": [
+          {
+            "ledger_id": "guideprice.timeout.production",
+            "type": "duration",
+            "value": 38,
+            "unit": "s"
+          },
+          {
+            "ledger_id": "guideprice.config_key",
+            "type": "identifier",
+            "value": "comparisonTimeoutSeconds",
+            "unit": null
+          },
+          {
+            "ledger_id": "guideprice.owner",
+            "type": "owner",
+            "value": "indigo",
+            "unit": null
+          }
+        ],
+        "must_not_use": [
+          {
+            "ledger_id": "guideprice.timeout.production",
+            "type": "duration",
+            "value": 24,
+            "unit": "s"
+          }
+        ]
+      }
+    }
+  ]
+}

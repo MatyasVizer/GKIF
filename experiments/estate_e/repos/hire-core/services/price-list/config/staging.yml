@@ -1,0 +1,4 @@
+# price-list, staging
+port: 4630
+price_answer_timeout_ms: 1900
+log_level: debug

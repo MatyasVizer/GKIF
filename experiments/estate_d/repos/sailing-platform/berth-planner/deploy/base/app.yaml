@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: berth-planner
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: berth-planner
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: berth-planner
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/berth-planner
+          ports:
+            - name: http
+              containerPort: 10125
+          envFrom:
+            - configMapRef:
+                name: berth-planner-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 1152Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: berth-planner
+spec:
+  selector:
+    app.kubernetes.io/name: berth-planner
+  ports:
+    - name: http
+      port: 10125
+      targetPort: http

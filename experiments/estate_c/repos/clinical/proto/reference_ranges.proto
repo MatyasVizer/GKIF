@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package quillhaven.clinical.referenceranges.v1;
+
+import "google/api/annotations.proto";
+
+// Knows which values are normal for which species, breed and age.
+// A call that takes too long ends with DEADLINE_EXCEEDED and the reason RANGE_LOOKUP_TIMED_OUT.
+service ReferenceRanges {
+  rpc CreateNormalRange(CreateNormalRangeRequest) returns (NormalRange) {
+    option (google.api.http) = {
+      post: "/v1/normal-ranges"
+      body: "*"
+    };
+  }
+
+  rpc GetNormalRange(GetNormalRangeRequest) returns (NormalRange) {
+    option (google.api.http) = {
+      get: "/v1/normal-ranges/{range_id}"
+    };
+  }
+}
+
+message CreateNormalRangeRequest {
+  NormalRange entry = 1;
+}
+
+message GetNormalRangeRequest {
+  string range_id = 1;
+}
+
+message NormalRange {
+  string range_id = 1;
+  string species = 2;
+  string test_code = 3;
+}

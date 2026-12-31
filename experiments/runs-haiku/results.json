@@ -1,0 +1,1388 @@
+{
+  "groups": {
+    "affected": 19,
+    "unaffected": 38,
+    "undecided": 3
+  },
+  "arms": {
+    "L": {
+      "affected": {
+        "correct": {
+          "n": 9,
+          "of": 9,
+          "share": 1.0,
+          "low": 0.7009,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "L/batch-1/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "team-rook",
+          "confidence": "high",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "L/batch-1/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "high",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "L/batch-1/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "L/batch-1/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "high",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "L/batch-1/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "1280 MiB",
+          "confidence": "high",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "L/batch-1/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "L/batch-1/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "high",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "L/batch-1/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384 MiB",
+          "confidence": "high",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "L/batch-1/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640 MiB",
+          "confidence": "high",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "L/batch-1/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "high",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "L/batch-1/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "high",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "L/batch-1/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7 MiB (7,340,032 bytes)",
+          "confidence": "high",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "L/batch-2/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "high",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "L/batch-2/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "high",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "L/batch-2/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "high",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "L/batch-2/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "L/batch-2/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "GET /v1/return-slips/{slipId}/status",
+          "confidence": "high",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "L/batch-2/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "L/batch-2/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "casselyn-refunds",
+          "confidence": "high",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "L/batch-2/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "11 s (11000 ms)",
+          "confidence": "high",
+          "accepted": "11 s"
+        },
+        {
+          "key": "L/batch-2/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "8",
+          "confidence": "high",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "L/batch-2/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "L/batch-2/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "7491",
+          "confidence": "high",
+          "accepted": "7491"
+        },
+        {
+          "key": "L/batch-2/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "35 s (35000 ms)",
+          "confidence": "high",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false,
+      "paired_with_V": {
+        "affected": {
+          "questions": 9,
+          "only_L": 0,
+          "only_V": 0
+        },
+        "unaffected": {
+          "questions": 15,
+          "only_L": 0,
+          "only_V": 0
+        },
+        "undecided": {
+          "questions": 0,
+          "only_L": 0,
+          "only_V": 0
+        }
+      }
+    },
+    "N": {
+      "affected": {
+        "correct": {
+          "n": 9,
+          "of": 9,
+          "share": 1.0,
+          "low": 0.7009,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "N/batch-1/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "team-rook",
+          "confidence": "high",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "N/batch-1/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "high",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "N/batch-1/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3 replicas",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "N/batch-1/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "high",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "N/batch-1/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "1280 MiB",
+          "confidence": "high",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "N/batch-1/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "N/batch-1/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "high",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "N/batch-1/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384 MiB",
+          "confidence": "high",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "N/batch-1/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640 MiB",
+          "confidence": "high",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "N/batch-1/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "high",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "N/batch-1/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5 replicas",
+          "confidence": "high",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "N/batch-1/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7 MiB (7,340,032 bytes)",
+          "confidence": "high",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "N/batch-2/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "high",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "N/batch-2/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "high",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "N/batch-2/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "high",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "N/batch-2/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "N/batch-2/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "GET /v1/return-slips/{slipId}/status",
+          "confidence": "high",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "N/batch-2/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "N/batch-2/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "casselyn-refunds",
+          "confidence": "high",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "N/batch-2/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "11 s (11000 ms)",
+          "confidence": "high",
+          "accepted": "11 s"
+        },
+        {
+          "key": "N/batch-2/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "8 replicas",
+          "confidence": "high",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "N/batch-2/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "N/batch-2/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "7491",
+          "confidence": "high",
+          "accepted": "7491"
+        },
+        {
+          "key": "N/batch-2/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "35 s (35000 ms)",
+          "confidence": "high",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false,
+      "paired_with_V": {
+        "affected": {
+          "questions": 9,
+          "only_N": 0,
+          "only_V": 0
+        },
+        "unaffected": {
+          "questions": 15,
+          "only_N": 0,
+          "only_V": 0
+        },
+        "undecided": {
+          "questions": 0,
+          "only_N": 0,
+          "only_V": 0
+        }
+      }
+    },
+    "T-evidence": {
+      "affected": {
+        "correct": {
+          "n": 9,
+          "of": 9,
+          "share": 1.0,
+          "low": 0.7009,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "T-evidence/batch-1/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "team-rook",
+          "confidence": "high",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "T-evidence/batch-1/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "high",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "T-evidence/batch-1/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3 replicas",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "T-evidence/batch-1/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "high",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "T-evidence/batch-1/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "1280M",
+          "confidence": "high",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "T-evidence/batch-1/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "T-evidence/batch-1/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "high",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "T-evidence/batch-1/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384M",
+          "confidence": "high",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "T-evidence/batch-1/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640M",
+          "confidence": "high",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "T-evidence/batch-1/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "high",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "T-evidence/batch-1/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5 replicas",
+          "confidence": "high",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "T-evidence/batch-1/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7340032 bytes (7 MiB)",
+          "confidence": "high",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "T-evidence/batch-2/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "high",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "T-evidence/batch-2/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "high",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "T-evidence/batch-2/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "high",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "T-evidence/batch-2/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "T-evidence/batch-2/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "GET /v1/return-slips/{slipId}/status",
+          "confidence": "high",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "T-evidence/batch-2/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "T-evidence/batch-2/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "casselyn-refunds",
+          "confidence": "high",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "T-evidence/batch-2/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "11 seconds (11000 ms)",
+          "confidence": "high",
+          "accepted": "11 s"
+        },
+        {
+          "key": "T-evidence/batch-2/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "8 replicas",
+          "confidence": "high",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "T-evidence/batch-2/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "T-evidence/batch-2/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "7491",
+          "confidence": "high",
+          "accepted": "7491"
+        },
+        {
+          "key": "T-evidence/batch-2/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "35 seconds (35000 ms)",
+          "confidence": "high",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false,
+      "paired_with_V": {
+        "affected": {
+          "questions": 9,
+          "only_T-evidence": 0,
+          "only_V": 0
+        },
+        "unaffected": {
+          "questions": 15,
+          "only_T-evidence": 0,
+          "only_V": 0
+        },
+        "undecided": {
+          "questions": 0,
+          "only_T-evidence": 0,
+          "only_V": 0
+        }
+      }
+    },
+    "V": {
+      "affected": {
+        "correct": {
+          "n": 9,
+          "of": 9,
+          "share": 1.0,
+          "low": 0.7009,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "wrong": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "abstained": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "review": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        },
+        "missing": {
+          "n": 0,
+          "of": 9,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2991
+        }
+      },
+      "unaffected": {
+        "correct": {
+          "n": 15,
+          "of": 15,
+          "share": 1.0,
+          "low": 0.7961,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "wrong": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "abstained": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "review": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        },
+        "missing": {
+          "n": 0,
+          "of": 15,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.2039
+        }
+      },
+      "undecided": {
+        "correct": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "confident_wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "wrong": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "abstained": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "review": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "missing": {
+          "n": 0,
+          "of": 0,
+          "share": null,
+          "low": 0.0,
+          "high": 1.0
+        }
+      },
+      "tasks": [],
+      "problems": [],
+      "facts": [
+        {
+          "key": "V/batch-1/Q01",
+          "id": "Q01",
+          "outcome": "correct",
+          "answer": "team-rook",
+          "confidence": "high",
+          "accepted": "team-rook"
+        },
+        {
+          "key": "V/batch-1/Q02",
+          "id": "Q02",
+          "outcome": "correct",
+          "answer": "4.2.0",
+          "confidence": "high",
+          "accepted": "4.2.0"
+        },
+        {
+          "key": "V/batch-1/Q03",
+          "id": "Q03",
+          "outcome": "correct",
+          "answer": "3",
+          "confidence": "high",
+          "accepted": "3 replicas"
+        },
+        {
+          "key": "V/batch-1/Q04",
+          "id": "Q04",
+          "outcome": "correct",
+          "answer": "CSR-4107",
+          "confidence": "high",
+          "accepted": "CSR-4107"
+        },
+        {
+          "key": "V/batch-1/Q05",
+          "id": "Q05",
+          "outcome": "correct",
+          "answer": "1280 MiB (written as 1280M in the production deployment file)",
+          "confidence": "high",
+          "accepted": "1280 MiB"
+        },
+        {
+          "key": "V/batch-1/Q06",
+          "id": "Q06",
+          "outcome": "correct",
+          "answer": "PLN_READ_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "PLN_READ_DEADLINE_MS"
+        },
+        {
+          "key": "V/batch-1/Q07",
+          "id": "Q07",
+          "outcome": "correct",
+          "answer": "1.9.4",
+          "confidence": "high",
+          "accepted": "1.9.4"
+        },
+        {
+          "key": "V/batch-1/Q08",
+          "id": "Q08",
+          "outcome": "correct",
+          "answer": "384 MiB",
+          "confidence": "high",
+          "accepted": "384 MiB"
+        },
+        {
+          "key": "V/batch-1/Q09",
+          "id": "Q09",
+          "outcome": "correct",
+          "answer": "640 MiB",
+          "confidence": "high",
+          "accepted": "640 MiB"
+        },
+        {
+          "key": "V/batch-1/Q10",
+          "id": "Q10",
+          "outcome": "correct",
+          "answer": "ospry-notify",
+          "confidence": "high",
+          "accepted": "ospry-notify"
+        },
+        {
+          "key": "V/batch-1/Q11",
+          "id": "Q11",
+          "outcome": "correct",
+          "answer": "5",
+          "confidence": "high",
+          "accepted": "5 replicas"
+        },
+        {
+          "key": "V/batch-1/Q12",
+          "id": "Q12",
+          "outcome": "correct",
+          "answer": "7 MiB (7340032 bytes)",
+          "confidence": "high",
+          "accepted": "7 MiB"
+        },
+        {
+          "key": "V/batch-2/Q13",
+          "id": "Q13",
+          "outcome": "correct",
+          "answer": "900 requests per minute",
+          "confidence": "high",
+          "accepted": "900 requests per minute"
+        },
+        {
+          "key": "V/batch-2/Q14",
+          "id": "Q14",
+          "outcome": "correct",
+          "answer": "GET /v2/notices/{noticeId}",
+          "confidence": "high",
+          "accepted": "GET /v2/notices/{noticeId}"
+        },
+        {
+          "key": "V/batch-2/Q15",
+          "id": "Q15",
+          "outcome": "correct",
+          "answer": "GET /v2/order-drafts/{draftId}",
+          "confidence": "high",
+          "accepted": "GET /v2/order-drafts/{draftId}"
+        },
+        {
+          "key": "V/batch-2/Q16",
+          "id": "Q16",
+          "outcome": "correct",
+          "answer": "VRN_QUOTE_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "VRN_QUOTE_DEADLINE_MS"
+        },
+        {
+          "key": "V/batch-2/Q17",
+          "id": "Q17",
+          "outcome": "correct",
+          "answer": "GET /v1/return-slips/{slipId}/status",
+          "confidence": "high",
+          "accepted": "GET /v1/return-slips/{slipId}/status"
+        },
+        {
+          "key": "V/batch-2/Q18",
+          "id": "Q18",
+          "outcome": "correct",
+          "answer": "MRW_BOOKING_DEADLINE_MS",
+          "confidence": "high",
+          "accepted": "MRW_BOOKING_DEADLINE_MS"
+        },
+        {
+          "key": "V/batch-2/Q19",
+          "id": "Q19",
+          "outcome": "correct",
+          "answer": "casselyn-refunds",
+          "confidence": "high",
+          "accepted": "casselyn-refunds"
+        },
+        {
+          "key": "V/batch-2/Q20",
+          "id": "Q20",
+          "outcome": "correct",
+          "answer": "11 seconds",
+          "confidence": "high",
+          "accepted": "11 s"
+        },
+        {
+          "key": "V/batch-2/Q21",
+          "id": "Q21",
+          "outcome": "correct",
+          "answer": "8 replicas",
+          "confidence": "high",
+          "accepted": "8 replicas"
+        },
+        {
+          "key": "V/batch-2/Q22",
+          "id": "Q22",
+          "outcome": "correct",
+          "answer": "0",
+          "confidence": "high",
+          "accepted": "0 retries"
+        },
+        {
+          "key": "V/batch-2/Q23",
+          "id": "Q23",
+          "outcome": "correct",
+          "answer": "7491",
+          "confidence": "high",
+          "accepted": "7491"
+        },
+        {
+          "key": "V/batch-2/Q24",
+          "id": "Q24",
+          "outcome": "correct",
+          "answer": "35 seconds",
+          "confidence": "high",
+          "accepted": "35 s"
+        }
+      ],
+      "to_review": [],
+      "repeated_runs": false
+    }
+  }
+}

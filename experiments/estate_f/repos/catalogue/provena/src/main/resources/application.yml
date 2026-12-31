@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: provena
+server:
+  port: 9052
+provena:
+  maxRetries: 3
+upstreams:
+  consigndesk: http://consigndesk.apps.everscombe.example:9060
+  lotbook: http://lotbook.apps.everscombe.example:9050
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+provena:
+  registerSearchTimeoutSeconds: 160
+logging:
+  level:
+    root: info

@@ -1,0 +1,14 @@
+[
+  {"id": "Q25", "answer": "POST /v2/cue-requests", "confidence": "high", "files": ["repos/airchain/docs/chinook.md", "repos/airchain/cmd/chinook/main.go", "repos/airchain/postman/airchain.postman_collection.json"]},
+  {"id": "Q26", "answer": "GET /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["repos/commercial/README.md", "repos/commercial/levanter/swagger.json", "repos/commercial/levanter/src/main.ts"]},
+  {"id": "Q27", "answer": "DELETE /v4/airtime-bookings/{booking_id}", "confidence": "high", "files": ["repos/commercial/README.md", "repos/commercial/levanter/swagger.json", "repos/commercial/levanter/src/main.ts"]},
+  {"id": "Q28", "answer": "sirocco, chinook", "confidence": "medium", "files": ["repos/commercial/README.md", "repos/commercial/levanter/config/default.json5", "repos/signal-infra/cluster/calls.tf"]},
+  {"id": "Q29", "answer": "12500 requests per minute", "confidence": "high", "files": ["repos/signal-infra/edge/haproxy.cfg", "repos/studio-manual/docs/lists/edge.md"]},
+  {"id": "Q30", "answer": "sirocco", "confidence": "high", "files": ["repos/airchain/docs/khamsin.md", "repos/airchain/deploy/units/khamsin.container", "repos/signal-infra/cluster/calls.tf"]},
+  {"id": "Q31", "answer": "3 MiB", "confidence": "high", "files": ["repos/editorial/sirocco/README.md", "repos/signal-infra/edge/haproxy.cfg", "repos/studio-manual/docs/lists/sizes.md"]},
+  {"id": "Q32", "answer": "signInMaxWait", "confidence": "high", "files": ["repos/listeners/zephyr/README.md", "repos/listeners/zephyr/src/main/resources/application-production.yaml", "repos/listeners/zephyr/src/main/resources/application-staging.yaml"]},
+  {"id": "Q33", "answer": "2 retries", "confidence": "medium", "files": ["repos/airchain/docs/chinook.md", "repos/airchain/deploy/units/chinook.container", "repos/airchain/cmd/chinook/main.go", "wiki/services/chinook.md"]},
+  {"id": "Q34", "answer": "0.11.6", "confidence": "high", "files": ["repos/editorial/harmattan/README.md", "repos/editorial/harmattan/pyproject.toml", "repos/studio-manual/docs/lists/programs.md"]},
+  {"id": "Q35", "answer": "384 MiB", "confidence": "high", "files": ["repos/airchain/deploy/units/khamsin.container", "repos/airchain/docs/khamsin.md", "repos/airchain/deploy/machines.toml"]},
+  {"id": "Q36", "answer": "POST /v3/recordings", "confidence": "high", "files": ["repos/editorial/tramontana/README.md", "repos/editorial/tramontana/schema.yaml", "repos/editorial/tramontana/src/tramontana/urls.py"]}
+]

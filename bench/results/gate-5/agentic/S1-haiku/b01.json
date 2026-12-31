@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "answer": "DELETE /v2/cues/{cue_id}", "confidence": "high", "files": ["repos/airchain/docs/chinook.md", "repos/airchain/cmd/chinook/main.go"]},
+  {"id": "Q02", "answer": "Kilo", "confidence": "medium", "files": ["repos/signal-infra/rota/services.tf", "repos/airchain/docs/bora.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q03", "answer": "Tango", "confidence": "medium", "files": ["repos/signal-infra/rota/services.tf", "repos/editorial/harmattan/README.md", "repos/studio-manual/docs/on-call/tango.md"]},
+  {"id": "Q04", "answer": "24480", "confidence": "high", "files": ["repos/listeners/zephyr/src/main/resources/application.yaml", "repos/listeners/zephyr/README.md", "repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q05", "answer": "PROGRAMME_SAVE_MAX_WAIT", "confidence": "high", "files": ["repos/editorial/sirocco/src/sirocco/settings/production.py"]},
+  {"id": "Q06", "answer": "Levanter", "confidence": "high", "files": ["wiki/service-dependencies.md", "repos/signal-infra/cluster/calls.tf", "repos/listeners/zephyr/README.md"]},
+  {"id": "Q07", "answer": "2.4.7", "confidence": "high", "files": ["repos/commercial/pampero/package.json", "repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q08", "answer": "11 s", "confidence": "high", "files": ["repos/editorial/tramontana/src/tramontana/settings/production.py"]},
+  {"id": "Q09", "answer": "21110", "confidence": "high", "files": ["repos/airchain/cmd/chinook/main.go", "repos/airchain/docs/chinook.md", "repos/airchain/deploy/units/chinook.container"]},
+  {"id": "Q10", "answer": "150 s", "confidence": "high", "files": ["repos/editorial/ostro/src/ostro/settings/production.py"]},
+  {"id": "Q11", "answer": "8.1.0", "confidence": "high", "files": ["repos/listeners/zephyr/build.gradle.kts", "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml", "repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q12", "answer": "TXT2402", "confidence": "high", "files": ["repos/editorial/harmattan/src/harmattan/faults.py", "repos/editorial/harmattan/src/harmattan/management/commands/transcribe.py"]}
+]

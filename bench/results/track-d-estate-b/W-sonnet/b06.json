@@ -1,0 +1,49 @@
+[
+ {
+  "id": "T01",
+  "answer": "WEN-E73 means wendle closed a batch at its limit: MATCH_BATCH_DEADLINE, 90s per batch in production (this one ran 118s). Failed calls are not retried (retries none); the next batch picks up the 342 payments left. Crew: crew-bramble (two copies, port 8255).\n\nCheck in this order:\n1. Confirm the next batch takes the remaining payments, and whether WEN-E73 recurs.\n2. If it recurs, find what was slow, starting with corvane, the only service wendle calls (look for CRV-E60; corvane limit 25s, up to 5 retries).\n3. If corvane is slow, check what it calls: brackle, ostwick and fenwright.\n4. Count wendle's copies (2 expected) and check memory (704Mi per copy). Nobody calls wendle, so there are no callers to check.\n\nDo not raise the limit before knowing what was slow. If all of a day's payments are open, the bank has changed its file format: ask the bank for the old format and do not match by hand. wendle does not run in staging.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/wendle.md",
+   "wiki/limits-and-timeouts.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/services/corvane.md"
+  ]
+ },
+ {
+  "id": "T02",
+  "answer": "OST-E12 is a data problem: leave the pods alone; restarting does not help. ostwick is reached on port 8131. Readings are written into it by tambrel (POST /api/v3/archive-entries). Crew: crew-lantern.\n\nCheck in this order:\n1. Fetch e-3310087 with GET /api/v3/archive-entries/{entry_id} and see what it refers to (likely a correction pointing at an older entry).\n2. Fetch e-3298114 the same way to confirm it is missing.\n3. Check how e-3310087 arrived: tambrel's records for that reading. Entries are never changed, so a fix would be a new entry, not an edit.\n4. If the entry has really been lost, ask early about backups (kept 35 days; fetching one takes most of a morning).\n5. Watch the readers of ostwick, skerrow and corvane, for effects.\n\nSteps 3 to 5 are my suggestion; the wiki only says it is a data problem.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/ostwick.md",
+   "wiki/services/tambrel.md",
+   "wiki/on-call-cheat-sheet.md",
+   "wiki/ownership-and-contacts.md"
+  ]
+ },
+ {
+  "id": "T03",
+  "answer": "tambrel notices bad signatures (TAM-E31); its production limit is 30s (INTAKE_REQUEST_DEADLINE). It must never call mossop, the alarm service. Today skerrow raises alarms about readings, through mossop.\n\nChanges:\n1. First write a new decision in platform/decisions lifting or working around the ban (no reason for it is recorded). Do not just add an address.\n2. If allowed: tambrel code (telemetry/apps/tambrel) calls mossop on TAM-E31; add MOSSOP_ADDR to its production and staging ConfigMaps; update who-calls-whom; get mossop's interface (port 9337, undocumented) from crew-gannet.\n3. Send asynchronously: mossop has 5s and up to 8 retries, which can exceed tambrel's 30s.\n4. mossop groups alarms by street; only the first of a new kind is never held back, so ask crew-gannet about \"at once\".\n\nAlternative keeping the ban: tambrel records the failure where skerrow can read it and skerrow raises the alarm. The wiki does not say rejected readings are stored, and this is slower.",
+  "confidence": "high",
+  "files": [
+   "wiki/services/tambrel.md",
+   "wiki/services/mossop.md",
+   "wiki/services/skerrow.md",
+   "wiki/service-dependencies.md"
+  ]
+ },
+ {
+  "id": "T04",
+  "answer": "Change corvane (billing, crew-bramble, port 8242) to accept a run for one household. The wiki describes no call that explicitly starts a run; the only creating call is POST /api/v4/invoices (\"Create an invoice\"), and it gives no request fields. Confirm with crew-bramble.\n\nInvolved: corvane; brackle for tariffs (port 8230, BRACKLE_ADDR, time limit TARIFF_LOOKUP_TIMEOUT 750ms production); ostwick for readings; fenwright for the letter. yarrick must not trigger it (yarrick → corvane is forbidden). The wiki names no office-facing program; dunmere is for members and gives up after 10s, while corvane allows 25s.\n\nWhere: corvane's code and openapi.json under billing/corvane; bump the version in pyproject.toml, openapi.json, README (and the billing/README.md table) and the manifests; two reviewers. Keep invoice numbers gapless. No releases in the 5 days before a run.",
+  "confidence": "medium",
+  "files": [
+   "wiki/services/corvane.md",
+   "wiki/services/brackle.md",
+   "wiki/api-reference.md",
+   "wiki/service-dependencies.md",
+   "wiki/configuration.md",
+   "wiki/releases.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ }
+]

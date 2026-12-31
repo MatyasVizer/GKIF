@@ -1,0 +1,7 @@
+Downloads made inside the container, 2026-12-23
+image    ubuntu@sha256:72297848456d5d37d1262630108ab308d3e9ec7ed1c3286a32fe09856619a782   already on the machine, not downloaded
+apt      http://archive.ubuntu.com/ubuntu, http://security.ubuntu.com/ubuntu (noble)        35.0 MB lists + 102 MB packages (ca-certificates curl git gcc g++ make libc6-dev time python3 and what they need)
+rustup   https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init     21,372,136 bytes, SHA-256 checked against the file beside it
+rust     nightly-2026-08-15, fetched by rustup from static.rust-lang.org                    614 MB installed
+source   https://github.com/anthropics/rattle.git, depth 1, commit 3237c1496bb7566637d2bacf51c67d8c984d4e56   158 MB of git data
+crates   crates.io, versions fixed by antt/Cargo.lock                                       sizes in crates.txt

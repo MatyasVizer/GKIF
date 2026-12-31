@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Lindrop Dispatch",
+    "version": "3.8.1",
+    "x-owner": "team-rook"
+  },
+  "servers": [
+    {
+      "url": "http://lindrop-dispatch:7450"
+    }
+  ],
+  "x-rate-limit-per-minute": 450,
+  "x-max-request-bytes": 8388608,
+  "paths": {
+    "/v3/pickup-slots": {
+      "post": {
+        "operationId": "createLindropRecord",
+        "summary": "Create or replace a record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error LDP-7204."
+          }
+        }
+      }
+    },
+    "/v3/pickup-slots/{slotId}": {
+      "get": {
+        "operationId": "readLindropRecord",
+        "summary": "Read one record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error LDP-7204."
+          }
+        }
+      }
+    }
+  }
+}

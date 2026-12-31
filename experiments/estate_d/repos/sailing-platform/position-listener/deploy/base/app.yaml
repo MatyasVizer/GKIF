@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: position-listener
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: position-listener
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: position-listener
+    spec:
+      containers:
+        - name: app
+          image: cr.tolvanes.example/position-listener
+          ports:
+            - name: http
+              containerPort: 10138
+          envFrom:
+            - configMapRef:
+                name: position-listener-settings
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              memory: 416Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: position-listener
+spec:
+  selector:
+    app.kubernetes.io/name: position-listener
+  ports:
+    - name: http
+      port: 10138
+      targetPort: http

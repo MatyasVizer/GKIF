@@ -1,0 +1,5666 @@
+{
+  "state": "changed",
+  "facts": [
+    {
+      "id": "chinook.timeout.production",
+      "service": "chinook",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 450,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container.d/production.conf",
+          "line": 2,
+          "text": "450ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 25,
+          "text": "450 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 12,
+          "text": "450 ms",
+          "form": "sec"
+        },
+        {
+          "file": "repos/studio-manual/docs/off-air/2026-08-08-four-minutes-of-silence.md",
+          "line": 9,
+          "text": "450 milliseconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "chinook.timeout.staging",
+      "service": "chinook",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1300,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container.d/staging.conf",
+          "line": 2,
+          "text": "1300ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 25,
+          "text": "1300 milliseconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 30,
+          "text": "1300 ms",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "chinook.retries",
+      "service": "chinook",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 0,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 9,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 27,
+          "text": "2 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "chinook.port",
+      "service": "chinook",
+      "key": "port",
+      "type": "port",
+      "value": 21110,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/chinook/main.go",
+          "line": 27,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 8,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 15,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 21,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 34,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 47,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 6,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 4,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 29,
+          "text": "21110",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 11,
+          "text": "21110",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chinook.replicas.production",
+      "service": "chinook",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/machines.toml",
+          "line": 4,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 31,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 10,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/off-air/2026-08-08-four-minutes-of-silence.md",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 10,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chinook.memory_limit",
+      "service": "chinook",
+      "key": "memory limit",
+      "type": "size",
+      "value": 768,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 15,
+          "text": "768M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 31,
+          "text": "768 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 10,
+          "text": "0.75 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "chinook.payload_limit",
+      "service": "chinook",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 1,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 21,
+          "text": "1 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 28,
+          "text": "1048576",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 10,
+          "text": "1MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "chinook.rate_limit",
+      "service": "chinook",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 640,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 27,
+          "text": "640",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 10,
+          "text": "640",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "chinook.version",
+      "service": "chinook",
+      "key": "service version",
+      "type": "version",
+      "value": "10.3.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 6,
+          "text": "10.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 5,
+          "text": "10.3.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 11,
+          "text": "10.3.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.create",
+      "service": "chinook",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/cue-requests",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "POST /v2/cues",
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/chinook/main.go",
+          "line": 24,
+          "text": "POST /v2/cue-requests",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 17,
+          "text": "POST /v2/cue-requests",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 21,
+          "text": "/v2/cue-requests",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.read",
+      "service": "chinook",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/cues/{cue_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/chinook/main.go",
+          "line": 25,
+          "text": "GET /v2/cues/{cue_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 18,
+          "text": "GET /v2/cues/{cue_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 34,
+          "text": "/v2/cues/:cue_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "chinook.endpoint.cancel",
+      "service": "chinook",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v2/cues/{cue_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/chinook/main.go",
+          "line": 26,
+          "text": "DELETE /v2/cues/{cue_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 19,
+          "text": "DELETE /v2/cues/{cue_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 47,
+          "text": "/v2/cues/:cue_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "chinook.owner",
+      "service": "chinook",
+      "key": "owning team",
+      "type": "owner",
+      "value": "foxtrot",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 39,
+          "text": "Foxtrot",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 4,
+          "text": "foxtrot",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 10,
+          "text": "Foxtrot",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "chinook.error_code",
+      "service": "chinook",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "CUE1108",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/internal/chinook/faults.go",
+          "line": 8,
+          "text": "CUE1108",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/off-air/2026-08-08-four-minutes-of-silence.md",
+          "line": 9,
+          "text": "CUE1108",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 12,
+          "text": "CUE1108",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chinook.config_key",
+      "service": "chinook",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "CUE_START_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/chinook/main.go",
+          "line": 13,
+          "text": "CUE_START_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/chinook.container.d/production.conf",
+          "line": 2,
+          "text": "CUE_START_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/chinook.container.d/staging.conf",
+          "line": 2,
+          "text": "CUE_START_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 25,
+          "text": "CUE_START_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 12,
+          "text": "CUE_START_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "chinook.dependencies",
+      "service": "chinook",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sirocco",
+        "bora"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 10,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 11,
+          "text": "bora",
+          "form": "member"
+        },
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 35,
+          "text": "sirocco and bora",
+          "form": "list"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 8,
+          "text": "sirocco and bora",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "chinook.forbidden_caller",
+      "service": "chinook",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "khamsin",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/chinook.md",
+          "line": 35,
+          "text": "khamsin",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/calls-we-do-not-make.md",
+          "line": 8,
+          "text": "khamsin",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.timeout.production",
+      "service": "bora",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 5,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/bora.container.d/production.conf",
+          "line": 2,
+          "text": "5s",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 24,
+          "text": "5 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 13,
+          "text": "5 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "bora.timeout.staging",
+      "service": "bora",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 13,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/bora.container.d/staging.conf",
+          "line": 2,
+          "text": "13s",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 24,
+          "text": "13 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 31,
+          "text": "13 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "bora.port",
+      "service": "bora",
+      "key": "port",
+      "type": "port",
+      "value": 21120,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/bora/main.go",
+          "line": 20,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/bora.container",
+          "line": 8,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 11,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 15,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 66,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 79,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/base.py",
+          "line": 9,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 36,
+          "text": "21120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 10,
+          "text": "21120",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.replicas.production",
+      "service": "bora",
+      "key": "replicas",
+      "type": "count",
+      "value": 6,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/machines.toml",
+          "line": 5,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 28,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 11,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 10,
+          "text": "6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.memory_limit",
+      "service": "bora",
+      "key": "memory limit",
+      "type": "size",
+      "value": 4096,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 3072,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/bora.container",
+          "line": 12,
+          "text": "4096M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 28,
+          "text": "4096 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 11,
+          "text": "4 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "bora.payload_limit",
+      "service": "bora",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 2,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 20,
+          "text": "2 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 35,
+          "text": "2097152",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 11,
+          "text": "2MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "bora.rate_limit",
+      "service": "bora",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 12500,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 9000,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 34,
+          "text": "12500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 11,
+          "text": "12,500",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "bora.version",
+      "service": "bora",
+      "key": "service version",
+      "type": "version",
+      "value": "2.8.5",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/bora.container",
+          "line": 6,
+          "text": "2.8.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 5,
+          "text": "2.8.5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 10,
+          "text": "2.8.5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.endpoint.create",
+      "service": "bora",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/mounts",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/bora/main.go",
+          "line": 18,
+          "text": "POST /v1/mounts",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 17,
+          "text": "POST /v1/mounts",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 66,
+          "text": "/v1/mounts",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "bora.endpoint.read",
+      "service": "bora",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/mounts/{mount_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/bora/main.go",
+          "line": 19,
+          "text": "GET /v1/mounts/{mount_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 18,
+          "text": "GET /v1/mounts/{mount_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/postman/airchain.postman_collection.json",
+          "line": 79,
+          "text": "/v1/mounts/:mount_id",
+          "form": "colon_path"
+        }
+      ]
+    },
+    {
+      "id": "bora.owner",
+      "service": "bora",
+      "key": "owning team",
+      "type": "owner",
+      "value": "kilo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "foxtrot",
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 36,
+          "text": "Kilo",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 5,
+          "text": "kilo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 10,
+          "text": "Kilo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "bora.error_code",
+      "service": "bora",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "MNT1207",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/internal/bora/faults.go",
+          "line": 8,
+          "text": "MNT1207",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 12,
+          "text": "MNT1207",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.config_key",
+      "service": "bora",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "MOUNT_OPEN_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/bora/main.go",
+          "line": 12,
+          "text": "MOUNT_OPEN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/bora.container.d/production.conf",
+          "line": 2,
+          "text": "MOUNT_OPEN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/bora.container.d/staging.conf",
+          "line": 2,
+          "text": "MOUNT_OPEN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 24,
+          "text": "MOUNT_OPEN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 13,
+          "text": "MOUNT_OPEN_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "bora.forbidden_caller",
+      "service": "bora",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "harmattan",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/bora.md",
+          "line": 32,
+          "text": "harmattan",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/calls-we-do-not-make.md",
+          "line": 9,
+          "text": "harmattan",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.timeout.production",
+      "service": "khamsin",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 70,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container.d/production.conf",
+          "line": 2,
+          "text": "70s",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 19,
+          "text": "70 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 14,
+          "text": "70 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.timeout.staging",
+      "service": "khamsin",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 160,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container.d/staging.conf",
+          "line": 2,
+          "text": "160s",
+          "form": "go"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 19,
+          "text": "160 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 32,
+          "text": "160 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.retries",
+      "service": "khamsin",
+      "key": "retry count",
+      "type": "count",
+      "value": 6,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 9,
+          "text": "6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 21,
+          "text": "6 retries",
+          "form": "retry_noun"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.port",
+      "service": "khamsin",
+      "key": "port",
+      "type": "port",
+      "value": 21130,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/khamsin/main.go",
+          "line": 39,
+          "text": "21130",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 8,
+          "text": "21130",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 15,
+          "text": "21130",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 13,
+          "text": "21130",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.replicas.production",
+      "service": "khamsin",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/machines.toml",
+          "line": 6,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 25,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 12,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 10,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.memory_limit",
+      "service": "khamsin",
+      "key": "memory limit",
+      "type": "size",
+      "value": 384,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 14,
+          "text": "384M",
+          "form": "compose_size"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 25,
+          "text": "384 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 12,
+          "text": "0.375 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.version",
+      "service": "khamsin",
+      "key": "service version",
+      "type": "version",
+      "value": "0.19.4",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 6,
+          "text": "0.19.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 5,
+          "text": "0.19.4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 13,
+          "text": "0.19.4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.owner",
+      "service": "khamsin",
+      "key": "owning team",
+      "type": "owner",
+      "value": "romeo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 33,
+          "text": "Romeo",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 6,
+          "text": "romeo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 10,
+          "text": "Romeo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.error_code",
+      "service": "khamsin",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "WIR1304",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/internal/khamsin/faults.go",
+          "line": 8,
+          "text": "WIR1304",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 12,
+          "text": "WIR1304",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.config_key",
+      "service": "khamsin",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "AGENCY_FETCH_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "WIRE_FETCH_MAX_WAIT",
+      "stated_in": [
+        {
+          "file": "repos/airchain/cmd/khamsin/main.go",
+          "line": 14,
+          "text": "AGENCY_FETCH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container.d/production.conf",
+          "line": 2,
+          "text": "AGENCY_FETCH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container.d/staging.conf",
+          "line": 2,
+          "text": "AGENCY_FETCH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 19,
+          "text": "AGENCY_FETCH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 14,
+          "text": "AGENCY_FETCH_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "khamsin.dependencies",
+      "service": "khamsin",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sirocco"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 10,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/airchain/docs/khamsin.md",
+          "line": 29,
+          "text": "sirocco",
+          "form": "list"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 10,
+          "text": "sirocco",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.timeout.production",
+      "service": "sirocco",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 14,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 22,
+          "text": "14 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/production.py",
+          "line": 6,
+          "text": "14",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 15,
+          "text": "14 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.timeout.staging",
+      "service": "sirocco",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 22,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": 37,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 22,
+          "text": "22 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/staging.py",
+          "line": 6,
+          "text": "22",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 33,
+          "text": "22 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.retries",
+      "service": "sirocco",
+      "key": "retry count",
+      "type": "count",
+      "value": 2,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 26,
+          "text": "2 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/base.py",
+          "line": 6,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.port",
+      "service": "sirocco",
+      "key": "port",
+      "type": "port",
+      "value": 22210,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/airchain/deploy/units/chinook.container",
+          "line": 10,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/airchain/deploy/units/khamsin.container",
+          "line": 10,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 5,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/base.py",
+          "line": 10,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 9,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/gunicorn.conf.py",
+          "line": 1,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 7,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 10,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 7,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 7,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 43,
+          "text": "22210",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 17,
+          "text": "22210",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.replicas.production",
+      "service": "sirocco",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 9,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 13,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 18,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.memory_limit",
+      "service": "sirocco",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1024,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 10,
+          "text": "1024 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 8,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 8,
+          "text": "1024",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 13,
+          "text": "1 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.payload_limit",
+      "service": "sirocco",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 3,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 11,
+          "text": "3 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 42,
+          "text": "3145728",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 12,
+          "text": "3MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.rate_limit",
+      "service": "sirocco",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1400,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 2200,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 41,
+          "text": "1400",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 12,
+          "text": "1,400",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.version",
+      "service": "sirocco",
+      "key": "service version",
+      "type": "version",
+      "value": "6.1.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 8,
+          "text": "6.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/pyproject.toml",
+          "line": 3,
+          "text": "6.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 4,
+          "text": "6.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 6,
+          "text": "6.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 6,
+          "text": "6.1.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 17,
+          "text": "6.1.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.endpoint.create",
+      "service": "sirocco",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v5/programmes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 15,
+          "text": "POST /v5/programmes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 9,
+          "text": "/v5/programmes",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/urls.py",
+          "line": 6,
+          "text": "v5/programmes",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.endpoint.read",
+      "service": "sirocco",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v5/programmes/{programme_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v5"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 16,
+          "text": "GET /v5/programmes/{programme_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 19,
+          "text": "/v5/programmes/{programme_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/urls.py",
+          "line": 7,
+          "text": "v5/programmes/<programme_id>",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.owner",
+      "service": "sirocco",
+      "key": "owning team",
+      "type": "owner",
+      "value": "foxtrot",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 7,
+          "text": "Foxtrot",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 7,
+          "text": "foxtrot",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 18,
+          "text": "Foxtrot",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.error_code",
+      "service": "sirocco",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "PRG2106",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 18,
+          "text": "PRG2106",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/schema.yaml",
+          "line": 34,
+          "text": "PRG2106",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/faults.py",
+          "line": 9,
+          "text": "PRG2106",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/foxtrot.md",
+          "line": 20,
+          "text": "PRG2106",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.config_key",
+      "service": "sirocco",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "PROGRAMME_SAVE_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 22,
+          "text": "PROGRAMME_SAVE_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/production.py",
+          "line": 6,
+          "text": "PROGRAMME_SAVE_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/staging.py",
+          "line": 6,
+          "text": "PROGRAMME_SAVE_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 15,
+          "text": "PROGRAMME_SAVE_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "sirocco.dependencies",
+      "service": "sirocco",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "tramontana"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/sirocco/README.md",
+          "line": 26,
+          "text": "tramontana",
+          "form": "list"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/base.py",
+          "line": 9,
+          "text": "tramontana",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 5,
+          "text": "tramontana",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 6,
+          "text": "tramontana",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.timeout.production",
+      "service": "tramontana",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 11,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 7,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 22,
+          "text": "11 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/settings/production.py",
+          "line": 6,
+          "text": "11",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 16,
+          "text": "11 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.timeout.staging",
+      "service": "tramontana",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 21,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 22,
+          "text": "21 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/settings/staging.py",
+          "line": 6,
+          "text": "21",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 34,
+          "text": "21 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.port",
+      "service": "tramontana",
+      "key": "port",
+      "type": "port",
+      "value": 22220,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 5,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/sirocco/src/sirocco/settings/base.py",
+          "line": 9,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 9,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/gunicorn.conf.py",
+          "line": 1,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 7,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 14,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 14,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 50,
+          "text": "22220",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 19,
+          "text": "22220",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.replicas.production",
+      "service": "tramontana",
+      "key": "replicas",
+      "type": "count",
+      "value": 5,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 16,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 14,
+          "text": "5",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 10,
+          "text": "5",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.memory_limit",
+      "service": "tramontana",
+      "key": "memory limit",
+      "type": "size",
+      "value": 2560,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 10,
+          "text": "2560 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 15,
+          "text": "2560",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 15,
+          "text": "2560",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 14,
+          "text": "2.5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.payload_limit",
+      "service": "tramontana",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 80,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 11,
+          "text": "80 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 49,
+          "text": "83886080",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 13,
+          "text": "80MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.rate_limit",
+      "service": "tramontana",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 1700,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 48,
+          "text": "1700",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 13,
+          "text": "1,700",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.version",
+      "service": "tramontana",
+      "key": "service version",
+      "type": "version",
+      "value": "4.18.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "4.16.0",
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 8,
+          "text": "4.18.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/pyproject.toml",
+          "line": 3,
+          "text": "4.18.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 4,
+          "text": "4.18.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 13,
+          "text": "4.18.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 13,
+          "text": "4.18.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 19,
+          "text": "4.18.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.endpoint.create",
+      "service": "tramontana",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v3/recordings",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 15,
+          "text": "POST /v3/recordings",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 9,
+          "text": "/v3/recordings",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/urls.py",
+          "line": 6,
+          "text": "v3/recordings",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.endpoint.read",
+      "service": "tramontana",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v3/recordings/{recording_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v3"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 16,
+          "text": "GET /v3/recordings/{recording_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 19,
+          "text": "/v3/recordings/{recording_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/urls.py",
+          "line": 7,
+          "text": "v3/recordings/<recording_id>",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.owner",
+      "service": "tramontana",
+      "key": "owning team",
+      "type": "owner",
+      "value": "tango",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 7,
+          "text": "Tango",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 8,
+          "text": "tango",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 10,
+          "text": "Tango",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.error_code",
+      "service": "tramontana",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "REC2203",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 18,
+          "text": "REC2203",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/schema.yaml",
+          "line": 34,
+          "text": "REC2203",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/faults.py",
+          "line": 9,
+          "text": "REC2203",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 12,
+          "text": "REC2203",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.config_key",
+      "service": "tramontana",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "RECORDING_LOAD_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 22,
+          "text": "RECORDING_LOAD_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/settings/production.py",
+          "line": 6,
+          "text": "RECORDING_LOAD_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/tramontana/src/tramontana/settings/staging.py",
+          "line": 6,
+          "text": "RECORDING_LOAD_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 16,
+          "text": "RECORDING_LOAD_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "tramontana.forbidden_caller",
+      "service": "tramontana",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "solano",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/tramontana/README.md",
+          "line": 26,
+          "text": "solano",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/minutes/2025-09-11.md",
+          "line": 14,
+          "text": "solano",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/calls-we-do-not-make.md",
+          "line": 10,
+          "text": "solano",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.timeout.production",
+      "service": "ostro",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 150,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 240,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 22,
+          "text": "150 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/production.py",
+          "line": 6,
+          "text": "150",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 17,
+          "text": "150 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "ostro.timeout.staging",
+      "service": "ostro",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 600,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 22,
+          "text": "600 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/staging.py",
+          "line": 6,
+          "text": "600",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 35,
+          "text": "600 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "ostro.retries",
+      "service": "ostro",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 26,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/base.py",
+          "line": 6,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.port",
+      "service": "ostro",
+      "key": "port",
+      "type": "port",
+      "value": 22230,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 6,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/base.py",
+          "line": 8,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 9,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/gunicorn.conf.py",
+          "line": 1,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 7,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 21,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 21,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 57,
+          "text": "22230",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 15,
+          "text": "22230",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.replicas.production",
+      "service": "ostro",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 23,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 15,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.memory_limit",
+      "service": "ostro",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1536,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 10,
+          "text": "1536 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 22,
+          "text": "1536",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 22,
+          "text": "1536",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 15,
+          "text": "1.5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "ostro.payload_limit",
+      "service": "ostro",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 250,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 11,
+          "text": "250 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 56,
+          "text": "262144000",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 14,
+          "text": "250MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "ostro.rate_limit",
+      "service": "ostro",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 480,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 55,
+          "text": "480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 14,
+          "text": "480",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "ostro.version",
+      "service": "ostro",
+      "key": "service version",
+      "type": "version",
+      "value": "3.2.8",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 8,
+          "text": "3.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/pyproject.toml",
+          "line": 3,
+          "text": "3.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 4,
+          "text": "3.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 20,
+          "text": "3.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 20,
+          "text": "3.2.8",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 15,
+          "text": "3.2.8",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.endpoint.create",
+      "service": "ostro",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v2/episodes",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 15,
+          "text": "POST /v2/episodes",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 9,
+          "text": "/v2/episodes",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/urls.py",
+          "line": 6,
+          "text": "v2/episodes",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "ostro.endpoint.read",
+      "service": "ostro",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v2/published-episodes/{episode_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v2"
+      },
+      "previous_value": "GET /v2/episodes/{episode_id}",
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 16,
+          "text": "GET /v2/published-episodes/{episode_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 19,
+          "text": "/v2/published-episodes/{episode_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/urls.py",
+          "line": 7,
+          "text": "v2/published-episodes/<episode_id>",
+          "form": "django_path"
+        }
+      ]
+    },
+    {
+      "id": "ostro.owner",
+      "service": "ostro",
+      "key": "owning team",
+      "type": "owner",
+      "value": "romeo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 7,
+          "text": "Romeo",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 9,
+          "text": "romeo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 18,
+          "text": "Romeo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "ostro.error_code",
+      "service": "ostro",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "EPI2309",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 18,
+          "text": "EPI2309",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/schema.yaml",
+          "line": 34,
+          "text": "EPI2309",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/faults.py",
+          "line": 9,
+          "text": "EPI2309",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/romeo.md",
+          "line": 20,
+          "text": "EPI2309",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.config_key",
+      "service": "ostro",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "EPISODE_PUBLISH_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 22,
+          "text": "EPISODE_PUBLISH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/production.py",
+          "line": 6,
+          "text": "EPISODE_PUBLISH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/staging.py",
+          "line": 6,
+          "text": "EPISODE_PUBLISH_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 17,
+          "text": "EPISODE_PUBLISH_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "ostro.dependencies",
+      "service": "ostro",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "bora",
+        "sirocco"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/ostro/README.md",
+          "line": 26,
+          "text": "bora and sirocco",
+          "form": "list"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/base.py",
+          "line": 9,
+          "text": "bora",
+          "form": "member"
+        },
+        {
+          "file": "repos/editorial/ostro/src/ostro/settings/base.py",
+          "line": 10,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 6,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 12,
+          "text": "bora and sirocco",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.timeout.production",
+      "service": "harmattan",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 900,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 18,
+          "text": "900 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/production.py",
+          "line": 6,
+          "text": "900",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 18,
+          "text": "900 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.timeout.staging",
+      "service": "harmattan",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1500,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 18,
+          "text": "1500 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/staging.py",
+          "line": 6,
+          "text": "1500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 36,
+          "text": "1500 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.retries",
+      "service": "harmattan",
+      "key": "retry count",
+      "type": "count",
+      "value": 1,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 22,
+          "text": "1 retry",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/base.py",
+          "line": 5,
+          "text": "1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.port",
+      "service": "harmattan",
+      "key": "port",
+      "type": "port",
+      "value": 22240,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 9,
+          "text": "22240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/management/commands/transcribe.py",
+          "line": 10,
+          "text": "22240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 28,
+          "text": "22240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 28,
+          "text": "22240",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 12,
+          "text": "22240",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.replicas.production",
+      "service": "harmattan",
+      "key": "replicas",
+      "type": "count",
+      "value": 3,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 30,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 16,
+          "text": "3",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 18,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.memory_limit",
+      "service": "harmattan",
+      "key": "memory limit",
+      "type": "size",
+      "value": 8192,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 10,
+          "text": "8192 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 29,
+          "text": "8192",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 29,
+          "text": "8192",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 16,
+          "text": "8 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.version",
+      "service": "harmattan",
+      "key": "service version",
+      "type": "version",
+      "value": "0.11.6",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 8,
+          "text": "0.11.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/pyproject.toml",
+          "line": 3,
+          "text": "0.11.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 27,
+          "text": "0.11.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 27,
+          "text": "0.11.6",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 12,
+          "text": "0.11.6",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.owner",
+      "service": "harmattan",
+      "key": "owning team",
+      "type": "owner",
+      "value": "tango",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "romeo",
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 7,
+          "text": "Tango",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 10,
+          "text": "tango",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 18,
+          "text": "Tango",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.error_code",
+      "service": "harmattan",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "TXT2402",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/faults.py",
+          "line": 9,
+          "text": "TXT2402",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 20,
+          "text": "TXT2402",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.config_key",
+      "service": "harmattan",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "TRANSCRIPT_RUN_MAX_WAIT",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 18,
+          "text": "TRANSCRIPT_RUN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/management/commands/transcribe.py",
+          "line": 18,
+          "text": "TRANSCRIPT_RUN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/production.py",
+          "line": 6,
+          "text": "TRANSCRIPT_RUN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/staging.py",
+          "line": 6,
+          "text": "TRANSCRIPT_RUN_MAX_WAIT",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 18,
+          "text": "TRANSCRIPT_RUN_MAX_WAIT",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "harmattan.dependencies",
+      "service": "harmattan",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "ostro"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/editorial/harmattan/README.md",
+          "line": 22,
+          "text": "ostro",
+          "form": "list"
+        },
+        {
+          "file": "repos/editorial/harmattan/src/harmattan/settings/base.py",
+          "line": 8,
+          "text": "ostro",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 7,
+          "text": "ostro",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 14,
+          "text": "ostro",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "levanter.timeout.production",
+      "service": "levanter",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 27,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": 19,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 13,
+          "text": "27 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/commercial/levanter/config/production.json5",
+          "line": 3,
+          "text": "27000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 19,
+          "text": "27 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "levanter.timeout.staging",
+      "service": "levanter",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 50,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 13,
+          "text": "50 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/commercial/levanter/config/staging.json5",
+          "line": 3,
+          "text": "50000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 37,
+          "text": "50 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "levanter.retries",
+      "service": "levanter",
+      "key": "retry count",
+      "type": "count",
+      "value": 0,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 4,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 15,
+          "text": "no retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 3,
+          "text": "0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.port",
+      "service": "levanter",
+      "key": "port",
+      "type": "port",
+      "value": 23310,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 9,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 2,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 10,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 35,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 35,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 64,
+          "text": "23310",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 14,
+          "text": "23310",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.replicas.production",
+      "service": "levanter",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 37,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 17,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/sierra.md",
+          "line": 10,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.memory_limit",
+      "service": "levanter",
+      "key": "memory limit",
+      "type": "size",
+      "value": 896,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 36,
+          "text": "896",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 36,
+          "text": "896",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 17,
+          "text": "0.875 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "levanter.payload_limit",
+      "service": "levanter",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 8,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 11,
+          "text": "8 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 63,
+          "text": "8388608",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 15,
+          "text": "8MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "levanter.rate_limit",
+      "service": "levanter",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 150,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 62,
+          "text": "150",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 15,
+          "text": "150",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "levanter.version",
+      "service": "levanter",
+      "key": "service version",
+      "type": "version",
+      "value": "5.9.2",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 9,
+          "text": "5.9.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/package.json",
+          "line": 3,
+          "text": "5.9.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 5,
+          "text": "5.9.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 34,
+          "text": "5.9.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 34,
+          "text": "5.9.2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 14,
+          "text": "5.9.2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.create",
+      "service": "levanter",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v4/airtime-bookings",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 11,
+          "text": "POST /v4/airtime-bookings",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/src/main.ts",
+          "line": 10,
+          "text": "/v4/airtime-bookings",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 14,
+          "text": "/v4/airtime-bookings",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.read",
+      "service": "levanter",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v4/airtime-bookings/{booking_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 11,
+          "text": "GET /v4/airtime-bookings/{booking_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/src/main.ts",
+          "line": 16,
+          "text": "/v4/airtime-bookings/:booking_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 30,
+          "text": "/v4/airtime-bookings/{booking_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "levanter.endpoint.cancel",
+      "service": "levanter",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": "DELETE /v4/airtime-bookings/{booking_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v4"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 11,
+          "text": "DELETE /v4/airtime-bookings/{booking_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/src/main.ts",
+          "line": 22,
+          "text": "/v4/airtime-bookings/:booking_id",
+          "form": "colon_path"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 30,
+          "text": "/v4/airtime-bookings/{booking_id}",
+          "form": "noted"
+        }
+      ]
+    },
+    {
+      "id": "levanter.owner",
+      "service": "levanter",
+      "key": "owning team",
+      "type": "owner",
+      "value": "sierra",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 9,
+          "text": "Sierra",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 11,
+          "text": "sierra",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/sierra.md",
+          "line": 10,
+          "text": "Sierra",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "levanter.error_code",
+      "service": "levanter",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "AIR3105",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/levanter/src/faults.ts",
+          "line": 4,
+          "text": "AIR3105",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 25,
+          "text": "AIR3105",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 51,
+          "text": "AIR3105",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/swagger.json",
+          "line": 75,
+          "text": "AIR3105",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/sierra.md",
+          "line": 12,
+          "text": "AIR3105",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.config_key",
+      "service": "levanter",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "bookingConfirmMaxWait",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 13,
+          "text": "bookingConfirmMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/config/production.json5",
+          "line": 3,
+          "text": "bookingConfirmMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/config/staging.json5",
+          "line": 3,
+          "text": "bookingConfirmMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/levanter/src/main.ts",
+          "line": 5,
+          "text": "bookingConfirmMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 19,
+          "text": "bookingConfirmMaxWait",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "levanter.dependencies",
+      "service": "levanter",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sirocco",
+        "chinook"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "sirocco"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 15,
+          "text": "sirocco and chinook",
+          "form": "list"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 5,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/commercial/levanter/config/default.json5",
+          "line": 6,
+          "text": "chinook",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 8,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 18,
+          "text": "sirocco and chinook",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "pampero.timeout.production",
+      "service": "pampero",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1800,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 23,
+          "text": "1800 seconds",
+          "form": "long"
+        },
+        {
+          "file": "repos/commercial/pampero/config/production.json5",
+          "line": 3,
+          "text": "1800000",
+          "form": "millis"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 20,
+          "text": "1800 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "pampero.port",
+      "service": "pampero",
+      "key": "port",
+      "type": "port",
+      "value": 23320,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 21,
+          "text": "23320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 2,
+          "text": "23320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 42,
+          "text": "23320",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 16,
+          "text": "23320",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pampero.replicas.production",
+      "service": "pampero",
+      "key": "replicas",
+      "type": "count",
+      "value": 2,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 44,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 18,
+          "text": "2",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 26,
+          "text": "2",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pampero.memory_limit",
+      "service": "pampero",
+      "key": "memory limit",
+      "type": "size",
+      "value": 5120,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 43,
+          "text": "5120",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 18,
+          "text": "5 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "pampero.version",
+      "service": "pampero",
+      "key": "service version",
+      "type": "version",
+      "value": "2.4.7",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 21,
+          "text": "2.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/pampero/package.json",
+          "line": 3,
+          "text": "2.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 41,
+          "text": "2.4.7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 16,
+          "text": "2.4.7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pampero.owner",
+      "service": "pampero",
+      "key": "owning team",
+      "type": "owner",
+      "value": "tango",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 21,
+          "text": "Tango",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 12,
+          "text": "tango",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 26,
+          "text": "Tango",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "pampero.error_code",
+      "service": "pampero",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "ROY3208",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/pampero/src/faults.ts",
+          "line": 4,
+          "text": "ROY3208",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/tango.md",
+          "line": 28,
+          "text": "ROY3208",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pampero.config_key",
+      "service": "pampero",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "royaltyRunMaxWait",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 23,
+          "text": "royaltyRunMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/pampero/config/production.json5",
+          "line": 3,
+          "text": "royaltyRunMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/commercial/pampero/src/main.ts",
+          "line": 4,
+          "text": "royaltyRunMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 20,
+          "text": "royaltyRunMaxWait",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "pampero.dependencies",
+      "service": "pampero",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "chinook",
+        "tramontana",
+        "ostro"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "chinook",
+        "tramontana"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/commercial/README.md",
+          "line": 25,
+          "text": "chinook, tramontana and ostro",
+          "form": "list"
+        },
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 4,
+          "text": "chinook",
+          "form": "member"
+        },
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 5,
+          "text": "tramontana",
+          "form": "member"
+        },
+        {
+          "file": "repos/commercial/pampero/config/default.json5",
+          "line": 6,
+          "text": "ostro",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 9,
+          "text": "tramontana",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 10,
+          "text": "ostro",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 20,
+          "text": "chinook, tramontana and ostro",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.timeout.production",
+      "service": "zephyr",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 1100,
+      "unit": "ms",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 16,
+          "text": "1100 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application-production.yaml",
+          "line": 4,
+          "text": "1100ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 21,
+          "text": "1100 ms",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.timeout.staging",
+      "service": "zephyr",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 3200,
+      "unit": "ms",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 17,
+          "text": "3200 ms",
+          "form": "short"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application-staging.yaml",
+          "line": 4,
+          "text": "3200ms",
+          "form": "go"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 38,
+          "text": "3200 ms",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.port",
+      "service": "zephyr",
+      "key": "port",
+      "type": "port",
+      "value": 24480,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 24420,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 11,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 10,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application.yaml",
+          "line": 6,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 7,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 49,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 42,
+          "text": "24480",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 20,
+          "text": "24480",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.replicas.production",
+      "service": "zephyr",
+      "key": "replicas",
+      "type": "count",
+      "value": 4,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 51,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 19,
+          "text": "4",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 18,
+          "text": "4",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.memory_limit",
+      "service": "zephyr",
+      "key": "memory limit",
+      "type": "size",
+      "value": 640,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 50,
+          "text": "640",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 43,
+          "text": "640",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 19,
+          "text": "0.625 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.payload_limit",
+      "service": "zephyr",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 4,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 10,
+          "text": "4 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application.yaml",
+          "line": 8,
+          "text": "4194304",
+          "form": "bytes"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.version",
+      "service": "zephyr",
+      "key": "service version",
+      "type": "version",
+      "value": "8.1.0",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": "8.0.3",
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 15,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/build.gradle.kts",
+          "line": 7,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 4,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 48,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 41,
+          "text": "8.1.0",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 20,
+          "text": "8.1.0",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.endpoint.create",
+      "service": "zephyr",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v1/listeners",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 7,
+          "text": "POST /v1/listeners",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/kotlin/Application.kt",
+          "line": 22,
+          "text": "/v1/listeners",
+          "form": "path"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 9,
+          "text": "/v1/listeners",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.endpoint.read",
+      "service": "zephyr",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v1/listeners/{listener_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v1"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 8,
+          "text": "GET /v1/listeners/{listener_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/kotlin/Application.kt",
+          "line": 23,
+          "text": "/v1/listeners/{listener_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 19,
+          "text": "/v1/listeners/{listener_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.owner",
+      "service": "zephyr",
+      "key": "owning team",
+      "type": "owner",
+      "value": "kilo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 14,
+          "text": "Kilo",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 13,
+          "text": "kilo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 18,
+          "text": "Kilo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.error_code",
+      "service": "zephyr",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "LSN4101",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/src/main/kotlin/Faults.kt",
+          "line": 5,
+          "text": "LSN4101",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 18,
+          "text": "LSN4101",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml",
+          "line": 34,
+          "text": "LSN4101",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 20,
+          "text": "LSN4101",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.config_key",
+      "service": "zephyr",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "signInMaxWait",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 19,
+          "text": "signInMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/kotlin/Application.kt",
+          "line": 19,
+          "text": "signInMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application-production.yaml",
+          "line": 4,
+          "text": "signInMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/zephyr/src/main/resources/application-staging.yaml",
+          "line": 4,
+          "text": "signInMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 21,
+          "text": "signInMaxWait",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "zephyr.forbidden_caller",
+      "service": "zephyr",
+      "key": "forbidden caller",
+      "type": "service",
+      "value": "levanter",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/zephyr/README.md",
+          "line": 21,
+          "text": "levanter",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/minutes/2026-01-22.md",
+          "line": 14,
+          "text": "levanter",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/calls-we-do-not-make.md",
+          "line": 11,
+          "text": "levanter",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.timeout.production",
+      "service": "solano",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 8,
+      "unit": "s",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 16,
+          "text": "8 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application-production.yaml",
+          "line": 4,
+          "text": "8s",
+          "form": "go"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 22,
+          "text": "8 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "solano.timeout.staging",
+      "service": "solano",
+      "key": "request timeout",
+      "type": "duration",
+      "value": 25,
+      "unit": "s",
+      "scope": {
+        "environment": "staging",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 17,
+          "text": "25 s",
+          "form": "short"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application-staging.yaml",
+          "line": 4,
+          "text": "25s",
+          "form": "go"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 39,
+          "text": "25 sec",
+          "form": "sec"
+        }
+      ]
+    },
+    {
+      "id": "solano.retries",
+      "service": "solano",
+      "key": "retry count",
+      "type": "count",
+      "value": 3,
+      "unit": "retries",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 21,
+          "text": "3 retries",
+          "form": "retry_noun"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 8,
+          "text": "3",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.port",
+      "service": "solano",
+      "key": "port",
+      "type": "port",
+      "value": 24410,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 10,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 6,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 7,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 56,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 49,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 71,
+          "text": "24410",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 18,
+          "text": "24410",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.replicas.production",
+      "service": "solano",
+      "key": "replicas",
+      "type": "count",
+      "value": 7,
+      "unit": "replicas",
+      "scope": {
+        "environment": "production",
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 58,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 20,
+          "text": "7",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 26,
+          "text": "7",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.memory_limit",
+      "service": "solano",
+      "key": "memory limit",
+      "type": "size",
+      "value": 1792,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": 1280,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 57,
+          "text": "1792",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 50,
+          "text": "1792",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/sizes.md",
+          "line": 20,
+          "text": "1.75 GiB",
+          "form": "gibi"
+        }
+      ]
+    },
+    {
+      "id": "solano.payload_limit",
+      "service": "solano",
+      "key": "maximum request size",
+      "type": "size",
+      "value": 5,
+      "unit": "MiB",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 10,
+          "text": "5 MiB",
+          "form": "short"
+        },
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 70,
+          "text": "5242880",
+          "form": "bytes"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 16,
+          "text": "5MB",
+          "form": "megabytes"
+        }
+      ]
+    },
+    {
+      "id": "solano.rate_limit",
+      "service": "solano",
+      "key": "rate limit",
+      "type": "rate",
+      "value": 7500,
+      "unit": "requests per minute",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/signal-infra/edge/haproxy.cfg",
+          "line": 69,
+          "text": "7500",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/edge.md",
+          "line": 16,
+          "text": "7,500",
+          "form": "thousands"
+        }
+      ]
+    },
+    {
+      "id": "solano.version",
+      "service": "solano",
+      "key": "service version",
+      "type": "version",
+      "value": "13.5.1",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 15,
+          "text": "13.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/build.gradle.kts",
+          "line": 7,
+          "text": "13.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 4,
+          "text": "13.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/production.tfvars",
+          "line": 55,
+          "text": "13.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/signal-infra/cluster/staging.tfvars",
+          "line": 48,
+          "text": "13.5.1",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/programs.md",
+          "line": 18,
+          "text": "13.5.1",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.create",
+      "service": "solano",
+      "key": "write endpoint",
+      "type": "endpoint",
+      "value": "POST /v6/song-requests",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 7,
+          "text": "POST /v6/song-requests",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/kotlin/Application.kt",
+          "line": 22,
+          "text": "/v6/song-requests",
+          "form": "path"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 9,
+          "text": "/v6/song-requests",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.read",
+      "service": "solano",
+      "key": "read endpoint",
+      "type": "endpoint",
+      "value": "GET /v6/song-requests/{request_id}",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 8,
+          "text": "GET /v6/song-requests/{request_id}",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/kotlin/Application.kt",
+          "line": 23,
+          "text": "/v6/song-requests/{request_id}",
+          "form": "path"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 19,
+          "text": "/v6/song-requests/{request_id}",
+          "form": "path"
+        }
+      ]
+    },
+    {
+      "id": "solano.endpoint.cancel",
+      "service": "solano",
+      "key": "cancel endpoint",
+      "type": "endpoint",
+      "value": null,
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": "v6"
+      },
+      "previous_value": "DELETE /v6/song-requests/{request_id}",
+      "stated_in": []
+    },
+    {
+      "id": "solano.owner",
+      "service": "solano",
+      "key": "owning team",
+      "type": "owner",
+      "value": "kilo",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 14,
+          "text": "Kilo",
+          "form": "title"
+        },
+        {
+          "file": "repos/signal-infra/rota/services.tf",
+          "line": 14,
+          "text": "kilo",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 26,
+          "text": "Kilo",
+          "form": "title"
+        }
+      ]
+    },
+    {
+      "id": "solano.error_code",
+      "service": "solano",
+      "key": "timeout error code",
+      "type": "identifier",
+      "value": "APP4207",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/src/main/kotlin/Faults.kt",
+          "line": 5,
+          "text": "APP4207",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 18,
+          "text": "APP4207",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/openapi/documentation.yaml",
+          "line": 34,
+          "text": "APP4207",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/on-call/kilo.md",
+          "line": 28,
+          "text": "APP4207",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.config_key",
+      "service": "solano",
+      "key": "timeout configuration key",
+      "type": "identifier",
+      "value": "screenLoadMaxWait",
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 19,
+          "text": "screenLoadMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/kotlin/Application.kt",
+          "line": 19,
+          "text": "screenLoadMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application-production.yaml",
+          "line": 4,
+          "text": "screenLoadMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application-staging.yaml",
+          "line": 4,
+          "text": "screenLoadMaxWait",
+          "form": "plain"
+        },
+        {
+          "file": "repos/studio-manual/docs/lists/waiting.md",
+          "line": 22,
+          "text": "screenLoadMaxWait",
+          "form": "plain"
+        }
+      ]
+    },
+    {
+      "id": "solano.dependencies",
+      "service": "solano",
+      "key": "dependencies",
+      "type": "service_list",
+      "value": [
+        "sirocco",
+        "zephyr"
+      ],
+      "unit": null,
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": [
+        "sirocco",
+        "ostro",
+        "zephyr"
+      ],
+      "stated_in": [
+        {
+          "file": "repos/listeners/solano/README.md",
+          "line": 21,
+          "text": "sirocco and zephyr",
+          "form": "list"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 10,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/listeners/solano/src/main/resources/application.yaml",
+          "line": 11,
+          "text": "zephyr",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 11,
+          "text": "sirocco",
+          "form": "member"
+        },
+        {
+          "file": "repos/signal-infra/cluster/calls.tf",
+          "line": 12,
+          "text": "zephyr",
+          "form": "member"
+        },
+        {
+          "file": "repos/studio-manual/docs/picture/from-microphone-to-ear.md",
+          "line": 16,
+          "text": "sirocco and zephyr",
+          "form": "list"
+        }
+      ]
+    },
+    {
+      "id": "platform.recording_retention",
+      "service": "platform",
+      "key": "broadcast recording retention",
+      "type": "duration",
+      "value": 98,
+      "unit": "d",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/studio-manual/docs/habits/recordings.md",
+          "line": 8,
+          "text": "98 days",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.change_freeze",
+      "service": "platform",
+      "key": "change freeze before an outside broadcast",
+      "type": "duration",
+      "value": 30,
+      "unit": "h",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/studio-manual/docs/habits/releasing.md",
+          "line": 14,
+          "text": "30 hours",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.silence_alarm",
+      "service": "platform",
+      "key": "silence before the alarm goes off",
+      "type": "duration",
+      "value": 20,
+      "unit": "s",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/studio-manual/docs/on-call/first-ten-minutes.md",
+          "line": 10,
+          "text": "20 seconds",
+          "form": "long"
+        }
+      ]
+    },
+    {
+      "id": "platform.studio_answer",
+      "service": "platform",
+      "key": "time to answer a call from a studio",
+      "type": "duration",
+      "value": 6,
+      "unit": "min",
+      "scope": {
+        "environment": null,
+        "version": null
+      },
+      "previous_value": null,
+      "stated_in": [
+        {
+          "file": "repos/studio-manual/docs/on-call/first-ten-minutes.md",
+          "line": 14,
+          "text": "6 minutes",
+          "form": "long"
+        }
+      ]
+    }
+  ]
+}

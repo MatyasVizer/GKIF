@@ -1,0 +1,37 @@
+#%RAML 1.0
+title: consigndesk
+description: Records what a seller hands in, on which terms, and prints the receipt.
+version: 4.9.1
+baseUri: http://consigndesk.apps.everscombe.example:9060
+mediaType: application/json
+
+/v2/consignments:
+  post:
+    description: Add a consignment
+    responses:
+      201:
+        description: Done
+      503:
+        description: ConsignmentSaveTimedOut, the time budget was used up
+
+/v2/consignments/{consignmentId}:
+  uriParameters:
+    consignmentId: string
+  get:
+    description: Return a consignment
+    responses:
+      200:
+        description: Done
+      503:
+        description: ConsignmentSaveTimedOut, the time budget was used up
+
+/v2/consignments/{consignmentId}/withdrawal:
+  uriParameters:
+    consignmentId: string
+  post:
+    description: Withdraw a consignment
+    responses:
+      204:
+        description: Done
+      503:
+        description: ConsignmentSaveTimedOut, the time budget was used up

@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: machine-pulse
+team: fleet-eng
+application: depot-ops
+description: Collects engine hours, fuel and fault codes from the boxes in the machines and orders a repair when one is due.
+type: worker
+languages:
+  - elixir
+contacts:
+  - type: email
+    contact: fleet-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/pulse-batch-timed-out

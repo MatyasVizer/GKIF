@@ -1,0 +1,56 @@
+[
+ {
+  "id": "T09",
+  "confidence": "high",
+  "answer": "Limit: 40s in production, set by INTAKE_REQUEST_DEADLINE in ConfigMap tambrel-settings (the wiki's 30s is stale). tambrel (port 8110, crew Lantern) should have stored it. The log shows 58s, above the limit.\nCheck in order:\n1. Read what the log line and its neighbours say was being done. Do not change the limit before finding what was slow.\n2. ostwick, the only service tambrel calls (port 8131, limit 2s): look for OST-E09, slow queries (e.g. long periods asked for) and the health of its 4 copies.\n3. tambrel itself: 9 copies, 640Mi memory limit each, any restarts; confirm the running INTAKE_REQUEST_DEADLINE.\n4. Collector k-204: tambrel does not retry; the collector keeps readings until accepted and resends. Confirm r-5520917 arrives (GET /api/v1/meter-readings/r-5520917). A backlog after an outage or power cut can cause a peak.",
+  "files": [
+   "repos/telemetry/apps/tambrel/OPERATIONS.md",
+   "repos/telemetry/apps/tambrel/README.md",
+   "repos/telemetry/apps/tambrel/k8s/production/configmap.yaml",
+   "repos/telemetry/apps/tambrel/k8s/production/deployment.yaml",
+   "repos/telemetry/apps/ostwick/OPERATIONS.md",
+   "repos/platform/handbook/who-calls-whom.md"
+  ]
+ },
+ {
+  "id": "T10",
+  "confidence": "high",
+  "answer": "Services: dunmere (portal, crew Cobalt) and yarrick (visit planner, crew Thimble).\nExisting call: GET /api/v2/field-visits/{visit_id}/plan on yarrick, port 9310. yarrick accepts 360 requests per minute. dunmere gives up after 6s in production (PORTAL_UPSTREAM_DEADLINE, repos/dunmere/compose.yaml) and retries up to twice.\nChanges:\n1. dunmere: add a route/page that looks up the member's visit_id, calls the plan endpoint and shows the arrival time; update its API description, version and README. YARRICK_ADDR is already set and the call is allowed.\n2. yarrick: confirm the plan response carries an arrival time (its API description lists no fields); add it if not.\n3. Allow for yarrick's 18s limit exceeding dunmere's 6s, and for dunmere's 1700 requests/min exceeding yarrick's 360: cache or limit calls.\n4. Agree with Thimble what counts as announced: the planner never moves a visit announced to a member.",
+  "files": [
+   "repos/dunmere/compose.yaml",
+   "repos/dunmere/README.md",
+   "repos/dunmere/docs/operations.md",
+   "repos/field-work/services/yarrick/README.md",
+   "repos/field-work/services/yarrick/doc/api.yaml",
+   "repos/field-work/services/yarrick/manifests/production.yaml",
+   "repos/platform/handbook/who-calls-whom.md"
+  ]
+ },
+ {
+  "id": "T11",
+  "confidence": "high",
+  "answer": "Limit: 35s in production, set by LETTER_RENDER_DEADLINE (fenwright, port 8460). The log shows 61s, above it.\nfenwright does not retry failed calls, but its callers do: mossop up to 8 times, corvane 5, yarrick 3, wendle 3. Each file sent to the printer is charged, duplicates included.\nCheck in order:\n1. Whether a large mailing is running.\n2. The callers, mossop first: it may be stuck retrying letters. Treat even one MOS-E26 seriously; then check corvane, wendle and yarrick. Find who asked for l-90433 (template reminder-2).\n3. fenwright's copies (2 in production), restarts and memory (2304Mi limit, reached before through leaks).\n4. Whether l-90433 was produced or duplicated before resending (GET /api/v3/letters/l-90433).\nDo not start by raising the limit.\nCrew: Thimble (crew-thimble). The wiki's crew-gannet and 'up to 4' retries are wrong; Gannet looks after mossop.",
+  "files": [
+   "repos/fenwright/docs/operations.md",
+   "repos/fenwright/chart/production/settings.yaml",
+   "repos/fenwright/chart/production/workload.yaml",
+   "repos/platform/handbook/who-does-what.md",
+   "repos/platform/handbook/patience.md",
+   "repos/platform/looking-back/02-11-late-alarms.md"
+  ]
+ },
+ {
+  "id": "T12",
+  "confidence": "high",
+  "answer": "Services: wendle (the payment matcher, crew Bramble) and fenwright (letters).\nYes, wendle already calls fenwright (README, handbook, FENWRIGHT_ADDR set). The wiki's dependency table omits this.\nCall: POST /api/v3/letters on port 8460 (201 on success).\nOn failure wendle tries again, up to three times, then reports an error. fenwright does not retry, and the printer charges for each file, duplicates included, so guard against double letters.\nChanges:\n1. wendle: when a payment is left unmatched, request the letter; decide who receives it, since an unmatched payment may have no reliable member (WEN-E79 fits two invoices).\n2. A letter template for this case, with all fields supplied (otherwise FEN-E36).\n3. Keep letter calls within wendle's 90s batch limit (MATCH_BATCH_DEADLINE); one render may take 35s. fenwright accepts 240 requests/min.\nwendle has no staging copy, so plan testing.\nTalk to the Thimble crew about letters.",
+  "files": [
+   "repos/billing/wendle/README.md",
+   "repos/billing/deploy/prod/wendle-settings.yaml",
+   "repos/billing/docs/ops/wendle.md",
+   "repos/fenwright/README.md",
+   "repos/fenwright/docs/operations.md",
+   "repos/platform/handbook/who-calls-whom.md",
+   "repos/platform/handbook/who-does-what.md"
+  ]
+ }
+]

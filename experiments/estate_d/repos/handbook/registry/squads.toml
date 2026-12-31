@@ -1,0 +1,24 @@
+[squad.wheelhouse]
+remit = "ships, sailings and where they moor"
+chat = "#wheelhouse"
+mail = "wheelhouse@tolvanes.example"
+
+[squad.purser]
+remit = "reservations and what they cost"
+chat = "#purser"
+mail = "purser@tolvanes.example"
+
+[squad.promenade]
+remit = "what passengers see and read"
+chat = "#promenade"
+mail = "promenade@tolvanes.example"
+
+[squad.quayside]
+remit = "gates, lanes and scales at the terminals"
+chat = "#quayside"
+mail = "quayside@tolvanes.example"
+
+[squad.bosun]
+remit = "crews and their working hours"
+chat = "#bosun"
+mail = "bosun@tolvanes.example"

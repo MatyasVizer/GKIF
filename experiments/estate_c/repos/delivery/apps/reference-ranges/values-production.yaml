@@ -1,0 +1,8 @@
+replicaCount: 4
+
+env:
+  RANGE_LOOKUP_TIMEOUT_MS: "600"
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

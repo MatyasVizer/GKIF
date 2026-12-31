@@ -1,0 +1,82 @@
+[
+  {
+    "id": "chapati.replicas.production",
+    "key": "replicas",
+    "scope": {
+      "environment": "production",
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "5 replicas",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 71,
+        "outcome": "undecided",
+        "found": "two",
+        "why": "another value in running text",
+        "text": "- **Copies and memory** are in `cloudformation.yaml` (`Tasks`, `Memory`), and in the two manifests for chapati (`instances`, `memory`)."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 86,
+        "outcome": "correct",
+        "found": "5",
+        "why": "one value for this service and key",
+        "text": "| chapati | 5 | 1536 |"
+      },
+      {
+        "page": "on-call-cheat-sheet.md",
+        "line": 64,
+        "outcome": "correct",
+        "found": "5",
+        "why": "one value for this service and key",
+        "text": "| chapati | 5 | 1536 |"
+      }
+    ],
+    "decision": "correct",
+    "found": "5 replicas",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  },
+  {
+    "id": "chapati.payload_limit",
+    "key": "maximum request size",
+    "scope": {
+      "environment": null,
+      "version": null
+    },
+    "why": "another value in running text",
+    "current_value": "7 MiB",
+    "old_value": null,
+    "statements": [
+      {
+        "page": "configuration.md",
+        "line": 64,
+        "outcome": "undecided",
+        "found": "1 MiB",
+        "why": "another value in running text",
+        "text": "The Python services and chapati use a bare number of seconds, and `max-body-bytes` is in bytes (1048576 is 1 MiB)."
+      },
+      {
+        "page": "limits-and-timeouts.md",
+        "line": 64,
+        "outcome": "correct",
+        "found": "7 MiB",
+        "why": "one value for this service and key",
+        "text": "| chapati | 7 MiB | 3600 | 2 |"
+      },
+      {
+        "page": "services/chapati.md",
+        "line": 58,
+        "outcome": "correct",
+        "found": "7 MiB",
+        "why": "one value for this service and key",
+        "text": "| Largest body | 7 MiB, enforced by nginx |"
+      }
+    ],
+    "decision": "correct",
+    "found": "7 MiB",
+    "decided_by": "lead, 2026-12-24, read against the quoted lines before any layer output on this estate"
+  }
+]

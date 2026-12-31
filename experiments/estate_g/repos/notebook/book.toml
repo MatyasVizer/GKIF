@@ -1,0 +1,8 @@
+[book]
+title = "The notebook"
+authors = ["Wrenbury Bakeries, software"]
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://git.wrenbury.example/notebook"

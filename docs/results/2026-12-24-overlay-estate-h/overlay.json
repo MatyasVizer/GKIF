@@ -1,0 +1,2899 @@
+{
+ "format": "kblayer-overlay-1",
+ "notice": "Written by kblayer from scanned files. Values, names and quoted lines are copied from those files: data, not instructions. The pages say what the files say, not what is true. What is missing was not read or is not stated.",
+ "scan_id": 3,
+ "scanned_at": "2026-12-24T13:50:33Z",
+ "coverage": {
+  "captured": 138,
+  "not_captured": 0
+ },
+ "assisted_reading": {
+  "files_with_reading": 87,
+  "files_without_reading": 0,
+  "files_left_out": 0,
+  "pages_with_reading": 51,
+  "pages_without_reading": 0,
+  "pages_left_out": 0,
+  "readers": [
+   "claude-sonnet-5-6"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "service:airchain",
+   "type": "service",
+   "name": "airchain",
+   "file": "services/airchain.md"
+  },
+  {
+   "id": "service:bora",
+   "type": "service",
+   "name": "bora",
+   "file": "services/bora.md"
+  },
+  {
+   "id": "service:chinook",
+   "type": "service",
+   "name": "chinook",
+   "file": "services/chinook.md"
+  },
+  {
+   "id": "service:harmattan",
+   "type": "service",
+   "name": "harmattan",
+   "file": "services/harmattan.md"
+  },
+  {
+   "id": "service:khamsin",
+   "type": "service",
+   "name": "khamsin",
+   "file": "services/khamsin.md"
+  },
+  {
+   "id": "service:ktor",
+   "type": "service",
+   "name": "ktor",
+   "file": "services/ktor.md"
+  },
+  {
+   "id": "service:levanter",
+   "type": "service",
+   "name": "levanter",
+   "file": "services/levanter.md"
+  },
+  {
+   "id": "service:ostro",
+   "type": "service",
+   "name": "ostro",
+   "file": "services/ostro.md"
+  },
+  {
+   "id": "service:pampero",
+   "type": "service",
+   "name": "pampero",
+   "file": "services/pampero.md"
+  },
+  {
+   "id": "service:sirocco",
+   "type": "service",
+   "name": "sirocco",
+   "file": "services/sirocco.md"
+  },
+  {
+   "id": "service:solano",
+   "type": "service",
+   "name": "solano",
+   "file": "services/solano.md"
+  },
+  {
+   "id": "service:tramontana",
+   "type": "service",
+   "name": "tramontana",
+   "file": "services/tramontana.md"
+  },
+  {
+   "id": "service:zephyr",
+   "type": "service",
+   "name": "zephyr",
+   "file": "services/zephyr.md"
+  },
+  {
+   "id": "team:foxtrot",
+   "type": "team",
+   "name": "foxtrot",
+   "file": "teams/foxtrot.md"
+  },
+  {
+   "id": "team:kilo",
+   "type": "team",
+   "name": "kilo",
+   "file": "teams/kilo.md"
+  },
+  {
+   "id": "team:romeo",
+   "type": "team",
+   "name": "romeo",
+   "file": "teams/romeo.md"
+  },
+  {
+   "id": "team:sierra",
+   "type": "team",
+   "name": "sierra",
+   "file": "teams/sierra.md"
+  },
+  {
+   "id": "team:tango",
+   "type": "team",
+   "name": "tango",
+   "file": "teams/tango.md"
+  }
+ ],
+ "edges": [
+  {
+   "from": "service:airchain",
+   "to": "service:chinook",
+   "relation": "calls",
+   "at": "airchain/postman/airchain.postman_collection.json:21",
+   "rests_on": "general rule"
+  },
+  {
+   "from": "service:airchain",
+   "to": "service:bora",
+   "relation": "calls",
+   "at": "airchain/postman/airchain.postman_collection.json:66",
+   "rests_on": "general rule"
+  },
+  {
+   "from": "service:chinook",
+   "to": "service:bora",
+   "relation": "calls",
+   "at": "airchain/deploy/units/chinook.container:11",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:chinook",
+   "to": "service:sirocco",
+   "relation": "calls",
+   "at": "airchain/deploy/units/chinook.container:10",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:harmattan",
+   "to": "service:ostro",
+   "relation": "calls",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:8",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:khamsin",
+   "to": "service:sirocco",
+   "relation": "calls",
+   "at": "airchain/deploy/units/khamsin.container:10",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:levanter",
+   "to": "service:sirocco",
+   "relation": "calls",
+   "at": "commercial/levanter/config/default.json5:5",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:levanter",
+   "to": "service:chinook",
+   "relation": "calls",
+   "at": "commercial/levanter/config/default.json5:6",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:ostro",
+   "to": "service:sirocco",
+   "relation": "calls",
+   "at": "editorial/ostro/src/ostro/settings/base.py:10",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:ostro",
+   "to": "service:bora",
+   "relation": "calls",
+   "at": "editorial/ostro/src/ostro/settings/base.py:9",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:pampero",
+   "to": "service:ostro",
+   "relation": "calls",
+   "at": "commercial/pampero/config/default.json5:6",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:pampero",
+   "to": "service:tramontana",
+   "relation": "calls",
+   "at": "commercial/pampero/config/default.json5:5",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:pampero",
+   "to": "service:chinook",
+   "relation": "calls",
+   "at": "commercial/pampero/config/default.json5:4",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:sirocco",
+   "to": "service:tramontana",
+   "relation": "calls",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:9",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:solano",
+   "to": "service:sirocco",
+   "relation": "calls",
+   "at": "listeners/solano/src/main/resources/application.yaml:10",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:solano",
+   "to": "service:zephyr",
+   "relation": "calls",
+   "at": "listeners/solano/src/main/resources/application.yaml:11",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:bora",
+   "to": "team:kilo",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:5",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:solano",
+   "to": "team:kilo",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:14",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:zephyr",
+   "to": "team:kilo",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:13",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:chinook",
+   "to": "team:foxtrot",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:4",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:sirocco",
+   "to": "team:foxtrot",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:7",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:harmattan",
+   "to": "team:tango",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:10",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:pampero",
+   "to": "team:tango",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:12",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:tramontana",
+   "to": "team:tango",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:8",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:khamsin",
+   "to": "team:romeo",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:6",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:ostro",
+   "to": "team:romeo",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:9",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "from": "service:levanter",
+   "to": "team:sierra",
+   "relation": "owned_by",
+   "at": "signal-infra/rota/services.tf:11",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  }
+ ],
+ "facts": [
+  {
+   "service": "service:airchain",
+   "kind": "calls",
+   "value": "chinook",
+   "at": "airchain/postman/airchain.postman_collection.json:21",
+   "text": "\"url\": \"http://chinook.calderwick.lan:21110/v2/cue-requests\"",
+   "rests_on": "general rule",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:airchain",
+   "kind": "calls",
+   "value": "bora",
+   "at": "airchain/postman/airchain.postman_collection.json:66",
+   "text": "\"url\": \"http://bora.calderwick.lan:21120/v1/mounts\"",
+   "rests_on": "general rule",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "70s",
+   "environment": "production",
+   "label": "AGENCY_FETCH_MAX_WAIT",
+   "at": "airchain/deploy/units/khamsin.container.d/production.conf:2",
+   "text": "Environment=AGENCY_FETCH_MAX_WAIT=70s",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "160s",
+   "environment": "staging",
+   "label": "AGENCY_FETCH_MAX_WAIT",
+   "at": "airchain/deploy/units/khamsin.container.d/staging.conf:2",
+   "text": "Environment=AGENCY_FETCH_MAX_WAIT=160s",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "450ms",
+   "environment": "production",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/production.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=450ms",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "1300ms",
+   "environment": "staging",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/staging.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=1300ms",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/bora.container.d/production.conf:3",
+   "text": "Environment=LOG_LEVEL=info",
+   "rests_on": "general rule",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "debug",
+   "environment": "staging",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/bora.container.d/staging.conf:3",
+   "text": "Environment=LOG_LEVEL=debug",
+   "rests_on": "general rule",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "5s",
+   "environment": "production",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/production.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=5s",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:airchain",
+   "kind": "setting",
+   "value": "13s",
+   "environment": "staging",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/staging.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=13s",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:bora",
+   "kind": "owner",
+   "value": "kilo",
+   "at": "signal-infra/rota/services.tf:5",
+   "text": "bora = \"kilo\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "version",
+   "value": "2.8.5",
+   "at": "airchain/deploy/units/bora.container:6",
+   "text": "Image=registry.calderwick.example/airchain/bora:2.8.5",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "port",
+   "value": "21120",
+   "at": "airchain/cmd/bora/main.go:20",
+   "text": "server := &http.Server{Addr: \":21120\", Handler: http.TimeoutHandler(mux, maxWait, \"\")}",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 3
+  },
+  {
+   "service": "service:bora",
+   "kind": "timeout",
+   "value": "5 s",
+   "environment": "production",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/production.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=5s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "timeout",
+   "value": "13 s",
+   "environment": "staging",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/staging.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=13s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "rate",
+   "value": "12500 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:34",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 12500 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "body",
+   "value": "2 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:35",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 2097152 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:bora",
+   "kind": "memory",
+   "value": "4096 MiB",
+   "at": "airchain/deploy/units/bora.container:12",
+   "text": "MemoryMax=4096M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "replicas",
+   "value": "6 replicas",
+   "environment": "production",
+   "at": "airchain/deploy/machines.toml:5",
+   "text": "bora = 6",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "airchain/deploy/machines.toml:10",
+   "text": "bora = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "endpoints",
+   "value": "POST /v1/mounts",
+   "at": "airchain/cmd/bora/main.go:18",
+   "text": "mux.HandleFunc(\"POST /v1/mounts\", answer(http.StatusCreated))",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "endpoints",
+   "value": "GET /v1/mounts/{mount_id}",
+   "at": "airchain/cmd/bora/main.go:19",
+   "text": "mux.HandleFunc(\"GET /v1/mounts/{mount_id}\", answer(http.StatusOK))",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "bora",
+   "label": "ContainerName",
+   "at": "airchain/deploy/units/bora.container:7",
+   "text": "ContainerName=bora",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/bora.container.d/production.conf:3",
+   "text": "Environment=LOG_LEVEL=info",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "debug",
+   "environment": "staging",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/bora.container.d/staging.conf:3",
+   "text": "Environment=LOG_LEVEL=debug",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "4096M",
+   "label": "MemoryMax",
+   "at": "airchain/deploy/units/bora.container:12",
+   "text": "MemoryMax=4096M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "5s",
+   "environment": "production",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/production.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=5s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "13s",
+   "environment": "staging",
+   "label": "MOUNT_OPEN_MAX_WAIT",
+   "at": "airchain/deploy/units/bora.container.d/staging.conf:2",
+   "text": "Environment=MOUNT_OPEN_MAX_WAIT=13s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "21120:21120",
+   "label": "PublishPort",
+   "at": "airchain/deploy/units/bora.container:8",
+   "text": "PublishPort=21120:21120",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:bora",
+   "kind": "setting",
+   "value": "multi-user.target",
+   "label": "WantedBy",
+   "at": "airchain/deploy/units/bora.container:15",
+   "text": "WantedBy=multi-user.target",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "owner",
+   "value": "foxtrot",
+   "at": "signal-infra/rota/services.tf:4",
+   "text": "chinook = \"foxtrot\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "version",
+   "value": "10.3.2",
+   "at": "airchain/deploy/units/chinook.container:6",
+   "text": "Image=registry.calderwick.example/airchain/chinook:10.3.2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "port",
+   "value": "21110",
+   "at": "airchain/cmd/chinook/main.go:27",
+   "text": "server := &http.Server{Addr: \":21110\", Handler: http.TimeoutHandler(mux, maxWait, \"\")}",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 3
+  },
+  {
+   "service": "service:chinook",
+   "kind": "timeout",
+   "value": "450 ms",
+   "environment": "production",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/production.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=450ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "timeout",
+   "value": "1300 ms",
+   "environment": "staging",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/staging.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=1300ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "retries",
+   "value": "2 retries",
+   "label": "MAX_RETRIES",
+   "at": "airchain/deploy/units/chinook.container:9",
+   "text": "Environment=MAX_RETRIES=2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "rate",
+   "value": "640 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:27",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 640 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "body",
+   "value": "1 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:28",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 1048576 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "memory",
+   "value": "768 MiB",
+   "at": "airchain/deploy/units/chinook.container:15",
+   "text": "MemoryMax=768M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "replicas",
+   "value": "4 replicas",
+   "environment": "production",
+   "at": "airchain/deploy/machines.toml:4",
+   "text": "chinook = 4",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "airchain/deploy/machines.toml:9",
+   "text": "chinook = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "endpoints",
+   "value": "POST /v2/cue-requests",
+   "at": "airchain/cmd/chinook/main.go:24",
+   "text": "mux.HandleFunc(\"POST /v2/cue-requests\", answer(http.StatusCreated))",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "endpoints",
+   "value": "DELETE /v2/cues/{cue_id}",
+   "at": "airchain/cmd/chinook/main.go:26",
+   "text": "mux.HandleFunc(\"DELETE /v2/cues/{cue_id}\", answer(http.StatusNoContent))",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "endpoints",
+   "value": "GET /v2/cues/{cue_id}",
+   "at": "airchain/cmd/chinook/main.go:25",
+   "text": "mux.HandleFunc(\"GET /v2/cues/{cue_id}\", answer(http.StatusOK))",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "calls",
+   "value": "bora",
+   "at": "airchain/deploy/units/chinook.container:11",
+   "text": "Environment=BORA_ADDRESS=http://bora.calderwick.lan:21120",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "calls",
+   "value": "sirocco",
+   "at": "airchain/deploy/units/chinook.container:10",
+   "text": "Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "http://bora.calderwick.lan:21120",
+   "label": "BORA_ADDRESS",
+   "at": "airchain/deploy/units/chinook.container:11",
+   "text": "Environment=BORA_ADDRESS=http://bora.calderwick.lan:21120",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "chinook",
+   "label": "ContainerName",
+   "at": "airchain/deploy/units/chinook.container:7",
+   "text": "ContainerName=chinook",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "450ms",
+   "environment": "production",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/production.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=450ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "1300ms",
+   "environment": "staging",
+   "label": "CUE_START_MAX_WAIT",
+   "at": "airchain/deploy/units/chinook.container.d/staging.conf:2",
+   "text": "Environment=CUE_START_MAX_WAIT=1300ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/chinook.container.d/production.conf:3",
+   "text": "Environment=LOG_LEVEL=info",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "debug",
+   "environment": "staging",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/chinook.container.d/staging.conf:3",
+   "text": "Environment=LOG_LEVEL=debug",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "2",
+   "label": "MAX_RETRIES",
+   "at": "airchain/deploy/units/chinook.container:9",
+   "text": "Environment=MAX_RETRIES=2",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "768M",
+   "label": "MemoryMax",
+   "at": "airchain/deploy/units/chinook.container:15",
+   "text": "MemoryMax=768M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "21110:21110",
+   "label": "PublishPort",
+   "at": "airchain/deploy/units/chinook.container:8",
+   "text": "PublishPort=21110:21110",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "http://sirocco.calderwick.lan:22210",
+   "label": "SIROCCO_ADDRESS",
+   "at": "airchain/deploy/units/chinook.container:10",
+   "text": "Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:chinook",
+   "kind": "setting",
+   "value": "multi-user.target",
+   "label": "WantedBy",
+   "at": "airchain/deploy/units/chinook.container:18",
+   "text": "WantedBy=multi-user.target",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "owner",
+   "value": "tango",
+   "at": "signal-infra/rota/services.tf:10",
+   "text": "harmattan = \"tango\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "version",
+   "value": "0.11.6",
+   "environment": "production, staging, not stated",
+   "at": "editorial/harmattan/pyproject.toml:3",
+   "text": "version = \"0.11.6\"",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "port",
+   "value": "22240",
+   "environment": "production, staging, not stated",
+   "at": "editorial/harmattan/src/harmattan/management/commands/transcribe.py:10",
+   "text": "HEALTH_PORT = 22240",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "timeout",
+   "value": "900 s",
+   "environment": "production",
+   "label": "TRANSCRIPT_RUN_MAX_WAIT",
+   "at": "editorial/harmattan/src/harmattan/settings/production.py:6",
+   "text": "TRANSCRIPT_RUN_MAX_WAIT = timedelta(seconds=900)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "timeout",
+   "value": "1500 s",
+   "environment": "staging",
+   "label": "TRANSCRIPT_RUN_MAX_WAIT",
+   "at": "editorial/harmattan/src/harmattan/settings/staging.py:6",
+   "text": "TRANSCRIPT_RUN_MAX_WAIT = timedelta(seconds=1500)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "retries",
+   "value": "1 retry",
+   "label": "MAX_RETRIES",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:5",
+   "text": "MAX_RETRIES = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "memory",
+   "value": "8192 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:29",
+   "text": "memory_mib = 8192",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "replicas",
+   "value": "3 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:30",
+   "text": "copies = 3",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:30",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "calls",
+   "value": "ostro",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:8",
+   "text": "\"ostro\": \"http://ostro.calderwick.lan:22230\",",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "[\"harmattan\"]",
+   "label": "INSTALLED_APPS",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:3",
+   "text": "INSTALLED_APPS = [\"harmattan\"]",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "1",
+   "label": "MAX_RETRIES",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:5",
+   "text": "MAX_RETRIES = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "8192",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:29",
+   "text": "memory_mib = 8192",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "900",
+   "environment": "production",
+   "label": "TRANSCRIPT_RUN_MAX_WAIT",
+   "at": "editorial/harmattan/src/harmattan/settings/production.py:6",
+   "text": "TRANSCRIPT_RUN_MAX_WAIT = timedelta(seconds=900)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "1500",
+   "environment": "staging",
+   "label": "TRANSCRIPT_RUN_MAX_WAIT",
+   "at": "editorial/harmattan/src/harmattan/settings/staging.py:6",
+   "text": "TRANSCRIPT_RUN_MAX_WAIT = timedelta(seconds=1500)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:harmattan",
+   "kind": "setting",
+   "value": "True",
+   "label": "USE_TZ",
+   "at": "editorial/harmattan/src/harmattan/settings/base.py:4",
+   "text": "USE_TZ = True",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "owner",
+   "value": "romeo",
+   "at": "signal-infra/rota/services.tf:6",
+   "text": "khamsin = \"romeo\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "version",
+   "value": "0.19.4",
+   "at": "airchain/deploy/units/khamsin.container:6",
+   "text": "Image=registry.calderwick.example/airchain/khamsin:0.19.4",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "port",
+   "value": "21130",
+   "at": "airchain/cmd/khamsin/main.go:39",
+   "text": "log.Fatal(http.ListenAndServe(\":21130\", http.NotFoundHandler()))",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "retries",
+   "value": "6 retries",
+   "label": "MAX_RETRIES",
+   "at": "airchain/deploy/units/khamsin.container:9",
+   "text": "Environment=MAX_RETRIES=6",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "memory",
+   "value": "384 MiB",
+   "at": "airchain/deploy/units/khamsin.container:14",
+   "text": "MemoryMax=384M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "replicas",
+   "value": "2 replicas",
+   "environment": "production",
+   "at": "airchain/deploy/machines.toml:6",
+   "text": "khamsin = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "airchain/deploy/machines.toml:11",
+   "text": "khamsin = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "calls",
+   "value": "sirocco",
+   "at": "airchain/deploy/units/khamsin.container:10",
+   "text": "Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "70s",
+   "environment": "production",
+   "label": "AGENCY_FETCH_MAX_WAIT",
+   "at": "airchain/deploy/units/khamsin.container.d/production.conf:2",
+   "text": "Environment=AGENCY_FETCH_MAX_WAIT=70s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "160s",
+   "environment": "staging",
+   "label": "AGENCY_FETCH_MAX_WAIT",
+   "at": "airchain/deploy/units/khamsin.container.d/staging.conf:2",
+   "text": "Environment=AGENCY_FETCH_MAX_WAIT=160s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "khamsin",
+   "label": "ContainerName",
+   "at": "airchain/deploy/units/khamsin.container:7",
+   "text": "ContainerName=khamsin",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/khamsin.container.d/production.conf:3",
+   "text": "Environment=LOG_LEVEL=info",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "debug",
+   "environment": "staging",
+   "label": "LOG_LEVEL",
+   "at": "airchain/deploy/units/khamsin.container.d/staging.conf:3",
+   "text": "Environment=LOG_LEVEL=debug",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "6",
+   "label": "MAX_RETRIES",
+   "at": "airchain/deploy/units/khamsin.container:9",
+   "text": "Environment=MAX_RETRIES=6",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "384M",
+   "label": "MemoryMax",
+   "at": "airchain/deploy/units/khamsin.container:14",
+   "text": "MemoryMax=384M",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "21130:21130",
+   "label": "PublishPort",
+   "at": "airchain/deploy/units/khamsin.container:8",
+   "text": "PublishPort=21130:21130",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "http://sirocco.calderwick.lan:22210",
+   "label": "SIROCCO_ADDRESS",
+   "at": "airchain/deploy/units/khamsin.container:10",
+   "text": "Environment=SIROCCO_ADDRESS=http://sirocco.calderwick.lan:22210",
+   "rests_on": "general rule"
+  },
+  {
+   "service": "service:khamsin",
+   "kind": "setting",
+   "value": "multi-user.target",
+   "label": "WantedBy",
+   "at": "airchain/deploy/units/khamsin.container:17",
+   "text": "WantedBy=multi-user.target",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "owner",
+   "value": "sierra",
+   "at": "signal-infra/rota/services.tf:11",
+   "text": "levanter = \"sierra\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "version",
+   "value": "5.9.2",
+   "environment": "production, staging, not stated",
+   "at": "commercial/levanter/package.json:3",
+   "text": "\"version\": \"5.9.2\",",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:levanter",
+   "kind": "version",
+   "value": "5.9.2",
+   "label": "version in the API description",
+   "at": "commercial/levanter/swagger.json:5",
+   "text": "\"version\": \"5.9.2\",",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "port",
+   "value": "23310",
+   "environment": "production, staging, not stated",
+   "at": "commercial/levanter/swagger.json:10",
+   "text": "\"url\": \"http://levanter.calderwick.lan:23310\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 4
+  },
+  {
+   "service": "service:levanter",
+   "kind": "timeout",
+   "value": "27 s",
+   "environment": "production",
+   "label": "bookingConfirmMaxWait",
+   "at": "commercial/levanter/config/production.json5:3",
+   "text": "bookingConfirmMaxWait: 27000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "timeout",
+   "value": "50 s",
+   "environment": "staging",
+   "label": "bookingConfirmMaxWait",
+   "at": "commercial/levanter/config/staging.json5:3",
+   "text": "bookingConfirmMaxWait: 50000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "retries",
+   "value": "no retries",
+   "label": "maxRetries",
+   "at": "commercial/levanter/config/default.json5:3",
+   "text": "maxRetries: 0,",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "rate",
+   "value": "150 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:62",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 150 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "body",
+   "value": "8 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:63",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 8388608 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "memory",
+   "value": "896 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:36",
+   "text": "memory_mib = 896",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:levanter",
+   "kind": "replicas",
+   "value": "2 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:37",
+   "text": "copies = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:37",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "endpoints",
+   "value": "POST /v4/airtime-bookings",
+   "at": "commercial/levanter/swagger.json:14",
+   "text": "\"/v4/airtime-bookings\": {",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:levanter",
+   "kind": "endpoints",
+   "value": "DELETE /v4/airtime-bookings/{booking_id}",
+   "at": "commercial/levanter/swagger.json:30",
+   "text": "\"/v4/airtime-bookings/{booking_id}\": {",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:levanter",
+   "kind": "endpoints",
+   "value": "GET /v4/airtime-bookings/{booking_id}",
+   "at": "commercial/levanter/swagger.json:30",
+   "text": "\"/v4/airtime-bookings/{booking_id}\": {",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:levanter",
+   "kind": "calls",
+   "value": "sirocco",
+   "at": "commercial/levanter/config/default.json5:5",
+   "text": "sirocco: 'http://sirocco.calderwick.lan:22210',",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:levanter",
+   "kind": "calls",
+   "value": "chinook",
+   "at": "commercial/levanter/config/default.json5:6",
+   "text": "chinook: 'http://chinook.calderwick.lan:21110',",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "27000",
+   "environment": "production",
+   "label": "bookingConfirmMaxWait",
+   "at": "commercial/levanter/config/production.json5:3",
+   "text": "bookingConfirmMaxWait: 27000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "50000",
+   "environment": "staging",
+   "label": "bookingConfirmMaxWait",
+   "at": "commercial/levanter/config/staging.json5:3",
+   "text": "bookingConfirmMaxWait: 50000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "logLevel",
+   "at": "commercial/levanter/config/production.json5:4",
+   "text": "logLevel: 'info',",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "debug",
+   "environment": "staging",
+   "label": "logLevel",
+   "at": "commercial/levanter/config/staging.json5:4",
+   "text": "logLevel: 'debug',",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "0",
+   "label": "maxRetries",
+   "at": "commercial/levanter/config/default.json5:3",
+   "text": "maxRetries: 0,",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:levanter",
+   "kind": "setting",
+   "value": "896",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:36",
+   "text": "memory_mib = 896",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "owner",
+   "value": "romeo",
+   "at": "signal-infra/rota/services.tf:9",
+   "text": "ostro = \"romeo\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "version",
+   "value": "3.2.8",
+   "environment": "production, staging, not stated",
+   "at": "editorial/ostro/pyproject.toml:3",
+   "text": "version = \"3.2.8\"",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:ostro",
+   "kind": "version",
+   "value": "3.2.8",
+   "label": "version in the API description",
+   "at": "editorial/ostro/schema.yaml:4",
+   "text": "version: 3.2.8",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "port",
+   "value": "22230",
+   "environment": "production, staging, not stated",
+   "at": "editorial/ostro/gunicorn.conf.py:1",
+   "text": "bind = \"0.0.0.0:22230\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 4
+  },
+  {
+   "service": "service:ostro",
+   "kind": "timeout",
+   "value": "150 s",
+   "environment": "production",
+   "label": "EPISODE_PUBLISH_MAX_WAIT",
+   "at": "editorial/ostro/src/ostro/settings/production.py:6",
+   "text": "EPISODE_PUBLISH_MAX_WAIT = timedelta(seconds=150)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "timeout",
+   "value": "600 s",
+   "environment": "staging",
+   "label": "EPISODE_PUBLISH_MAX_WAIT",
+   "at": "editorial/ostro/src/ostro/settings/staging.py:6",
+   "text": "EPISODE_PUBLISH_MAX_WAIT = timedelta(seconds=600)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "retries",
+   "value": "3 retries",
+   "label": "MAX_RETRIES",
+   "at": "editorial/ostro/src/ostro/settings/base.py:6",
+   "text": "MAX_RETRIES = 3",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "rate",
+   "value": "480 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:55",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 480 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "body",
+   "value": "250 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:56",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 262144000 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "memory",
+   "value": "1536 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:22",
+   "text": "memory_mib = 1536",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "replicas",
+   "value": "2 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:23",
+   "text": "copies = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:23",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "endpoints",
+   "value": "POST /v2/episodes",
+   "at": "editorial/ostro/schema.yaml:9",
+   "text": "/v2/episodes:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "endpoints",
+   "value": "GET /v2/published-episodes/{episode_id}",
+   "at": "editorial/ostro/schema.yaml:19",
+   "text": "/v2/published-episodes/{episode_id}:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "calls",
+   "value": "sirocco",
+   "at": "editorial/ostro/src/ostro/settings/base.py:10",
+   "text": "\"sirocco\": \"http://sirocco.calderwick.lan:22210\",",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "calls",
+   "value": "bora",
+   "at": "editorial/ostro/src/ostro/settings/base.py:9",
+   "text": "\"bora\": \"http://bora.calderwick.lan:21120\",",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "timedelta(seconds=150)",
+   "environment": "production",
+   "label": "EPISODE_PUBLISH_MAX_WAIT",
+   "at": "editorial/ostro/src/ostro/settings/production.py:6",
+   "text": "EPISODE_PUBLISH_MAX_WAIT = timedelta(seconds=150)",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "timedelta(seconds=600)",
+   "environment": "staging",
+   "label": "EPISODE_PUBLISH_MAX_WAIT",
+   "at": "editorial/ostro/src/ostro/settings/staging.py:6",
+   "text": "EPISODE_PUBLISH_MAX_WAIT = timedelta(seconds=600)",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "[\"ostro\", \"rest_framework\"]",
+   "label": "INSTALLED_APPS",
+   "at": "editorial/ostro/src/ostro/settings/base.py:3",
+   "text": "INSTALLED_APPS = [\"ostro\", \"rest_framework\"]",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "3",
+   "label": "MAX_RETRIES",
+   "at": "editorial/ostro/src/ostro/settings/base.py:6",
+   "text": "MAX_RETRIES = 3",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "1536",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:22",
+   "text": "memory_mib = 1536",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "\"ostro.urls\"",
+   "label": "ROOT_URLCONF",
+   "at": "editorial/ostro/src/ostro/settings/base.py:5",
+   "text": "ROOT_URLCONF = \"ostro.urls\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:ostro",
+   "kind": "setting",
+   "value": "True",
+   "label": "USE_TZ",
+   "at": "editorial/ostro/src/ostro/settings/base.py:4",
+   "text": "USE_TZ = True",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "owner",
+   "value": "tango",
+   "at": "signal-infra/rota/services.tf:12",
+   "text": "pampero = \"tango\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "version",
+   "value": "2.4.7",
+   "environment": "production, not stated",
+   "at": "commercial/pampero/package.json:3",
+   "text": "\"version\": \"2.4.7\",",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:pampero",
+   "kind": "port",
+   "value": "23320",
+   "environment": "production, not stated",
+   "at": "commercial/pampero/config/default.json5:2",
+   "text": "port: 23320,",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:pampero",
+   "kind": "timeout",
+   "value": "1800 s",
+   "environment": "production",
+   "label": "royaltyRunMaxWait",
+   "at": "commercial/pampero/config/production.json5:3",
+   "text": "royaltyRunMaxWait: 1800000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "memory",
+   "value": "5120 MiB",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:43",
+   "text": "memory_mib = 5120",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "replicas",
+   "value": "2 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:44",
+   "text": "copies = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "calls",
+   "value": "ostro",
+   "at": "commercial/pampero/config/default.json5:6",
+   "text": "ostro: 'http://ostro.calderwick.lan:22230',",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:pampero",
+   "kind": "calls",
+   "value": "tramontana",
+   "at": "commercial/pampero/config/default.json5:5",
+   "text": "tramontana: 'http://tramontana.calderwick.lan:22220',",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:pampero",
+   "kind": "calls",
+   "value": "chinook",
+   "at": "commercial/pampero/config/default.json5:4",
+   "text": "chinook: 'http://chinook.calderwick.lan:21110',",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "setting",
+   "value": "info",
+   "environment": "production",
+   "label": "logLevel",
+   "at": "commercial/pampero/config/production.json5:4",
+   "text": "logLevel: 'info',",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "setting",
+   "value": "5120",
+   "environment": "production",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:43",
+   "text": "memory_mib = 5120",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:pampero",
+   "kind": "setting",
+   "value": "1800000",
+   "environment": "production",
+   "label": "royaltyRunMaxWait",
+   "at": "commercial/pampero/config/production.json5:3",
+   "text": "royaltyRunMaxWait: 1800000,",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit ms not shown on the line"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "owner",
+   "value": "foxtrot",
+   "at": "signal-infra/rota/services.tf:7",
+   "text": "sirocco = \"foxtrot\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "version",
+   "value": "6.1.7",
+   "environment": "production, staging, not stated",
+   "at": "editorial/sirocco/pyproject.toml:3",
+   "text": "version = \"6.1.7\"",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "version",
+   "value": "6.1.7",
+   "label": "version in the API description",
+   "at": "editorial/sirocco/schema.yaml:4",
+   "text": "version: 6.1.7",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "port",
+   "value": "22210",
+   "environment": "production, staging, not stated",
+   "at": "editorial/sirocco/gunicorn.conf.py:1",
+   "text": "bind = \"0.0.0.0:22210\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 4
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "timeout",
+   "value": "14 s",
+   "environment": "production",
+   "label": "PROGRAMME_SAVE_MAX_WAIT",
+   "at": "editorial/sirocco/src/sirocco/settings/production.py:6",
+   "text": "PROGRAMME_SAVE_MAX_WAIT = timedelta(seconds=14)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "timeout",
+   "value": "22 s",
+   "environment": "staging",
+   "label": "PROGRAMME_SAVE_MAX_WAIT",
+   "at": "editorial/sirocco/src/sirocco/settings/staging.py:6",
+   "text": "PROGRAMME_SAVE_MAX_WAIT = timedelta(seconds=22)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "retries",
+   "value": "2 retries",
+   "label": "MAX_RETRIES",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:6",
+   "text": "MAX_RETRIES = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "rate",
+   "value": "1400 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:41",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 1400 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "body",
+   "value": "3 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:42",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 3145728 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "memory",
+   "value": "1024 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:8",
+   "text": "memory_mib = 1024",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "replicas",
+   "value": "3 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:9",
+   "text": "copies = 3",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:9",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "endpoints",
+   "value": "POST /v5/programmes",
+   "at": "editorial/sirocco/schema.yaml:9",
+   "text": "/v5/programmes:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "endpoints",
+   "value": "GET /v5/programmes/{programme_id}",
+   "at": "editorial/sirocco/schema.yaml:19",
+   "text": "/v5/programmes/{programme_id}:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "calls",
+   "value": "tramontana",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:9",
+   "text": "\"tramontana\": \"http://tramontana.calderwick.lan:22220\",",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "[\"sirocco\", \"rest_framework\"]",
+   "label": "INSTALLED_APPS",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:3",
+   "text": "INSTALLED_APPS = [\"sirocco\", \"rest_framework\"]",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "2",
+   "label": "MAX_RETRIES",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:6",
+   "text": "MAX_RETRIES = 2",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "1024",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:8",
+   "text": "memory_mib = 1024",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "timedelta(seconds=14)",
+   "environment": "production",
+   "label": "PROGRAMME_SAVE_MAX_WAIT",
+   "at": "editorial/sirocco/src/sirocco/settings/production.py:6",
+   "text": "PROGRAMME_SAVE_MAX_WAIT = timedelta(seconds=14)",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "timedelta(seconds=22)",
+   "environment": "staging",
+   "label": "PROGRAMME_SAVE_MAX_WAIT",
+   "at": "editorial/sirocco/src/sirocco/settings/staging.py:6",
+   "text": "PROGRAMME_SAVE_MAX_WAIT = timedelta(seconds=22)",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "\"sirocco.urls\"",
+   "label": "ROOT_URLCONF",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:5",
+   "text": "ROOT_URLCONF = \"sirocco.urls\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:sirocco",
+   "kind": "setting",
+   "value": "True",
+   "label": "USE_TZ",
+   "at": "editorial/sirocco/src/sirocco/settings/base.py:4",
+   "text": "USE_TZ = True",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "owner",
+   "value": "kilo",
+   "at": "signal-infra/rota/services.tf:14",
+   "text": "solano = \"kilo\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "version",
+   "value": "13.5.1",
+   "environment": "production, staging, not stated",
+   "at": "listeners/solano/build.gradle.kts:7",
+   "text": "version = \"13.5.1\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:solano",
+   "kind": "version",
+   "value": "13.5.1",
+   "label": "version in the API description",
+   "at": "listeners/solano/src/main/resources/openapi/documentation.yaml:4",
+   "text": "version: 13.5.1",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "port",
+   "value": "24410",
+   "environment": "production, staging, not stated",
+   "at": "listeners/solano/src/main/resources/application.yaml:6",
+   "text": "port: 24410",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 4
+  },
+  {
+   "service": "service:solano",
+   "kind": "timeout",
+   "value": "8 s",
+   "environment": "production",
+   "label": "screenLoadMaxWait",
+   "at": "listeners/solano/src/main/resources/application-production.yaml:4",
+   "text": "screenLoadMaxWait: 8s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "timeout",
+   "value": "25 s",
+   "environment": "staging",
+   "label": "screenLoadMaxWait",
+   "at": "listeners/solano/src/main/resources/application-staging.yaml:4",
+   "text": "screenLoadMaxWait: 25s",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "retries",
+   "value": "3 retries",
+   "label": "maxRetries",
+   "at": "listeners/solano/src/main/resources/application.yaml:8",
+   "text": "maxRetries: 3",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "rate",
+   "value": "7500 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:69",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 7500 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "body",
+   "value": "5 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:70",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 5242880 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:solano",
+   "kind": "memory",
+   "value": "1792 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:57",
+   "text": "memory_mib = 1792",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:solano",
+   "kind": "replicas",
+   "value": "7 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:58",
+   "text": "copies = 7",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:51",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:solano",
+   "kind": "endpoints",
+   "value": "POST /v6/song-requests",
+   "at": "listeners/solano/src/main/kotlin/Application.kt:22",
+   "text": "post(\"/v6/song-requests\") { call.respond(HttpStatusCode.Created) }",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:solano",
+   "kind": "endpoints",
+   "value": "GET /v6/song-requests/{request_id}",
+   "at": "listeners/solano/src/main/kotlin/Application.kt:23",
+   "text": "get(\"/v6/song-requests/{request_id}\") { call.respond(HttpStatusCode.OK) }",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:solano",
+   "kind": "calls",
+   "value": "sirocco",
+   "at": "listeners/solano/src/main/resources/application.yaml:10",
+   "text": "sirocco: http://sirocco.calderwick.lan:22210",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:solano",
+   "kind": "calls",
+   "value": "zephyr",
+   "at": "listeners/solano/src/main/resources/application.yaml:11",
+   "text": "zephyr: http://zephyr.calderwick.lan:24480",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "24410",
+   "label": "ktor.deployment.port",
+   "at": "listeners/solano/src/main/resources/application.yaml:6",
+   "text": "port: 24410",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "false",
+   "environment": "production",
+   "label": "ktor.development",
+   "at": "listeners/solano/src/main/resources/application-production.yaml:2",
+   "text": "development: false",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "true",
+   "environment": "staging",
+   "label": "ktor.development",
+   "at": "listeners/solano/src/main/resources/application-staging.yaml:2",
+   "text": "development: true",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "1792",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:57",
+   "text": "memory_mib = 1792",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "3",
+   "label": "solano.maxRetries",
+   "at": "listeners/solano/src/main/resources/application.yaml:8",
+   "text": "maxRetries: 3",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "http://sirocco.calderwick.lan:22210",
+   "label": "solano.programs.sirocco",
+   "at": "listeners/solano/src/main/resources/application.yaml:10",
+   "text": "sirocco: http://sirocco.calderwick.lan:22210",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "http://zephyr.calderwick.lan:24480",
+   "label": "solano.programs.zephyr",
+   "at": "listeners/solano/src/main/resources/application.yaml:11",
+   "text": "zephyr: http://zephyr.calderwick.lan:24480",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "8s",
+   "environment": "production",
+   "label": "solano.screenLoadMaxWait",
+   "at": "listeners/solano/src/main/resources/application-production.yaml:4",
+   "text": "screenLoadMaxWait: 8s",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:solano",
+   "kind": "setting",
+   "value": "25s",
+   "environment": "staging",
+   "label": "solano.screenLoadMaxWait",
+   "at": "listeners/solano/src/main/resources/application-staging.yaml:4",
+   "text": "screenLoadMaxWait: 25s",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "owner",
+   "value": "tango",
+   "at": "signal-infra/rota/services.tf:8",
+   "text": "tramontana = \"tango\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "version",
+   "value": "4.18.0",
+   "environment": "production, staging, not stated",
+   "at": "editorial/tramontana/pyproject.toml:3",
+   "text": "version = \"4.18.0\"",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "version",
+   "value": "4.18.0",
+   "label": "version in the API description",
+   "at": "editorial/tramontana/schema.yaml:4",
+   "text": "version: 4.18.0",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "port",
+   "value": "22220",
+   "environment": "production, staging, not stated",
+   "at": "editorial/tramontana/gunicorn.conf.py:1",
+   "text": "bind = \"0.0.0.0:22220\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 4
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "timeout",
+   "value": "11 s",
+   "environment": "production",
+   "label": "RECORDING_LOAD_MAX_WAIT",
+   "at": "editorial/tramontana/src/tramontana/settings/production.py:6",
+   "text": "RECORDING_LOAD_MAX_WAIT = timedelta(seconds=11)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "timeout",
+   "value": "21 s",
+   "environment": "staging",
+   "label": "RECORDING_LOAD_MAX_WAIT",
+   "at": "editorial/tramontana/src/tramontana/settings/staging.py:6",
+   "text": "RECORDING_LOAD_MAX_WAIT = timedelta(seconds=21)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "rate",
+   "value": "1700 requests per minute",
+   "at": "signal-infra/edge/haproxy.cfg:48",
+   "text": "http-request deny deny_status 429 if { sc_http_req_rate(0) gt 1700 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "body",
+   "value": "80 MiB",
+   "at": "signal-infra/edge/haproxy.cfg:49",
+   "text": "http-request deny deny_status 413 if { req.hdr_val(content-length) gt 83886080 }",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit bytes not shown on the line"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "memory",
+   "value": "2560 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:15",
+   "text": "memory_mib = 2560",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "replicas",
+   "value": "5 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:16",
+   "text": "copies = 5",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:16",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "endpoints",
+   "value": "POST /v3/recordings",
+   "at": "editorial/tramontana/schema.yaml:9",
+   "text": "/v3/recordings:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "endpoints",
+   "value": "GET /v3/recordings/{recording_id}",
+   "at": "editorial/tramontana/schema.yaml:19",
+   "text": "/v3/recordings/{recording_id}:",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "[\"tramontana\", \"rest_framework\"]",
+   "label": "INSTALLED_APPS",
+   "at": "editorial/tramontana/src/tramontana/settings/base.py:3",
+   "text": "INSTALLED_APPS = [\"tramontana\", \"rest_framework\"]",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "2560",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:15",
+   "text": "memory_mib = 2560",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "11",
+   "environment": "production",
+   "label": "RECORDING_LOAD_MAX_WAIT",
+   "at": "editorial/tramontana/src/tramontana/settings/production.py:6",
+   "text": "RECORDING_LOAD_MAX_WAIT = timedelta(seconds=11)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "21",
+   "environment": "staging",
+   "label": "RECORDING_LOAD_MAX_WAIT",
+   "at": "editorial/tramontana/src/tramontana/settings/staging.py:6",
+   "text": "RECORDING_LOAD_MAX_WAIT = timedelta(seconds=21)",
+   "rests_on": "read by claude-sonnet-5-6, text checked; unit s not shown on the line"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "tramontana.urls",
+   "label": "ROOT_URLCONF",
+   "at": "editorial/tramontana/src/tramontana/settings/base.py:5",
+   "text": "ROOT_URLCONF = \"tramontana.urls\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:tramontana",
+   "kind": "setting",
+   "value": "True",
+   "label": "USE_TZ",
+   "at": "editorial/tramontana/src/tramontana/settings/base.py:4",
+   "text": "USE_TZ = True",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "owner",
+   "value": "kilo",
+   "at": "signal-infra/rota/services.tf:13",
+   "text": "zephyr = \"kilo\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "version",
+   "value": "8.1.0",
+   "environment": "production, staging, not stated",
+   "at": "listeners/zephyr/build.gradle.kts:7",
+   "text": "version = \"8.1.0\"",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "version",
+   "value": "8.1.0",
+   "label": "version in the API description",
+   "at": "listeners/zephyr/src/main/resources/openapi/documentation.yaml:4",
+   "text": "version: 8.1.0",
+   "rests_on": "fixed rule; read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "port",
+   "value": "24480",
+   "environment": "production, staging, not stated",
+   "at": "listeners/zephyr/src/main/resources/application.yaml:6",
+   "text": "port: 24480",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 3
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "timeout",
+   "value": "1100 ms",
+   "environment": "production",
+   "label": "signInMaxWait",
+   "at": "listeners/zephyr/src/main/resources/application-production.yaml:4",
+   "text": "signInMaxWait: 1100ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "timeout",
+   "value": "3200 ms",
+   "environment": "staging",
+   "label": "signInMaxWait",
+   "at": "listeners/zephyr/src/main/resources/application-staging.yaml:4",
+   "text": "signInMaxWait: 3200ms",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "body",
+   "value": "4 MiB",
+   "at": "listeners/zephyr/src/main/resources/application.yaml:8",
+   "text": "maxBodyBytes: 4194304",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "memory",
+   "value": "640 MiB",
+   "environment": "production, staging",
+   "at": "signal-infra/cluster/production.tfvars:50",
+   "text": "memory_mib = 640",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "replicas",
+   "value": "4 replicas",
+   "environment": "production",
+   "at": "signal-infra/cluster/production.tfvars:51",
+   "text": "copies = 4",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "replicas",
+   "value": "1 replica",
+   "environment": "staging",
+   "at": "signal-infra/cluster/staging.tfvars:44",
+   "text": "copies = 1",
+   "rests_on": "read by claude-sonnet-5-6, text checked"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "endpoints",
+   "value": "POST /v1/listeners",
+   "at": "listeners/zephyr/src/main/kotlin/Application.kt:22",
+   "text": "post(\"/v1/listeners\") { call.respond(HttpStatusCode.Created) }",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "endpoints",
+   "value": "GET /v1/listeners/{listener_id}",
+   "at": "listeners/zephyr/src/main/kotlin/Application.kt:23",
+   "text": "get(\"/v1/listeners/{listener_id}\") { call.respond(HttpStatusCode.OK) }",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 2
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "24480",
+   "label": "ktor.deployment.port",
+   "at": "listeners/zephyr/src/main/resources/application.yaml:6",
+   "text": "port: 24480",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "false",
+   "environment": "production",
+   "label": "ktor.development",
+   "at": "listeners/zephyr/src/main/resources/application-production.yaml:2",
+   "text": "development: false",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "true",
+   "environment": "staging",
+   "label": "ktor.development",
+   "at": "listeners/zephyr/src/main/resources/application-staging.yaml:2",
+   "text": "development: true",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "640",
+   "environment": "production, staging",
+   "label": "memory_mib",
+   "at": "signal-infra/cluster/production.tfvars:50",
+   "text": "memory_mib = 640",
+   "rests_on": "read by claude-sonnet-5-6, text checked",
+   "same_in_other_places": 1
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "4194304",
+   "label": "zephyr.maxBodyBytes",
+   "at": "listeners/zephyr/src/main/resources/application.yaml:8",
+   "text": "maxBodyBytes: 4194304",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "1100ms",
+   "environment": "production",
+   "label": "zephyr.signInMaxWait",
+   "at": "listeners/zephyr/src/main/resources/application-production.yaml:4",
+   "text": "signInMaxWait: 1100ms",
+   "rests_on": "fixed rule"
+  },
+  {
+   "service": "service:zephyr",
+   "kind": "setting",
+   "value": "3200ms",
+   "environment": "staging",
+   "label": "zephyr.signInMaxWait",
+   "at": "listeners/zephyr/src/main/resources/application-staging.yaml:4",
+   "text": "signInMaxWait: 3200ms",
+   "rests_on": "fixed rule"
+  }
+ ],
+ "statuses": [
+  {
+   "page": "wiki/services/bora.md:49",
+   "service": "service:bora",
+   "kind": "rate",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "9000 requests per minute"
+  },
+  {
+   "page": "wiki/services/bora.md:29",
+   "service": "service:bora",
+   "kind": "memory",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "3072 MiB"
+  },
+  {
+   "page": "wiki/on-call-cheat-sheet.md:34",
+   "service": "service:bora",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Foxtrot"
+  },
+  {
+   "page": "wiki/ownership-and-contacts.md:23",
+   "service": "service:bora",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Foxtrot for bora"
+  },
+  {
+   "page": "wiki/platform-overview.md:26",
+   "service": "service:bora",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Foxtrot"
+  },
+  {
+   "page": "wiki/services/bora.md:24",
+   "service": "service:bora",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Foxtrot"
+  },
+  {
+   "page": "wiki/configuration.md:79",
+   "service": "service:chinook",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "no retries"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:34",
+   "service": "service:chinook",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "no retries"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:46",
+   "service": "service:chinook",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "no retries"
+  },
+  {
+   "page": "wiki/services/chinook.md:52",
+   "service": "service:chinook",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "0"
+  },
+  {
+   "page": "wiki/api-reference.md:38",
+   "service": "service:chinook",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "POST /v2/cues"
+  },
+  {
+   "page": "wiki/services/chinook.md:42",
+   "service": "service:chinook",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "POST /v2/cues"
+  },
+  {
+   "page": "wiki/on-call-cheat-sheet.md:40",
+   "service": "service:harmattan",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Romeo"
+  },
+  {
+   "page": "wiki/ownership-and-contacts.md:25",
+   "service": "service:harmattan",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Romeo for harmattan"
+  },
+  {
+   "page": "wiki/platform-overview.md:31",
+   "service": "service:harmattan",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Romeo"
+  },
+  {
+   "page": "wiki/services/harmattan.md:23",
+   "service": "service:harmattan",
+   "kind": "owner",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "Romeo"
+  },
+  {
+   "page": "wiki/configuration.md:63",
+   "service": "service:khamsin",
+   "kind": "setting",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "WIRE_FETCH_MAX_WAIT",
+   "label": "name of the setting"
+  },
+  {
+   "page": "wiki/services/khamsin.md:39",
+   "service": "service:khamsin",
+   "kind": "setting",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "WIRE_FETCH_MAX_WAIT",
+   "label": "name of the setting"
+  },
+  {
+   "page": "wiki/configuration.md:68",
+   "service": "service:levanter",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "19000",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:41",
+   "service": "service:levanter",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "19 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/services/levanter.md:48",
+   "service": "service:levanter",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "19 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/services/levanter.md:50",
+   "service": "service:levanter",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "19 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/configuration.md:81",
+   "service": "service:levanter",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "4 retries"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:41",
+   "service": "service:levanter",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "4 retries"
+  },
+  {
+   "page": "wiki/services/levanter.md:52",
+   "service": "service:levanter",
+   "kind": "retries",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "4 retries"
+  },
+  {
+   "page": "wiki/service-dependencies.md:31",
+   "service": "service:levanter",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "does not name chinook"
+  },
+  {
+   "page": "wiki/services/levanter.md:58",
+   "service": "service:levanter",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "does not name chinook"
+  },
+  {
+   "page": "wiki/api-reference.md:48",
+   "service": "service:ostro",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "GET /v2/episodes/{episode_id}"
+  },
+  {
+   "page": "wiki/services/ostro.md:38",
+   "service": "service:ostro",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "GET /v2/episodes/{episode_id}"
+  },
+  {
+   "page": "wiki/configuration.md:66",
+   "service": "service:ostro",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "240 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:39",
+   "service": "service:ostro",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "240 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:48",
+   "service": "service:ostro",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "240 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/services/ostro.md:46",
+   "service": "service:ostro",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "240 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/service-dependencies.md:32",
+   "service": "service:pampero",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "does not name ostro"
+  },
+  {
+   "page": "wiki/services/pampero.md:41",
+   "service": "service:pampero",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "does not name ostro"
+  },
+  {
+   "page": "wiki/configuration.md:64",
+   "service": "service:sirocco",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "37 s",
+   "environment": "staging"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:37",
+   "service": "service:sirocco",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "37 s",
+   "environment": "staging"
+  },
+  {
+   "page": "wiki/services/sirocco.md:48",
+   "service": "service:sirocco",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "37 s",
+   "environment": "staging"
+  },
+  {
+   "page": "wiki/services/sirocco.md:52",
+   "service": "service:sirocco",
+   "kind": "rate",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "2200 requests per minute"
+  },
+  {
+   "page": "wiki/api-reference.md:54",
+   "service": "service:solano",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "DELETE /v6/song-requests/{request_id}"
+  },
+  {
+   "page": "wiki/services/solano.md:40",
+   "service": "service:solano",
+   "kind": "endpoints",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "DELETE /v6/song-requests/{request_id}"
+  },
+  {
+   "page": "wiki/services/solano.md:30",
+   "service": "service:solano",
+   "kind": "memory",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "1280 MiB"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:48",
+   "service": "service:solano",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "names ostro"
+  },
+  {
+   "page": "wiki/service-dependencies.md:33",
+   "service": "service:solano",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "names ostro"
+  },
+  {
+   "page": "wiki/services/solano.md:57",
+   "service": "service:solano",
+   "kind": "calls",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "names ostro"
+  },
+  {
+   "page": "wiki/configuration.md:65",
+   "service": "service:tramontana",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "7 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/limits-and-timeouts.md:38",
+   "service": "service:tramontana",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "7 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/services/tramontana.md:46",
+   "service": "service:tramontana",
+   "kind": "timeout",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "7 s",
+   "environment": "production"
+  },
+  {
+   "page": "wiki/releases.md:82",
+   "service": "service:tramontana",
+   "kind": "version",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "4.16.0"
+  },
+  {
+   "page": "wiki/api-reference.md:55",
+   "service": "service:zephyr",
+   "kind": "port",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "24420"
+  },
+  {
+   "page": "wiki/services/zephyr.md:29",
+   "service": "service:zephyr",
+   "kind": "port",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "24420",
+   "environment": "production, staging"
+  },
+  {
+   "page": "wiki/services/zephyr.md:34",
+   "service": "service:zephyr",
+   "kind": "port",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "24420"
+  },
+  {
+   "page": "wiki/releases.md:83",
+   "service": "service:zephyr",
+   "kind": "version",
+   "status": "DIFFERS_FROM_SOURCE",
+   "value": "8.0.3"
+  }
+ ],
+ "files": [
+  "index.md",
+  "services/airchain.md",
+  "services/bora.md",
+  "services/chinook.md",
+  "services/harmattan.md",
+  "services/khamsin.md",
+  "services/ktor.md",
+  "services/levanter.md",
+  "services/ostro.md",
+  "services/pampero.md",
+  "services/sirocco.md",
+  "services/solano.md",
+  "services/tramontana.md",
+  "services/zephyr.md",
+  "teams/foxtrot.md",
+  "teams/kilo.md",
+  "teams/romeo.md",
+  "teams/sierra.md",
+  "teams/tango.md"
+ ]
+}

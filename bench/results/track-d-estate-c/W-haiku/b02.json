@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "7.3.1", "confidence": "high", "files": ["wiki/services/sample-registration.md", "wiki/releases.md"]},
+  {"id": "Q14", "answer": "Practice Experience", "confidence": "high", "files": ["wiki/services/report-composer.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q15", "answer": "420 requests per minute", "confidence": "high", "files": ["wiki/services/report-composer.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q16", "answer": "Specimen Desk", "confidence": "high", "files": ["wiki/services/analyser-bridge.md", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q17", "answer": "65 seconds", "confidence": "high", "files": ["wiki/services/report-composer.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q18", "answer": "75 seconds", "confidence": "high", "files": ["wiki/services/review-queue.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q19", "answer": "DELETE /v1/practice-sessions/{sessionId}", "confidence": "high", "files": ["wiki/services/practice-portal.md", "wiki/api-reference.md"]},
+  {"id": "Q20", "answer": "GET /v1/normal-ranges/{range_id}", "confidence": "high", "files": ["wiki/services/reference-ranges.md", "wiki/api-reference.md"]},
+  {"id": "Q21", "answer": "120 seconds", "confidence": "high", "files": ["wiki/services/analyser-bridge.md", "wiki/configuration.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q22", "answer": "8 minutes", "confidence": "high", "files": ["wiki/ownership-and-contacts.md"]},
+  {"id": "Q23", "answer": "RESULT_QUERY_TIMED_OUT", "confidence": "high", "files": ["wiki/services/result-store.md", "wiki/api-reference.md"]},
+  {"id": "Q24", "answer": "0 retries", "confidence": "high", "files": ["wiki/services/test-billing.md", "wiki/limits-and-timeouts.md"]}
+]

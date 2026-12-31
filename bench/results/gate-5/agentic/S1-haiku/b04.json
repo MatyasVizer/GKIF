@@ -1,0 +1,14 @@
+[
+  {"id": "Q37", "answer": "APP4207", "confidence": "high", "files": ["repos/listeners/solano/src/main/kotlin/Faults.kt", "repos/listeners/solano/src/main/resources/openapi/documentation.yaml"]},
+  {"id": "Q38", "answer": "6", "confidence": "high", "files": ["repos/airchain/deploy/units/khamsin.container", "repos/airchain/cmd/khamsin/main.go", "repos/airchain/docs/khamsin.md"]},
+  {"id": "Q39", "answer": "2", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q40", "answer": "3", "confidence": "high", "files": ["repos/listeners/solano/src/main/resources/application.yaml", "repos/listeners/solano/README.md"]},
+  {"id": "Q41", "answer": "AGENCY_FETCH_MAX_WAIT", "confidence": "high", "files": ["repos/airchain/cmd/khamsin/main.go", "repos/airchain/deploy/units/khamsin.container.d/production.conf", "repos/airchain/docs/khamsin.md"]},
+  {"id": "Q42", "answer": "4096 MiB", "confidence": "high", "files": ["repos/airchain/deploy/units/bora.container", "repos/airchain/docs/bora.md"]},
+  {"id": "Q43", "answer": "250 MiB", "confidence": "high", "files": ["repos/editorial/ostro/README.md", "repos/studio-manual/docs/lists/edge.md"]},
+  {"id": "Q44", "answer": "7", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars"]},
+  {"id": "Q45", "answer": "1792 MiB", "confidence": "high", "files": ["repos/signal-infra/cluster/production.tfvars", "repos/studio-manual/docs/lists/sizes.md"]},
+  {"id": "Q46", "answer": "27 seconds", "confidence": "high", "files": ["repos/commercial/levanter/config/production.json5", "repos/commercial/levanter/config/default.json5", "repos/commercial/levanter/src/main.ts", "repos/commercial/README.md"]},
+  {"id": "Q47", "answer": "1500 seconds", "confidence": "high", "files": ["repos/editorial/harmattan/src/harmattan/settings/staging.py", "repos/editorial/harmattan/README.md"]},
+  {"id": "Q48", "answer": "22 seconds", "confidence": "high", "files": ["repos/editorial/sirocco/src/sirocco/settings/staging.py", "repos/editorial/sirocco/README.md"]}
+]

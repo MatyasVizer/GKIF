@@ -1,0 +1,9 @@
+[package]
+name = "checkin-api"
+version = "2.20.1"
+edition = "2021"
+publish = false
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }

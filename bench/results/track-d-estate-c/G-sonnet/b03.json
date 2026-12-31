@@ -1,0 +1,109 @@
+[
+ {
+  "id": "Q25",
+  "answer": "7 days",
+  "confidence": "high",
+  "files": [
+   "wiki/ownership-and-contacts.md",
+   "wiki/on-call-cheat-sheet.md"
+  ]
+ },
+ {
+  "id": "Q26",
+  "answer": "report-composer, result-store",
+  "confidence": "medium",
+  "files": [
+   "wiki/services/test-billing.md",
+   "wiki/service-dependencies.md"
+  ]
+ },
+ {
+  "id": "Q27",
+  "answer": "sample-registration, analyser-bridge",
+  "confidence": "medium",
+  "files": [
+   "wiki/services/tube-tracker.md",
+   "wiki/service-dependencies.md"
+  ]
+ },
+ {
+  "id": "Q28",
+  "answer": "28 s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/courier-booking.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q29",
+  "answer": "6 MiB",
+  "confidence": "high",
+  "files": [
+   "wiki/services/report-composer.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q30",
+  "answer": "3600 requests per minute per client",
+  "confidence": "high",
+  "files": [
+   "wiki/services/analyser-bridge.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q31",
+  "answer": "8 replicas",
+  "confidence": "high",
+  "files": [
+   "wiki/services/practice-portal.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q32",
+  "answer": "REVIEW_CASE_TIMEOUT_MS",
+  "confidence": "high",
+  "files": [
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q33",
+  "answer": "RESULT_QUERY_TIMEOUT_MS",
+  "confidence": "high",
+  "files": [
+   "wiki/configuration.md",
+   "wiki/services/result-store.md"
+  ]
+ },
+ {
+  "id": "Q34",
+  "answer": "3 replicas",
+  "confidence": "high",
+  "files": [
+   "wiki/services/reagent-stock.md",
+   "wiki/limits-and-timeouts.md"
+  ]
+ },
+ {
+  "id": "Q35",
+  "answer": "36 s",
+  "confidence": "high",
+  "files": [
+   "wiki/services/practice-portal.md",
+   "wiki/configuration.md"
+  ]
+ },
+ {
+  "id": "Q36",
+  "answer": "2026.12.0",
+  "confidence": "high",
+  "files": [
+   "wiki/services/test-billing.md",
+   "wiki/releases.md"
+  ]
+ }
+]

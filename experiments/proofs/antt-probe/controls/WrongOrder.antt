@@ -1,0 +1,66 @@
+-- Theorems 1 and 2: the four-valued status and its combining operation.
+from std.Bool use Bool, false, true
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use refl, sym, ◌∙◌, ◌≡◌
+
+pub data Status : Type 0 where
+  none : Status
+  supports : Status
+  contradicts : Status
+  both : Status
+
+-- The combining table, written out in full.
+unfoldable pub combine : Status → Status → Status
+combine none none = none
+combine none supports = supports
+combine none contradicts = contradicts
+combine none both = both
+combine supports none = supports
+combine supports supports = supports
+combine supports contradicts = both
+combine supports both = both
+combine contradicts none = contradicts
+combine contradicts supports = both
+combine contradicts contradicts = contradicts
+combine contradicts both = both
+combine both none = both
+combine both supports = both
+combine both contradicts = both
+combine both both = both
+
+-- "At most as informative as", written as its own table and not by way of combine.
+unfoldable pub leq : Status → Status → Bool
+leq none none = true
+leq none supports = true
+leq none contradicts = true
+leq none both = true
+leq supports none = false
+leq supports supports = true
+leq supports contradicts = false
+leq supports both = true
+leq contradicts none = false
+leq contradicts supports = false
+leq contradicts contradicts = true
+leq contradicts both = true
+leq both none = false
+leq both supports = false
+leq both contradicts = false
+leq both both = true
+
+-- Theorem 1.
+pub combine_assoc : (a b c : Status) → combine (combine a b) c ≡ combine a (combine b c)
+unfolding combine
+combine_assoc a b c = grind_qf
+
+pub combine_comm : (a b : Status) → combine a b ≡ combine b a
+unfolding combine
+combine_comm a b = grind_qf
+
+pub combine_idem : (a : Status) → combine a a ≡ a
+unfolding combine
+combine_idem a = grind_qf
+
+-- False claim: combining never changes the status.
+pub never_changes : (a e : Status) → combine a e ≡ a
+unfolding combine
+never_changes a e = grind_qf

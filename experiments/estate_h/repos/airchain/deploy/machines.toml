@@ -1,0 +1,11 @@
+# On how many machines of the rack room each unit is installed. Read by `make install`.
+
+[production]
+chinook = 4
+bora = 6
+khamsin = 2
+
+[staging]
+chinook = 1
+bora = 1
+khamsin = 1

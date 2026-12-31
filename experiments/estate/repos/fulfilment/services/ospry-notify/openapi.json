@@ -1,0 +1,51 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Ospry Notify",
+    "version": "2.2.5",
+    "x-owner": "team-rook"
+  },
+  "servers": [
+    {
+      "url": "http://ospry-notify:7478"
+    }
+  ],
+  "x-rate-limit-per-minute": 5200,
+  "x-max-request-bytes": 7340032,
+  "paths": {
+    "/v2/notices": {
+      "post": {
+        "operationId": "createOspryRecord",
+        "summary": "Create or replace a record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error OSP-1502."
+          }
+        }
+      }
+    },
+    "/v2/notices/{noticeId}": {
+      "get": {
+        "operationId": "readOspryRecord",
+        "summary": "Read one record",
+        "responses": {
+          "200": {
+            "description": "The request was handled."
+          },
+          "429": {
+            "description": "The caller is over its rate limit."
+          },
+          "504": {
+            "description": "No reply in time, error OSP-1502."
+          }
+        }
+      }
+    }
+  }
+}

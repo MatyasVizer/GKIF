@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: solano API
+  version: 13.5.1
+  description: Serves the app on listeners' phones and takes the songs they wish for.
+servers:
+  - url: http://solano.calderwick.lan:24410
+paths:
+  /v6/song-requests:
+    post:
+      operationId: song_request_create
+      tags:
+        - song-request
+      responses:
+        "201":
+          description: Song request
+        "503":
+          description: The max wait is over (APP4207)
+  /v6/song-requests/{request_id}:
+    get:
+      operationId: song_request_read
+      tags:
+        - song-request
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Song request
+        "503":
+          description: The max wait is over (APP4207)

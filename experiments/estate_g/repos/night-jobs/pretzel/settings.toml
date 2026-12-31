@@ -1,0 +1,14 @@
+[default]
+port = 17310
+max-retries = 5
+
+[default.services]
+focaccia = "http://focaccia.wrenbury.internal:17210"
+
+[production]
+oven-round-timeout = 130  # seconds
+log-level = "info"
+
+[staging]
+oven-round-timeout = 210  # seconds
+log-level = "debug"

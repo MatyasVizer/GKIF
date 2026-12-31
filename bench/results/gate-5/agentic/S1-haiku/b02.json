@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "WIR1304", "confidence": "high", "files": ["repos/airchain/internal/khamsin/faults.go", "repos/airchain/cmd/khamsin/main.go"]},
+  {"id": "Q14", "answer": "1400 requests per minute", "confidence": "high", "files": ["repos/signal-infra/edge/haproxy.cfg", "repos/studio-manual/docs/lists/edge.md"]},
+  {"id": "Q15", "answer": "GET /v2/published-episodes/{episode_id}", "confidence": "high", "files": ["repos/editorial/ostro/src/ostro/urls.py", "repos/editorial/ostro/schema.yaml", "repos/editorial/ostro/src/ostro/views.py"]},
+  {"id": "Q16", "answer": "solano", "confidence": "high", "files": ["repos/signal-infra/cluster/calls.tf", "repos/editorial/tramontana/README.md", "repos/studio-manual/docs/picture/calls-we-do-not-make.md"]},
+  {"id": "Q17", "answer": "900 seconds", "confidence": "high", "files": ["repos/editorial/harmattan/src/harmattan/settings/production.py"]},
+  {"id": "Q18", "answer": "2 MiB", "confidence": "high", "files": ["repos/airchain/docs/bora.md", "repos/signal-infra/edge/haproxy.cfg"]},
+  {"id": "Q19", "answer": "Tango", "confidence": "high", "files": ["repos/signal-infra/rota/services.tf", "wiki/ownership-and-contacts.md"]},
+  {"id": "Q20", "answer": "30 hours before the outside broadcast van leaves", "confidence": "high", "files": ["repos/studio-manual/docs/habits/releasing.md"]},
+  {"id": "Q21", "answer": "20 seconds", "confidence": "high", "files": ["repos/studio-manual/docs/on-call/first-ten-minutes.md"]},
+  {"id": "Q22", "answer": "4.18.0", "confidence": "high", "files": ["repos/editorial/tramontana/pyproject.toml", "repos/editorial/tramontana/README.md", "repos/editorial/tramontana/schema.yaml"]},
+  {"id": "Q23", "answer": "GET /v1/listeners/{listener_id}", "confidence": "high", "files": ["repos/listeners/zephyr/src/main/resources/openapi/documentation.yaml", "repos/listeners/zephyr/src/main/kotlin/Application.kt"]},
+  {"id": "Q24", "answer": "chinook, ostro, tramontana", "confidence": "high", "files": ["repos/commercial/pampero/config/default.json5"]}
+]

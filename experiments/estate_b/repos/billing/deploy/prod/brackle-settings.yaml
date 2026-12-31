@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brackle-settings
+  namespace: billing-prod
+data:
+  TARIFF_PRICE_TIMEOUT: 750ms
+  RETRY_LIMIT: "2"
+  MAX_BODY_SIZE: 1Mi
+  RATE_LIMIT_PER_MINUTE: "2700"
+  LOG_LEVEL: warn

@@ -1,0 +1,13 @@
+# Read by the pager and by the monthly cost report
+repository: settlement
+components:
+  - name: hammerbill
+    owner: viridian
+    kind: api
+    chat: "#viridian-help"
+    purpose: Adds premium, tax and artist's resale right to the hammer price and sends the invoice to the buyer.
+  - name: sellerpay
+    owner: viridian
+    kind: api
+    chat: "#viridian-help"
+    purpose: Pays the sellers once the buyers have paid, less our commission.

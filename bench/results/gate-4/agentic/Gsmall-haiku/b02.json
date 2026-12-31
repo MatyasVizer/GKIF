@@ -1,0 +1,14 @@
+[
+  {"id": "Q13", "answer": "17230", "confidence": "high", "files": ["wiki/services/stollen.md", "wiki/api-reference.md"]},
+  {"id": "Q14", "answer": "512 MiB", "confidence": "high", "files": ["wiki/services/farinata.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q15", "answer": "1100 days", "confidence": "high", "files": ["wiki/platform-overview.md", "wiki/faq.md"]},
+  {"id": "Q16", "answer": "9.4.1", "confidence": "high", "files": ["wiki/releases.md", "wiki/services/bannock.md"]},
+  {"id": "Q17", "answer": "2900 requests per minute", "confidence": "high", "files": ["wiki/services/lavash.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q18", "answer": "12 MiB", "confidence": "high", "files": ["wiki/services/lavash.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q19", "answer": "1536 MiB", "confidence": "high", "files": ["wiki/services/chapati.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q20", "answer": "760 requests per minute", "confidence": "high", "files": ["wiki/services/stollen.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q21", "answer": "3.8.0", "confidence": "medium", "files": ["wiki/releases.md", "wiki/services/focaccia.md"]},
+  {"id": "Q22", "answer": "Wye squad (sq-wye)", "confidence": "medium", "files": ["wiki/services/challah.md", "wiki/ownership-and-contacts.md", "wiki/platform-overview.md"]},
+  {"id": "Q23", "answer": "5", "confidence": "high", "files": ["wiki/services/pretzel.md", "wiki/limits-and-timeouts.md"]},
+  {"id": "Q24", "answer": "GET /v6/recipes/{recipe_no}/current", "confidence": "medium", "files": ["wiki/services/lavash.md", "wiki/services/bannock.md"]}
+]

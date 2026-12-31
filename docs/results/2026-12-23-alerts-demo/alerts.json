@@ -1,0 +1,1202 @@
+{
+  "scan_id": 1,
+  "since_scan": null,
+  "new_means": "",
+  "alerts": [
+    {
+      "finding_id": "d9a8873e56d60325e5c1dc795304a72a8fc03bf2aa0e0964108fea51735d76e3",
+      "type": "value_differs",
+      "severity": "high",
+      "probable": false,
+      "title": "Differs from its declared source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "tambrel, production: 30s here; 40s in declared source telemetry/apps/tambrel/k8s/production/configmap.yaml:7",
+      "detector": "conformance.value",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "configuration.md",
+        "line": 56,
+        "lines": "54-66",
+        "heading": "Configuration > Time limit settings",
+        "value": "30s",
+        "label": "production",
+        "text": "| Service | Setting | Production | Staging |\n|---|---|---|---|\n| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |\n| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |\n| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |\n| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |\n| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |\n| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |\n| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |\n| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |\n| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |\n| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |\n| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/k8s/production/configmap.yaml",
+        "line": 7,
+        "lines": "6-12",
+        "heading": "data",
+        "value": "40s",
+        "label": "INTAKE_REQUEST_DEADLINE",
+        "text": "data:\n  INTAKE_REQUEST_DEADLINE: 40s\n  RETRY_LIMIT: \"0\"\n  MAX_BODY_SIZE: 10Mi\n  RATE_LIMIT_PER_MINUTE: \"7200\"\n  LOG_LEVEL: warn\n  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131\n"
+      },
+      "relation": "right is the declared source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "3956d52175a43765c4bd7a01cae2cb30dd36f42f16d15de839d8469f65269db2",
+      "type": "value_differs",
+      "severity": "high",
+      "probable": false,
+      "title": "Differs from its declared source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "skerrow, production: 45s here; 70s in declared source telemetry/apps/skerrow/k8s/production/configmap.yaml:7",
+      "detector": "conformance.value",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "configuration.md",
+        "line": 57,
+        "lines": "54-66",
+        "heading": "Configuration > Time limit settings",
+        "value": "45s",
+        "label": "production",
+        "text": "| Service | Setting | Production | Staging |\n|---|---|---|---|\n| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |\n| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |\n| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |\n| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |\n| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |\n| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |\n| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |\n| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |\n| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |\n| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |\n| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/skerrow/k8s/production/configmap.yaml",
+        "line": 7,
+        "lines": "6-11",
+        "heading": "data",
+        "value": "70s",
+        "label": "CHECK_STEP_DEADLINE",
+        "text": "data:\n  CHECK_STEP_DEADLINE: 70s\n  RETRY_LIMIT: \"6\"\n  LOG_LEVEL: warn\n  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131\n  MOSSOP_ADDR: http://mossop.field-work.svc.cluster.local:9337\n"
+      },
+      "relation": "right is the declared source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "869bbee37ac85c16e135b765795fd7cf1f558aaf222a64f9fae5a43d517b18f0",
+      "type": "value_differs",
+      "severity": "high",
+      "probable": false,
+      "title": "Differs from its declared source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "corvane, staging: 75s here; 50s in declared source billing/deploy/staging/corvane-settings.yaml:7",
+      "detector": "conformance.value",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "configuration.md",
+        "line": 60,
+        "lines": "54-66",
+        "heading": "Configuration > Time limit settings",
+        "value": "75s",
+        "label": "staging",
+        "text": "| Service | Setting | Production | Staging |\n|---|---|---|---|\n| [tambrel](services/tambrel.md) | `INTAKE_REQUEST_DEADLINE` | 30s | 90s |\n| [skerrow](services/skerrow.md) | `CHECK_STEP_DEADLINE` | 45s | – |\n| [ostwick](services/ostwick.md) | `ARCHIVE_QUERY_DEADLINE` | 2s | 6s |\n| [brackle](services/brackle.md) | `TARIFF_LOOKUP_TIMEOUT` | 750ms | 2000ms |\n| [corvane](services/corvane.md) | `INVOICE_RUN_DEADLINE` | 25s | 75s |\n| [wendle](services/wendle.md) | `MATCH_BATCH_DEADLINE` | 90s | – |\n| [dunmere](services/dunmere.md) | `PORTAL_UPSTREAM_DEADLINE` | 10s | 28s |\n| [yarrick](services/yarrick.md) | `VISIT_PLAN_DEADLINE` | 18s | 55s |\n| [lathby](services/lathby.md) | `VALVE_ACK_DEADLINE` | 60s | 20s |\n| [mossop](services/mossop.md) | `ALARM_SEND_DEADLINE` | 5s | 12s |\n| [fenwright](services/fenwright.md) | `LETTER_RENDER_DEADLINE` | 35s | 120s |\n"
+      },
+      "right": {
+        "root_id": 1,
+        "root": "billing",
+        "path": "deploy/staging/corvane-settings.yaml",
+        "line": 7,
+        "lines": "6-13",
+        "heading": "data",
+        "value": "50s",
+        "label": "INVOICE_RUN_DEADLINE",
+        "text": "data:\n  INVOICE_RUN_DEADLINE: 50s\n  RETRY_LIMIT: \"5\"\n  MAX_BODY_SIZE: 4Mi\n  LOG_LEVEL: debug\n  BRACKLE_ADDR: http://brackle.billing.svc.cluster.local:8236\n  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131\n  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460\n"
+      },
+      "relation": "right is the declared source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "fb8b41a3cd7cc19bcff50cbf5661f2aceabcb0b6ac482918d6c85c1e603b17da",
+      "type": "value_differs",
+      "severity": "high",
+      "probable": false,
+      "title": "Differs from its declared source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "lathby, memory limit: 256Mi here; 320 MiB in declared source field-work/services/lathby/manifests/production.yaml:46",
+      "detector": "conformance.value",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/lathby.md",
+        "line": 33,
+        "lines": "23-33",
+        "heading": "lathby: valve controller",
+        "value": "256Mi",
+        "label": "memory limit",
+        "text": "| | |\n|---|---|\n| Owner | crew-thimble |\n| Port | 9322 |\n| Release | 5.2.6 |\n| Time limit (`VALVE_ACK_DEADLINE`) | 60s production, 20s staging |\n| Retries | none, on purpose |\n| Largest body | 2 MiB |\n| Rate limit | none configured |\n| Copies | 3 production, 1 staging |\n| Memory limit | 256Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/lathby/manifests/production.yaml",
+        "line": 46,
+        "lines": "26-46",
+        "heading": "spec > template",
+        "value": "320 MiB",
+        "label": "memory_limit",
+        "text": "  template:\n    metadata:\n      labels:\n        app.kubernetes.io/name: lathby\n        app.kubernetes.io/version: 5.2.6\n    spec:\n      containers:\n        - name: main\n          image: images.orlebeck.example/field-work/lathby:5.2.6\n          envFrom:\n            - configMapRef:\n                name: lathby-settings\n          ports:\n            - name: http\n              containerPort: 9322\n          resources:\n            requests:\n              cpu: 100m\n              memory: 128Mi\n            limits:\n              memory: 320Mi\n",
+        "same_text_in_other_places": 1
+      },
+      "relation": "right is the declared source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "8f7f5f1a833f1495107c688628a415ddef9c46566c1c4ce86e1fba7a83d86c52",
+      "type": "value_differs",
+      "severity": "high",
+      "probable": false,
+      "title": "Differs from its declared source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "yarrick, dependencies: no mossop here; mossop in declared source field-work/services/yarrick/manifests/production.yaml:13",
+      "detector": "conformance.dependencies",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/yarrick.md",
+        "line": 43,
+        "lines": "43-45",
+        "heading": "yarrick: visit planner > Dependencies",
+        "value": "no mossop",
+        "label": "calls",
+        "text": "- Calls: [fenwright](fenwright.md).\n- Called by: [dunmere](dunmere.md).\n- **Must never call [corvane](corvane.md).** See [forbidden calls](../service-dependencies.md#forbidden-calls).\n"
+      },
+      "right": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/yarrick/manifests/production.yaml",
+        "line": 13,
+        "lines": "6-13",
+        "heading": "data",
+        "value": "mossop",
+        "label": "calls",
+        "text": "data:\n  VISIT_PLAN_DEADLINE: 18s\n  RETRY_LIMIT: \"3\"\n  MAX_BODY_SIZE: 5Mi\n  RATE_LIMIT_PER_MINUTE: \"360\"\n  LOG_LEVEL: warn\n  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460\n  MOSSOP_ADDR: http://mossop.field-work.svc.cluster.local:9337\n"
+      },
+      "relation": "right is the declared source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "5841a650a37dd0ba7f0e213ba2d6f4e75e37aa2ba7b694a0171129df4f60aefd",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11",
+      "detector": "conformance.port",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "api-reference.md",
+        "line": 40,
+        "lines": "34-54",
+        "heading": "API reference",
+        "value": "8230",
+        "label": "port",
+        "text": "| Service | Port | Method and path | Success | 503 code |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | 8110 | `POST /api/v1/meter-readings` | 201 | TAM-E17 |\n| | | `GET /api/v1/meter-readings/{reading_id}` | 200 | |\n| [ostwick](services/ostwick.md) | 8131 | `POST /api/v3/archive-entries` | 201 | OST-E09 |\n| | | `GET /api/v3/archive-entries/{entry_id}` | 200 | |\n| [brackle](services/brackle.md) | 8230 | `POST /api/v2/tariff-tables` | 201 | BRK-E44 |\n| | | `GET /api/v2/tariff-tables/{table_id}` | 200 | |\n| [corvane](services/corvane.md) | 8242 | `POST /api/v4/invoices` | 201 | CRV-E60 |\n| | | `GET /api/v4/invoices/{invoice_no}` | 200 | |\n| | | `DELETE /api/v4/invoices/{invoice_no}/draft` | 204 | |\n| [dunmere](services/dunmere.md) | 3070 | `POST /api/v6/portal-logins` | 201 | DUN-E05 |\n| | | `GET /api/v6/portal-logins/{login_id}` | 200 | |\n| | | `DELETE /api/v6/portal-logins/{login_id}` | 204 | |\n| [yarrick](services/yarrick.md) | 9310 | `POST /api/v2/field-visits` | 201 | YAR-E81 |\n| | | `GET /api/v2/field-visits/{visit_id}` | 200 | |\n| | | `DELETE /api/v2/field-visits/{visit_id}` | 204 | |\n| [lathby](services/lathby.md) | 9322 | `POST /api/v5/valve-orders` | 201 | LAT-E92 |\n| | | `GET /api/v5/valve-orders/{order_id}` | 200 | |\n| [fenwright](services/fenwright.md) | 8460 | `POST /api/v3/letters` | 201 | FEN-E33 |\n| | | `GET /api/v3/letters/{letter_id}` | 200 | |\n"
+      },
+      "right": {
+        "root_id": 1,
+        "root": "billing",
+        "path": "deploy/prod/brackle-service.yaml",
+        "line": 11,
+        "lines": "9-12",
+        "heading": "spec > ports",
+        "value": "8236",
+        "label": "port",
+        "text": "  ports:\n    - name: http\n      port: 8236\n      targetPort: http\n",
+        "same_text_in_other_places": 1
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "fb81c8695bfcb8dd9ad220c6a0e55a3dc4350f67098463c56dbfe4fabecccd54",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "tambrel production: 30s here; 40s in probable source platform/handbook/patience.md:13",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "limits-and-timeouts.md",
+        "line": 52,
+        "lines": "50-62",
+        "heading": "Limits and timeouts > Time limits and retries",
+        "value": "30s",
+        "label": "tambrel production",
+        "text": "| Service | Production | Staging | Retries after a failed call | Code when exceeded |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |\n| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |\n| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |\n| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |\n| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |\n| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |\n| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |\n| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |\n| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |\n| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |\n| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |\n"
+      },
+      "right": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/patience.md",
+        "line": 13,
+        "lines": "11-23",
+        "heading": "Patience",
+        "value": "40s",
+        "label": "tambrel time limit production",
+        "text": "| Program | Time limit in production | Time limit in staging |\n|---|---|---|\n| tambrel | 40s | 90s |\n| skerrow | 70s | not run there |\n| ostwick | 2s | 6s |\n| brackle | 750ms | 2000ms |\n| corvane | 25s | 50s |\n| wendle | 90s | not run there |\n| dunmere | 6s | 28s |\n| yarrick | 18s | 55s |\n| lathby | 60s | 20s |\n| mossop | 5s | 12s |\n| fenwright | 35s | 120s |\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "bb098a7c577985de3e2ae74ed30a4e22f279152207fc4d4f6858feea5f513c04",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "skerrow production: 45s here; 70s in probable source platform/handbook/patience.md:14",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "limits-and-timeouts.md",
+        "line": 53,
+        "lines": "50-62",
+        "heading": "Limits and timeouts > Time limits and retries",
+        "value": "45s",
+        "label": "skerrow production",
+        "text": "| Service | Production | Staging | Retries after a failed call | Code when exceeded |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |\n| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |\n| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |\n| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |\n| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |\n| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |\n| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |\n| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |\n| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |\n| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |\n| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |\n"
+      },
+      "right": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/patience.md",
+        "line": 14,
+        "lines": "11-23",
+        "heading": "Patience",
+        "value": "70s",
+        "label": "skerrow time limit production",
+        "text": "| Program | Time limit in production | Time limit in staging |\n|---|---|---|\n| tambrel | 40s | 90s |\n| skerrow | 70s | not run there |\n| ostwick | 2s | 6s |\n| brackle | 750ms | 2000ms |\n| corvane | 25s | 50s |\n| wendle | 90s | not run there |\n| dunmere | 6s | 28s |\n| yarrick | 18s | 55s |\n| lathby | 60s | 20s |\n| mossop | 5s | 12s |\n| fenwright | 35s | 120s |\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "62a5f42f9ec57a8dec3fe2ad24acda35f3e2cb73684c84098595882d79869b9b",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "corvane staging: 75s here; 50s in probable source platform/handbook/patience.md:17",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "limits-and-timeouts.md",
+        "line": 56,
+        "lines": "50-62",
+        "heading": "Limits and timeouts > Time limits and retries",
+        "value": "75s",
+        "label": "corvane staging",
+        "text": "| Service | Production | Staging | Retries after a failed call | Code when exceeded |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |\n| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |\n| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |\n| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |\n| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |\n| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |\n| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |\n| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |\n| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |\n| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |\n| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |\n"
+      },
+      "right": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/patience.md",
+        "line": 17,
+        "lines": "11-23",
+        "heading": "Patience",
+        "value": "50s",
+        "label": "corvane time limit staging",
+        "text": "| Program | Time limit in production | Time limit in staging |\n|---|---|---|\n| tambrel | 40s | 90s |\n| skerrow | 70s | not run there |\n| ostwick | 2s | 6s |\n| brackle | 750ms | 2000ms |\n| corvane | 25s | 50s |\n| wendle | 90s | not run there |\n| dunmere | 6s | 28s |\n| yarrick | 18s | 55s |\n| lathby | 60s | 20s |\n| mossop | 5s | 12s |\n| fenwright | 35s | 120s |\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "02cb6db519d767bb3e15b7a631267f3553f486c22d54d0b50e04b0be0d7e6c4c",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "dunmere production: 10s here; 6s in probable source platform/handbook/patience.md:19",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "limits-and-timeouts.md",
+        "line": 58,
+        "lines": "50-62",
+        "heading": "Limits and timeouts > Time limits and retries",
+        "value": "10s",
+        "label": "dunmere production",
+        "text": "| Service | Production | Staging | Retries after a failed call | Code when exceeded |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | 30s | 90s | none | TAM-E17 |\n| [skerrow](services/skerrow.md) | 45s | not run there | up to 6 | SKR-E21 |\n| [ostwick](services/ostwick.md) | 2s | 6s | not configured | OST-E09 |\n| [brackle](services/brackle.md) | 750ms | 2000ms | up to 2 | BRK-E44 |\n| [corvane](services/corvane.md) | 25s | 75s | up to 5 | CRV-E60 |\n| [wendle](services/wendle.md) | 90s | not run there | none | WEN-E73 |\n| [dunmere](services/dunmere.md) | 10s | 28s | up to 2 | DUN-E05 |\n| [yarrick](services/yarrick.md) | 18s | 55s | up to 3 | YAR-E81 |\n| [lathby](services/lathby.md) | 60s | **20s** | none | LAT-E92 |\n| [mossop](services/mossop.md) | 5s | 12s | up to 8 | MOS-E26 |\n| [fenwright](services/fenwright.md) | 35s | 120s | up to 4 | FEN-E33 |\n"
+      },
+      "right": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/patience.md",
+        "line": 19,
+        "lines": "11-23",
+        "heading": "Patience",
+        "value": "6s",
+        "label": "dunmere time limit production",
+        "text": "| Program | Time limit in production | Time limit in staging |\n|---|---|---|\n| tambrel | 40s | 90s |\n| skerrow | 70s | not run there |\n| ostwick | 2s | 6s |\n| brackle | 750ms | 2000ms |\n| corvane | 25s | 50s |\n| wendle | 90s | not run there |\n| dunmere | 6s | 28s |\n| yarrick | 18s | 55s |\n| lathby | 60s | 20s |\n| mossop | 5s | 12s |\n| fenwright | 35s | 120s |\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "66bb92eae5340e7758632793c059a32b2382642545619bd3e615734f7f126c40",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "brackle, port: 8230 here; 8236 in probable source billing/deploy/prod/brackle-service.yaml:11",
+      "detector": "conformance.port",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "platform-overview.md",
+        "line": 33,
+        "lines": "28-40",
+        "heading": "Platform overview > The services",
+        "value": "8230",
+        "label": "port",
+        "text": "| Service | What it does | Crew | Repository | Port |\n|---|---|---|---|---|\n| [tambrel](services/tambrel.md) | Takes in meter readings | lantern | `telemetry` | 8110 |\n| [skerrow](services/skerrow.md) | Checks readings for the impossible | lantern | `telemetry` | 8124 |\n| [ostwick](services/ostwick.md) | Archive of all readings | lantern | `telemetry` | 8131 |\n| [brackle](services/brackle.md) | Tariffs | bramble | `billing` | 8230 |\n| [corvane](services/corvane.md) | Invoices | bramble | `billing` | 8242 |\n| [wendle](services/wendle.md) | Matches bank payments to invoices | bramble | `billing` | 8255 |\n| [dunmere](services/dunmere.md) | Customer portal | cobalt | `dunmere` | 3070 |\n| [yarrick](services/yarrick.md) | Plans fitters' visits | thimble | `field-work` | 9310 |\n| [lathby](services/lathby.md) | Opens and closes street valves | thimble | `field-work` | 9322 |\n| [mossop](services/mossop.md) | Raises alarms | gannet | `field-work` | 9337 |\n| [fenwright](services/fenwright.md) | Makes letters | gannet | `fenwright` | 8460 |\n"
+      },
+      "right": {
+        "root_id": 1,
+        "root": "billing",
+        "path": "deploy/prod/brackle-service.yaml",
+        "line": 11,
+        "lines": "9-12",
+        "heading": "spec > ports",
+        "value": "8236",
+        "label": "port",
+        "text": "  ports:\n    - name: http\n      port: 8236\n      targetPort: http\n",
+        "same_text_in_other_places": 1
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "9b89b1f74845671ef3a54e9c8c41747929253ccb7536bc3cadd8eec8c6395cc4",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "yarrick, dependencies: no mossop here; mossop in probable source field-work/services/yarrick/manifests/production.yaml:13",
+      "detector": "conformance.dependencies",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "service-dependencies.md",
+        "line": 34,
+        "lines": "25-37",
+        "heading": "Service dependencies > Who calls whom at run time",
+        "value": "no mossop",
+        "label": "calls",
+        "text": "| Service | Calls | Is called by |\n|---|---|---|\n| [tambrel](services/tambrel.md) | ostwick | dunmere |\n| [skerrow](services/skerrow.md) | ostwick, mossop | – |\n| [ostwick](services/ostwick.md) | – | tambrel, skerrow, corvane |\n| [brackle](services/brackle.md) | – | corvane |\n| [corvane](services/corvane.md) | brackle, ostwick, fenwright | wendle, dunmere |\n| [wendle](services/wendle.md) | corvane | – |\n| [dunmere](services/dunmere.md) | corvane, tambrel, yarrick | – |\n| [yarrick](services/yarrick.md) | fenwright | dunmere |\n| [lathby](services/lathby.md) | mossop | – |\n| [mossop](services/mossop.md) | fenwright | skerrow, lathby |\n| [fenwright](services/fenwright.md) | – | corvane, yarrick, mossop |\n"
+      },
+      "right": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/yarrick/manifests/production.yaml",
+        "line": 13,
+        "lines": "6-13",
+        "heading": "data",
+        "value": "mossop",
+        "label": "calls",
+        "text": "data:\n  VISIT_PLAN_DEADLINE: 18s\n  RETRY_LIMIT: \"3\"\n  MAX_BODY_SIZE: 5Mi\n  RATE_LIMIT_PER_MINUTE: \"360\"\n  LOG_LEVEL: warn\n  FENWRIGHT_ADDR: http://fenwright.fenwright.svc.cluster.local:8460\n  MOSSOP_ADDR: http://mossop.field-work.svc.cluster.local:9337\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "0d9d212e1c37b189ca0c7e980a6c42548f67e9b377f15ae9a46cebdfeadc9815",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "port: 8230 here; 8236 in probable source billing/brackle/README.md:13",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/brackle.md",
+        "line": 24,
+        "lines": "21-31",
+        "heading": "brackle: tariff service",
+        "value": "8230",
+        "label": "port",
+        "text": "| | |\n|---|---|\n| Owner | crew-bramble |\n| Port | 8230 |\n| Release | 2.0.8 |\n| Time limit (`TARIFF_LOOKUP_TIMEOUT`) | 750ms production, 2000ms staging |\n| Retries | up to 2 |\n| Largest body | 1 MiB |\n| Rate limit | 2700 requests a minute |\n| Copies | 2 production, 1 staging |\n| Memory limit | 384Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 1,
+        "root": "billing",
+        "path": "brackle/README.md",
+        "line": 13,
+        "lines": "13-13",
+        "heading": "brackle > How do I call it?",
+        "value": "8236",
+        "label": "port",
+        "text": "`POST /api/v2/tariff-tables` creates, `GET /api/v2/tariff-tables/{table_id}` fetches. It answers on port 8236. Please stay below 2,700 requests a minute.\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "0e3bea17401a76a2c76d370f485f6aa4f82b39c5da843784fb8e11088ee73eec",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "retries: 4 here; 0 in probable source fenwright/chart/production/settings.yaml:8",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/fenwright.md",
+        "line": 30,
+        "lines": "24-34",
+        "heading": "fenwright: letter service",
+        "value": "4",
+        "label": "retries",
+        "text": "| | |\n|---|---|\n| Owner | crew-gannet |\n| Port | 8460 |\n| Release | 3.0.5 |\n| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |\n| Retries | up to 4 |\n| Largest body | 20 MiB |\n| Rate limit | 240 requests a minute |\n| Copies | 2 production, 1 staging |\n| Memory limit | 2304Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 3,
+        "root": "fenwright",
+        "path": "chart/production/settings.yaml",
+        "line": 8,
+        "lines": "6-11",
+        "heading": "data",
+        "value": "0",
+        "label": "retry limit",
+        "text": "data:\n  LETTER_RENDER_DEADLINE: 35s\n  RETRY_LIMIT: \"0\"\n  MAX_BODY_SIZE: 20Mi\n  RATE_LIMIT_PER_MINUTE: \"240\"\n  LOG_LEVEL: warn\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "f0b7f2cd5943b9f973b456032c835900d2cfea2f86431d1ca7ebe7f5ca4a30e9",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "retries: 4 here; 0 in probable source fenwright/chart/staging/settings.yaml:8",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/fenwright.md",
+        "line": 30,
+        "lines": "24-34",
+        "heading": "fenwright: letter service",
+        "value": "4",
+        "label": "retries",
+        "text": "| | |\n|---|---|\n| Owner | crew-gannet |\n| Port | 8460 |\n| Release | 3.0.5 |\n| Time limit (`LETTER_RENDER_DEADLINE`) | 35s production, 120s staging |\n| Retries | up to 4 |\n| Largest body | 20 MiB |\n| Rate limit | 240 requests a minute |\n| Copies | 2 production, 1 staging |\n| Memory limit | 2304Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 3,
+        "root": "fenwright",
+        "path": "chart/staging/settings.yaml",
+        "line": 8,
+        "lines": "6-11",
+        "heading": "data",
+        "value": "0",
+        "label": "retry limit",
+        "text": "data:\n  LETTER_RENDER_DEADLINE: 120s\n  RETRY_LIMIT: \"0\"\n  MAX_BODY_SIZE: 20Mi\n  RATE_LIMIT_PER_MINUTE: \"240\"\n  LOG_LEVEL: debug\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "d2e384e55a12de03f4e389f56134e49eb41cb449dbf3bd7bd650d21ade71eba4",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "release: 0.9.12 here; 0.10.1 in probable source field-work/services/mossop/README.md:8",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/mossop.md",
+        "line": 23,
+        "lines": "19-28",
+        "heading": "mossop: alarms",
+        "value": "0.9.12",
+        "label": "release",
+        "text": "| | |\n|---|---|\n| Owner | crew-gannet (although the code is in the `field-work` repository) |\n| Port | 9337 |\n| Release | 0.9.12 |\n| Time limit (`ALARM_SEND_DEADLINE`) | 5s production, 12s staging |\n| Retries | up to 8 |\n| Body and rate limits | none configured |\n| Copies | 5 production, 1 staging |\n| Memory limit | 448Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/mossop/README.md",
+        "line": 8,
+        "lines": "6-8",
+        "heading": "",
+        "value": "0.10.1",
+        "label": "release",
+        "text": "| Port | Release | Crew |\n|---|---|---|\n| 9337 | 0.10.1 | crew-gannet |\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "10bdd4675a723302f831cafbba28f1b0264aaf6cb421a2d3361cde2e50b59e3a",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/production/configmap.yaml:9",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/ostwick.md",
+        "line": 30,
+        "lines": "22-32",
+        "heading": "ostwick: reading archive",
+        "value": "150",
+        "label": "rate limit",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8131 |\n| Release | 3.5.1 |\n| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |\n| Retries | none configured (it calls no other service) |\n| Largest body | 16 MiB |\n| Rate limit | 9000 requests a minute per sender (150 a second, counted over a minute) |\n| Copies | 4 production, 1 staging |\n| Memory limit | 4096Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/ostwick/k8s/production/configmap.yaml",
+        "line": 9,
+        "lines": "6-10",
+        "heading": "data",
+        "value": "9000",
+        "label": "rate limit",
+        "text": "data:\n  ARCHIVE_QUERY_DEADLINE: 2s\n  MAX_BODY_SIZE: 16Mi\n  RATE_LIMIT_PER_MINUTE: \"9000\"\n  LOG_LEVEL: warn\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "e87f6c0a3bd9274677107f10e14f16a53f9b164551a6c6157603ad2a5f3715c0",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "rate limit: 150 here; 9000 in probable source telemetry/apps/ostwick/k8s/staging/configmap.yaml:9",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/ostwick.md",
+        "line": 30,
+        "lines": "22-32",
+        "heading": "ostwick: reading archive",
+        "value": "150",
+        "label": "rate limit",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8131 |\n| Release | 3.5.1 |\n| Time limit (`ARCHIVE_QUERY_DEADLINE`) | 2s production, 6s staging |\n| Retries | none configured (it calls no other service) |\n| Largest body | 16 MiB |\n| Rate limit | 9000 requests a minute per sender (150 a second, counted over a minute) |\n| Copies | 4 production, 1 staging |\n| Memory limit | 4096Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/ostwick/k8s/staging/configmap.yaml",
+        "line": 9,
+        "lines": "6-10",
+        "heading": "data",
+        "value": "9000",
+        "label": "rate limit",
+        "text": "data:\n  ARCHIVE_QUERY_DEADLINE: 6s\n  MAX_BODY_SIZE: 16Mi\n  RATE_LIMIT_PER_MINUTE: \"9000\"\n  LOG_LEVEL: debug\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "3dd7aa69286c5404398a2b4cfdee1c9da307b92cca42646e42b567f65109d046",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "time limit check step: 45s here; 70s in probable source telemetry/apps/skerrow/OPERATIONS.md:5; the only duration in both passages",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/skerrow.md",
+        "line": 23,
+        "lines": "18-28",
+        "heading": "skerrow: reading checks",
+        "value": "45s",
+        "label": "time limit check step",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8124 |\n| Release | 0.23.0 |\n| Time limit (`CHECK_STEP_DEADLINE`) | 45s per step in production |\n| Retries | up to 6 |\n| Body and rate limits | none configured |\n| Copies | 3 in production |\n| Memory limit | 1792Mi per copy |\n| Staging | not run there: staging has no readings worth checking |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/skerrow/OPERATIONS.md",
+        "line": 5,
+        "lines": "5-5",
+        "heading": "Operating skerrow > Settings that matter",
+        "value": "70s",
+        "label": "one step take",
+        "text": "One step may take 70s in production. We do not run skerrow in staging; there are no readings there worth checking. The setting is `CHECK_STEP_DEADLINE` in the ConfigMap.\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "270250014f4c1092847e60be84bf0ca9e961ce495ddb8fae2c650903cbaba721",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "release: 1.14.2 here; 1.15.0 in probable source telemetry/apps/tambrel/README.md:5",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/tambrel.md",
+        "line": 26,
+        "lines": "22-32",
+        "heading": "tambrel: intake service",
+        "value": "1.14.2",
+        "label": "release",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8110 |\n| Release | 1.14.2 |\n| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |\n| Retries | none |\n| Largest body | 10 MiB |\n| Rate limit | 7200 requests a minute per sender (120 a second, counted over a minute) |\n| Copies | 9 production, 1 staging |\n| Memory limit | 640Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/README.md",
+        "line": 5,
+        "lines": "5-5",
+        "heading": "tambrel",
+        "value": "1.15.0",
+        "label": "release",
+        "text": "Crew: Lantern · Port: 8110 · Release: 1.15.0\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "e3dba1dc661077473c51f0d65b1f597427e83ca955a4751d1ba1180ac8b828f3",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/production/configmap.yaml:10",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/tambrel.md",
+        "line": 30,
+        "lines": "22-32",
+        "heading": "tambrel: intake service",
+        "value": "120",
+        "label": "rate limit",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8110 |\n| Release | 1.14.2 |\n| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |\n| Retries | none |\n| Largest body | 10 MiB |\n| Rate limit | 7200 requests a minute per sender (120 a second, counted over a minute) |\n| Copies | 9 production, 1 staging |\n| Memory limit | 640Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/k8s/production/configmap.yaml",
+        "line": 10,
+        "lines": "6-12",
+        "heading": "data",
+        "value": "7200",
+        "label": "rate limit",
+        "text": "data:\n  INTAKE_REQUEST_DEADLINE: 40s\n  RETRY_LIMIT: \"0\"\n  MAX_BODY_SIZE: 10Mi\n  RATE_LIMIT_PER_MINUTE: \"7200\"\n  LOG_LEVEL: warn\n  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "ea0bdb88edfc8444a6a090e17909fd881251523be77d569d1c5139a00403bd0e",
+      "type": "value_differs",
+      "severity": "medium",
+      "probable": true,
+      "title": "Differs from its probable source",
+      "verdict": "DIFFERS_FROM_SOURCE",
+      "reason": "rate limit: 120 here; 7200 in probable source telemetry/apps/tambrel/k8s/staging/configmap.yaml:10",
+      "detector": "compare.values",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "services/tambrel.md",
+        "line": 30,
+        "lines": "22-32",
+        "heading": "tambrel: intake service",
+        "value": "120",
+        "label": "rate limit",
+        "text": "| | |\n|---|---|\n| Owner | crew-lantern |\n| Port | 8110 |\n| Release | 1.14.2 |\n| Time limit (`INTAKE_REQUEST_DEADLINE`) | 30s production, 90s staging |\n| Retries | none |\n| Largest body | 10 MiB |\n| Rate limit | 7200 requests a minute per sender (120 a second, counted over a minute) |\n| Copies | 9 production, 1 staging |\n| Memory limit | 640Mi per copy |\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/k8s/staging/configmap.yaml",
+        "line": 10,
+        "lines": "6-12",
+        "heading": "data",
+        "value": "7200",
+        "label": "rate limit",
+        "text": "data:\n  INTAKE_REQUEST_DEADLINE: 90s\n  RETRY_LIMIT: \"0\"\n  MAX_BODY_SIZE: 10Mi\n  RATE_LIMIT_PER_MINUTE: \"7200\"\n  LOG_LEVEL: debug\n  OSTWICK_ADDR: http://ostwick.telemetry.svc.cluster.local:8131\n"
+      },
+      "relation": "right is the probable source of left",
+      "spans": [],
+      "is_new": null
+    },
+    {
+      "finding_id": "d7d183fd93b60931e8b84d0f730bd6ade87720196c6643eb5ecf48b832d85147",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'2 copies' here; '7 copies' in a near copy of this passage, dunmere/docs/operations.md:13; which is right is not known; 1 more difference",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 3,
+        "root": "fenwright",
+        "path": "docs/operations.md",
+        "line": 13,
+        "lines": "13-13",
+        "heading": "Operations > Size",
+        "value": "2 copies",
+        "label": "",
+        "text": "2 copies run in production. The memory limit is 2304Mi per copy, and it has been reached twice, both times because of a leak and not because of traffic.\n"
+      },
+      "right": {
+        "root_id": 2,
+        "root": "dunmere",
+        "path": "docs/operations.md",
+        "line": 13,
+        "lines": "13-13",
+        "heading": "Operations > Size",
+        "value": "7 copies",
+        "label": "",
+        "text": "7 copies run in production. The memory limit is 576Mi per copy, and it has been reached twice, both times because of a leak and not because of traffic.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "2 copies",
+          "right": "7 copies"
+        },
+        {
+          "left": "limit is 2304Mi",
+          "right": "limit is 576Mi"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "e16a7f83b35b874966a5b758cf7e472ac86cba2ea9797ebe8f93918abdad3a39",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'up the Thimble crew' here; 'up the Gannet crew' in a near copy of this passage, field-work/services/mossop/doc/when-it-breaks.md:11; which is right is not known",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/lathby/doc/when-it-breaks.md",
+        "line": 11,
+        "lines": "11-11",
+        "heading": "",
+        "value": "up the Thimble crew",
+        "label": "",
+        "text": "If you are stuck, wake up the Thimble crew.\n",
+        "same_text_in_other_places": 1
+      },
+      "right": {
+        "root_id": 4,
+        "root": "field-work",
+        "path": "services/mossop/doc/when-it-breaks.md",
+        "line": 11,
+        "lines": "11-11",
+        "heading": "",
+        "value": "up the Gannet crew",
+        "label": "",
+        "text": "If you are stuck, wake up the Gannet crew.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "up the Thimble crew",
+          "right": "up the Gannet crew"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "7b25745b02e47673c9dd40905dbc32c2c6ddbad0551a0db3866529cb2051a2de",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'three in the afternoon' here; '15:00' in a near copy of this passage, wiki/releases.md:49; which is right is not known",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/releases.md",
+        "line": 9,
+        "lines": "9-9",
+        "heading": "Releases",
+        "value": "three in the afternoon",
+        "label": "",
+        "text": "Anyone may release on any working day before three in the afternoon.\n"
+      },
+      "right": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "releases.md",
+        "line": 49,
+        "lines": "49-49",
+        "heading": "Releases > When you may release",
+        "value": "15:00",
+        "label": "",
+        "text": "Anyone may release, on any working day, **before 15:00**.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "three in the afternoon",
+          "right": "15:00"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "b34b9623cde145fb2cb67576ac98370121b51d1161f7e55426a61fb42accf23f",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'Production has 4 copies' here; 'Production has 9 copies' in a near copy of this passage, telemetry/apps/tambrel/OPERATIONS.md:9; which is right is not known; 1 more difference",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/ostwick/OPERATIONS.md",
+        "line": 7,
+        "lines": "7-7",
+        "heading": "Operating ostwick > Settings that matter",
+        "value": "Production has 4 copies",
+        "label": "",
+        "text": "Production has 4 copies with a memory limit of 6144Mi each.\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/OPERATIONS.md",
+        "line": 9,
+        "lines": "9-9",
+        "heading": "Operating tambrel > Settings that matter",
+        "value": "Production has 9 copies",
+        "label": "",
+        "text": "Production has 9 copies with a memory limit of 640Mi each.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "Production has 4 copies",
+          "right": "Production has 9 copies"
+        },
+        {
+          "left": "limit of 6144Mi",
+          "right": "limit of 640Mi"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "cb6f48759466f51b4fed56e50ec3b2f8acadfab1b8faf33ce7723a41a60e3593",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'Production has 4 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/ostwick/OPERATIONS.md",
+        "line": 7,
+        "lines": "7-7",
+        "heading": "Operating ostwick > Settings that matter",
+        "value": "Production has 4 copies",
+        "label": "",
+        "text": "Production has 4 copies with a memory limit of 6144Mi each.\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/skerrow/OPERATIONS.md",
+        "line": 9,
+        "lines": "9-9",
+        "heading": "Operating skerrow > Settings that matter",
+        "value": "Production has 3 copies",
+        "label": "",
+        "text": "Production has 3 copies with a memory limit of 1792Mi each.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "Production has 4 copies",
+          "right": "Production has 3 copies"
+        },
+        {
+          "left": "limit of 6144Mi",
+          "right": "limit of 1792Mi"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "7e203ed67ad64f845d7f5726ed3f33e3e036a30452e2dd578353c690809dc7ae",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'40s' here; '2s' in a near copy of this passage, telemetry/apps/ostwick/OPERATIONS.md:5; which is right is not known; 2 more differences",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/OPERATIONS.md",
+        "line": 5,
+        "lines": "5-5",
+        "heading": "Operating tambrel > Settings that matter",
+        "value": "40s",
+        "label": "",
+        "text": "A request may take 40s in production. In staging it may take 90s. The setting is `INTAKE_REQUEST_DEADLINE` in the ConfigMap.\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/ostwick/OPERATIONS.md",
+        "line": 5,
+        "lines": "5-5",
+        "heading": "Operating ostwick > Settings that matter",
+        "value": "2s",
+        "label": "",
+        "text": "A request may take 2s in production. In staging it may take 6s. The setting is `ARCHIVE_QUERY_DEADLINE` in the ConfigMap.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "40s",
+          "right": "2s"
+        },
+        {
+          "left": "90s",
+          "right": "6s"
+        },
+        {
+          "left": "setting is `INTAKE_REQUEST_DEADLINE` in",
+          "right": "setting is `ARCHIVE_QUERY_DEADLINE` in"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "80882e072e5c388816463a6a54f36257169b991ce721eeb28fa2aa4363dc965f",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'Production has 9 copies' here; 'Production has 3 copies' in a near copy of this passage, telemetry/apps/skerrow/OPERATIONS.md:9; which is right is not known; 1 more difference",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/tambrel/OPERATIONS.md",
+        "line": 9,
+        "lines": "9-9",
+        "heading": "Operating tambrel > Settings that matter",
+        "value": "Production has 9 copies",
+        "label": "",
+        "text": "Production has 9 copies with a memory limit of 640Mi each.\n"
+      },
+      "right": {
+        "root_id": 6,
+        "root": "telemetry",
+        "path": "apps/skerrow/OPERATIONS.md",
+        "line": 9,
+        "lines": "9-9",
+        "heading": "Operating skerrow > Settings that matter",
+        "value": "Production has 3 copies",
+        "label": "",
+        "text": "Production has 3 copies with a memory limit of 1792Mi each.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "Production has 9 copies",
+          "right": "Production has 3 copies"
+        },
+        {
+          "left": "limit of 640Mi",
+          "right": "limit of 1792Mi"
+        }
+      ],
+      "is_new": null
+    },
+    {
+      "finding_id": "be9ee738cfbf9e9f149a022512dabfeb91eef6296462e3ca071a05f9760adc41",
+      "type": "contested",
+      "severity": "low",
+      "probable": true,
+      "title": "Two passages disagree (probable link)",
+      "verdict": "CONTESTED",
+      "reason": "'1. No invoice run in the...' here; 'A release changes' in a near copy of this passage, platform/handbook/releases.md:13; which is right is not known; 4 more differences",
+      "detector": "revisions.span",
+      "left": {
+        "root_id": 7,
+        "root": "wiki",
+        "path": "releases.md",
+        "line": 55,
+        "lines": "55-60",
+        "heading": "Releases > Checklist",
+        "value": "1. No invoice run in the next 5 days, a working day, before 15:00. 2. Change",
+        "label": "",
+        "text": "1. No invoice run in the next 5 days, a working day, before 15:00.\n2. Change the version in all three places:\n   - the package or image,\n   - the API description,\n   - the README.\n3. The reviewer checks all three. In `billing`, two reviewers are required.\n"
+      },
+      "right": {
+        "root_id": 5,
+        "root": "platform",
+        "path": "handbook/releases.md",
+        "line": 13,
+        "lines": "13-13",
+        "heading": "Releases",
+        "value": "A release changes",
+        "label": "",
+        "text": "A release changes the version in three places: the package or image, the API description and the README. The reviewer checks all three.\n"
+      },
+      "relation": "possible conflict; which side is right is not known",
+      "spans": [
+        {
+          "left": "1. No invoice run in the next 5 days, a working day, before 15:00.\n2. Change",
+          "right": "A release changes"
+        },
+        {
+          "left": "all",
+          "right": ""
+        },
+        {
+          "left": "",
+          "right": "and"
+        },
+        {
+          "left": "3",
+          "right": ""
+        },
+        {
+          "left": "In `billing`, two reviewers are required",
+          "right": ""
+        }
+      ],
+      "is_new": null
+    }
+  ],
+  "total": 30,
+  "by_severity": {
+    "high": 5,
+    "medium": 17,
+    "low": 8
+  },
+  "new": null,
+  "values_without_match_in_source": 0,
+  "hidden_findings": 1269,
+  "coverage": {
+    "scan_id": 1,
+    "scanned_at": "2026-12-23T12:03:13Z",
+    "entries": 126,
+    "by_state": {
+      "captured": 126
+    },
+    "captured": 126,
+    "not_captured": 0,
+    "not_captured_files": [],
+    "not_captured_not_listed": 0,
+    "comparison_ran": true
+  },
+  "notice": "Files without an alert are unverified, not approved.",
+  "warnings": [],
+  "roots": [
+    {
+      "root_id": 1,
+      "root": "billing",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/billing"
+    },
+    {
+      "root_id": 2,
+      "root": "dunmere",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/dunmere"
+    },
+    {
+      "root_id": 3,
+      "root": "fenwright",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/fenwright"
+    },
+    {
+      "root_id": 4,
+      "root": "field-work",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/field-work"
+    },
+    {
+      "root_id": 5,
+      "root": "platform",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/platform"
+    },
+    {
+      "root_id": 6,
+      "root": "telemetry",
+      "path": "D:/Development/GKIF/experiments/estate_b/repos/telemetry"
+    },
+    {
+      "root_id": 7,
+      "root": "wiki",
+      "path": "D:/Development/kbwork/tb-g/wiki"
+    }
+  ]
+}

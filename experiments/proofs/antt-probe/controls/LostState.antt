@@ -1,0 +1,187 @@
+-- Theorem 3: a ledger in which every item has one of the eleven states; the recount by state
+-- equals the number of items. The state names are those of the product's item table.
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌
+from native.List use length
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+
+pub data State : Type 0 where
+  captured : State
+  empty : State
+  unsupported_type : State
+  excluded_by_rule : State
+  hidden : State
+  oversize : State
+  denied : State
+  undecodable : State
+  link_not_followed : State
+  changed_during_read : State
+  dir_not_entered : State
+
+-- 1 if the two states are the same, else 0.
+unfoldable pub hit : State → State → ℕ
+hit captured captured = 1
+hit captured empty = 0
+hit captured unsupported_type = 0
+hit captured excluded_by_rule = 0
+hit captured hidden = 0
+hit captured oversize = 0
+hit captured denied = 0
+hit captured undecodable = 0
+hit captured link_not_followed = 0
+hit captured changed_during_read = 0
+hit captured dir_not_entered = 0
+hit empty captured = 0
+hit empty empty = 1
+hit empty unsupported_type = 0
+hit empty excluded_by_rule = 0
+hit empty hidden = 0
+hit empty oversize = 0
+hit empty denied = 0
+hit empty undecodable = 0
+hit empty link_not_followed = 0
+hit empty changed_during_read = 0
+hit empty dir_not_entered = 0
+hit unsupported_type captured = 0
+hit unsupported_type empty = 0
+hit unsupported_type unsupported_type = 1
+hit unsupported_type excluded_by_rule = 0
+hit unsupported_type hidden = 0
+hit unsupported_type oversize = 0
+hit unsupported_type denied = 0
+hit unsupported_type undecodable = 0
+hit unsupported_type link_not_followed = 0
+hit unsupported_type changed_during_read = 0
+hit unsupported_type dir_not_entered = 0
+hit excluded_by_rule captured = 0
+hit excluded_by_rule empty = 0
+hit excluded_by_rule unsupported_type = 0
+hit excluded_by_rule excluded_by_rule = 1
+hit excluded_by_rule hidden = 0
+hit excluded_by_rule oversize = 0
+hit excluded_by_rule denied = 0
+hit excluded_by_rule undecodable = 0
+hit excluded_by_rule link_not_followed = 0
+hit excluded_by_rule changed_during_read = 0
+hit excluded_by_rule dir_not_entered = 0
+hit hidden captured = 0
+hit hidden empty = 0
+hit hidden unsupported_type = 0
+hit hidden excluded_by_rule = 0
+hit hidden hidden = 1
+hit hidden oversize = 0
+hit hidden denied = 0
+hit hidden undecodable = 0
+hit hidden link_not_followed = 0
+hit hidden changed_during_read = 0
+hit hidden dir_not_entered = 0
+hit oversize captured = 0
+hit oversize empty = 0
+hit oversize unsupported_type = 0
+hit oversize excluded_by_rule = 0
+hit oversize hidden = 0
+hit oversize oversize = 1
+hit oversize denied = 0
+hit oversize undecodable = 0
+hit oversize link_not_followed = 0
+hit oversize changed_during_read = 0
+hit oversize dir_not_entered = 0
+hit denied captured = 0
+hit denied empty = 0
+hit denied unsupported_type = 0
+hit denied excluded_by_rule = 0
+hit denied hidden = 0
+hit denied oversize = 0
+hit denied denied = 1
+hit denied undecodable = 0
+hit denied link_not_followed = 0
+hit denied changed_during_read = 0
+hit denied dir_not_entered = 0
+hit undecodable captured = 0
+hit undecodable empty = 0
+hit undecodable unsupported_type = 0
+hit undecodable excluded_by_rule = 0
+hit undecodable hidden = 0
+hit undecodable oversize = 0
+hit undecodable denied = 0
+hit undecodable undecodable = 1
+hit undecodable link_not_followed = 0
+hit undecodable changed_during_read = 0
+hit undecodable dir_not_entered = 0
+hit link_not_followed captured = 0
+hit link_not_followed empty = 0
+hit link_not_followed unsupported_type = 0
+hit link_not_followed excluded_by_rule = 0
+hit link_not_followed hidden = 0
+hit link_not_followed oversize = 0
+hit link_not_followed denied = 0
+hit link_not_followed undecodable = 0
+hit link_not_followed link_not_followed = 1
+hit link_not_followed changed_during_read = 0
+hit link_not_followed dir_not_entered = 0
+hit changed_during_read captured = 0
+hit changed_during_read empty = 0
+hit changed_during_read unsupported_type = 0
+hit changed_during_read excluded_by_rule = 0
+hit changed_during_read hidden = 0
+hit changed_during_read oversize = 0
+hit changed_during_read denied = 0
+hit changed_during_read undecodable = 0
+hit changed_during_read link_not_followed = 0
+hit changed_during_read changed_during_read = 1
+hit changed_during_read dir_not_entered = 0
+hit dir_not_entered captured = 0
+hit dir_not_entered empty = 0
+hit dir_not_entered unsupported_type = 0
+hit dir_not_entered excluded_by_rule = 0
+hit dir_not_entered hidden = 0
+hit dir_not_entered oversize = 0
+hit dir_not_entered denied = 0
+hit dir_not_entered undecodable = 0
+hit dir_not_entered link_not_followed = 0
+hit dir_not_entered changed_during_read = 0
+hit dir_not_entered dir_not_entered = 1
+
+-- How many rows of the ledger carry state s.
+unfoldable pub count : State → List State → ℕ
+count s [] = 0
+count s (x ∷ xs) = hit s x + count s xs
+
+-- The recount: the eleven counts added up.
+unfoldable pub recount : List State → ℕ
+recount xs =
+  count captured xs + count empty xs + count unsupported_type xs + count excluded_by_rule xs + count hidden xs + count oversize xs + count denied xs + count undecodable xs + count link_not_followed xs + count changed_during_read xs
+
+-- One row adds exactly one to the recount.
+one_hit : (x : State) →
+  hit captured x + hit empty x + hit unsupported_type x + hit excluded_by_rule x + hit hidden x + hit oversize x + hit denied x + hit undecodable x + hit link_not_followed x + hit changed_during_read x ≡ 1
+unfolding hit
+one_hit captured = refl
+one_hit empty = refl
+one_hit unsupported_type = refl
+one_hit excluded_by_rule = refl
+one_hit hidden = refl
+one_hit oversize = refl
+one_hit denied = refl
+one_hit undecodable = refl
+one_hit link_not_followed = refl
+one_hit changed_during_read = refl
+one_hit dir_not_entered = refl
+
+pub recount_total : (xs : List State) → recount xs ≡ length xs
+unfolding recount count length
+recount_total [] = refl
+recount_total (x ∷ xs) = omega (one_hit x, recount_total xs)
+
+-- The same for items: whatever total function assigns the states, nothing is lost or counted twice.
+unfoldable pub assign : {I : Type 0} → (I → State) → List I → List State
+assign f [] = []
+assign f (i ∷ is) = f i ∷ assign f is
+
+assign_length : {I : Type 0} (f : I → State) (is : List I) → length (assign f is) ≡ length is
+unfolding assign length
+assign_length f [] = refl
+assign_length f (i ∷ is) = omega (assign_length f is)
+
+pub ledger_total : {I : Type 0} (f : I → State) (is : List I) → recount (assign f is) ≡ length is
+ledger_total f is = rw (recount_total (assign f is)) (assign_length f is)

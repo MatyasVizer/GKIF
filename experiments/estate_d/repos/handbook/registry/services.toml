@@ -1,0 +1,78 @@
+# One entry per service. The chat robot and the alarm system read this file.
+
+[[service]]
+name = "timetable-api"
+squad = "wheelhouse"
+repository = "sailing-platform"
+kind = "api"
+calls = ["berth-planner"]
+
+[[service]]
+name = "berth-planner"
+squad = "quayside"
+repository = "sailing-platform"
+kind = "api"
+calls = []
+
+[[service]]
+name = "position-listener"
+squad = "wheelhouse"
+repository = "sailing-platform"
+kind = "worker"
+calls = ["berth-planner", "timetable-api"]
+
+[[service]]
+name = "reservation-api"
+squad = "purser"
+repository = "booking"
+kind = "api"
+calls = ["fare-api", "timetable-api"]
+
+[[service]]
+name = "fare-api"
+squad = "purser"
+repository = "booking"
+kind = "api"
+calls = []
+
+[[service]]
+name = "booking-site"
+squad = "promenade"
+repository = "booking-site"
+kind = "api"
+calls = ["reservation-api", "timetable-api"]
+
+[[service]]
+name = "checkin-api"
+squad = "quayside"
+repository = "quay-systems"
+kind = "api"
+calls = ["reservation-api", "lane-allocator"]
+
+[[service]]
+name = "lane-allocator"
+squad = "quayside"
+repository = "quay-systems"
+kind = "api"
+calls = ["timetable-api"]
+
+[[service]]
+name = "weighbridge-reader"
+squad = "quayside"
+repository = "quay-systems"
+kind = "worker"
+calls = ["lane-allocator"]
+
+[[service]]
+name = "crew-roster"
+squad = "bosun"
+repository = "shoreside"
+kind = "api"
+calls = ["timetable-api", "notice-sender"]
+
+[[service]]
+name = "notice-sender"
+squad = "purser"
+repository = "shoreside"
+kind = "api"
+calls = ["reservation-api", "timetable-api"]

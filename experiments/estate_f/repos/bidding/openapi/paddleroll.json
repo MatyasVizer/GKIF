@@ -1,0 +1,57 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "paddleroll",
+    "description": "Knows who may bid, up to which sum, and which paddle number they hold today.",
+    "version": "5.3.2"
+  },
+  "servers": [
+    {
+      "url": "http://paddleroll.apps.everscombe.example:9047"
+    }
+  ],
+  "paths": {
+    "/v1/bidders": {
+      "post": {
+        "tags": [
+          "bidder"
+        ],
+        "summary": "Add a bidder",
+        "responses": {
+          "201": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BidderCheckTimedOut, the time budget was used up"
+          }
+        }
+      }
+    },
+    "/v1/bidders/{bidderId}": {
+      "get": {
+        "tags": [
+          "bidder"
+        ],
+        "summary": "Return a bidder",
+        "parameters": [
+          {
+            "name": "bidderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BidderCheckTimedOut, the time budget was used up"
+          }
+        }
+      }
+    }
+  }
+}

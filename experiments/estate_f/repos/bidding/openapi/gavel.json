@@ -1,0 +1,75 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "gavel",
+    "description": "Takes bids from the room, the telephones and the internet, puts them in order and tells the auctioneer who leads.",
+    "version": "11.3.0"
+  },
+  "servers": [
+    {
+      "url": "http://gavel.apps.everscombe.example:9040"
+    }
+  ],
+  "paths": {
+    "/v3/sales/{saleId}/bids": {
+      "post": {
+        "tags": [
+          "bid"
+        ],
+        "summary": "Add a bid",
+        "parameters": [
+          {
+            "name": "saleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BidAcceptTimedOut, the time budget was used up"
+          }
+        }
+      }
+    },
+    "/v3/sales/{saleId}/bids/{bidId}": {
+      "get": {
+        "tags": [
+          "bid"
+        ],
+        "summary": "Return a bid",
+        "parameters": [
+          {
+            "name": "saleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bidId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "503": {
+            "description": "BidAcceptTimedOut, the time budget was used up"
+          }
+        }
+      }
+    }
+  }
+}

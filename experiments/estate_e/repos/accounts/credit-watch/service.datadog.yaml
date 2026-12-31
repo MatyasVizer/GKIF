@@ -1,0 +1,15 @@
+schema-version: v2.2
+dd-service: credit-watch
+team: money-eng
+application: accounts
+description: Asks a credit agency about customers with open contracts and warns the depots of the shaky ones.
+type: worker
+languages:
+  - python
+contacts:
+  - type: email
+    contact: money-eng@wraxholme.example
+links:
+  - name: What to do when it alerts
+    type: runbook
+    url: https://guide.wraxholme.example/how-to/alerts/score-fetch-timed-out

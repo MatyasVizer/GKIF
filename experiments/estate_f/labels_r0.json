@@ -1,0 +1,4652 @@
+{
+  "round": 0,
+  "ledger_state": "changed",
+  "counts": {
+    "correct": 132,
+    "outdated": 19,
+    "wrong": 9,
+    "lost": 0,
+    "unclear": 0
+  },
+  "questions": {
+    "affected": [
+      "Q01",
+      "Q05",
+      "Q06",
+      "Q08",
+      "Q12",
+      "Q17",
+      "Q23",
+      "Q28",
+      "Q29",
+      "Q30",
+      "Q31",
+      "Q32",
+      "Q36",
+      "Q37",
+      "Q39",
+      "Q40",
+      "Q41",
+      "Q45",
+      "Q47",
+      "Q48",
+      "Q50",
+      "Q56"
+    ],
+    "unaffected": [
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q07",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q24",
+      "Q25",
+      "Q26",
+      "Q27",
+      "Q33",
+      "Q34",
+      "Q35",
+      "Q38",
+      "Q42",
+      "Q43",
+      "Q44",
+      "Q46",
+      "Q49",
+      "Q51",
+      "Q52",
+      "Q53",
+      "Q54",
+      "Q55",
+      "Q57",
+      "Q58",
+      "Q59",
+      "Q60"
+    ],
+    "undecided": []
+  },
+  "to_confirm": [
+    "gavel.version",
+    "gavel.dependencies",
+    "paddleroll.version",
+    "wantlist.version",
+    "wantlist.dependencies",
+    "lotbook.version",
+    "guideprice.version",
+    "cratework.dependencies",
+    "frontroom.dependencies"
+  ],
+  "facts": [
+    {
+      "id": "gavel.timeout.production",
+      "service": "gavel",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "1200 milliseconds",
+          "why": "environment not clear",
+          "text": "1200 milliseconds in production and 3500 in staging."
+        },
+        {
+          "page": "incidents.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "1200 ms",
+          "why": "one value for this service and key",
+          "text": "All 8 production replicas of [gavel](services/gavel.md) were busy with people who only wanted to look, and gavel gives up on a bid after 1200 ms."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "1200 ms",
+          "why": "one value for this service and key",
+          "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "1200 ms",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 1200 ms in production, 3500 ms in staging (`BidAcceptTimeoutMs`)."
+        }
+      ],
+      "found_by_reviewer": "1200 ms"
+    },
+    {
+      "id": "gavel.timeout.staging",
+      "service": "gavel",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "undecided",
+          "found": "1200 milliseconds",
+          "why": "environment not clear",
+          "text": "1200 milliseconds in production and 3500 in staging."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "3500 ms",
+          "why": "one value for this service and key",
+          "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "3500 ms",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 1200 ms in production, 3500 ms in staging (`BidAcceptTimeoutMs`)."
+        }
+      ],
+      "found_by_reviewer": "3500 ms"
+    },
+    {
+      "id": "gavel.port",
+      "service": "gavel",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "9040",
+          "why": "one value for this service and key",
+          "text": "| [gavel](services/gavel.md) | 9040 | `POST /v3/sales/{saleId}/bids` | place a bid | 201 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "9040",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://gavel.apps.everscombe.example:9040` |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.replicas.production",
+      "service": "gavel",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "incidents.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "All 8 production replicas of [gavel](services/gavel.md) were busy with people who only wanted to look, and gavel gives up on a bid after 1200 ms."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "8",
+          "why": "one value for this service and key",
+          "text": "| gavel | 1 MiB | 8 | 3 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.memory_limit",
+      "service": "gavel",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "3 GiB",
+          "why": "one value for this service and key",
+          "text": "| gavel | 1 MiB | 8 | 3 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.payload_limit",
+      "service": "gavel",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "| gavel | 1 MiB | 8 | 3 GiB |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "1 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 1 MiB."
+        }
+      ]
+    },
+    {
+      "id": "gavel.rate_limit",
+      "service": "gavel",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 80,
+          "outcome": "correct",
+          "found": "7,800",
+          "why": "one value for this service and key",
+          "text": "| gavel | 7,800 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "7,800 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 7,800 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "gavel.version",
+      "service": "gavel",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 60,
+          "outcome": "outdated",
+          "found": "11.2.4",
+          "why": "one value for this service and key",
+          "text": "| gavel | 11.2.4 | consigndesk | 4.9.1 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 60,
+          "outcome": "wrong",
+          "found": "4.9.1",
+          "why": "another value in a labelled place",
+          "text": "| gavel | 11.2.4 | consigndesk | 4.9.1 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "11.2.4",
+          "why": "one value for this service and key",
+          "text": "| Version | 11.2.4 (.NET 9) |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.create",
+      "service": "gavel",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "POST /v3/sales/{saleId}/bids",
+          "why": "exact and unique",
+          "text": "| [gavel](services/gavel.md) | 9040 | `POST /v3/sales/{saleId}/bids` | place a bid | 201 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v3/sales/{saleId}/bids",
+          "why": "exact and unique",
+          "text": "| `POST /v3/sales/{saleId}/bids` | place a bid | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.read",
+      "service": "gavel",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "GET /v3/sales/{saleId}/bids/{bidId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v3/sales/{saleId}/bids/{bidId}` | read a bid | 200 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v3/sales/{saleId}/bids/{bidId}",
+          "why": "exact and unique",
+          "text": "| `GET /v3/sales/{saleId}/bids/{bidId}` | read a bid | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.endpoint.cancel",
+      "service": "gavel",
+      "key": "cancel endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "DELETE /v3/sales/{saleId}/bids/{bidId}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v3/sales/{saleId}/bids/{bidId}` | withdraw a bid | 204 |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "DELETE /v3/sales/{saleId}/bids/{bidId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v3/sales/{saleId}/bids/{bidId}` | withdraw a bid | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.owner",
+      "service": "gavel",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/gavel.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "Ochre; ochre",
+          "why": "one value for this service and key",
+          "text": "| Owner | Ochre, `#ochre-help` |"
+        }
+      ]
+    },
+    {
+      "id": "gavel.error_code",
+      "service": "gavel",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "incidents.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "BidAcceptTimedOut",
+          "why": "exact and unique",
+          "text": "| 19:13 | The log fills with `BidAcceptTimedOut`; no bids arrive from the internet |"
+        },
+        {
+          "page": "incidents.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "BidAcceptTimedOut",
+          "why": "exact and unique",
+          "text": "- `BidAcceptTimedOut` can mean too many onlookers rather than a slow dependency."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "BidAcceptTimedOut",
+          "why": "exact and unique",
+          "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "BidAcceptTimedOut",
+          "why": "exact and unique",
+          "text": "| `BidAcceptTimedOut` | [gavel](services/gavel.md) | 1200 ms | Ask the clerk to slow the sale; move onlookers to the picture-only stream | lotbook, paddleroll | Ochre |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "BidAcceptTimedOut",
+          "why": "exact and unique",
+          "text": "**`BidAcceptTimedOut`** (503): the budget ran out and the bid was not placed."
+        }
+      ]
+    },
+    {
+      "id": "gavel.config_key",
+      "service": "gavel",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "BidAcceptTimeoutMs",
+          "why": "exact and unique",
+          "text": "| gavel | `Gavel:BidAcceptTimeoutMs` (milliseconds) | – |"
+        },
+        {
+          "page": "faq.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "BidAcceptTimeoutMs",
+          "why": "exact and unique",
+          "text": "The setting is `BidAcceptTimeoutMs`."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "BidAcceptTimeoutMs",
+          "why": "exact and unique",
+          "text": "| [gavel](services/gavel.md) | 1200 ms | 3500 ms | `BidAcceptTimeoutMs` | `BidAcceptTimedOut` |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "BidAcceptTimeoutMs",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 1200 ms in production, 3500 ms in staging (`BidAcceptTimeoutMs`)."
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "BidAcceptTimeoutMs",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `BidAcceptTimeoutMs` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "gavel.dependencies",
+      "service": "gavel",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 21,
+          "outcome": "correct",
+          "found": "lotbook, paddleroll",
+          "why": "set of called services",
+          "text": "| [gavel](services/gavel.md) | lotbook, paddleroll | hammerbill, frontroom |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 64,
+          "outcome": "wrong",
+          "found": "sellerpay",
+          "why": "set of called services",
+          "text": "| gavel | sellerpay | nothing in the heat of a sale may set money in motion |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "lotbook, paddleroll",
+          "why": "set of called services",
+          "text": "gavel calls [lotbook](lotbook.md) and [paddleroll](paddleroll.md)."
+        }
+      ]
+    },
+    {
+      "id": "gavel.forbidden_caller",
+      "service": "gavel",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 64,
+          "outcome": "undecided",
+          "found": "sellerpay",
+          "why": "another value in running text",
+          "text": "| gavel | sellerpay | nothing in the heat of a sale may set money in motion |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "wantlist; wantlist",
+          "why": "one value for this service and key",
+          "text": "[wantlist](wantlist.md) must not call gavel: asking about every lot for a mailing would slow down the sale being advertised."
+        }
+      ],
+      "found_by_reviewer": "wantlist"
+    },
+    {
+      "id": "paddleroll.timeout.production",
+      "service": "paddleroll",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "7 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 7 s in production, 19 s in staging (`BidderCheckTimeoutSeconds`)."
+        }
+      ],
+      "found_by_reviewer": "7 s"
+    },
+    {
+      "id": "paddleroll.timeout.staging",
+      "service": "paddleroll",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "19 s",
+          "why": "one value for this service and key",
+          "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "19 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 7 s in production, 19 s in staging (`BidderCheckTimeoutSeconds`)."
+        }
+      ],
+      "found_by_reviewer": "19 s"
+    },
+    {
+      "id": "paddleroll.port",
+      "service": "paddleroll",
+      "key": "port",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "9041",
+          "why": "one value for this service and key",
+          "text": "| [paddleroll](services/paddleroll.md) | 9041 | `POST /v1/bidders` | add a bidder | 201 |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "9041",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://paddleroll.apps.everscombe.example:9041` |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.replicas.production",
+      "service": "paddleroll",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| paddleroll | 8 MiB | 3 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.memory_limit",
+      "service": "paddleroll",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "outdated",
+          "found": "0.5 GiB",
+          "why": "one value for this service and key",
+          "text": "| paddleroll | 8 MiB | 3 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.payload_limit",
+      "service": "paddleroll",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "| paddleroll | 8 MiB | 3 | 0.5 GiB |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "8 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 8 MiB."
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.rate_limit",
+      "service": "paddleroll",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 83,
+          "outcome": "correct",
+          "found": "950",
+          "why": "one value for this service and key",
+          "text": "| paddleroll | 950 |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "950 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 950 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.version",
+      "service": "paddleroll",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "5.3.2",
+          "why": "one value for this service and key",
+          "text": "| paddleroll | 5.3.2 | cratework | 2.6.4 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 61,
+          "outcome": "wrong",
+          "found": "2.6.4",
+          "why": "another value in a labelled place",
+          "text": "| paddleroll | 5.3.2 | cratework | 2.6.4 |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "5.3.2",
+          "why": "one value for this service and key",
+          "text": "| Version | 5.3.2 (.NET 9) |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.endpoint.create",
+      "service": "paddleroll",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v1/bidders",
+          "why": "exact and unique",
+          "text": "| [paddleroll](services/paddleroll.md) | 9041 | `POST /v1/bidders` | add a bidder | 201 |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v1/bidders",
+          "why": "exact and unique",
+          "text": "| `POST /v1/bidders` | add a bidder | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.endpoint.read",
+      "service": "paddleroll",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v1/bidders/{bidderId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/bidders/{bidderId}` | read a bidder | 200 |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v1/bidders/{bidderId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/bidders/{bidderId}` | read a bidder | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.owner",
+      "service": "paddleroll",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/paddleroll.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Ochre; ochre",
+          "why": "one value for this service and key",
+          "text": "| Owner | Ochre, `#ochre-help` |"
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.error_code",
+      "service": "paddleroll",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "BidderCheckTimedOut",
+          "why": "exact and unique",
+          "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "BidderCheckTimedOut",
+          "why": "exact and unique",
+          "text": "| `BidderCheckTimedOut` | [paddleroll](services/paddleroll.md) | 7 s | Look at the identity bureau's status page; the desk may admit people it knows by sight and enter them later | its own database | Ochre |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "BidderCheckTimedOut",
+          "why": "exact and unique",
+          "text": "**`BidderCheckTimedOut`** (503): a bidder could not be checked in time."
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.config_key",
+      "service": "paddleroll",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "BidderCheckTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| paddleroll | `Paddleroll:BidderCheckTimeoutSeconds` | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "BidderCheckTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [paddleroll](services/paddleroll.md) | 7 s | 19 s | `BidderCheckTimeoutSeconds` | `BidderCheckTimedOut` |"
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "BidderCheckTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 7 s in production, 19 s in staging (`BidderCheckTimeoutSeconds`)."
+        },
+        {
+          "page": "services/paddleroll.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "BidderCheckTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `BidderCheckTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "paddleroll.forbidden_caller",
+      "service": "paddleroll",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/paddleroll.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "cratework; cratework",
+          "why": "one value for this service and key",
+          "text": "[cratework](cratework.md) must not call paddleroll."
+        }
+      ]
+    },
+    {
+      "id": "wantlist.timeout.production",
+      "service": "wantlist",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "150 s",
+          "why": "one value for this service and key",
+          "text": "| [wantlist](services/wantlist.md) | 150 s | does not run | `AlertRunTimeoutSeconds` | `AlertRunTimedOut` |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 35,
+          "outcome": "undecided",
+          "found": "150 s",
+          "why": "environment not clear",
+          "text": "- **Time budget:** 150 s per run (`AlertRunTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "wantlist.retries",
+      "service": "wantlist",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| wantlist | `Wantlist:AlertRunTimeoutSeconds` | `Wantlist:MaxRetries` = 5 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| wantlist | up to 5 |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "five",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** up to five after a failed call, with a growing pause between them (`MaxRetries`)."
+        }
+      ]
+    },
+    {
+      "id": "wantlist.port",
+      "service": "wantlist",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/wantlist.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "9042",
+          "why": "one value for this service and key",
+          "text": "| Port | 9042, health check only |"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.replicas.production",
+      "service": "wantlist",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| wantlist | takes none | 2 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.memory_limit",
+      "service": "wantlist",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "0.5 GiB",
+          "why": "one value for this service and key",
+          "text": "| wantlist | takes none | 2 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.version",
+      "service": "wantlist",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "0.8.6",
+          "why": "one value for this service and key",
+          "text": "| wantlist | 0.8.6 | hammerbill | 8.1.0 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 62,
+          "outcome": "wrong",
+          "found": "8.1.0",
+          "why": "another value in a labelled place",
+          "text": "| wantlist | 0.8.6 | hammerbill | 8.1.0 |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "0.8.6",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.8.6 (.NET 9) |"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.owner",
+      "service": "wantlist",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/wantlist.md",
+          "line": 22,
+          "outcome": "outdated",
+          "found": "Ochre; ochre",
+          "why": "one value for this service and key",
+          "text": "| Owner | Ochre, `#ochre-help` |"
+        }
+      ]
+    },
+    {
+      "id": "wantlist.error_code",
+      "service": "wantlist",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "AlertRunTimedOut",
+          "why": "exact and unique",
+          "text": "| [wantlist](services/wantlist.md) | 150 s | does not run | `AlertRunTimeoutSeconds` | `AlertRunTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "AlertRunTimedOut",
+          "why": "exact and unique",
+          "text": "| `AlertRunTimedOut` | [wantlist](services/wantlist.md) | 150 s | Find and pause a wish that matches everything | lotbook, paddleroll | Ochre |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "AlertRunTimedOut",
+          "why": "exact and unique",
+          "text": "**`AlertRunTimedOut`**: a run was left unfinished."
+        }
+      ]
+    },
+    {
+      "id": "wantlist.config_key",
+      "service": "wantlist",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "AlertRunTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| wantlist | `Wantlist:AlertRunTimeoutSeconds` | `Wantlist:MaxRetries` = 5 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "AlertRunTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [wantlist](services/wantlist.md) | 150 s | does not run | `AlertRunTimeoutSeconds` | `AlertRunTimedOut` |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "AlertRunTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 150 s per run (`AlertRunTimeoutSeconds`)."
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "AlertRunTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `AlertRunTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "wantlist.dependencies",
+      "service": "wantlist",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "lotbook, paddleroll",
+          "why": "set of called services",
+          "text": "| [wantlist](services/wantlist.md) | lotbook, paddleroll | – |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 60,
+          "outcome": "wrong",
+          "found": "gavel",
+          "why": "set of called services",
+          "text": "| wantlist | gavel | asking about every lot would slow the sale |"
+        },
+        {
+          "page": "services/wantlist.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "lotbook, paddleroll",
+          "why": "set of called services",
+          "text": "wantlist calls [lotbook](lotbook.md) and [paddleroll](paddleroll.md)."
+        }
+      ]
+    },
+    {
+      "id": "lotbook.timeout.production",
+      "service": "lotbook",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "4 s",
+          "why": "one value for this service and key",
+          "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "4 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 4 s in production, 11 s in staging (`lotQueryTimeoutSeconds`)."
+        }
+      ],
+      "found_by_reviewer": "4 s"
+    },
+    {
+      "id": "lotbook.timeout.staging",
+      "service": "lotbook",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "11 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 4 s in production, 11 s in staging (`lotQueryTimeoutSeconds`)."
+        }
+      ],
+      "found_by_reviewer": "11 s"
+    },
+    {
+      "id": "lotbook.port",
+      "service": "lotbook",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "9050",
+          "why": "one value for this service and key",
+          "text": "| [lotbook](services/lotbook.md) | 9050 | `POST /v5/lots` | add a lot | 201 |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "9050",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://lotbook.apps.everscombe.example:9050` |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.replicas.production",
+      "service": "lotbook",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "5",
+          "why": "one value for this service and key",
+          "text": "| lotbook | 24 MiB | 5 | 2.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.memory_limit",
+      "service": "lotbook",
+      "key": "memory limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "outdated",
+          "found": "2.5 GiB",
+          "why": "one value for this service and key",
+          "text": "| lotbook | 24 MiB | 5 | 2.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.payload_limit",
+      "service": "lotbook",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "24 MiB",
+          "why": "one value for this service and key",
+          "text": "| lotbook | 24 MiB | 5 | 2.5 GiB |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "24 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 24 MiB."
+        }
+      ]
+    },
+    {
+      "id": "lotbook.rate_limit",
+      "service": "lotbook",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 81,
+          "outcome": "outdated",
+          "found": "4,400",
+          "why": "one value for this service and key",
+          "text": "| lotbook | 4,400 |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "4,400 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 4,400 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "lotbook.version",
+      "service": "lotbook",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 63,
+          "outcome": "correct",
+          "found": "7.0.5",
+          "why": "one value for this service and key",
+          "text": "| lotbook | 7.0.5 | sellerpay | 2.9.7 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 63,
+          "outcome": "wrong",
+          "found": "2.9.7",
+          "why": "another value in a labelled place",
+          "text": "| lotbook | 7.0.5 | sellerpay | 2.9.7 |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "7.0.5",
+          "why": "one value for this service and key",
+          "text": "| Version | 7.0.5 (Spring Boot, Java 21) |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.endpoint.create",
+      "service": "lotbook",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v5/lots",
+          "why": "exact and unique",
+          "text": "| [lotbook](services/lotbook.md) | 9050 | `POST /v5/lots` | add a lot | 201 |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "POST /v5/lots",
+          "why": "exact and unique",
+          "text": "| `POST /v5/lots` | add a lot | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.endpoint.read",
+      "service": "lotbook",
+      "key": "read endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 40,
+          "outcome": "outdated",
+          "found": "GET /v5/lots/{lotId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v5/lots/{lotId}` | read a lot | 200 |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 36,
+          "outcome": "outdated",
+          "found": "GET /v5/lots/{lotId}",
+          "why": "exact and unique",
+          "text": "| `GET /v5/lots/{lotId}` | read a lot | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.owner",
+      "service": "lotbook",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/lotbook.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "Indigo; indigo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Indigo, `#indigo-help` |"
+        }
+      ]
+    },
+    {
+      "id": "lotbook.error_code",
+      "service": "lotbook",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "LotQueryTimedOut",
+          "why": "exact and unique",
+          "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "LotQueryTimedOut",
+          "why": "exact and unique",
+          "text": "| `LotQueryTimedOut` | [lotbook](services/lotbook.md) | 4 s | Ask the photographers to hold their upload until evening | guideprice | Indigo |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "LotQueryTimedOut",
+          "why": "exact and unique",
+          "text": "**`LotQueryTimedOut`** (503): a lot could not be read in time."
+        }
+      ]
+    },
+    {
+      "id": "lotbook.config_key",
+      "service": "lotbook",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "lotQueryTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| lotbook | `lotbook.lotQueryTimeoutSeconds` | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "lotQueryTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [lotbook](services/lotbook.md) | 4 s | 11 s | `lotQueryTimeoutSeconds` | `LotQueryTimedOut` |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 40,
+          "outcome": "correct",
+          "found": "lotQueryTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 4 s in production, 11 s in staging (`lotQueryTimeoutSeconds`)."
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "lotQueryTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `lotQueryTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "lotbook.dependencies",
+      "service": "lotbook",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 24,
+          "outcome": "correct",
+          "found": "guideprice",
+          "why": "set of called services",
+          "text": "| [lotbook](services/lotbook.md) | guideprice | gavel, wantlist, provena, consigndesk, frontroom |"
+        },
+        {
+          "page": "services/lotbook.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "guideprice",
+          "why": "set of called services",
+          "text": "lotbook calls [guideprice](guideprice.md)."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.timeout.production",
+      "service": "guideprice",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "24 s",
+          "why": "one value for this service and key",
+          "text": "| [guideprice](services/guideprice.md) | 24 s | 70 s | `comparisonTimeoutSeconds` | `ComparisonTimedOut` |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 43,
+          "outcome": "outdated",
+          "found": "24 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 24 s in production, 70 s in staging (`comparisonTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.timeout.staging",
+      "service": "guideprice",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "70 s",
+          "why": "one value for this service and key",
+          "text": "| [guideprice](services/guideprice.md) | 24 s | 70 s | `comparisonTimeoutSeconds` | `ComparisonTimedOut` |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "70 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 24 s in production, 70 s in staging (`comparisonTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.port",
+      "service": "guideprice",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "9051",
+          "why": "one value for this service and key",
+          "text": "| [guideprice](services/guideprice.md) | 9051 | `POST /v1/estimates` | request an estimate | 201 |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "9051",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://guideprice.apps.everscombe.example:9051` |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.replicas.production",
+      "service": "guideprice",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| guideprice | 16 MiB | 2 | 1.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.memory_limit",
+      "service": "guideprice",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "1.5 GiB",
+          "why": "one value for this service and key",
+          "text": "| guideprice | 16 MiB | 2 | 1.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.payload_limit",
+      "service": "guideprice",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "16 MiB",
+          "why": "one value for this service and key",
+          "text": "| guideprice | 16 MiB | 2 | 1.5 GiB |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "16 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 16 MiB."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.rate_limit",
+      "service": "guideprice",
+      "key": "rate limit",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 85,
+          "outcome": "outdated",
+          "found": "420",
+          "why": "one value for this service and key",
+          "text": "| guideprice | 420 |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "420 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 420 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.version",
+      "service": "guideprice",
+      "key": "service version",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 64,
+          "outcome": "correct",
+          "found": "3.15.1",
+          "why": "one value for this service and key",
+          "text": "| guideprice | 3.15.1 | frontroom | 21.4.3 |"
+        },
+        {
+          "page": "releases.md",
+          "line": 64,
+          "outcome": "wrong",
+          "found": "21.4.3",
+          "why": "another value in a labelled place",
+          "text": "| guideprice | 3.15.1 | frontroom | 21.4.3 |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "3.15.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 3.15.1 (Spring Boot, Java 21) |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.endpoint.create",
+      "service": "guideprice",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "POST /v1/estimates",
+          "why": "exact and unique",
+          "text": "| [guideprice](services/guideprice.md) | 9051 | `POST /v1/estimates` | request an estimate | 201 |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "POST /v1/estimates",
+          "why": "exact and unique",
+          "text": "| `POST /v1/estimates` | request an estimate | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.endpoint.read",
+      "service": "guideprice",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "GET /v1/estimates/{estimateId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/estimates/{estimateId}` | read an estimate | 200 |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "GET /v1/estimates/{estimateId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/estimates/{estimateId}` | read an estimate | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.owner",
+      "service": "guideprice",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/guideprice.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "Indigo; indigo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Indigo, `#indigo-help` |"
+        }
+      ]
+    },
+    {
+      "id": "guideprice.error_code",
+      "service": "guideprice",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "ComparisonTimedOut",
+          "why": "exact and unique",
+          "text": "| [guideprice](services/guideprice.md) | 24 s | 70 s | `comparisonTimeoutSeconds` | `ComparisonTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "ComparisonTimedOut",
+          "why": "exact and unique",
+          "text": "| `ComparisonTimedOut` | [guideprice](services/guideprice.md) | 24 s | Narrow the search to a wood or a maker | its own database | Indigo |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "ComparisonTimedOut",
+          "why": "exact and unique",
+          "text": "**`ComparisonTimedOut`** (503): the comparison did not finish."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.config_key",
+      "service": "guideprice",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "comparisonTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| guideprice | `guideprice.comparisonTimeoutSeconds` | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 31,
+          "outcome": "correct",
+          "found": "comparisonTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [guideprice](services/guideprice.md) | 24 s | 70 s | `comparisonTimeoutSeconds` | `ComparisonTimedOut` |"
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "comparisonTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 24 s in production, 70 s in staging (`comparisonTimeoutSeconds`)."
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "comparisonTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `comparisonTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "guideprice.forbidden_caller",
+      "service": "guideprice",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "frontroom",
+          "why": "one value for this service and key",
+          "text": "frontroom may not call [guideprice](services/guideprice.md)."
+        },
+        {
+          "page": "services/guideprice.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "frontroom; frontroom",
+          "why": "one value for this service and key",
+          "text": "[frontroom](frontroom.md) must not call guideprice."
+        }
+      ]
+    },
+    {
+      "id": "provena.timeout.production",
+      "service": "provena",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "outdated",
+          "found": "95 s",
+          "why": "one value for this service and key",
+          "text": "| [provena](services/provena.md) | 95 s | does not run | `registerSearchTimeoutSeconds` | `RegisterSearchTimedOut` |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 35,
+          "outcome": "undecided",
+          "found": "95 s",
+          "why": "environment not clear",
+          "text": "- **Time budget:** 95 s (`registerSearchTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "provena.retries",
+      "service": "provena",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| provena | `provena.registerSearchTimeoutSeconds` | `provena.maxRetries` = 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| provena | up to 3 |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "three",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** up to three after a failed call, with a growing pause between them (`maxRetries`)."
+        }
+      ]
+    },
+    {
+      "id": "provena.port",
+      "service": "provena",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/provena.md",
+          "line": 25,
+          "outcome": "correct",
+          "found": "9052",
+          "why": "one value for this service and key",
+          "text": "| Port | 9052, used by the platform to see whether it is alive |"
+        }
+      ]
+    },
+    {
+      "id": "provena.replicas.production",
+      "service": "provena",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| provena | takes none | 2 | 2 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "provena.memory_limit",
+      "service": "provena",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "2 GiB",
+          "why": "one value for this service and key",
+          "text": "| provena | takes none | 2 | 2 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "provena.version",
+      "service": "provena",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "releases.md",
+          "line": 65,
+          "outcome": "correct",
+          "found": "0.27.0",
+          "why": "one value for this service and key",
+          "text": "| provena | 0.27.0 | | |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 23,
+          "outcome": "correct",
+          "found": "0.27.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 0.27.0 (Spring Boot, Java 21) |"
+        }
+      ]
+    },
+    {
+      "id": "provena.owner",
+      "service": "provena",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/provena.md",
+          "line": 22,
+          "outcome": "correct",
+          "found": "Indigo; indigo",
+          "why": "one value for this service and key",
+          "text": "| Owner | Indigo, `#indigo-help` |"
+        }
+      ]
+    },
+    {
+      "id": "provena.error_code",
+      "service": "provena",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "RegisterSearchTimedOut",
+          "why": "exact and unique",
+          "text": "| [provena](services/provena.md) | 95 s | does not run | `registerSearchTimeoutSeconds` | `RegisterSearchTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "RegisterSearchTimedOut",
+          "why": "exact and unique",
+          "text": "| `RegisterSearchTimedOut` | [provena](services/provena.md) | 95 s | Leave out the register named in the message, for a day at most; do not print the lot until the search is made up | consigndesk, lotbook | Indigo |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "RegisterSearchTimedOut",
+          "why": "exact and unique",
+          "text": "**`RegisterSearchTimedOut`**: a register did not answer in time."
+        }
+      ]
+    },
+    {
+      "id": "provena.config_key",
+      "service": "provena",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "registerSearchTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| provena | `provena.registerSearchTimeoutSeconds` | `provena.maxRetries` = 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 32,
+          "outcome": "correct",
+          "found": "registerSearchTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [provena](services/provena.md) | 95 s | does not run | `registerSearchTimeoutSeconds` | `RegisterSearchTimedOut` |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "registerSearchTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 95 s (`registerSearchTimeoutSeconds`)."
+        },
+        {
+          "page": "services/provena.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "registerSearchTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `registerSearchTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "provena.dependencies",
+      "service": "provena",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "consigndesk, lotbook",
+          "why": "set of called services",
+          "text": "| [provena](services/provena.md) | consigndesk, lotbook | – |"
+        },
+        {
+          "page": "services/provena.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "consigndesk, lotbook",
+          "why": "set of called services",
+          "text": "provena calls [consigndesk](consigndesk.md) and [lotbook](lotbook.md), and searches external registers."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.timeout.production",
+      "service": "consigndesk",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "16 s",
+          "why": "one value for this service and key",
+          "text": "| [consigndesk](services/consigndesk.md) | 16 s | 42 s | `consignmentSaveTimeoutSeconds` | `ConsignmentSaveTimedOut` |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "16 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 16 s in production, 42 s in staging (`consignmentSaveTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.timeout.staging",
+      "service": "consigndesk",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "42 s",
+          "why": "one value for this service and key",
+          "text": "| [consigndesk](services/consigndesk.md) | 16 s | 42 s | `consignmentSaveTimeoutSeconds` | `ConsignmentSaveTimedOut` |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "42 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 16 s in production, 42 s in staging (`consignmentSaveTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.port",
+      "service": "consigndesk",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "9060",
+          "why": "one value for this service and key",
+          "text": "| [consigndesk](services/consigndesk.md) | 9060 | `POST /v2/consignments` | enter a consignment | 201 |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "9060",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://consigndesk.apps.everscombe.example:9060` |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.replicas.production",
+      "service": "consigndesk",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| consigndesk | 30 MiB | 3 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.memory_limit",
+      "service": "consigndesk",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "1 GiB",
+          "why": "one value for this service and key",
+          "text": "| consigndesk | 30 MiB | 3 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.payload_limit",
+      "service": "consigndesk",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "30 MiB",
+          "why": "one value for this service and key",
+          "text": "| consigndesk | 30 MiB | 3 | 1 GiB |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "30 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 30 MiB, the highest of all services."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.rate_limit",
+      "service": "consigndesk",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 86,
+          "outcome": "correct",
+          "found": "360",
+          "why": "one value for this service and key",
+          "text": "| consigndesk | 360 |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "360 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 360 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.version",
+      "service": "consigndesk",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/consigndesk.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "4.9.1",
+          "why": "one value for this service and key",
+          "text": "| Version | 4.9.1 (Play, Scala 3) |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.create",
+      "service": "consigndesk",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 43,
+          "outcome": "correct",
+          "found": "POST /v2/consignments",
+          "why": "exact and unique",
+          "text": "| [consigndesk](services/consigndesk.md) | 9060 | `POST /v2/consignments` | enter a consignment | 201 |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v2/consignments",
+          "why": "exact and unique",
+          "text": "| `POST /v2/consignments` | enter a consignment | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.read",
+      "service": "consigndesk",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "GET /v2/consignments/{consignmentId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/consignments/{consignmentId}` | read a consignment | 200 |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v2/consignments/{consignmentId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/consignments/{consignmentId}` | read a consignment | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.endpoint.cancel",
+      "service": "consigndesk",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "POST /v2/consignments/{consignmentId}/withdrawal",
+          "why": "exact and unique",
+          "text": "| | | `POST /v2/consignments/{consignmentId}/withdrawal` | withdraw a consignment | 204 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 76,
+          "outcome": "correct",
+          "found": "POST /v2/consignments/{consignmentId}/withdrawal",
+          "why": "exact and unique",
+          "text": "For a consignment, send `POST /v2/consignments/{consignmentId}/withdrawal` to [consigndesk](services/consigndesk.md)."
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "POST /v2/consignments/{consignmentId}/withdrawal",
+          "why": "exact and unique",
+          "text": "| `POST /v2/consignments/{consignmentId}/withdrawal` | the owner takes it back | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.owner",
+      "service": "consigndesk",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/consigndesk.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Umber; umber",
+          "why": "one value for this service and key",
+          "text": "| Owner | Umber, `#umber-help` |"
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.error_code",
+      "service": "consigndesk",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "correct",
+          "found": "ConsignmentSaveTimedOut",
+          "why": "exact and unique",
+          "text": "| [consigndesk](services/consigndesk.md) | 16 s | 42 s | `consignmentSaveTimeoutSeconds` | `ConsignmentSaveTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "ConsignmentSaveTimedOut",
+          "why": "exact and unique",
+          "text": "| `ConsignmentSaveTimedOut` | [consigndesk](services/consigndesk.md) | 16 s | Write the receipt from the green pad; save again in parts | guideprice, lotbook | Umber |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "ConsignmentSaveTimedOut",
+          "why": "exact and unique",
+          "text": "**`ConsignmentSaveTimedOut`** (503): the consignment was not saved."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.config_key",
+      "service": "consigndesk",
+      "key": "timeout configuration key",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "consignmentSaveTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| consigndesk | `consigndesk.consignmentSaveTimeoutSeconds` | – |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 33,
+          "outcome": "outdated",
+          "found": "consignmentSaveTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [consigndesk](services/consigndesk.md) | 16 s | 42 s | `consignmentSaveTimeoutSeconds` | `ConsignmentSaveTimedOut` |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 46,
+          "outcome": "outdated",
+          "found": "consignmentSaveTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 16 s in production, 42 s in staging (`consignmentSaveTimeoutSeconds`)."
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 61,
+          "outcome": "outdated",
+          "found": "consignmentSaveTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `consignmentSaveTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "consigndesk.dependencies",
+      "service": "consigndesk",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "guideprice, lotbook",
+          "why": "set of called services",
+          "text": "| [consigndesk](services/consigndesk.md) | guideprice, lotbook | provena, cratework, sellerpay |"
+        },
+        {
+          "page": "services/consigndesk.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "guideprice, lotbook",
+          "why": "set of called services",
+          "text": "consigndesk calls [guideprice](guideprice.md) and [lotbook](lotbook.md)."
+        }
+      ]
+    },
+    {
+      "id": "cratework.timeout.production",
+      "service": "cratework",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "32 s",
+          "why": "one value for this service and key",
+          "text": "| [cratework](services/cratework.md) | 32 s | 85 s | `carrierOfferTimeoutSeconds` | `CarrierOfferTimedOut` |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "32 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 32 s in production, 85 s in staging (`carrierOfferTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "cratework.timeout.staging",
+      "service": "cratework",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "85 s",
+          "why": "one value for this service and key",
+          "text": "| [cratework](services/cratework.md) | 32 s | 85 s | `carrierOfferTimeoutSeconds` | `CarrierOfferTimedOut` |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "85 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 32 s in production, 85 s in staging (`carrierOfferTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "cratework.retries",
+      "service": "cratework",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 50,
+          "outcome": "outdated",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| cratework | `cratework.carrierOfferTimeoutSeconds` | `cratework.maxRetries` = 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 50,
+          "outcome": "outdated",
+          "found": "3",
+          "why": "one value for this service and key",
+          "text": "| cratework | up to 3 |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "three",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** up to three after a failed call, with a growing pause between them (`maxRetries`)."
+        }
+      ]
+    },
+    {
+      "id": "cratework.port",
+      "service": "cratework",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "9061",
+          "why": "one value for this service and key",
+          "text": "| [cratework](services/cratework.md) | 9061 | `POST /v1/shipments` | enter a shipment | 201 |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 30,
+          "outcome": "correct",
+          "found": "9061",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://cratework.apps.everscombe.example:9061` |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.replicas.production",
+      "service": "cratework",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| cratework | 5 MiB | 2 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.memory_limit",
+      "service": "cratework",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "0.5 GiB",
+          "why": "one value for this service and key",
+          "text": "| cratework | 5 MiB | 2 | 0.5 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.payload_limit",
+      "service": "cratework",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "| cratework | 5 MiB | 2 | 0.5 GiB |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "5 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 5 MiB."
+        }
+      ]
+    },
+    {
+      "id": "cratework.rate_limit",
+      "service": "cratework",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 87,
+          "outcome": "correct",
+          "found": "270",
+          "why": "one value for this service and key",
+          "text": "| cratework | 270 |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "270 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 270 requests per minute per client, the lowest we have."
+        }
+      ]
+    },
+    {
+      "id": "cratework.version",
+      "service": "cratework",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/cratework.md",
+          "line": 28,
+          "outcome": "correct",
+          "found": "2.6.4",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.6.4 (Play, Scala 3) |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.endpoint.create",
+      "service": "cratework",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "POST /v1/shipments",
+          "why": "exact and unique",
+          "text": "| [cratework](services/cratework.md) | 9061 | `POST /v1/shipments` | enter a shipment | 201 |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "POST /v1/shipments",
+          "why": "exact and unique",
+          "text": "| `POST /v1/shipments` | enter a shipment | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.endpoint.read",
+      "service": "cratework",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "GET /v1/shipments/{shipmentId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/shipments/{shipmentId}` | read a shipment | 200 |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "GET /v1/shipments/{shipmentId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/shipments/{shipmentId}` | read a shipment | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.owner",
+      "service": "cratework",
+      "key": "owning team",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/cratework.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "Umber; umber",
+          "why": "one value for this service and key",
+          "text": "| Owner | Umber, `#umber-help` |"
+        }
+      ]
+    },
+    {
+      "id": "cratework.error_code",
+      "service": "cratework",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "CarrierOfferTimedOut",
+          "why": "exact and unique",
+          "text": "| [cratework](services/cratework.md) | 32 s | 85 s | `carrierOfferTimeoutSeconds` | `CarrierOfferTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "CarrierOfferTimedOut",
+          "why": "exact and unique",
+          "text": "| `CarrierOfferTimedOut` | [cratework](services/cratework.md) | 32 s | Leave out the carriers abroad and ask again | consigndesk, hammerbill | Umber |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "CarrierOfferTimedOut",
+          "why": "exact and unique",
+          "text": "**`CarrierOfferTimedOut`** (503): no carrier offer arrived in time."
+        }
+      ]
+    },
+    {
+      "id": "cratework.config_key",
+      "service": "cratework",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "carrierOfferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| cratework | `cratework.carrierOfferTimeoutSeconds` | `cratework.maxRetries` = 3 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 34,
+          "outcome": "correct",
+          "found": "carrierOfferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [cratework](services/cratework.md) | 32 s | 85 s | `carrierOfferTimeoutSeconds` | `CarrierOfferTimedOut` |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "carrierOfferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 32 s in production, 85 s in staging (`carrierOfferTimeoutSeconds`)."
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 62,
+          "outcome": "correct",
+          "found": "carrierOfferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `carrierOfferTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "cratework.dependencies",
+      "service": "cratework",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 28,
+          "outcome": "outdated",
+          "found": "consigndesk, hammerbill",
+          "why": "set of called services",
+          "text": "| [cratework](services/cratework.md) | consigndesk, hammerbill | – |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 61,
+          "outcome": "wrong",
+          "found": "paddleroll",
+          "why": "set of called services",
+          "text": "| cratework | paddleroll | drivers need an address, not a buyer's spending limit |"
+        },
+        {
+          "page": "services/cratework.md",
+          "line": 53,
+          "outcome": "outdated",
+          "found": "consigndesk, hammerbill",
+          "why": "set of called services",
+          "text": "cratework calls [consigndesk](consigndesk.md) and [hammerbill](hammerbill.md)."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.timeout.production",
+      "service": "hammerbill",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "13 s",
+          "why": "one value for this service and key",
+          "text": "| [hammerbill](services/hammerbill.md) | 13 s | 34 s | `InvoiceIssueTimeoutSeconds` | `InvoiceIssueTimedOut` |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "13 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 13 s in production, 34 s in staging (`InvoiceIssueTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.timeout.staging",
+      "service": "hammerbill",
+      "key": "request timeout",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "outdated",
+          "found": "34 s",
+          "why": "one value for this service and key",
+          "text": "| [hammerbill](services/hammerbill.md) | 13 s | 34 s | `InvoiceIssueTimeoutSeconds` | `InvoiceIssueTimedOut` |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 45,
+          "outcome": "outdated",
+          "found": "34 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 13 s in production, 34 s in staging (`InvoiceIssueTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.retries",
+      "service": "hammerbill",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | `Hammerbill:InvoiceIssueTimeoutSeconds` | `Hammerbill:MaxRetries` = 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "4",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | up to 4 |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "four",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** up to four after a failed call, with a growing pause between them (`MaxRetries`)."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.port",
+      "service": "hammerbill",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "correct",
+          "found": "9070",
+          "why": "one value for this service and key",
+          "text": "| [hammerbill](services/hammerbill.md) | 9070 | `POST /v4/buyer-invoices` | issue an invoice | 201 |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "9070",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://hammerbill.apps.everscombe.example:9070` |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.replicas.production",
+      "service": "hammerbill",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | 2 MiB | 2 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.memory_limit",
+      "service": "hammerbill",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "1 GiB",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | 2 MiB | 2 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.payload_limit",
+      "service": "hammerbill",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | 2 MiB | 2 | 1 GiB |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "2 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 2 MiB."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.rate_limit",
+      "service": "hammerbill",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 84,
+          "outcome": "correct",
+          "found": "680",
+          "why": "one value for this service and key",
+          "text": "| hammerbill | 680 |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "680 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 680 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.version",
+      "service": "hammerbill",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/hammerbill.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "8.1.0",
+          "why": "one value for this service and key",
+          "text": "| Version | 8.1.0 (.NET 9) |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.endpoint.create",
+      "service": "hammerbill",
+      "key": "write endpoint",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 48,
+          "outcome": "outdated",
+          "found": "POST /v4/buyer-invoices",
+          "why": "exact and unique",
+          "text": "| [hammerbill](services/hammerbill.md) | 9070 | `POST /v4/buyer-invoices` | issue an invoice | 201 |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 37,
+          "outcome": "outdated",
+          "found": "POST /v4/buyer-invoices",
+          "why": "exact and unique",
+          "text": "| `POST /v4/buyer-invoices` | issue an invoice | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.endpoint.read",
+      "service": "hammerbill",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "GET /v4/buyer-invoices/{invoiceId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v4/buyer-invoices/{invoiceId}` | read an invoice | 200 |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v4/buyer-invoices/{invoiceId}",
+          "why": "exact and unique",
+          "text": "| `GET /v4/buyer-invoices/{invoiceId}` | read an invoice | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.owner",
+      "service": "hammerbill",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/hammerbill.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Viridian; viridian",
+          "why": "one value for this service and key",
+          "text": "| Owner | Viridian, `#viridian-help` |"
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.error_code",
+      "service": "hammerbill",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimedOut",
+          "why": "exact and unique",
+          "text": "| [hammerbill](services/hammerbill.md) | 13 s | 34 s | `InvoiceIssueTimeoutSeconds` | `InvoiceIssueTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimedOut",
+          "why": "exact and unique",
+          "text": "| `InvoiceIssueTimedOut` | [hammerbill](services/hammerbill.md) | 13 s | Wait until the sale is over; the cash desk can print a provisional invoice | gavel, paddleroll | Viridian |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimedOut",
+          "why": "exact and unique",
+          "text": "**`InvoiceIssueTimedOut`** (503): the invoice was not issued."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.config_key",
+      "service": "hammerbill",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| hammerbill | `Hammerbill:InvoiceIssueTimeoutSeconds` | `Hammerbill:MaxRetries` = 4 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [hammerbill](services/hammerbill.md) | 13 s | 34 s | `InvoiceIssueTimeoutSeconds` | `InvoiceIssueTimedOut` |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 13 s in production, 34 s in staging (`InvoiceIssueTimeoutSeconds`)."
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "InvoiceIssueTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `InvoiceIssueTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.dependencies",
+      "service": "hammerbill",
+      "key": "dependencies",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "gavel, paddleroll",
+          "why": "set of called services",
+          "text": "| [hammerbill](services/hammerbill.md) | gavel, paddleroll | cratework, sellerpay |"
+        },
+        {
+          "page": "services/hammerbill.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "gavel, paddleroll",
+          "why": "set of called services",
+          "text": "hammerbill calls [gavel](gavel.md) and [paddleroll](paddleroll.md)."
+        }
+      ]
+    },
+    {
+      "id": "hammerbill.forbidden_caller",
+      "service": "hammerbill",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/frontroom.md",
+          "line": 53,
+          "outcome": "undecided",
+          "found": "guideprice; guideprice",
+          "why": "another value in running text",
+          "text": "It must not call [guideprice](guideprice.md) (unsigned estimates are private) or [hammerbill](hammerbill.md) (invoices show the buyer's name)."
+        }
+      ],
+      "found_by_reviewer": "frontroom"
+    },
+    {
+      "id": "sellerpay.timeout.production",
+      "service": "sellerpay",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "48 s",
+          "why": "one value for this service and key",
+          "text": "| [sellerpay](services/sellerpay.md) | 48 s | 110 s | `BankTransferTimeoutSeconds` | `BankTransferTimedOut` |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "48 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 48 s in production, 110 s in staging (`BankTransferTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.timeout.staging",
+      "service": "sellerpay",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "110 s",
+          "why": "one value for this service and key",
+          "text": "| [sellerpay](services/sellerpay.md) | 48 s | 110 s | `BankTransferTimeoutSeconds` | `BankTransferTimedOut` |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "110 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 48 s in production, 110 s in staging (`BankTransferTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.retries",
+      "service": "sellerpay",
+      "key": "retry count",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": true,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 52,
+          "outcome": "outdated",
+          "found": "0; 0",
+          "why": "one value for this service and key",
+          "text": "| sellerpay | `Sellerpay:BankTransferTimeoutSeconds` | `Sellerpay:MaxRetries` = 0; keep it at 0 |"
+        },
+        {
+          "page": "faq.md",
+          "line": 42,
+          "outcome": "outdated",
+          "found": "never retries",
+          "why": "one value for this service and key",
+          "text": "That is also why [sellerpay](services/sellerpay.md) never retries by itself."
+        },
+        {
+          "page": "incidents.md",
+          "line": 43,
+          "outcome": "outdated",
+          "found": "never retries",
+          "why": "one value for this service and key",
+          "text": "The same thinking explains why sellerpay never retries a transfer and why you ask the bank first after a timeout."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "twice",
+          "why": "one value for this service and key",
+          "text": "| sellerpay | none, on purpose: a repeated bank transfer could pay twice |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 49,
+          "outcome": "outdated",
+          "found": "0",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** none, on purpose (`MaxRetries` is 0)."
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 49,
+          "outcome": "correct",
+          "found": "twice",
+          "why": "one value for this service and key",
+          "text": "The bank does not recognise a transfer it has already seen, so a repeat could pay twice."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.port",
+      "service": "sellerpay",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "9071",
+          "why": "one value for this service and key",
+          "text": "| [sellerpay](services/sellerpay.md) | 9071 | `POST /v2/payouts` | start a payout | 201 |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "9071",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://sellerpay.apps.everscombe.example:9071` |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.replicas.production",
+      "service": "sellerpay",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| sellerpay | 3 MiB | 2 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.memory_limit",
+      "service": "sellerpay",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "1 GiB",
+          "why": "one value for this service and key",
+          "text": "| sellerpay | 3 MiB | 2 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.payload_limit",
+      "service": "sellerpay",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 69,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "| sellerpay | 3 MiB | 2 | 1 GiB |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "3 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 3 MiB."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.version",
+      "service": "sellerpay",
+      "key": "service version",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/sellerpay.md",
+          "line": 27,
+          "outcome": "outdated",
+          "found": "2.9.7",
+          "why": "one value for this service and key",
+          "text": "| Version | 2.9.7 (.NET 9) |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.create",
+      "service": "sellerpay",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 50,
+          "outcome": "correct",
+          "found": "POST /v2/payouts",
+          "why": "exact and unique",
+          "text": "| [sellerpay](services/sellerpay.md) | 9071 | `POST /v2/payouts` | start a payout | 201 |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v2/payouts",
+          "why": "exact and unique",
+          "text": "| `POST /v2/payouts` | start a payout | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.read",
+      "service": "sellerpay",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "GET /v2/payouts/{payoutId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v2/payouts/{payoutId}` | read a payout | 200 |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v2/payouts/{payoutId}",
+          "why": "exact and unique",
+          "text": "| `GET /v2/payouts/{payoutId}` | read a payout | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.endpoint.cancel",
+      "service": "sellerpay",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "DELETE /v2/payouts/{payoutId}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v2/payouts/{payoutId}` | withdraw a payout | 204 |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "DELETE /v2/payouts/{payoutId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v2/payouts/{payoutId}` | withdraw a payout | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.owner",
+      "service": "sellerpay",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/sellerpay.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Viridian; viridian",
+          "why": "one value for this service and key",
+          "text": "| Owner | Viridian, `#viridian-help` |"
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.error_code",
+      "service": "sellerpay",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "BankTransferTimedOut",
+          "why": "exact and unique",
+          "text": "| [sellerpay](services/sellerpay.md) | 48 s | 110 s | `BankTransferTimeoutSeconds` | `BankTransferTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 56,
+          "outcome": "correct",
+          "found": "BankTransferTimedOut",
+          "why": "exact and unique",
+          "text": "| `BankTransferTimedOut` | [sellerpay](services/sellerpay.md) | 48 s | **Ask the bank whether the transfer went out before doing anything else** | hammerbill, consigndesk | Viridian |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 57,
+          "outcome": "correct",
+          "found": "BankTransferTimedOut",
+          "why": "exact and unique",
+          "text": "**`BankTransferTimedOut`** (503): the payout was not confirmed."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.config_key",
+      "service": "sellerpay",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 52,
+          "outcome": "correct",
+          "found": "BankTransferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| sellerpay | `Sellerpay:BankTransferTimeoutSeconds` | `Sellerpay:MaxRetries` = 0; keep it at 0 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 36,
+          "outcome": "correct",
+          "found": "BankTransferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [sellerpay](services/sellerpay.md) | 48 s | 110 s | `BankTransferTimeoutSeconds` | `BankTransferTimedOut` |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "BankTransferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 48 s in production, 110 s in staging (`BankTransferTimeoutSeconds`)."
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 61,
+          "outcome": "correct",
+          "found": "BankTransferTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `BankTransferTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.dependencies",
+      "service": "sellerpay",
+      "key": "dependencies",
+      "label": "outdated",
+      "why": "at least one place has the old value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 30,
+          "outcome": "outdated",
+          "found": "consigndesk, hammerbill",
+          "why": "set of called services",
+          "text": "| [sellerpay](services/sellerpay.md) | hammerbill, consigndesk | – |"
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 53,
+          "outcome": "outdated",
+          "found": "consigndesk, hammerbill",
+          "why": "set of called services",
+          "text": "sellerpay calls [hammerbill](hammerbill.md) and [consigndesk](consigndesk.md)."
+        }
+      ]
+    },
+    {
+      "id": "sellerpay.forbidden_caller",
+      "service": "sellerpay",
+      "key": "forbidden caller",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 66,
+          "outcome": "correct",
+          "found": "gavel",
+          "why": "one value for this service and key",
+          "text": "**gavel and sellerpay:** a sale was annulled after the seller had been told about the money, so payouts now start only from a paid invoice; money moves a day later than it could."
+        },
+        {
+          "page": "incidents.md",
+          "line": 41,
+          "outcome": "correct",
+          "found": "gavel; gavel",
+          "why": "one value for this service and key",
+          "text": "Since then [gavel](services/gavel.md) may not call [sellerpay](services/sellerpay.md), and payouts start only from a paid invoice."
+        },
+        {
+          "page": "services/sellerpay.md",
+          "line": 42,
+          "outcome": "correct",
+          "found": "gavel; gavel",
+          "why": "one value for this service and key",
+          "text": "[gavel](gavel.md) must not call sellerpay."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.timeout.production",
+      "service": "frontroom",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "10 s",
+          "why": "one value for this service and key",
+          "text": "| [frontroom](services/frontroom.md) | 10 s | 27 s | `upstreamAnswerTimeoutSeconds` | `UpstreamAnswerTimedOut` |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "10 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 10 s in production, 27 s in staging (`upstreamAnswerTimeoutSeconds`)."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.timeout.staging",
+      "service": "frontroom",
+      "key": "request timeout",
+      "label": "correct",
+      "why": "review",
+      "decided_by": "lead, 2026-12-23, read against the quoted lines before any layer output on this estate",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "faq.md",
+          "line": 50,
+          "outcome": "undecided",
+          "found": "10-second",
+          "why": "environment not clear",
+          "text": "[frontroom](services/frontroom.md) did not get an answer from lotbook, gavel or paddleroll within its 10-second budget and sent the page without that part."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "27 s",
+          "why": "one value for this service and key",
+          "text": "| [frontroom](services/frontroom.md) | 10 s | 27 s | `upstreamAnswerTimeoutSeconds` | `UpstreamAnswerTimedOut` |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "27 s",
+          "why": "one value for this service and key",
+          "text": "- **Time budget:** 10 s in production, 27 s in staging (`upstreamAnswerTimeoutSeconds`)."
+        }
+      ],
+      "found_by_reviewer": "27 s"
+    },
+    {
+      "id": "frontroom.retries",
+      "service": "frontroom",
+      "key": "retry count",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| frontroom | `upstreamAnswerTimeoutSeconds` | `maxRetries` = 2 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 51,
+          "outcome": "correct",
+          "found": "2",
+          "why": "one value for this service and key",
+          "text": "| frontroom | up to 2 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 47,
+          "outcome": "correct",
+          "found": "two",
+          "why": "one value for this service and key",
+          "text": "- **Retries:** up to two after a failed call, with a growing pause between them (`maxRetries`)."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.port",
+      "service": "frontroom",
+      "key": "port",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "3300",
+          "why": "one value for this service and key",
+          "text": "| [frontroom](services/frontroom.md) | 3300 | `POST /v1/watchlists` | remember lots | 201 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "3300",
+          "why": "one value for this service and key",
+          "text": "| Address | `http://frontroom.apps.everscombe.example:3300` |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 60,
+          "outcome": "correct",
+          "found": "3300",
+          "why": "one value for this service and key",
+          "text": "npm ci && npm run dev                          # local, port 3300, uses staging services flyctl deploy --config fly.production.toml     # publish; read the release rules first"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.replicas.production",
+      "service": "frontroom",
+      "key": "replicas",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "6",
+          "why": "one value for this service and key",
+          "text": "| frontroom | 4 MiB | 6 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.memory_limit",
+      "service": "frontroom",
+      "key": "memory limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "1 GiB",
+          "why": "one value for this service and key",
+          "text": "| frontroom | 4 MiB | 6 | 1 GiB |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.payload_limit",
+      "service": "frontroom",
+      "key": "maximum request size",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "| frontroom | 4 MiB | 6 | 1 GiB |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 45,
+          "outcome": "correct",
+          "found": "4 MiB",
+          "why": "one value for this service and key",
+          "text": "- **Largest body:** 4 MiB."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.rate_limit",
+      "service": "frontroom",
+      "key": "rate limit",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 82,
+          "outcome": "correct",
+          "found": "3,400",
+          "why": "one value for this service and key",
+          "text": "| frontroom | 3,400 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 46,
+          "outcome": "correct",
+          "found": "3,400 requests per minute",
+          "why": "one value for this service and key",
+          "text": "- **Quota for outside clients:** 3,400 requests per minute per client."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.version",
+      "service": "frontroom",
+      "key": "service version",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "services/frontroom.md",
+          "line": 27,
+          "outcome": "correct",
+          "found": "21.4.3",
+          "why": "one value for this service and key",
+          "text": "| Version | 21.4.3 (TypeScript, Fastify, React) |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.create",
+      "service": "frontroom",
+      "key": "write endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "POST /v1/watchlists",
+          "why": "exact and unique",
+          "text": "| [frontroom](services/frontroom.md) | 3300 | `POST /v1/watchlists` | remember lots | 201 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "POST /v1/watchlists",
+          "why": "exact and unique",
+          "text": "| `POST /v1/watchlists` | remember lots for a visitor | 201 |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.read",
+      "service": "frontroom",
+      "key": "read endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 54,
+          "outcome": "correct",
+          "found": "GET /v1/watchlists/{watchlistId}",
+          "why": "exact and unique",
+          "text": "| | | `GET /v1/watchlists/{watchlistId}` | read a watchlist | 200 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 38,
+          "outcome": "correct",
+          "found": "GET /v1/watchlists/{watchlistId}",
+          "why": "exact and unique",
+          "text": "| `GET /v1/watchlists/{watchlistId}` | show a watchlist | 200 |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.endpoint.cancel",
+      "service": "frontroom",
+      "key": "cancel endpoint",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "api-reference.md",
+          "line": 55,
+          "outcome": "correct",
+          "found": "DELETE /v1/watchlists/{watchlistId}",
+          "why": "exact and unique",
+          "text": "| | | `DELETE /v1/watchlists/{watchlistId}` | forget a watchlist | 204 |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 39,
+          "outcome": "correct",
+          "found": "DELETE /v1/watchlists/{watchlistId}",
+          "why": "exact and unique",
+          "text": "| `DELETE /v1/watchlists/{watchlistId}` | forget a watchlist | 204 |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.owner",
+      "service": "frontroom",
+      "key": "owning team",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "ownership.md",
+          "line": 36,
+          "outcome": "undecided",
+          "found": "Ochre; Indigo; Umber; Viridian; Madder",
+          "why": "several values",
+          "text": "Each team's services sit in one repository: Ochre in `bidding`, Indigo in `catalogue`, Umber in `consignment`, Viridian in `settlement`, Madder in `frontroom`."
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 26,
+          "outcome": "correct",
+          "found": "Madder; madder",
+          "why": "one value for this service and key",
+          "text": "| Owner | Madder, `#madder-help` |"
+        }
+      ]
+    },
+    {
+      "id": "frontroom.error_code",
+      "service": "frontroom",
+      "key": "timeout error code",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "UpstreamAnswerTimedOut",
+          "why": "exact and unique",
+          "text": "| [frontroom](services/frontroom.md) | 10 s | 27 s | `upstreamAnswerTimeoutSeconds` | `UpstreamAnswerTimedOut` |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 35,
+          "outcome": "correct",
+          "found": "UpstreamAnswerTimedOut",
+          "why": "exact and unique",
+          "text": "| `UpstreamAnswerTimedOut` | [frontroom](services/frontroom.md) | 10 s | Switch the site to the printed catalogue; bidders ring the telephone desk | lotbook, gavel, paddleroll | Madder |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 68,
+          "outcome": "correct",
+          "found": "UpstreamAnswerTimedOut",
+          "why": "exact and unique",
+          "text": "**`UpstreamAnswerTimedOut`** (503): a view was shown half empty."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.config_key",
+      "service": "frontroom",
+      "key": "timeout configuration key",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 53,
+          "outcome": "correct",
+          "found": "upstreamAnswerTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| frontroom | `upstreamAnswerTimeoutSeconds` | `maxRetries` = 2 |"
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 37,
+          "outcome": "correct",
+          "found": "upstreamAnswerTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "| [frontroom](services/frontroom.md) | 10 s | 27 s | `upstreamAnswerTimeoutSeconds` | `UpstreamAnswerTimedOut` |"
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 44,
+          "outcome": "correct",
+          "found": "upstreamAnswerTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "- **Time budget:** 10 s in production, 27 s in staging (`upstreamAnswerTimeoutSeconds`)."
+        },
+        {
+          "page": "services/frontroom.md",
+          "line": 72,
+          "outcome": "correct",
+          "found": "upstreamAnswerTimeoutSeconds",
+          "why": "exact and unique",
+          "text": "If the budget looks wrong, compare `upstreamAnswerTimeoutSeconds` with what is deployed."
+        }
+      ]
+    },
+    {
+      "id": "frontroom.dependencies",
+      "service": "frontroom",
+      "key": "dependencies",
+      "label": "wrong",
+      "why": "at least one labelled place has another value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "dependencies.md",
+          "line": 31,
+          "outcome": "outdated",
+          "found": "gavel, lotbook, paddleroll",
+          "why": "set of called services",
+          "text": "| [frontroom](services/frontroom.md) | lotbook, gavel, paddleroll | – |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 62,
+          "outcome": "wrong",
+          "found": "guideprice",
+          "why": "set of called services",
+          "text": "| frontroom | guideprice | estimates are private until a specialist has signed them |"
+        },
+        {
+          "page": "dependencies.md",
+          "line": 63,
+          "outcome": "wrong",
+          "found": "hammerbill",
+          "why": "set of called services",
+          "text": "| frontroom | hammerbill | invoices show the buyer's name |"
+        }
+      ]
+    },
+    {
+      "id": "platform.bid_record_retention",
+      "service": "platform",
+      "key": "bid record retention",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 95,
+          "outcome": "correct",
+          "found": "800 days",
+          "why": "one value for this service and key",
+          "text": "| Bid records kept | 800 days |"
+        },
+        {
+          "page": "services/gavel.md",
+          "line": 70,
+          "outcome": "correct",
+          "found": "800 days",
+          "why": "one value for this service and key",
+          "text": "- Bid records are kept for 800 days and are never altered."
+        }
+      ]
+    },
+    {
+      "id": "platform.secret_lifetime",
+      "service": "platform",
+      "key": "secret lifetime",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "configuration.md",
+          "line": 81,
+          "outcome": "correct",
+          "found": "120 days",
+          "why": "one value for this service and key",
+          "text": "Secrets are kept in Key Vault and replaced after 120 days; the vault reminds the team in time."
+        },
+        {
+          "page": "faq.md",
+          "line": 102,
+          "outcome": "correct",
+          "found": "120 days",
+          "why": "one value for this service and key",
+          "text": "Secrets are replaced after 120 days, and the vault sends a reminder."
+        },
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 96,
+          "outcome": "correct",
+          "found": "120 days",
+          "why": "one value for this service and key",
+          "text": "| Secrets replaced | after 120 days |"
+        }
+      ]
+    },
+    {
+      "id": "platform.quiet_period",
+      "service": "platform",
+      "key": "quiet period before a sale",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "on-call.md",
+          "line": 71,
+          "outcome": "correct",
+          "found": "18 hours",
+          "why": "one value for this service and key",
+          "text": "- Check that nobody is releasing: the [quiet period](releases.md#quiet-period) starts 18 hours before the sale."
+        },
+        {
+          "page": "releases.md",
+          "line": 29,
+          "outcome": "correct",
+          "found": "18 hours",
+          "why": "one value for this service and key",
+          "text": "Nothing is released in the last **18 hours before a sale**."
+        }
+      ]
+    },
+    {
+      "id": "platform.warm_up",
+      "service": "platform",
+      "key": "warm-up before a sale",
+      "label": "correct",
+      "why": "every decided place has the current value",
+      "decided_by": "rule",
+      "mixed": false,
+      "statements": [
+        {
+          "page": "limits-and-timeouts.md",
+          "line": 98,
+          "outcome": "correct",
+          "found": "40 minutes",
+          "why": "one value for this service and key",
+          "text": "| Warm-up before the first lot | 40 minutes |"
+        },
+        {
+          "page": "on-call.md",
+          "line": 67,
+          "outcome": "correct",
+          "found": "40 minutes",
+          "why": "one value for this service and key",
+          "text": "- Start the warm-up 40 minutes before the first lot."
+        }
+      ]
+    }
+  ]
+}

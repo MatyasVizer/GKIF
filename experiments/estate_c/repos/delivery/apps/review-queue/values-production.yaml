@@ -1,0 +1,11 @@
+replicaCount: 2
+
+env:
+  REVIEW_CASE_TIMEOUT_MS: "75000"
+  OUTBOUND_RETRIES: "3"
+  RESULT_STORE_URL: http://result-store.clinical.svc:5210
+  REFERENCE_RANGES_URL: http://reference-ranges.clinical.svc:5261
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

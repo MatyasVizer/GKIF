@@ -1,0 +1,5 @@
+# consigndesk
+POST   /v2/consignments    controllers.Consigndesk.create()
+GET    /v2/consignments/:consignmentId    controllers.Consigndesk.read(consignmentId)
+POST   /v2/consignments/:consignmentId/withdrawal    controllers.Consigndesk.cancel(consignmentId)
+GET    /health    controllers.Consigndesk.health

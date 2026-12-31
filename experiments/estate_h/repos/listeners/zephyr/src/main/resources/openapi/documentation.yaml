@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: zephyr API
+  version: 8.1.0
+  description: Knows who has signed up, which stations they like and whether they want our letter.
+servers:
+  - url: http://zephyr.calderwick.lan:24480
+paths:
+  /v1/listeners:
+    post:
+      operationId: listener_create
+      tags:
+        - listener
+      responses:
+        "201":
+          description: Listener
+        "503":
+          description: The max wait is over (LSN4101)
+  /v1/listeners/{listener_id}:
+    get:
+      operationId: listener_read
+      tags:
+        - listener
+      parameters:
+        - name: listener_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Listener
+        "503":
+          description: The max wait is over (LSN4101)

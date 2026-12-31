@@ -1,0 +1,119 @@
+{
+ "track": "D",
+ "split": "dev",
+ "tools": {
+  "questions": 60,
+  "retrieval": {
+   "R-bm25": {
+    "questions": 60,
+    "accepted": 21,
+    "outdated": 7,
+    "both": 0,
+    "neither": 32,
+    "affected questions": 18,
+    "affected, accepted": 0,
+    "affected, outdated": 7,
+    "affected, only outdated": 7
+   },
+   "S-bm25": {
+    "questions": 60,
+    "accepted": 56,
+    "outdated": 3,
+    "both": 3,
+    "neither": 4,
+    "affected questions": 18,
+    "affected, accepted": 18,
+    "affected, outdated": 3,
+    "affected, only outdated": 0
+   },
+   "G-notes": {
+    "questions": 60,
+    "accepted": 21,
+    "outdated": 7,
+    "both": 0,
+    "neither": 32,
+    "affected questions": 18,
+    "affected, accepted": 0,
+    "affected, outdated": 7,
+    "affected, only outdated": 7
+   }
+  },
+  "alerts": {
+   "G-notes": {
+    "by_passage_any_outdated_value": {
+     "recall": {
+      "n": 13,
+      "of": 32,
+      "share": 0.40625,
+      "low": 0.255196347429215,
+      "high": 0.5773997525266625
+     },
+     "precision": {
+      "n": 13,
+      "of": 14,
+      "share": 0.9285714285714286,
+      "low": 0.6853129533326209,
+      "high": 0.9872777848933957
+     },
+     "false_alarm_rate": {
+      "n": 1,
+      "of": 268,
+      "share": 0.0037313432835820895,
+      "low": 0.0006589776519037912,
+      "high": 0.0208294991438552
+     }
+    },
+    "question_affected": {
+     "recall": {
+      "n": 3,
+      "of": 18,
+      "share": 0.16666666666666666,
+      "low": 0.05836576760185505,
+      "high": 0.39222038302033446
+     },
+     "precision": {
+      "n": 3,
+      "of": 14,
+      "share": 0.21428571428571427,
+      "low": 0.07571386653293533,
+      "high": 0.4758923079830535
+     },
+     "false_alarm_rate": {
+      "n": 11,
+      "of": 42,
+      "share": 0.2619047619047619,
+      "low": 0.15302640221333952,
+      "high": 0.4106873082994753
+     }
+    },
+    "outdated_value_served": {
+     "recall": {
+      "n": 3,
+      "of": 7,
+      "share": 0.42857142857142855,
+      "low": 0.15821985399244537,
+      "high": 0.7495416372469643
+     },
+     "precision": {
+      "n": 3,
+      "of": 14,
+      "share": 0.21428571428571427,
+      "low": 0.07571386653293533,
+      "high": 0.4758923079830535
+     },
+     "false_alarm_rate": {
+      "n": 11,
+      "of": 53,
+      "share": 0.20754716981132076,
+      "low": 0.12004597973916602,
+      "high": 0.3345774481229094
+     }
+    }
+   }
+  }
+ },
+ "arms": {},
+ "comparisons": [],
+ "unreviewed_other": 0,
+ "problems": []
+}

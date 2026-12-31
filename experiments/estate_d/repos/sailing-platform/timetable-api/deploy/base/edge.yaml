@@ -1,0 +1,31 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: timetable-api-rate
+spec:
+  rateLimit:
+    period: 1m
+    average: 6000
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: timetable-api-body
+spec:
+  buffering:
+    maxRequestBodyBytes: 2097152
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: timetable-api
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`timetable-api.tolvanes.example`)
+      middlewares:
+        - name: timetable-api-rate
+        - name: timetable-api-body
+      services:
+        - name: timetable-api
+          port: http

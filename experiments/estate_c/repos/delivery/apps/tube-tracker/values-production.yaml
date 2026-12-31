@@ -1,0 +1,11 @@
+replicaCount: 2
+
+env:
+  RACK_SCAN_TIME_LIMIT: 50s
+  OUTBOUND_RETRIES: "5"
+  SAMPLE_REGISTRATION_URL: http://sample-registration.specimen-services.svc:6110
+  ANALYSER_BRIDGE_URL: http://analyser-bridge.specimen-services.svc:6140
+  LOG_LEVEL: info
+
+podDisruptionBudget:
+  maxUnavailable: 1

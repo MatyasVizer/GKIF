@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fenwright
+  namespace: fenwright-staging
+  annotations:
+    orlebeck.example/crew: crew-thimble
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fenwright
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fenwright
+        app.kubernetes.io/version: 3.0.5
+    spec:
+      containers:
+        - name: main
+          image: images.orlebeck.example/fenwright/fenwright:3.0.5
+          envFrom:
+            - configMapRef:
+                name: fenwright-settings
+          ports:
+            - name: http
+              containerPort: 8460
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 2304Mi

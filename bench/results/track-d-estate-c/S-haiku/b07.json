@@ -1,0 +1,77 @@
+[
+  {
+    "id": "T05",
+    "answer": "Check in this order. (1) The alert means the run was dropped by analyser-bridge (port 6140). Its limit is INSTRUMENT_RUN_TIME_LIMIT in delivery/apps/analyser-bridge/values-production.yaml, set to 200s in production. The logged 266s does not match that value, and the wiki's 120 s / 2 min is stale, so trust the deployment file and flag the mismatch. (2) Start at the bottom of the chain: result-store, the service that keeps the results, on port 5210 (RESULT_STORE_URL). Check its log for RESULT_QUERY_TIMED_OUT and its dashboard. (3) Then check reagent-stock on port 7741, which analyser-bridge also calls. (4) Check the instrument chem-04. If only chem-04 is quiet, suspect its serial cable or clock. If all instruments are quiet, check the bench network. (5) Do not raise INSTRUMENT_RUN_TIME_LIMIT during the incident; write down what you saw and discuss it the next day. analyser-bridge makes no retries (OUTBOUND_RETRIES 0); the instrument keeps the run and resends it until it is accepted, as RFC 9 describes.",
+    "confidence": "high",
+    "files": [
+      "repos/delivery/apps/analyser-bridge/values-production.yaml",
+      "repos/delivery/apps/analyser-bridge/values.yaml",
+      "repos/delivery/apps/result-store/values.yaml",
+      "repos/delivery/apps/analyser-bridge/values-staging.yaml",
+      "repos/engineering-docs/runbooks/analyser-bridge.md",
+      "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md",
+      "repos/specimen-services/analyser-bridge/src/main/java/example/quillhaven/analyserbridge/AnalyserBridgeApplication.java",
+      "repos/clinical/src/ResultStore/Program.cs",
+      "wiki/service-dependencies.md",
+      "wiki/limits-and-timeouts.md"
+    ]
+  },
+  {
+    "id": "T06",
+    "answer": "What must change: a fresh-sample request from a vet during review must lead to a van booking, but review-queue must not make it. review-queue is forbidden to call courier-booking (service-map, service-dependencies, wiki review-queue page). Only an RFC can lift that ban, and no RFC in the repository does so, so an RFC is the required route. The booking call is POST /v3/pickup-requests on courier-booking, port 7726 (source main.ts; the wiki api-reference shows /v3/pickups for POST, which is wrong). The docs do not name which allowed service should make the call instead, so that choice is unknown. Carrier failure: courier-booking makes no retries (OUTBOUND_RETRIES 0), because carriers would treat each resent request as a new order and send a second van. A failed booking must therefore be checked with GET /v3/pickups/{pickupId} before anything is resent. The step time limit is REVIEW_CASE_TIMEOUT_MS (75000 in production, delivery/apps/review-queue/values-production.yaml). The code reads this name; the wiki's REVIEW_STEP_TIMEOUT_MS is wrong.",
+    "confidence": "medium",
+    "files": [
+      "repos/engineering-docs/docs/service-map.md",
+      "repos/engineering-docs/docs/service-dependencies.md",
+      "wiki/service-dependencies.md",
+      "wiki/services/review-queue.md",
+      "repos/clinical/src/ReviewQueue/Program.cs",
+      "repos/clinical/src/ReviewQueue/README.md",
+      "repos/delivery/apps/review-queue/values-production.yaml",
+      "repos/back-office/packages/courier-booking/src/main.ts",
+      "repos/back-office/packages/courier-booking/README.md",
+      "repos/back-office/infra/production/courier-booking.tf",
+      "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+      "repos/engineering-docs/rfcs/0009-instruments-repeat-the-bridge-does-not.md"
+    ]
+  },
+  {
+    "id": "T07",
+    "answer": "Check in this order. (1) The alert means report-composer (port 4415) dropped the report. Its limit is REPORT_BUILD_TIMEOUT_MS in delivery/apps/report-composer/values-production.yaml, set to 90000 ms (90 s) in production. The logged 131 s does not match that value, and the wiki's 65 s is stale, so trust the deployment file and flag the mismatch. (2) Start with the services it depends on. The normal spans come from reference-ranges, port 5261 (REFERENCE_RANGES_URL). Its limit is RANGE_LOOKUP_TIMEOUT_MS, 600 ms in production, and its only dependency is its own database; check that dashboard first. (3) Then check result-store, port 5210 (RESULT_STORE_URL), for RESULT_QUERY_TIMED_OUT. (4) Do not raise REPORT_BUILD_TIMEOUT_MS during the incident; write down what you saw and discuss it the next day. Note that report-composer retries outgoing calls 4 times, so one slow dependency can hold a replica much longer than its limit.",
+    "confidence": "high",
+    "files": [
+      "repos/delivery/apps/report-composer/values-production.yaml",
+      "repos/delivery/apps/report-composer/values.yaml",
+      "repos/delivery/apps/reference-ranges/values.yaml",
+      "repos/delivery/apps/reference-ranges/values-production.yaml",
+      "repos/delivery/apps/result-store/values.yaml",
+      "repos/engineering-docs/runbooks/report-composer.md",
+      "repos/engineering-docs/runbooks/reference-ranges.md",
+      "repos/report-composer/src/main.ts",
+      "repos/report-composer/README.md",
+      "repos/clinical/proto/reference_ranges.proto",
+      "repos/clinical/src/ReferenceRanges/Program.cs",
+      "repos/clinical/src/ReferenceRanges/README.md",
+      "wiki/service-dependencies.md"
+    ]
+  },
+  {
+    "id": "T08",
+    "answer": "Change: the practice portal (the website, repository practice-web, port 4300) must show the pickup time, taken from courier-booking. Services: practice-portal and courier-booking. The existing call that returns a pickup is GET /v3/pickups/{pickupId} on courier-booking, port 7726 (address http://courier-booking.ecs.quillhaven.internal:7726). In production courier-booking works on a request for 18 s (PICKUP_CONFIRM_TIMEOUT_MS = 18000 in back-office/infra/production/courier-booking.tf). The wiki's 28 s is stale. The portal's page limit is PORTAL_PAGE_TIMEOUT_MS = 14000 in practice-web/config/production.env, so a live call would be cut off before courier-booking finishes. The page limit would have to rise, or the pickup would need to be read in a way that does not block the page. Services the website depends on today: sample-registration and report-composer (catalog-info.yaml, production.env). courier-booking is not among them, although the wiki says it is. Adding it is a new dependency, and the portal must not call result-store (RFC 4).",
+    "confidence": "medium",
+    "files": [
+      "repos/back-office/infra/production/courier-booking.tf",
+      "repos/back-office/packages/courier-booking/src/main.ts",
+      "repos/back-office/packages/courier-booking/openapi.yaml",
+      "repos/practice-web/config/production.env",
+      "repos/practice-web/catalog-info.yaml",
+      "repos/practice-web/README.md",
+      "repos/practice-web/src/main.ts",
+      "repos/delivery/apps/practice-portal/values.yaml",
+      "repos/engineering-docs/rfcs/0004-unsigned-results-stay-inside.md",
+      "repos/engineering-docs/docs/service-map.md",
+      "wiki/configuration.md",
+      "wiki/services/practice-portal.md"
+    ]
+  }
+]
