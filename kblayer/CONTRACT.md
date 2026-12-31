@@ -382,3 +382,12 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
+
+## More statements of pages (2026-12-31)
+
+All in `conformance.py`.
+- **Words.** "Time budget", "max wait", "maximum wait", "patience" and "gives up after" name a time limit, as "deadline" and "time limit" do. A key of the service in brackets behind such a value says which key is meant. "Does not retry by itself" is zero retries. "Do not retry" without "we" or "they" or a service before it is advice, and what callers or clients do is not about the service.
+- **Units.** A unit in brackets in a label or column head, "(ms)", "(MiB)", "(per minute)", is the unit of a bare number in the value. A unit in a camel-case key (`saveTimeoutSeconds`) counts as one in capitals does.
+- **Shapes.** "`key` = value" at the start of a line or cell, for a key of the sources, with at most a remark behind it. A list of calls ends before a sentence about another relation. "Caller | its limit | Callee | its limit": only columns that name their side ("caller", "callee", "its") state values. "Service | Method | Path": an empty service cell is the service above.
+- **Version.** What stands in brackets behind a version is something else. A version that only an API description gives is compared and shown when the line says it is from there, or when nothing else gives the service a version, the description lies in the service's folder and the number is no placeholder such as 1.0.0. Otherwise it stays hidden.
+- **Port.** A port under `Kestrel:Endpoints:*:Url` in an app settings file, or `play.server…port` and `quarkus.http.port` in an application settings file, is not doubted for standing under that block. Dotted keys of `.properties` and HOCON files that the system map does not read as ports are still not read.
