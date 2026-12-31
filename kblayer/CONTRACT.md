@@ -382,3 +382,13 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
+
+## Prohibitions, error codes, the search about a service, `under` (2026-12-31)
+
+- **`prose.py`.** Fixed rules over the captured text, applied when a question asks. Nothing is stored or compared, so it creates no finding.
+- **`forbidden` and `forbidden_callers`.** To the map's facts come those that words state: sentences ("must not call", "off limits for", "no direct calls from", "must go through", "keep away from" and the like), lists and tables under such a heading, comments, and policies that deny. A condition ("during", "unless") is a doubt in `unsure`. `only_a_page_says_so` marks what no other file says. A sentence the rules do not know is not seen.
+- **`errors`.** Codes written near words about errors, in sources, API descriptions and pages; HTTP status numbers are none. `value`, `at`, `text`. Those that speak of what is asked come first. At most 30. On request only.
+- **Search about a service (`api.find`).** When the query names one service and is no literal, passages about that service that hold what is asked about come first (`found_by.about`). Words of one subject count together (`prose.SUBJECTS`).
+- **`under`.** `find` and `facts` take a root label or a path prefix; only files below it are used. An unknown one is said, with the roots, and nothing is searched. A general question whose first hits come from several roots says so (`hits_from_roots`).
+- **`setting`.** Also lists the keys under which a time limit, retries, rate, body size or memory limit was read.
+- **Limit.** At most 300 files that name a service are read for one question.
