@@ -382,3 +382,12 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **`doctor`.** When the server entry is in place and an index exists, it starts that command, does `initialize` (2025-06-18), `tools/list` and one `kb_status` call, and reports the result (check `server`). That call is recorded in the trace.
 - **State.** Without `--state`, `doctor` and `uninstall` use the one default state folder that installed into the project.
 - **After `mount`.** At most three next steps, naming no agent. `kblayer/agents.py` holds the instruction text and the server check.
+
+## Conclusions and the investigation report (2026-12-31, `conclude.py`, `investigation.py`)
+
+- **Questions are kept.** Every caller stores the text of a call (secret-looking values replaced). `KBLAYER_TRACE_QUERIES=0` keeps the hash only; the question of a conclusion is then left out too. `trace.record` itself still needs `store_query=True`.
+- **`kb_conclude` / `kblayer conclude`.** `question`, 1 to 20 `conclusions` (`claim`, `value`, up to 10 places of `path`, `lines`, `quote`), `not_found`. Fixed rules, no model. `support` is `no_evidence`, `evidence_not_found`, `differs_from_source`, `value_not_in_evidence` or `supported`, in that order of precedence. `supported` says that the cited text is there and holds the value, not that the reasoning is right.
+- **Two differences that do not count against a claim.** A claim that states the source's value and also cites a clean place holding it; and a difference about a value of another type on the same lines (a time limit beside a count). Both are named in the reasons.
+- **Served before.** By file, not by line, and only calls of the same session id. Hooks record under the agent's session id and the MCP server under its own, so a file read with the agent's own tools appears as never served.
+- **Storage.** Table `trace_conclusion(seq, content_json)`; the row's `conclusion_sha` is in its hash only when set, so older traces verify unchanged and are upgraded at the first conclusion. `verify_chain` checks both. A trace holding conclusions does not verify with an older kblayer.
+- **`trace --steps`** (`--json`) reports one session call by call; without `--session` it lists the sessions. `--session last` is the newest.

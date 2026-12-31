@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import threading
+from unittest import mock
 
 from kblayer import store, trace
 from tests_kblayer.helpers import TempCase
@@ -127,6 +129,23 @@ class VerifyTests(TraceCase):
         """A documented limit: a shortened chain is still consistent."""
         self.conn.execute("DELETE FROM trace WHERE seq = 4")
         self.assertEqual(trace.verify_chain(self.conn), (True, 3, None))
+
+
+class ConclusionTests(TraceCase):
+    def test_content_is_part_of_the_chain(self):
+        conn = self.trace()
+        self.add(conn)
+        self.add(conn, tool="kb_conclude", conclusion={"question": "q", "conclusions": []})
+        self.add(conn)
+        self.assertEqual(trace.verify_chain(conn), (True, 3, None))
+        self.assertEqual(trace.conclusions(conn), {2: {"question": "q", "conclusions": []}})
+        conn.execute("UPDATE trace_conclusion SET content_json = '{}'")
+        self.assertEqual(trace.verify_chain(conn), (False, 1, 2))
+
+    def test_opt_out_variable(self):
+        for text, kept in (("0", False), ("1", True), ("", True)):
+            with mock.patch.dict(os.environ, {"KBLAYER_TRACE_QUERIES": text}):
+                self.assertEqual(trace.queries_kept(), kept)
 
 
 class SummaryTests(TraceCase):

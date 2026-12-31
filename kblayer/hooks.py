@@ -228,6 +228,8 @@ class _Call:
     def record(self, paths: list[str], *, answer: dict | None = None, text: str = "",
                outcome: str = "ok", query: str = "") -> None:
         """Record what is about to be shown. ``text`` is the part of the note that is shown."""
+        from kblayer import trace       # imported late, as ``_default_record`` does
+
         answer = answer or {}
         self._record(
             self.trace_conn,
@@ -244,6 +246,7 @@ class _Call:
             truncated=len(text) < len(str(answer.get("text") or "")),
             outcome=outcome,
             coverage_level=self.level,
+            store_query=trace.queries_kept(),
         )
 
 
@@ -265,6 +268,7 @@ def _file_tool(call: _Call, first: bool) -> str:
 def _shell_tool(call: _Call, reads: coverage.ShellReads, first: bool) -> str:
     """Notes and trace rows for the files a shell command read: one row per file."""
     shown: list[str] = []
+    command = str((call.payload.get("tool_input") or {}).get("command") or "")
     answers = [(path, call.ask(path, first and number == 0))
                for number, path in enumerate(reads.paths[:MAX_SHELL_NOTES])]
     waiting = [len(str(answer.get("short") or "")) + 1 for _, answer in answers]
@@ -278,12 +282,12 @@ def _shell_tool(call: _Call, reads: coverage.ShellReads, first: bool) -> str:
             part = text[:room] if not shown else ""
         if part:
             shown.append(part)
-        call.record([path], answer={**answer, "text": text}, text=part)
+        call.record([path], answer={**answer, "text": text}, text=part, query=command)
     rest = list(reads.paths[MAX_SHELL_NOTES:])
     if rest:
-        call.record(rest[:MAX_TRACE_PATHS])
+        call.record(rest[:MAX_TRACE_PATHS], query=command)
     if reads.unresolved or len(rest) > MAX_TRACE_PATHS:
-        call.record([], outcome=coverage.UNRESOLVED)
+        call.record([], outcome=coverage.UNRESOLVED, query=command)
     return "\n".join(shown)
 
 

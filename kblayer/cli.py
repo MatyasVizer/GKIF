@@ -156,11 +156,13 @@ def _values_of(value: Any, key: str) -> Iterator[str]:
             yield from _values_of(item, key)
 
 
-def _record(state_dir: Path, tool: str, session: str, query: str, scan_id: int | None, result: dict) -> None:
+def _record(state_dir: Path, tool: str, session: str, query: str, scan_id: int | None, result: dict,
+            conclusion: dict | None = None) -> None:
     """Record what this command is about to print."""
     conn = store.open_trace(state_dir)
     try:
-        _load("trace").record(
+        trace = _load("trace")
+        trace.record(
             conn,
             session_id=session,
             agent="cli",
@@ -175,6 +177,8 @@ def _record(state_dir: Path, tool: str, session: str, query: str, scan_id: int |
             truncated=bool(result.get("truncated", False)),
             outcome="ok",
             coverage_level="cli_only",
+            store_query=trace.queries_kept(),
+            conclusion=conclusion,
         )
         conn.commit()
     finally:
@@ -260,11 +264,39 @@ def _check(args: argparse.Namespace) -> int:
 
 
 def _facts(args: argparse.Namespace) -> int:
-    return _serve_status(args, args.subject, lambda api, conn: api.facts(conn, args.subject, args.kind, args.environment))
+    asked = " ".join([args.subject, *(f"{name}={value}" for name, value in
+                                      (("kind", args.kind), ("environment", args.environment)) if value)])
+    return _serve_status(args, asked, lambda api, conn: api.facts(conn, args.subject, args.kind, args.environment))
 
 
 def _evidence(args: argparse.Namespace) -> int:
     return _serve_status(args, args.ref, lambda api, conn: api.evidence(conn, args.ref))
+
+
+def _conclude(args: argparse.Namespace) -> int:
+    from kblayer import mcp_server
+
+    data = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
+    try:
+        arguments = json.loads(data.decode("utf-8-sig"))
+        mcp_server.validate(arguments, mcp_server.CONCLUDE_SCHEMA)
+    except (ValueError, mcp_server.InvalidArguments) as error:
+        raise UsageError(f"not a conclusion: {error}") from error
+    state_dir = resolve_state_dir(args.state)
+    conn = _open_index(state_dir)
+    try:
+        if store.latest_scan_id(conn) is None:
+            raise FileNotFoundError(f"no finished scan in {state_dir}; run 'scan' first")
+        trace_conn = store.open_trace(state_dir)
+        try:
+            result = _load("api").conclude(conn, trace_conn, args.session, arguments)
+        finally:
+            trace_conn.close()
+        scan_id = store.latest_scan_id(conn)
+    finally:
+        conn.close()
+    _record(state_dir, "conclude", args.session, result.question, scan_id, result, result.record)
+    return _emit(result)
 
 
 # --------------------------------------------------------------------------- alerts and coverage
@@ -428,7 +460,22 @@ def _trace(args: argparse.Namespace) -> int:
         raise FileNotFoundError(f"no trace in {state_dir}; nothing has been recorded")
     conn = store.open_trace(state_dir)
     try:
-        return _emit(_load("trace").summarize(conn, args.session))
+        investigation = _load("investigation")
+        session = investigation.newest_session(conn) if args.session == "last" else args.session
+        if not args.steps:
+            if args.json:
+                raise UsageError("--json goes with --steps; without --steps the output is JSON already")
+            return _emit(_load("trace").summarize(conn, session))
+        index = _open_index(state_dir) if (state_dir / "index.sqlite").is_file() else None
+        try:
+            report = investigation.sessions(conn) if session is None else investigation.steps(conn, index, session)
+        finally:
+            if index is not None:
+                index.close()
+        if args.json:
+            return _emit(report)
+        sys.stdout.write(investigation.as_text(report))
+        return 0
     finally:
         conn.close()
 
@@ -602,7 +649,17 @@ def _build_parser() -> argparse.ArgumentParser:
     overlay = add("overlay", _overlay, "Write what the source files say as linked Markdown pages, one for each service and team.")
     overlay.add_argument("--out", metavar="DIR", required=True, help="a folder outside every scanned folder")
     trace = add("trace", _trace, "Summarise what was served.")
-    trace.add_argument("--session", default=None, help="only this session")
+    trace.add_argument("--session", default=None, help="only this session; 'last' is the newest")
+    trace.add_argument("--steps", action="store_true", help="report the investigation call by call, with the conclusions; "
+                       "without --session, list the sessions")
+    trace.add_argument("--json", action="store_true", help="with --steps: print JSON instead of text")
+    conclude = add_status("conclude", _conclude, "Check what was concluded against the places it rests on, and keep it in the trace.")
+    conclude.formatter_class = argparse.RawDescriptionHelpFormatter
+    conclude.epilog = (
+        "One JSON object:\n"
+        '  {"question": "What is the timeout?", "conclusions": [{"claim": "The timeout is 30 s.", "value": "30 s",\n'
+        '    "evidence": [{"path": "svc/config.yaml", "lines": "2"}]}], "not_found": ["a staging value"]}')
+    conclude.add_argument("file", nargs="?", default="-", metavar="FILE", help="the JSON; - or nothing: standard input")
 
     for name, run, summary in (
         ("init", _init, "Add the layer to the project of an agent."),
