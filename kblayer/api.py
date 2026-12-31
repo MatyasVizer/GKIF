@@ -301,9 +301,10 @@ def _by_tail(conn: sqlite3.Connection, scan_id: int | None, roots: list[sqlite3.
     parts = path.split("/")
     found: dict[tuple[int, str], _Target] = {}
     for root in roots:
-        folder = _fold(root["path"].rstrip("/").rsplit("/", 1)[-1])
+        key = store.name_key(root["path"])
+        folder = key(root["path"].rstrip("/").rsplit("/", 1)[-1])
         for start, part in enumerate(parts[:-1]):
-            if _fold(part) == folder:
+            if key(part) == folder:
                 known = _known_path(conn, scan_id, root["root_id"], "/".join(parts[start + 1:]))
                 if known is not None:
                     found[root["root_id"], known] = _Target(root["root_id"], root["label"], known)
