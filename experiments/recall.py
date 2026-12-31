@@ -93,10 +93,14 @@ def accounted(conn: sqlite3.Connection, root: str, line: dict) -> str:
     rows = conn.execute("SELECT value, kind, service, state FROM account WHERE root = ? AND path = ? AND line <= ? AND end_line >= ?",
                         (root, line["page"], line["line"], line["line"])).fetchall()
     kind, quote = line["fact_id"].partition(".")[2], _plain(line["quote"])
-    if kind in CALLS:
-        states = [row["state"] for row in rows if row["kind"] == "calls" and (row["service"] or _plain(row["value"]) in quote)]
-    else:
-        states = [row["state"] for row in rows if (value := _plain(row["value"])) and (value in quote or quote in value)]
+    words = {word for word in re.findall(r"[a-z]{4,}", line["quote"].lower())}
+    same_kind = {"dependencies": "calls", "owner": "owner", "retries": "retries", "endpoint": "endpoints", "config_key": "setting"}.get(kind.partition(".")[0])
+    states = []
+    for row in rows:
+        value = _plain(row["value"])
+        if value and (value in quote or quote in value) or same_kind == row["kind"] and (
+                kind in CALLS and row["service"] or words & set(re.findall(r"[a-z]{4,}", row["value"].lower()))):
+            states.append(row["state"])
     for state, outcome in (("differs", "shown"), ("to check", "to check"), ("not checked", "not checked"), ("agrees", "reassured")):
         if state in states:         # the same passage on two pages has one finding, but an entry on each
             return outcome
