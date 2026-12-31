@@ -96,6 +96,22 @@ It takes in what was read, scans so that the readings are used, and reports what
   ```
 
   Without `--session` it lists the sessions with their first question. The texts of the questions are kept; set the environment variable `KBLAYER_TRACE_QUERIES=0` to keep only a digest of them. "Supported" says that the cited text is there, not that the reasoning is right.
+- **Every value on a page has one of four states**, and the agent is told which:
+
+  | State | Meaning | What to do |
+  |---|---|---|
+  | agrees | A source states the same value at the place named | Nothing |
+  | differs | A source states another value | Use the source; correct the page |
+  | to check | It probably differs; the reason is given | Look at both places |
+  | not checked | Nothing was found to compare it with, or no rule reads the sentence | Look it up in the source before you rely on it |
+
+  List what is open, for all pages or for one:
+
+  ```bash
+  $KB unchecked [PAGE] --state <state folder>
+  ```
+
+  This list is long: on the test companies a third to a half of all values. It is the honest remainder, not a list of errors.
 - **You** can also look at what is known:
 
   ```bash
@@ -109,6 +125,8 @@ It takes in what was read, scans so that the readings are used, and reports what
 - The pages and answers say what the files say, not what is true.
 - A fact that is missing was not read or is not stated. It does not mean "none".
 - A page without a note is unverified, not right.
+- A fact that a page leaves out, and a sentence without a value, a service or a team, are in none of the four states.
+- **Without step 2 it finds little in formats its rules do not know**, and says "not checked" instead ([figures](../results/2026-12-31-what-is-missed.md)).
 
 ## Not tried yet
 

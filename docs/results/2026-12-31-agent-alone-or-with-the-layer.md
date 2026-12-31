@@ -89,6 +89,7 @@ Trying the questions on the layer first, without an agent, showed where it would
 ## Limits
 
 - **Known material.** All eight companies were used to develop the layer, and the faults above were found on the same questions. No regression here does not show that there is none on a knowledge base the layer has never met. That needs a fresh one, and agents that know nothing of the project ([issue 18](https://github.com/MatyasVizer/GKIF/issues/18)).
+- **It hid what the layer misses.** The agents could open the files themselves, so a line the layer passed over cost them nothing here. Measured directly, it passed over a quarter of the outdated lines at the time: [what is missed](2026-12-31-what-is-missed.md). That is repaired; this comparison has not been repeated since.
 - **A ceiling.** The agent alone makes almost no mistake here, so this test can show harm and cannot show much help. Services have unusual names that a search finds at once, and a thousand files is not much.
 - **The agents were not blind.** They were started from a session of this project, and the harness gives each of them the project's instruction file, which says that wikis go out of date. That probably helps the agent alone in the *plain* and *quick* briefs.
 - **The command line, not the MCP server.** The agents called the same functions through a shell command. Some spent calls on `--help`, which a client of the server does not need. No hooks were installed.

@@ -46,17 +46,19 @@ The scripts work on `experiments/estate` unless `--estate experiments/estate_b` 
 | `estate_data_f.py`, `estate_docs_f.py`, `estate_questions_f.py`, `estate_f/` | A sixth estate, written for a held-out test that has been run. Development data now. See [its README](estate_f/README.md) |
 | `estate_data_g.py`, `estate_docs_g.py`, `estate_questions_g.py`, `estate_g/` | A seventh estate, written for a held-out test that has been run. Development data now. See [its README](estate_g/README.md) |
 | `estate_data_h.py`, `estate_docs_h.py`, `estate_questions_h.py`, `estate_h/` | An eighth estate, written for a held-out test that has been run. Development data now. See [its README](estate_h/README.md) |
+| `estate_data_i.py`, `estate_docs_i.py`, `estate_questions_i.py`, `estate_i/` | A ninth estate, **held out**. Read only its totals. See [its README](estate_i/README.md) |
+| `estate*/outdated_lines.json`, `recall.py` | Every outdated line of each wiki as two readers found them, and what the layer makes of each: shown, to check, not checked, or unnoticed. Needs no model |
 | `estate_gen.py` | Writes `estate/repos/`, `estate/ledger.json` and, with `--apply-change-set`, `estate/changes.json` |
 | `questions.py`, `questions.json`, `questions.sha256` | 60 fact questions and 12 task items, made from the ledger, with their digest |
 | `values.py` | Reads and compares durations, sizes, ports and so on. Shares no code with `kblayer` |
-| `label.py` | Labels each fact against a wiki round and lists what a person must decide |
+| `label.py` | Labels each fact against a wiki round and lists what a person must decide. It passes over whole classes of statements, so it cannot say how much the layer finds: use `recall.py` |
 | `workspace.py` | Copies the permitted files for a worker to a folder outside the repository, and collects results |
 | `run_brief.py`, `arms.md` | Instructions for the agents under test |
 | `score.py` | Outcomes, Wilson intervals, comparison table |
 | `detector_eval.py` | Which outdated statements of a wiki the layer flags. Needs no model |
 | `facts_benchmark.py` | Which fact questions `kblayer facts` could answer. Needs no model |
 | `stage_report.py` | At which stage each missed difference and each unanswered question was lost. Needs no model |
-| `regression.py`, `regression_floors.json` | All of these on all estates, with the figures that must not get worse |
+| `regression.py`, `regression_floors.json` | All of these on estates A to H, and on I when asked, with the figures that must not get worse |
 | `headtohead.py`, `headtohead_questions.json` | An agent alone against the same agent with the layer: folders, briefs and scores |
 | `headtohead_runs/` | Every answer of the runs of 2026-12-31 with its score and cost, and the verdicts on the answers the rules left open |
 | `reading_run.py` | Stages an estate for a reader and measures it afterwards |

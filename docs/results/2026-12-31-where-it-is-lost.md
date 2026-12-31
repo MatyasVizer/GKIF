@@ -12,7 +12,7 @@ derived_from: [results/2026-12-24-assisted-reader.md, experiments/stage_report.p
 
 # Where performance is lost, stage by stage
 
-> **Correction, 2026-12-31, evening. The figures of caught statements on this page are too good.** They were measured against labels made by a script that passes over whole classes of statements. Two independent readers went through every wiki page and agree on 573 outdated statements, not 309. Of those the layer catches **435 (76%) with a reader and 328 (57%) with fixed rules alone**. Most of what it misses is never compared at all: "called by" lists, on-call sheets, lists of services per team, diagrams. It also says "values match" of a passage in which only some values were compared. Both are being repaired; the new labels and figures will replace these.
+> **Correction, 2026-12-31, evening. The figures of caught and missed statements on this page are too good.** They were measured against labels made by a script that passes over whole classes of statements: the count is of 309 labelled statements, and two independent readers found 574 outdated lines. At the time of this page the layer passed over 141 of them with a reader and 251 without. What was wrong, the repair and the figures that count now: [what is missed](2026-12-31-what-is-missed.md). The figures of retrieval below are not affected.
 
 **Question.** When the layer misses an outdated statement or cannot answer, which stage is responsible: taking files in, reading them, comparing, building the overlay, or retrieval?
 

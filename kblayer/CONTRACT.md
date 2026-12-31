@@ -451,7 +451,7 @@ Tested on Windows 11 and on Ubuntu 24.04 under WSL. **Nothing has been run on ma
 
 ## Two levels, and further shapes of pages (2026-12-31, `shapes.py`)
 
-Tests: `tests_kblayer/test_shapes.py`, invented names only. Not measured on any test estate.
+Tests: `tests_kblayer/test_shapes.py`, invented names only. Measured with the whole layer: [what is missed](../docs/results/2026-12-31-what-is-missed.md).
 
 - **`finding.display`.** 1: certain. 2: to check, with `detail.to_check` (one sentence) beside `hidden_because`, so that counts of shown and hidden findings are as before. 0: nothing to look at (the comparison stage shows it, the same value stands as another statement, the page belongs to another deployment, `512 MB` beside `512 MiB`, CODEOWNERS names people). Code that means "shown" asks for `display = 1`, not for a true value.
 - **To check** are the other hidden differences, and: whom a page says to call when the owner is another team; a team that no source knows; several values in one text, none of them the source's; a column whose values only have the type of a kind of fact; a sentence that "since" or "once" left undecided; an endpoint that a page only implies.
@@ -473,7 +473,10 @@ What pages say about who calls whom, beside "Calls: a, b". `conformance.py` call
 - **Open lists** ("such as", "mainly", "among others", "for example" and the like) miss nothing. Names that they do hold are still checked, except in sentences that `_NOT_PRESENT` leaves out ("for example").
 - **Changed behaviour.** Differences that were hidden because the files do not agree on whom a service calls, or because of a doubt about its calls, are now to check. An address that several services load stays hidden.
 - **Not read.** "A is a caller of B", "B receives requests from A", `graph` (undirected) in DOT, `C4`/Structurizr blocks on pages, images, ASCII boxes, arrows that span lines, arrows between nodes that name no known service.
-- **Not measured.** Only tests on invented services; no run on an estate.
+- **A column judged by what it holds.** Where most services of a column call, or are called by, the service of their row, the column is read as such whatever its head says; its differences are to check.
+- **A list that lacks something never agrees.** When the sources show a call that an incomplete-looking list does not name and no difference is shown, the list is `not checked`, with the missing names.
+- **No known call at all** is a difference to check only when the service has files of its own and at least a third of such services show calls. Otherwise it is `not checked`: the calls stand in code that no rule reads.
+- **Measured** with the whole layer: [what is missed](../docs/results/2026-12-31-what-is-missed.md).
 
 ## 2026-12-31: the account of every line
 
@@ -491,4 +494,8 @@ Why: a match of some values was reported as a match of the passage, one wrong ro
 - Notes: differences, then to-check entries, then one `not checked:` line, which is left out first when the room is short.
 - `kb_facts`: `pages_to_check` and `pages_not_checked` beside `pages_that_differ`. `status`, `mount`, alerts and the overlay give the totals. `kblayer unchecked [PAGE]` lists every open value.
 
-**Limits.** `agrees` means that the value equals one that a source states at the named place; meaning is not checked. What is a value is decided by fixed patterns, so a statement in words without a number, a name the map does not know outside ownership or call wording, and omissions are not listed. The all-services table (`kb_facts` with service `*`) does not carry the three lists.
+**The safety net.** Patterns cannot foresee every wording. A line that names another service, a team, retries, a deletion, a setting in code marks, a count of services, or something in an owner or caller column that no source knows gets a `not checked` entry when no rule has judged it. So does a table row about a service whose words no rule reads.
+
+**A value without a counterpart** in the closest source passage is to check, not a difference, when the page does not name its source.
+
+**Limits.** `agrees` means that the value equals one that a source states at the named place; meaning is not checked. A sentence in words that holds none of the things above, and facts that a page leaves out, are not listed. The all-services table (`kb_facts` with service `*`) does not carry the three lists.

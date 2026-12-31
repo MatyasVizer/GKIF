@@ -21,11 +21,12 @@ One page, overwritten as things change. What the project is: the [README](../REA
 - **On a knowledge base it had never met, the governed agent did not break** (2026-12-24, fifth held-out test, estate H). Wiki only: 2 of 23 affected questions right, 21 confidently wrong. Wiki with the layer: 23 of 23, twice. Wiki and sources without the layer: 23 of 23. Unaffected questions: 37 of 37 in every arm. [Results](results/2026-12-24-assisted-reader.md), [rules and attempts](../bench/PREREGISTRATION.md).
 - **How.** A model reads each source file and page once and proposes facts that point at the file's own text. Fixed rules keep a proposal only when the text is there, and do all comparison, status and trace. The agent asks the layer for the facts of a service instead of searching pages. The core calls no model.
 - **The phase 0 gate is not passed, because of real material.** One of 59 shown findings on the estate was judged false, and all five on the public repository `podinfo`: 6 of 64, upper bound 17.7% against a limit of 10%. The causes are repaired. No real repository shows a difference now, so nothing shows yet that the layer finds real errors in one.
-- **Where performance was lost:** reading source files in formats the fixed rules did not know, and leading a question in words to the right fact. Repaired on 2026-12-31, on known material: but the labels it was measured with were incomplete: against two independent readings of every page the layer catches 435 of 573 outdated statements with a reader and 328 with rules alone. Being repaired. [Stage by stage](results/2026-12-31-where-it-is-lost.md).
+- **No outdated line passes unnoticed on the eight known companies** (0 of 574; until 2026-12-31 it was 141 with a reader and 251 without, and the figures published before were wrong). On the held-out company: 1 of 75 with a reader (64 shown, 8 to check, 2 not checked); with fixed rules only 6 of 75, and only 11 shown. Every value on a page is now one of: agrees, differs, to check, not checked. [What is missed](results/2026-12-31-what-is-missed.md), [stage by stage](results/2026-12-31-where-it-is-lost.md).
+- **Open:** a third to a half of the values are listed as not checked, and fixed rules alone find almost nothing in formats they do not know.
 - **The measuring script undercounted** and is corrected. Estate G, mid model: 37 of 38 instead of 34. No decision of the gate changes.
 - **Limits of the result:** one fresh estate, written by a model; one answering model; sixty questions, most of the kinds the layer reads; no blind workers; no knowledge base of a company has been mounted. On estates of this size an agent that reads the sources does as well.
-- **The layer** is the `kblayer` package (placeholder name). Contract: [CONTRACT.md](../kblayer/CONTRACT.md). One command mounts it: [mounting.md](guides/mounting.md). Tests: 983 of the layer, 57 of the harness, and those of the kit.
-- **Eight fictional estates** in `experiments/` (A to H), all development data. The lines that readers wrote are in `experiments/estate*/readings/`, so that everything but the agents can be measured without a model. Ten public repositories were used and are not in git.
+- **The layer** is the `kblayer` package (placeholder name). Contract: [CONTRACT.md](../kblayer/CONTRACT.md). One command mounts it: [mounting.md](guides/mounting.md). Tests: 1,064 of the layer, 57 of the harness, and those of the kit.
+- **Nine fictional estates** in `experiments/`: A to H are development data; **I is held out**, only its totals have been read, and it has not been used with an agent yet. The lines that readers wrote are in `experiments/estate*/readings/`, so that everything but the agents can be measured without a model. Ten public repositories were used and are not in git.
 
 ## Next
 
@@ -56,7 +57,7 @@ py -3.12 -m unittest experiments.test_kit
 py -3.12 -m experiments.regression
 ```
 
-The last scans all eight companies and fails when a figure is worse than its floor; run it before and after every change of a rule. `init` and `mount --project` write `.claude/settings.json` and `.mcp.json` with paths of the machine; do not commit those. `uninstall` removes exactly what was added.
+The last scans companies A to H and fails when a figure is worse than its floor; run it before and after every change of a rule. `init` and `mount --project` write `.claude/settings.json` and `.mcp.json` with paths of the machine; do not commit those. `uninstall` removes exactly what was added.
 
 Planning and research notes are kept outside this repository. Older documents mention them.
 
