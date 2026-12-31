@@ -1,0 +1,558 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "gavel.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "DELETE /v3/sales/{saleId}/bids/{bidId}"
+  },
+  {
+   "fact_id": "paddleroll.port",
+   "page": "api-reference.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "9041"
+  },
+  {
+   "fact_id": "lotbook.endpoint.read",
+   "page": "api-reference.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "GET /v5/lots/{lotId}"
+  },
+  {
+   "fact_id": "hammerbill.endpoint.create",
+   "page": "api-reference.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "POST /v4/buyer-invoices"
+  },
+  {
+   "fact_id": "gavel.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "`DELETE`: bids"
+  },
+  {
+   "fact_id": "consigndesk.config_key",
+   "page": "configuration.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "consignmentSaveTimeoutSeconds"
+  },
+  {
+   "fact_id": "cratework.retries",
+   "page": "configuration.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "`cratework.maxRetries` = 3"
+  },
+  {
+   "fact_id": "sellerpay.retries",
+   "page": "configuration.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "`Sellerpay:MaxRetries` = 0; keep it at 0"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "dependencies.md",
+   "line": 22,
+   "kind": "other side",
+   "quote": "frontroom"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "dependencies.md",
+   "line": 22,
+   "kind": "other side",
+   "quote": "gavel, wantlist, hammerbill, frontroom"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "dependencies.md",
+   "line": 24,
+   "kind": "other side",
+   "quote": "gavel, wantlist, provena, consigndesk, frontroom"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "dependencies.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "consigndesk, hammerbill"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "dependencies.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "hammerbill, consigndesk"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "dependencies.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "lotbook, gavel, paddleroll"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "dependencies.md",
+   "line": 42,
+   "kind": "other side",
+   "quote": "gavel, wantlist, provena, consigndesk, frontroom"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "dependencies.md",
+   "line": 43,
+   "kind": "other side",
+   "quote": "frontroom"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "dependencies.md",
+   "line": 43,
+   "kind": "other side",
+   "quote": "gavel, wantlist, hammerbill, frontroom"
+  },
+  {
+   "fact_id": "sellerpay.retries",
+   "page": "faq.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "never retries by itself"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "faq.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "lotbook, gavel or paddleroll"
+  },
+  {
+   "fact_id": "sellerpay.retries",
+   "page": "incidents.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "sellerpay never retries a transfer"
+  },
+  {
+   "fact_id": "guideprice.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "24 s"
+  },
+  {
+   "fact_id": "provena.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "95 s"
+  },
+  {
+   "fact_id": "consigndesk.config_key",
+   "page": "limits-and-timeouts.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "consignmentSaveTimeoutSeconds"
+  },
+  {
+   "fact_id": "consigndesk.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "16 s"
+  },
+  {
+   "fact_id": "hammerbill.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "34 s"
+  },
+  {
+   "fact_id": "consigndesk.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "consigndesk (16 s)"
+  },
+  {
+   "fact_id": "guideprice.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "guideprice (24 s)"
+  },
+  {
+   "fact_id": "cratework.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "up to 3"
+  },
+  {
+   "fact_id": "sellerpay.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "none, on purpose"
+  },
+  {
+   "fact_id": "paddleroll.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "0.5 GiB"
+  },
+  {
+   "fact_id": "lotbook.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "2.5 GiB"
+  },
+  {
+   "fact_id": "lotbook.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 81,
+   "kind": "plain",
+   "quote": "4,400"
+  },
+  {
+   "fact_id": "guideprice.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 85,
+   "kind": "plain",
+   "quote": "420"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "on-call.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "lotbook, gavel, paddleroll"
+  },
+  {
+   "fact_id": "wantlist.owner",
+   "page": "on-call.md",
+   "line": 36,
+   "kind": "contact",
+   "quote": "Ochre"
+  },
+  {
+   "fact_id": "consigndesk.timeout.production",
+   "page": "on-call.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "16 s"
+  },
+  {
+   "fact_id": "provena.timeout.production",
+   "page": "on-call.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "95 s"
+  },
+  {
+   "fact_id": "guideprice.timeout.production",
+   "page": "on-call.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "24 s"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "on-call.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "hammerbill, consigndesk"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "on-call.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "consigndesk, hammerbill"
+  },
+  {
+   "fact_id": "cratework.owner",
+   "page": "on-call.md",
+   "line": 57,
+   "kind": "contact",
+   "quote": "Umber"
+  },
+  {
+   "fact_id": "paddleroll.port",
+   "page": "overview.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "9041"
+  },
+  {
+   "fact_id": "wantlist.owner",
+   "page": "overview.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "Ochre"
+  },
+  {
+   "fact_id": "cratework.owner",
+   "page": "overview.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "Umber"
+  },
+  {
+   "fact_id": "wantlist.owner",
+   "page": "ownership.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "[wantlist](services/wantlist.md)"
+  },
+  {
+   "fact_id": "cratework.owner",
+   "page": "ownership.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "[cratework](services/cratework.md)"
+  },
+  {
+   "fact_id": "gavel.version",
+   "page": "releases.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "gavel | 11.2.4"
+  },
+  {
+   "fact_id": "sellerpay.version",
+   "page": "releases.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "2.9.7"
+  },
+  {
+   "fact_id": "consigndesk.config_key",
+   "page": "services/consigndesk.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "consignmentSaveTimeoutSeconds"
+  },
+  {
+   "fact_id": "consigndesk.timeout.production",
+   "page": "services/consigndesk.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "16 s"
+  },
+  {
+   "fact_id": "consigndesk.config_key",
+   "page": "services/consigndesk.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "consignmentSaveTimeoutSeconds"
+  },
+  {
+   "fact_id": "cratework.owner",
+   "page": "services/cratework.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "Umber"
+  },
+  {
+   "fact_id": "cratework.retries",
+   "page": "services/cratework.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "up to three"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "services/cratework.md",
+   "line": 53,
+   "kind": "plain",
+   "quote": "cratework calls [consigndesk](consigndesk.md) and [hammerbill](hammerbill.md)"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "services/cratework.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "Check that consigndesk and hammerbill are healthy"
+  },
+  {
+   "fact_id": "cratework.owner",
+   "page": "services/cratework.md",
+   "line": 63,
+   "kind": "contact",
+   "quote": "page Umber"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "services/frontroom.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "[paddleroll](paddleroll.md)"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "services/frontroom.md",
+   "line": 71,
+   "kind": "plain",
+   "quote": "lotbook, gavel and paddleroll"
+  },
+  {
+   "fact_id": "gavel.version",
+   "page": "services/gavel.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "11.2.4"
+  },
+  {
+   "fact_id": "gavel.endpoint.cancel",
+   "page": "services/gavel.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "DELETE /v3/sales/{saleId}/bids/{bidId}"
+  },
+  {
+   "fact_id": "guideprice.timeout.production",
+   "page": "services/guideprice.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "24 s"
+  },
+  {
+   "fact_id": "guideprice.rate_limit",
+   "page": "services/guideprice.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "420"
+  },
+  {
+   "fact_id": "hammerbill.endpoint.create",
+   "page": "services/hammerbill.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "POST /v4/buyer-invoices"
+  },
+  {
+   "fact_id": "hammerbill.timeout.staging",
+   "page": "services/hammerbill.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "34 s"
+  },
+  {
+   "fact_id": "lotbook.memory_limit",
+   "page": "services/lotbook.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "2.5 GiB"
+  },
+  {
+   "fact_id": "lotbook.endpoint.read",
+   "page": "services/lotbook.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "GET /v5/lots/{lotId}"
+  },
+  {
+   "fact_id": "lotbook.rate_limit",
+   "page": "services/lotbook.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "4,400"
+  },
+  {
+   "fact_id": "cratework.dependencies",
+   "page": "services/lotbook.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "Five services call lotbook"
+  },
+  {
+   "fact_id": "paddleroll.port",
+   "page": "services/paddleroll.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "9041"
+  },
+  {
+   "fact_id": "paddleroll.memory_limit",
+   "page": "services/paddleroll.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "0.5 GiB"
+  },
+  {
+   "fact_id": "frontroom.dependencies",
+   "page": "services/paddleroll.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "[frontroom](frontroom.md)"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "services/paddleroll.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "all call it"
+  },
+  {
+   "fact_id": "provena.timeout.production",
+   "page": "services/provena.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "95 s"
+  },
+  {
+   "fact_id": "sellerpay.version",
+   "page": "services/sellerpay.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "2.9.7"
+  },
+  {
+   "fact_id": "sellerpay.retries",
+   "page": "services/sellerpay.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "none, on purpose (`MaxRetries` is 0)"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "services/sellerpay.md",
+   "line": 53,
+   "kind": "plain",
+   "quote": "sellerpay calls [hammerbill](hammerbill.md) and [consigndesk](consigndesk.md)"
+  },
+  {
+   "fact_id": "sellerpay.dependencies",
+   "page": "services/sellerpay.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "Check that hammerbill and consigndesk are healthy"
+  },
+  {
+   "fact_id": "wantlist.owner",
+   "page": "services/wantlist.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "Ochre"
+  },
+  {
+   "fact_id": "wantlist.owner",
+   "page": "services/wantlist.md",
+   "line": 50,
+   "kind": "contact",
+   "quote": "page Ochre"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "marrow-ledger.port",
+   "page": "api-reference.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "http://marrow-ledger:7443"
+  },
+  {
+   "fact_id": "casselyn-refunds.endpoint.create",
+   "page": "api-reference.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "POST /v2/refund-claims"
+  },
+  {
+   "fact_id": "marrow-ledger.port",
+   "page": "api-reference.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "7443"
+  },
+  {
+   "fact_id": "wexel-returns.endpoint.read",
+   "page": "api-reference.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "GET /v1/return-slips/{slipId}"
+  },
+  {
+   "fact_id": "ospry-notify.port",
+   "page": "api-reference.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "7464"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "dependencies.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "varnholt-pricing, pellin-catalog, marrow-ledger"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "dependencies.md",
+   "line": 53,
+   "kind": "other side",
+   "quote": "brindle-orders, varnholt-pricing"
+  },
+  {
+   "fact_id": "wexel-returns.dependencies",
+   "page": "dependencies.md",
+   "line": 56,
+   "kind": "other side",
+   "quote": "wexel-returns"
+  },
+  {
+   "fact_id": "wexel-returns.dependencies",
+   "page": "dependencies.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "casselyn-refunds, lindrop-dispatch"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "dependencies.md",
+   "line": 64,
+   "kind": "other side",
+   "quote": "orders suffer directly and through pricing"
+  },
+  {
+   "fact_id": "brindle-orders.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 64,
+   "kind": "plain",
+   "quote": "8 s"
+  },
+  {
+   "fact_id": "casselyn-refunds.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 67,
+   "kind": "plain",
+   "quote": "12 s"
+  },
+  {
+   "fact_id": "wexel-returns.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 70,
+   "kind": "plain",
+   "quote": "22 s"
+  },
+  {
+   "fact_id": "wexel-returns.dependencies",
+   "page": "limits-and-timeouts.md",
+   "line": 75,
+   "kind": "plain",
+   "quote": "those of casselyn-refunds and lindrop-dispatch"
+  },
+  {
+   "fact_id": "thrushgate.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 81,
+   "kind": "plain",
+   "quote": "2400"
+  },
+  {
+   "fact_id": "thrushgate.replicas.production",
+   "page": "limits-and-timeouts.md",
+   "line": 81,
+   "kind": "plain",
+   "quote": "| 6 |"
+  },
+  {
+   "fact_id": "varnholt-pricing.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 84,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "marrow-ledger.payload_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 87,
+   "kind": "plain",
+   "quote": "1 MiB"
+  },
+  {
+   "fact_id": "lindrop-dispatch.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 88,
+   "kind": "plain",
+   "quote": "896 MiB"
+  },
+  {
+   "fact_id": "ospry-notify.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 90,
+   "kind": "plain",
+   "quote": "| 4 |"
+  },
+  {
+   "fact_id": "marrow-ledger.port",
+   "page": "limits-and-timeouts.md",
+   "line": 104,
+   "kind": "plain",
+   "quote": "http://marrow-ledger:7443"
+  },
+  {
+   "fact_id": "varnholt-pricing.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 112,
+   "kind": "plain",
+   "quote": "For varnholt-pricing, a late quote is worthless, so the caller asks for a new one"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "overview.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "That service gets prices and articles from the pricing and catalogue services"
+  },
+  {
+   "fact_id": "pellin-catalog.owner",
+   "page": "ownership.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "team-osier"
+  },
+  {
+   "fact_id": "lindrop-dispatch.owner",
+   "page": "ownership.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "team-sable"
+  },
+  {
+   "fact_id": "quenby-identity.version",
+   "page": "releases.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "3.1.0"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "services/brindle-orders.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "[pellin-catalog](pellin-catalog.md)"
+  },
+  {
+   "fact_id": "lindrop-dispatch.owner",
+   "page": "services/lindrop-dispatch.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "team-sable"
+  },
+  {
+   "fact_id": "wexel-returns.dependencies",
+   "page": "services/lindrop-dispatch.md",
+   "line": 24,
+   "kind": "other side",
+   "quote": "[wexel-returns](wexel-returns.md)"
+  },
+  {
+   "fact_id": "pellin-catalog.owner",
+   "page": "services/pellin-catalog.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "team-osier"
+  },
+  {
+   "fact_id": "brindle-orders.dependencies",
+   "page": "services/pellin-catalog.md",
+   "line": 25,
+   "kind": "other side",
+   "quote": "[brindle-orders](brindle-orders.md)"
+  },
+  {
+   "fact_id": "varnholt-pricing.retries",
+   "page": "services/varnholt-pricing.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "Pricing does not retry"
+  },
+  {
+   "fact_id": "wexel-returns.dependencies",
+   "page": "services/wexel-returns.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "[lindrop-dispatch](lindrop-dispatch.md)"
+  }
+ ]
+}

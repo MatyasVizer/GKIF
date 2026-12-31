@@ -3,9 +3,10 @@
     py -3.12 -m experiments.regression [--estates a h] [--work DIR] [--out FILE] [--no-floors]
 
 For every estate the layer scans the repositories and the wiki twice: with fixed rules only, and with the
-saved lines of a reader (``readings/``). Then it is measured how many outdated statements carry a shown
-finding, how many findings are shown at all, what ``kb_facts`` and ``kb_find`` answer to the fact questions, and at
-which stage the rest was lost. The exit code is 1 when a figure is worse than its floor in ``regression_floors.json``.
+saved lines of a reader (``readings/``). Then it is measured what becomes of every outdated line of the wiki
+(``recall.py``: warned of, given to check, said to be unchecked, or **unnoticed**, which must become 0), how many
+alarms are false, and what ``kb_facts`` and ``kb_find`` answer to the fact questions. The exit code is 1 when a figure
+is worse than its floor in ``regression_floors.json``.
 
 The estates were used to develop the rules. A pass says that nothing got worse, not that the layer works elsewhere.
 """
@@ -18,7 +19,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parent.parent
 FLOORS = Path(__file__).resolve().with_name("regression_floors.json")
 ESTATES = "abcdefgh"
 #: Figures of which less is better.
-CEILINGS = ("wrong", "shown", "unreached")
+CEILINGS = ("unnoticed", "false_warned", "false_to_check", "wrong", "unreached")
 
 
 def folder(estate: str) -> Path:
@@ -53,15 +53,17 @@ def measure(estate: str, with_reader: bool, work: Path) -> dict:
             _run("-m", "kblayer", "read-import", "--state", state, "--reader", reader, lines)
         _run("-m", "kblayer", "scan", *roots, "--state", state)
     labels = home / ("labels_r3.json" if estate == "a" else "labels_r0.json")
-    found = json.loads(_run("-m", "experiments.detector_eval", "--state", state, "--labels", labels, "--bad", "outdated"))
+    lines = json.loads(_run("-m", "experiments.recall", "--state", state, "--estate", home, "--out", place / "recall.json"))
     facts = json.loads(_run("-m", "experiments.facts_benchmark", "--state", state, "--estate", home))
     stages = json.loads(_run("-m", "experiments.stage_report", "--state", state, "--estate", home, "--labels", labels, "--out", place / "stages.json"))
     asked = stages["retrieval"]["find_gives_it"]
-    return {"outdated": found["recall"]["of"], "caught": found["recall"]["caught"], "shown": found["shown_findings"],
-            "on_correct": found["false_alarms"], "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
+    outcomes = lines["outcomes"]
+    return {"outdated": lines["outdated"], "warned": outcomes["shown"], "to_check": outcomes["to check"],
+            "not_checked": outcomes["not checked"], "unnoticed": lines["unnoticed"], "false_warned": lines["false_shown"],
+            "false_to_check": lines["false_to_check"], "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
             "answered": facts["all"]["right"] + facts["all"]["offered"], "wrong": facts["all"]["wrong"],
             "find_leads": asked.get("facts", 0), "others": stages["retrieval"]["other_questions"],
-            "unreached": stages["retrieval"]["other_unreached"], "lost_at": stages["detection"]["lost_at"]}
+            "unreached": stages["retrieval"]["other_unreached"]}
 
 
 def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
@@ -78,18 +80,18 @@ def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
 
 
 def table(results: dict[str, dict]) -> str:
-    head = ("Estate", "Outdated caught", "Shown", "On correct lines", "Facts answered", "Wrong", "find leads with it", "Other kinds not reached", "Lost at")
+    head = ("Estate", "Outdated lines", "Warned of", "To check", "Said to be unchecked", "Unnoticed", "False warnings", "Falsely to check",
+            "Facts answered", "Wrong", "find leads with it", "Other kinds not reached")
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for mode in ("rules", "reader"):
         rows = {name: row for name, row in results.items() if name.endswith(mode)}
         if not rows:
             continue
-        total = {key: sum(row[key] for row in rows.values()) for key in next(iter(rows.values())) if key != "lost_at"}
-        total["lost_at"] = dict(sum((Counter(row["lost_at"]) for row in rows.values()), Counter()))
+        total = {key: sum(row[key] for row in rows.values()) for key in next(iter(rows.values()))}
         for name, row in [*rows.items(), (f"all, {mode}", total)]:
-            lost = ", ".join(f"{stage} {count}" for stage, count in row["lost_at"].items() if count) or "-"
-            lines.append(f"| {name} | {row['caught']}/{row['outdated']} | {row['shown']} | {row['on_correct']} | {row['answered']}/{row['questions']} "
-                         f"| {row['wrong']} | {row['find_leads']} | {row['unreached']}/{row['others']} | {lost} |")
+            lines.append(f"| {name} | {row['outdated']} | {row['warned']} | {row['to_check']} | {row['not_checked']} | {row['unnoticed']} "
+                         f"| {row['false_warned']} | {row['false_to_check']} | {row['answered']}/{row['questions']} | {row['wrong']} "
+                         f"| {row['find_leads']} | {row['unreached']}/{row['others']} |")
     return "\n".join(lines)
 
 

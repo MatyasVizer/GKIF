@@ -1,0 +1,544 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "chinook.endpoint.create",
+   "page": "api-reference.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "POST /v2/cues"
+  },
+  {
+   "fact_id": "ostro.endpoint.read",
+   "page": "api-reference.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "GET /v2/episodes/{episode_id}"
+  },
+  {
+   "fact_id": "solano.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "DELETE /v6/song-requests/{request_id}"
+  },
+  {
+   "fact_id": "zephyr.port",
+   "page": "api-reference.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "24420"
+  },
+  {
+   "fact_id": "solano.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "song requests can be deleted"
+  },
+  {
+   "fact_id": "khamsin.config_key",
+   "page": "configuration.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "WIRE_FETCH_MAX_WAIT"
+  },
+  {
+   "fact_id": "sirocco.timeout.staging",
+   "page": "configuration.md",
+   "line": 64,
+   "kind": "plain",
+   "quote": "37 s"
+  },
+  {
+   "fact_id": "tramontana.timeout.production",
+   "page": "configuration.md",
+   "line": 65,
+   "kind": "plain",
+   "quote": "7 s"
+  },
+  {
+   "fact_id": "ostro.timeout.production",
+   "page": "configuration.md",
+   "line": 66,
+   "kind": "plain",
+   "quote": "240 s"
+  },
+  {
+   "fact_id": "levanter.timeout.production",
+   "page": "configuration.md",
+   "line": 68,
+   "kind": "plain",
+   "quote": "19000"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "configuration.md",
+   "line": 79,
+   "kind": "plain",
+   "quote": "0, 6"
+  },
+  {
+   "fact_id": "levanter.retries",
+   "page": "configuration.md",
+   "line": 81,
+   "kind": "plain",
+   "quote": "4, 3"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "faq.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "chinook never retry"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "lessons-from-incidents.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "the absence of retries are deliberate"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "| 0 |"
+  },
+  {
+   "fact_id": "sirocco.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "37 s"
+  },
+  {
+   "fact_id": "tramontana.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "7 s"
+  },
+  {
+   "fact_id": "ostro.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "240 s"
+  },
+  {
+   "fact_id": "levanter.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "| 4 |"
+  },
+  {
+   "fact_id": "levanter.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "19 s"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "Chinook has no retries"
+  },
+  {
+   "fact_id": "ostro.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "240 s"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "limits-and-timeouts.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "ostro may work for 240 s, so a slow dependency"
+  },
+  {
+   "fact_id": "bora.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "9,000"
+  },
+  {
+   "fact_id": "sirocco.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "2,200"
+  },
+  {
+   "fact_id": "bora.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 84,
+   "kind": "plain",
+   "quote": "3072 MiB"
+  },
+  {
+   "fact_id": "solano.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 93,
+   "kind": "plain",
+   "quote": "1280 MiB"
+  },
+  {
+   "fact_id": "bora.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "Foxtrot"
+  },
+  {
+   "fact_id": "harmattan.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "Romeo"
+  },
+  {
+   "fact_id": "bora.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "[bora](services/bora.md)"
+  },
+  {
+   "fact_id": "harmattan.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "[harmattan](services/harmattan.md)"
+  },
+  {
+   "fact_id": "bora.owner",
+   "page": "platform-overview.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "Foxtrot"
+  },
+  {
+   "fact_id": "harmattan.owner",
+   "page": "platform-overview.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "Romeo"
+  },
+  {
+   "fact_id": "zephyr.port",
+   "page": "platform-overview.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "24420"
+  },
+  {
+   "fact_id": "tramontana.version",
+   "page": "releases.md",
+   "line": 82,
+   "kind": "plain",
+   "quote": "4.16.0"
+  },
+  {
+   "fact_id": "zephyr.version",
+   "page": "releases.md",
+   "line": 83,
+   "kind": "plain",
+   "quote": "8.0.3"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 24,
+   "kind": "other side",
+   "quote": "pampero"
+  },
+  {
+   "fact_id": "pampero.dependencies",
+   "page": "service-dependencies.md",
+   "line": 29,
+   "kind": "other side",
+   "quote": "harmattan, solano"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "service-dependencies.md",
+   "line": 29,
+   "kind": "other side",
+   "quote": "solano"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "sirocco"
+  },
+  {
+   "fact_id": "pampero.dependencies",
+   "page": "service-dependencies.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "chinook, tramontana"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "service-dependencies.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "sirocco, ostro, zephyr"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 44,
+   "kind": "other side",
+   "quote": "pampero, harmattan, solano"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "service-dependencies.md",
+   "line": 44,
+   "kind": "other side",
+   "quote": "solano"
+  },
+  {
+   "fact_id": "pampero.dependencies",
+   "page": "service-dependencies.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "harmattan, solano"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "service-dependencies.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "solano"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "| chinook | pampero | none |"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 68,
+   "kind": "plain",
+   "quote": "ostro to bora, pampero to chinook"
+  },
+  {
+   "fact_id": "bora.owner",
+   "page": "services/bora.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "Foxtrot"
+  },
+  {
+   "fact_id": "bora.memory_limit",
+   "page": "services/bora.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "3072 MiB"
+  },
+  {
+   "fact_id": "bora.rate_limit",
+   "page": "services/bora.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "9,000 requests per minute"
+  },
+  {
+   "fact_id": "chinook.endpoint.create",
+   "page": "services/chinook.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "POST /v2/cues"
+  },
+  {
+   "fact_id": "chinook.retries",
+   "page": "services/chinook.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "**none** (`MAX_RETRIES=0`)"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "services/chinook.md",
+   "line": 59,
+   "kind": "other side",
+   "quote": "Called by [pampero](pampero.md)."
+  },
+  {
+   "fact_id": "harmattan.owner",
+   "page": "services/harmattan.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "Romeo"
+  },
+  {
+   "fact_id": "bora.owner",
+   "page": "services/khamsin.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "the one rack-room service that does not belong to Foxtrot"
+  },
+  {
+   "fact_id": "khamsin.config_key",
+   "page": "services/khamsin.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "WIRE_FETCH_MAX_WAIT"
+  },
+  {
+   "fact_id": "levanter.timeout.production",
+   "page": "services/levanter.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "19 s"
+  },
+  {
+   "fact_id": "levanter.timeout.production",
+   "page": "services/levanter.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "19000"
+  },
+  {
+   "fact_id": "levanter.retries",
+   "page": "services/levanter.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "Retries after a failed call: 4"
+  },
+  {
+   "fact_id": "levanter.dependencies",
+   "page": "services/levanter.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "Calls [sirocco](sirocco.md)."
+  },
+  {
+   "fact_id": "ostro.endpoint.read",
+   "page": "services/ostro.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "GET /v2/episodes/{episode_id}"
+  },
+  {
+   "fact_id": "ostro.timeout.production",
+   "page": "services/ostro.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "240 s"
+  },
+  {
+   "fact_id": "pampero.dependencies",
+   "page": "services/ostro.md",
+   "line": 55,
+   "kind": "other side",
+   "quote": "Called by [harmattan](harmattan.md) and [solano](solano.md)."
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "services/ostro.md",
+   "line": 55,
+   "kind": "other side",
+   "quote": "[solano](solano.md)"
+  },
+  {
+   "fact_id": "pampero.dependencies",
+   "page": "services/pampero.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "Calls [chinook](chinook.md) and [tramontana](tramontana.md)."
+  },
+  {
+   "fact_id": "sirocco.timeout.staging",
+   "page": "services/sirocco.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "37 s"
+  },
+  {
+   "fact_id": "sirocco.rate_limit",
+   "page": "services/sirocco.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "2,200 requests per minute"
+  },
+  {
+   "fact_id": "solano.memory_limit",
+   "page": "services/solano.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "1280 MiB"
+  },
+  {
+   "fact_id": "solano.endpoint.cancel",
+   "page": "services/solano.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "DELETE /v6/song-requests/{request_id}"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "services/solano.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "[ostro](ostro.md)"
+  },
+  {
+   "fact_id": "solano.dependencies",
+   "page": "services/solano.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "sirocco, ostro and zephyr"
+  },
+  {
+   "fact_id": "tramontana.version",
+   "page": "services/tramontana.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "4.16.0"
+  },
+  {
+   "fact_id": "tramontana.timeout.production",
+   "page": "services/tramontana.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "7 s"
+  },
+  {
+   "fact_id": "zephyr.version",
+   "page": "services/zephyr.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "8.0.3"
+  },
+  {
+   "fact_id": "zephyr.port",
+   "page": "services/zephyr.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "24420"
+  },
+  {
+   "fact_id": "zephyr.port",
+   "page": "services/zephyr.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "24420"
+  }
+ ]
+}

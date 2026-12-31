@@ -1,0 +1,523 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "bannock.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "POST /v4/shop-orders/{order_no}/cancellation"
+  },
+  {
+   "fact_id": "lavash.endpoint.read",
+   "page": "api-reference.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "GET /v6/recipes/{recipe_no}"
+  },
+  {
+   "fact_id": "injera.endpoint.create",
+   "page": "api-reference.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "POST /v1/delivery-rounds"
+  },
+  {
+   "fact_id": "farinata.port",
+   "page": "api-reference.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "17420"
+  },
+  {
+   "fact_id": "stollen.config_key",
+   "page": "configuration.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "stock-count-timeout"
+  },
+  {
+   "fact_id": "bannock.endpoint.cancel",
+   "page": "faq.md",
+   "line": 67,
+   "kind": "plain",
+   "quote": "POST /v4/shop-orders/{order_no}/cancellation"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "faq.md",
+   "line": 83,
+   "kind": "plain",
+   "quote": "panettone not retry"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "lessons-from-incidents.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "makes no retries"
+  },
+  {
+   "fact_id": "panettone.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "44 s"
+  },
+  {
+   "fact_id": "focaccia.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "55 s"
+  },
+  {
+   "fact_id": "stollen.config_key",
+   "page": "limits-and-timeouts.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "stock-count-timeout"
+  },
+  {
+   "fact_id": "stollen.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "11 s"
+  },
+  {
+   "fact_id": "injera.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "28 s"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "0, on purpose"
+  },
+  {
+   "fact_id": "lavash.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "2900"
+  },
+  {
+   "fact_id": "stollen.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "760"
+  },
+  {
+   "fact_id": "challah.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "| 4 |"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 68,
+   "kind": "plain",
+   "quote": "panettone never retries"
+  },
+  {
+   "fact_id": "bannock.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 76,
+   "kind": "plain",
+   "quote": "2048"
+  },
+  {
+   "fact_id": "farinata.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 85,
+   "kind": "plain",
+   "quote": "512"
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "bannock, injera"
+  },
+  {
+   "fact_id": "focaccia.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "55 s"
+  },
+  {
+   "fact_id": "stollen.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "11 s"
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "lavash"
+  },
+  {
+   "fact_id": "injera.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "28 s"
+  },
+  {
+   "fact_id": "chapati.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "bannock, challah, panettone"
+  },
+  {
+   "fact_id": "bannock.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "2048"
+  },
+  {
+   "fact_id": "farinata.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "512"
+  },
+  {
+   "fact_id": "ciabatta.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "[ciabatta](services/ciabatta.md)"
+  },
+  {
+   "fact_id": "challah.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "[challah](services/challah.md)"
+  },
+  {
+   "fact_id": "challah.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "Teme"
+  },
+  {
+   "fact_id": "ciabatta.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "Wye"
+  },
+  {
+   "fact_id": "challah.owner",
+   "page": "platform-overview.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "Teme"
+  },
+  {
+   "fact_id": "ciabatta.owner",
+   "page": "platform-overview.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "Wye"
+  },
+  {
+   "fact_id": "focaccia.version",
+   "page": "releases.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "3.6.3"
+  },
+  {
+   "fact_id": "chapati.version",
+   "page": "releases.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "18.2.1"
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "service-dependencies.md",
+   "line": 21,
+   "kind": "plain",
+   "quote": "bannock, injera"
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "service-dependencies.md",
+   "line": 24,
+   "kind": "other side",
+   "quote": "focaccia"
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "service-dependencies.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "lavash"
+  },
+  {
+   "fact_id": "chapati.dependencies",
+   "page": "service-dependencies.md",
+   "line": 25,
+   "kind": "other side",
+   "quote": "chapati"
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "service-dependencies.md",
+   "line": 29,
+   "kind": "other side",
+   "quote": "injera, ciabatta"
+  },
+  {
+   "fact_id": "chapati.dependencies",
+   "page": "service-dependencies.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "bannock, challah, panettone"
+  },
+  {
+   "fact_id": "bannock.memory_limit",
+   "page": "services/bannock.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "2048 MiB"
+  },
+  {
+   "fact_id": "bannock.memory_limit",
+   "page": "services/bannock.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "2048 MiB"
+  },
+  {
+   "fact_id": "bannock.endpoint.cancel",
+   "page": "services/bannock.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "POST /v4/shop-orders/{order_no}/cancellation"
+  },
+  {
+   "fact_id": "bannock.endpoint.cancel",
+   "page": "services/bannock.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "Cancelling is a `POST` to a sub-path"
+  },
+  {
+   "fact_id": "challah.owner",
+   "page": "services/challah.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "Teme squad (`sq-teme`)"
+  },
+  {
+   "fact_id": "challah.retries",
+   "page": "services/challah.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "| 4 |"
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "services/challah.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "Calls [lavash](lavash.md)."
+  },
+  {
+   "fact_id": "chapati.dependencies",
+   "page": "services/challah.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "Called by [chapati](chapati.md)."
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "services/challah.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "Check lavash"
+  },
+  {
+   "fact_id": "chapati.version",
+   "page": "services/chapati.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "18.2.1"
+  },
+  {
+   "fact_id": "chapati.dependencies",
+   "page": "services/chapati.md",
+   "line": 66,
+   "kind": "plain",
+   "quote": "[challah](challah.md)"
+  },
+  {
+   "fact_id": "ciabatta.owner",
+   "page": "services/ciabatta.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "Wye squad (`sq-wye`)"
+  },
+  {
+   "fact_id": "farinata.port",
+   "page": "services/farinata.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "17420"
+  },
+  {
+   "fact_id": "farinata.memory_limit",
+   "page": "services/farinata.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "512 MiB"
+  },
+  {
+   "fact_id": "farinata.memory_limit",
+   "page": "services/farinata.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "512 MiB"
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "services/farinata.md",
+   "line": 52,
+   "kind": "other side",
+   "quote": "Called by [injera](injera.md) and [ciabatta](ciabatta.md)."
+  },
+  {
+   "fact_id": "focaccia.version",
+   "page": "services/focaccia.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "3.6.3"
+  },
+  {
+   "fact_id": "challah.owner",
+   "page": "services/focaccia.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "three Teme services"
+  },
+  {
+   "fact_id": "focaccia.timeout.production",
+   "page": "services/focaccia.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "55 s in production"
+  },
+  {
+   "fact_id": "injera.endpoint.create",
+   "page": "services/injera.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "POST /v1/delivery-rounds"
+  },
+  {
+   "fact_id": "injera.timeout.production",
+   "page": "services/injera.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "28 s in production"
+  },
+  {
+   "fact_id": "lavash.endpoint.read",
+   "page": "services/lavash.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "GET /v6/recipes/{recipe_no}"
+  },
+  {
+   "fact_id": "lavash.rate_limit",
+   "page": "services/lavash.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "2900 requests per minute"
+  },
+  {
+   "fact_id": "panettone.timeout.staging",
+   "page": "services/panettone.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "44 s in staging"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "services/panettone.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "**0, on purpose**"
+  },
+  {
+   "fact_id": "panettone.retries",
+   "page": "services/panettone.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "Do not add retries."
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "services/panettone.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "Calls [bannock](bannock.md) and [injera](injera.md)."
+  },
+  {
+   "fact_id": "panettone.dependencies",
+   "page": "services/panettone.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "Check bannock and injera"
+  },
+  {
+   "fact_id": "stollen.config_key",
+   "page": "services/stollen.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "stock-count-timeout"
+  },
+  {
+   "fact_id": "stollen.timeout.production",
+   "page": "services/stollen.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "11 s in production"
+  },
+  {
+   "fact_id": "stollen.rate_limit",
+   "page": "services/stollen.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "760 requests per minute"
+  },
+  {
+   "fact_id": "challah.dependencies",
+   "page": "services/stollen.md",
+   "line": 51,
+   "kind": "other side",
+   "quote": "Called by [focaccia](focaccia.md)."
+  }
+ ]
+}

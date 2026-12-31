@@ -1,0 +1,607 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "brackle.port",
+   "page": "api-reference.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "8230"
+  },
+  {
+   "fact_id": "corvane.endpoint.create",
+   "page": "api-reference.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "POST /api/v4/invoices"
+  },
+  {
+   "fact_id": "corvane.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "DELETE /api/v4/invoices/{invoice_no}/draft"
+  },
+  {
+   "fact_id": "yarrick.endpoint.read",
+   "page": "api-reference.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "GET /api/v2/field-visits/{visit_id}"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "api-reference.md",
+   "line": 56,
+   "kind": "other side",
+   "quote": "mossop is called by skerrow and lathby"
+  },
+  {
+   "fact_id": "corvane.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "`DELETE` on an invoice works only while it is a draft"
+  },
+  {
+   "fact_id": "tambrel.timeout.production",
+   "page": "configuration.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "30s"
+  },
+  {
+   "fact_id": "skerrow.timeout.production",
+   "page": "configuration.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "45s"
+  },
+  {
+   "fact_id": "brackle.config_key",
+   "page": "configuration.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "TARIFF_LOOKUP_TIMEOUT"
+  },
+  {
+   "fact_id": "corvane.timeout.staging",
+   "page": "configuration.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "75s"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "configuration.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "wendle.retries",
+   "page": "configuration.md",
+   "line": 74,
+   "kind": "plain",
+   "quote": "`0` for tambrel, wendle and lathby"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "configuration.md",
+   "line": 91,
+   "kind": "plain",
+   "quote": "`CORVANE_ADDR`"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "configuration.md",
+   "line": 92,
+   "kind": "plain",
+   "quote": "`TAMBREL_ADDR`"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "configuration.md",
+   "line": 93,
+   "kind": "plain",
+   "quote": "| yarrick, mossop | `FENWRIGHT_ADDR` |"
+  },
+  {
+   "fact_id": "fenwright.retries",
+   "page": "faq.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "fenwright (4)"
+  },
+  {
+   "fact_id": "wendle.retries",
+   "page": "faq.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "tambrel, wendle and lathby do not retry"
+  },
+  {
+   "fact_id": "corvane.endpoint.cancel",
+   "page": "faq.md",
+   "line": 86,
+   "kind": "plain",
+   "quote": "DELETE /api/v4/invoices/{invoice_no}/draft"
+  },
+  {
+   "fact_id": "tambrel.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "30s"
+  },
+  {
+   "fact_id": "skerrow.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 53,
+   "kind": "plain",
+   "quote": "45s"
+  },
+  {
+   "fact_id": "corvane.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "75s"
+  },
+  {
+   "fact_id": "wendle.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "fenwright.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "up to 4"
+  },
+  {
+   "fact_id": "dunmere.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 83,
+   "kind": "plain",
+   "quote": "1100"
+  },
+  {
+   "fact_id": "yarrick.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 84,
+   "kind": "plain",
+   "quote": "480"
+  },
+  {
+   "fact_id": "ostwick.owner",
+   "page": "limits-and-timeouts.md",
+   "line": 91,
+   "kind": "contact",
+   "quote": "ask crew-lantern"
+  },
+  {
+   "fact_id": "ostwick.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 99,
+   "kind": "plain",
+   "quote": "4096Mi"
+  },
+  {
+   "fact_id": "lathby.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 105,
+   "kind": "plain",
+   "quote": "256Mi"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 118,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "limits-and-timeouts.md",
+   "line": 119,
+   "kind": "plain",
+   "quote": "| dunmere | tambrel |"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 119,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "tambrel.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 119,
+   "kind": "plain",
+   "quote": "30s"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 120,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "tambrel.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "30s"
+  },
+  {
+   "fact_id": "skerrow.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "45s"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "10s"
+  },
+  {
+   "fact_id": "ostwick.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 99,
+   "kind": "plain",
+   "quote": "4096Mi"
+  },
+  {
+   "fact_id": "lathby.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 105,
+   "kind": "plain",
+   "quote": "256Mi"
+  },
+  {
+   "fact_id": "ostwick.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 113,
+   "kind": "contact",
+   "quote": "lantern"
+  },
+  {
+   "fact_id": "fenwright.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 117,
+   "kind": "contact",
+   "quote": "gannet"
+  },
+  {
+   "fact_id": "ostwick.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "crew-lantern"
+  },
+  {
+   "fact_id": "fenwright.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "crew-gannet"
+  },
+  {
+   "fact_id": "ostwick.owner",
+   "page": "platform-overview.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "lantern"
+  },
+  {
+   "fact_id": "brackle.port",
+   "page": "platform-overview.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "8230"
+  },
+  {
+   "fact_id": "fenwright.owner",
+   "page": "platform-overview.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "gannet"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "platform-overview.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "corvane, tambrel and yarrick"
+  },
+  {
+   "fact_id": "tambrel.version",
+   "page": "releases.md",
+   "line": 68,
+   "kind": "plain",
+   "quote": "1.14.2"
+  },
+  {
+   "fact_id": "mossop.version",
+   "page": "releases.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "0.9.12"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "service-dependencies.md",
+   "line": 27,
+   "kind": "other side",
+   "quote": "dunmere"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "service-dependencies.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "corvane"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "service-dependencies.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "corvane, tambrel, yarrick"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "fenwright"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 36,
+   "kind": "other side",
+   "quote": "skerrow, lathby"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "service-dependencies.md",
+   "line": 37,
+   "kind": "other side",
+   "quote": "corvane, yarrick, mossop"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "service-dependencies.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "corvane, yarrick, mossop"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "service-dependencies.md",
+   "line": 49,
+   "kind": "other side",
+   "quote": "skerrow, lathby"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "service-dependencies.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "tambrel or yarrick | dunmere"
+  },
+  {
+   "fact_id": "brackle.port",
+   "page": "services/brackle.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "8230"
+  },
+  {
+   "fact_id": "brackle.config_key",
+   "page": "services/brackle.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "TARIFF_LOOKUP_TIMEOUT"
+  },
+  {
+   "fact_id": "corvane.timeout.staging",
+   "page": "services/corvane.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "75s staging"
+  },
+  {
+   "fact_id": "corvane.endpoint.create",
+   "page": "services/corvane.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "POST /api/v4/invoices"
+  },
+  {
+   "fact_id": "corvane.endpoint.cancel",
+   "page": "services/corvane.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "DELETE /api/v4/invoices/{invoice_no}/draft"
+  },
+  {
+   "fact_id": "dunmere.timeout.production",
+   "page": "services/dunmere.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "10s production"
+  },
+  {
+   "fact_id": "dunmere.rate_limit",
+   "page": "services/dunmere.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "1100 requests a minute"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "services/dunmere.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "[tambrel](tambrel.md)"
+  },
+  {
+   "fact_id": "fenwright.owner",
+   "page": "services/fenwright.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "crew-gannet"
+  },
+  {
+   "fact_id": "fenwright.retries",
+   "page": "services/fenwright.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "up to 4"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "services/fenwright.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "Called by: [corvane](corvane.md), [yarrick](yarrick.md), [mossop](mossop.md)."
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "services/fenwright.md",
+   "line": 52,
+   "kind": "other side",
+   "quote": "All three callers"
+  },
+  {
+   "fact_id": "lathby.memory_limit",
+   "page": "services/lathby.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "256Mi per copy"
+  },
+  {
+   "fact_id": "lathby.memory_limit",
+   "page": "services/lathby.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "256Mi memory limit"
+  },
+  {
+   "fact_id": "mossop.version",
+   "page": "services/mossop.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "0.9.12"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "services/mossop.md",
+   "line": 32,
+   "kind": "other side",
+   "quote": "two services call it"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "services/mossop.md",
+   "line": 43,
+   "kind": "other side",
+   "quote": "Called by: [skerrow](skerrow.md), [lathby](lathby.md)."
+  },
+  {
+   "fact_id": "ostwick.owner",
+   "page": "services/ostwick.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "crew-lantern"
+  },
+  {
+   "fact_id": "ostwick.memory_limit",
+   "page": "services/ostwick.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "4096Mi per copy"
+  },
+  {
+   "fact_id": "skerrow.timeout.production",
+   "page": "services/skerrow.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "45s per step in production"
+  },
+  {
+   "fact_id": "tambrel.version",
+   "page": "services/tambrel.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "1.14.2"
+  },
+  {
+   "fact_id": "tambrel.timeout.production",
+   "page": "services/tambrel.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "30s production"
+  },
+  {
+   "fact_id": "dunmere.dependencies",
+   "page": "services/tambrel.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "Called by: [dunmere](dunmere.md)."
+  },
+  {
+   "fact_id": "wendle.retries",
+   "page": "services/wendle.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "wendle.dependencies",
+   "page": "services/wendle.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "Calls: [corvane](corvane.md)."
+  },
+  {
+   "fact_id": "yarrick.rate_limit",
+   "page": "services/yarrick.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "480 requests a minute"
+  },
+  {
+   "fact_id": "yarrick.endpoint.read",
+   "page": "services/yarrick.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "GET /api/v2/field-visits/{visit_id}"
+  },
+  {
+   "fact_id": "yarrick.dependencies",
+   "page": "services/yarrick.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "Calls: [fenwright](fenwright.md)."
+  }
+ ]
+}

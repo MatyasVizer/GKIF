@@ -1,0 +1,495 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "yard-board.port",
+   "page": "api-reference.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "4710"
+  },
+  {
+   "fact_id": "workshop-queue.endpoint.read",
+   "page": "api-reference.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "`GET /v1/repair-jobs/{jobNo}`"
+  },
+  {
+   "fact_id": "deposit-box.endpoint.create",
+   "page": "api-reference.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "`POST /v4/deposit-holds`"
+  },
+  {
+   "fact_id": "web-counter.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "`DELETE /v1/hire-enquiries/{enquiryId}`"
+  },
+  {
+   "fact_id": "hire-desk.timeout.production",
+   "page": "configuration.md",
+   "line": 50,
+   "kind": "plain",
+   "quote": "| 15 |"
+  },
+  {
+   "fact_id": "price-list.config_key",
+   "page": "configuration.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "price_lookup_timeout_ms"
+  },
+  {
+   "fact_id": "haulage-planner.timeout.production",
+   "page": "configuration.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "| 55 |"
+  },
+  {
+   "fact_id": "machine-pulse.timeout.production",
+   "page": "configuration.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "| 80 |"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "faq.md",
+   "line": 83,
+   "kind": "plain",
+   "quote": "Check hire-desk."
+  },
+  {
+   "fact_id": "invoice-press.retries",
+   "page": "faq.md",
+   "line": 86,
+   "kind": "plain",
+   "quote": "never retries"
+  },
+  {
+   "fact_id": "hire-desk.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "15 s"
+  },
+  {
+   "fact_id": "workshop-queue.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "| 4 |"
+  },
+  {
+   "fact_id": "haulage-planner.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "55 s"
+  },
+  {
+   "fact_id": "machine-pulse.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "80 s"
+  },
+  {
+   "fact_id": "invoice-press.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "| 0 |"
+  },
+  {
+   "fact_id": "web-counter.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "26 s"
+  },
+  {
+   "fact_id": "invoice-press.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "invoice-press never retries"
+  },
+  {
+   "fact_id": "yard-board.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "2600"
+  },
+  {
+   "fact_id": "workshop-queue.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "340"
+  },
+  {
+   "fact_id": "machine-register.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 69,
+   "kind": "plain",
+   "quote": "2048"
+  },
+  {
+   "fact_id": "credit-watch.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "256"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "hire-desk, price-list, yard-board"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 42,
+   "kind": "contact",
+   "quote": "`rental-eng`"
+  },
+  {
+   "fact_id": "haulage-planner.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 45,
+   "kind": "contact",
+   "quote": "`depot-eng`"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "hire-desk, price-list"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "hire-desk"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "[price-list](services/price-list.md)"
+  },
+  {
+   "fact_id": "haulage-planner.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "[haulage-planner](services/haulage-planner.md)"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "platform-overview.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "`rental-eng`"
+  },
+  {
+   "fact_id": "yard-board.port",
+   "page": "platform-overview.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "4710"
+  },
+  {
+   "fact_id": "haulage-planner.owner",
+   "page": "platform-overview.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "`depot-eng`"
+  },
+  {
+   "fact_id": "hire-desk.version",
+   "page": "releases.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "10.4.2"
+  },
+  {
+   "fact_id": "machine-pulse.version",
+   "page": "releases.md",
+   "line": 66,
+   "kind": "plain",
+   "quote": "0.42.3"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 24,
+   "kind": "other side",
+   "quote": "web-counter"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "service-dependencies.md",
+   "line": 28,
+   "kind": "other side",
+   "quote": "none"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "service-dependencies.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "hire-desk, price-list"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "service-dependencies.md",
+   "line": 29,
+   "kind": "other side",
+   "quote": "hire-desk"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "service-dependencies.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "hire-desk"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "service-dependencies.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "hire-desk, price-list, yard-board"
+  },
+  {
+   "fact_id": "credit-watch.memory_limit",
+   "page": "services/credit-watch.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "256 MiB"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "services/credit-watch.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "It calls [hire-desk](hire-desk.md) and the external credit agency."
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "services/credit-watch.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "Check hire-desk."
+  },
+  {
+   "fact_id": "deposit-box.endpoint.create",
+   "page": "services/deposit-box.md",
+   "line": 34,
+   "kind": "plain",
+   "quote": "`POST /v4/deposit-holds`"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "services/deposit-box.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "Only [hire-desk](hire-desk.md) calls it"
+  },
+  {
+   "fact_id": "haulage-planner.owner",
+   "page": "services/haulage-planner.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "Depot Engineering"
+  },
+  {
+   "fact_id": "haulage-planner.timeout.production",
+   "page": "services/haulage-planner.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "55 s in production"
+  },
+  {
+   "fact_id": "haulage-planner.owner",
+   "page": "services/haulage-planner.md",
+   "line": 61,
+   "kind": "contact",
+   "quote": "wake Depot Engineering"
+  },
+  {
+   "fact_id": "hire-desk.version",
+   "page": "services/hire-desk.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "10.4.2"
+  },
+  {
+   "fact_id": "hire-desk.timeout.production",
+   "page": "services/hire-desk.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "15 s in production"
+  },
+  {
+   "fact_id": "invoice-press.retries",
+   "page": "services/invoice-press.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "**No retries.**"
+  },
+  {
+   "fact_id": "credit-watch.dependencies",
+   "page": "services/invoice-press.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "No service calls it"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "services/invoice-press.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "It calls [hire-desk](hire-desk.md) and [price-list](price-list.md)"
+  },
+  {
+   "fact_id": "invoice-press.dependencies",
+   "page": "services/invoice-press.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "Check hire-desk and price-list."
+  },
+  {
+   "fact_id": "machine-pulse.version",
+   "page": "services/machine-pulse.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "0.42.3"
+  },
+  {
+   "fact_id": "machine-pulse.timeout.production",
+   "page": "services/machine-pulse.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "80 s per batch"
+  },
+  {
+   "fact_id": "machine-register.memory_limit",
+   "page": "services/machine-register.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "2048 MiB"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "services/machine-register.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "beside two Rental Engineering services"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "services/price-list.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "Rental Engineering"
+  },
+  {
+   "fact_id": "price-list.config_key",
+   "page": "services/price-list.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "price_lookup_timeout_ms"
+  },
+  {
+   "fact_id": "price-list.owner",
+   "page": "services/price-list.md",
+   "line": 54,
+   "kind": "contact",
+   "quote": "wake Rental Engineering"
+  },
+  {
+   "fact_id": "web-counter.endpoint.cancel",
+   "page": "services/web-counter.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "`DELETE /v1/hire-enquiries/{enquiryId}`"
+  },
+  {
+   "fact_id": "web-counter.timeout.staging",
+   "page": "services/web-counter.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "26 s in staging"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "services/web-counter.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "[yard-board](yard-board.md)"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "services/web-counter.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "Check hire-desk, price-list and yard-board."
+  },
+  {
+   "fact_id": "workshop-queue.endpoint.read",
+   "page": "services/workshop-queue.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "`GET /v1/repair-jobs/{jobNo}`"
+  },
+  {
+   "fact_id": "workshop-queue.rate_limit",
+   "page": "services/workshop-queue.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "340 requests per minute"
+  },
+  {
+   "fact_id": "workshop-queue.retries",
+   "page": "services/workshop-queue.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "retried up to 4 times"
+  },
+  {
+   "fact_id": "yard-board.port",
+   "page": "services/yard-board.md",
+   "line": 28,
+   "kind": "plain",
+   "quote": "4710"
+  },
+  {
+   "fact_id": "yard-board.rate_limit",
+   "page": "services/yard-board.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "2600 requests per minute"
+  },
+  {
+   "fact_id": "web-counter.dependencies",
+   "page": "services/yard-board.md",
+   "line": 54,
+   "kind": "other side",
+   "quote": "[web-counter](web-counter.md)"
+  }
+ ]
+}

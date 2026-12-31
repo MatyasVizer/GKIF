@@ -1,0 +1,565 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "fare-api.endpoint.create",
+   "page": "api-reference.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "`POST /v2/fare-quotes`"
+  },
+  {
+   "fact_id": "booking-site.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "`DELETE /v1/trip-baskets/{basketId}`"
+  },
+  {
+   "fact_id": "lane-allocator.endpoint.read",
+   "page": "api-reference.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "`GET /v2/lane-assignments/{vehicleId}`"
+  },
+  {
+   "fact_id": "timetable-api.port",
+   "page": "api-reference.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": ":10110"
+  },
+  {
+   "fact_id": "position-listener.timeout.production",
+   "page": "configuration.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "| 90 |"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "configuration.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "| 12 |"
+  },
+  {
+   "fact_id": "fare-api.config_key",
+   "page": "configuration.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "FARE_QUOTE_TIMEOUT_MS"
+  },
+  {
+   "fact_id": "checkin-api.timeout.staging",
+   "page": "configuration.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "| 16 |"
+  },
+  {
+   "fact_id": "lane-allocator.timeout.production",
+   "page": "configuration.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "| 25 |"
+  },
+  {
+   "fact_id": "checkin-api.retries",
+   "page": "faq.md",
+   "line": 71,
+   "kind": "plain",
+   "quote": "The other callers retry 2 to 6 times"
+  },
+  {
+   "fact_id": "crew-roster.retries",
+   "page": "faq.md",
+   "line": 71,
+   "kind": "plain",
+   "quote": "`crew-roster` never retries"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "faq.md",
+   "line": 111,
+   "kind": "plain",
+   "quote": "it is Promenade"
+  },
+  {
+   "fact_id": "timetable-api.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "4800"
+  },
+  {
+   "fact_id": "notice-sender.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "700"
+  },
+  {
+   "fact_id": "position-listener.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "90 s"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "12 s"
+  },
+  {
+   "fact_id": "checkin-api.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "| 5 |"
+  },
+  {
+   "fact_id": "checkin-api.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "16 s"
+  },
+  {
+   "fact_id": "lane-allocator.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "25 s"
+  },
+  {
+   "fact_id": "crew-roster.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 73,
+   "kind": "plain",
+   "quote": "reservation-api | 12 s"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 74,
+   "kind": "plain",
+   "quote": "reservation-api | 12 s"
+  },
+  {
+   "fact_id": "lane-allocator.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 75,
+   "kind": "plain",
+   "quote": "lane-allocator | 25 s"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 76,
+   "kind": "plain",
+   "quote": "reservation-api | 12 s"
+  },
+  {
+   "fact_id": "berth-planner.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 35,
+   "kind": "contact",
+   "quote": "`#wheelhouse`"
+  },
+  {
+   "fact_id": "position-listener.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "90 s"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "12 s"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 39,
+   "kind": "plain",
+   "quote": "reservation-api, timetable-api, fare-api"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "reservation-api"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 40,
+   "kind": "contact",
+   "quote": "`#promenade`"
+  },
+  {
+   "fact_id": "lane-allocator.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "25 s"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "timetable-api"
+  },
+  {
+   "fact_id": "reservation-api.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "1536 MiB"
+  },
+  {
+   "fact_id": "weighbridge-reader.memory_limit",
+   "page": "on-call-cheat-sheet.md",
+   "line": 82,
+   "kind": "plain",
+   "quote": "192 MiB"
+  },
+  {
+   "fact_id": "berth-planner.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "[berth-planner](services/berth-planner.md)"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "[notice-sender](services/notice-sender.md)"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "`notice-sender` is Promenade's"
+  },
+  {
+   "fact_id": "berth-planner.owner",
+   "page": "platform-overview.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "Wheelhouse"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "platform-overview.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "Promenade"
+  },
+  {
+   "fact_id": "booking-site.version",
+   "page": "releases.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "14.3.0"
+  },
+  {
+   "fact_id": "crew-roster.version",
+   "page": "releases.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "6.4.2"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "service-dependencies.md",
+   "line": 19,
+   "kind": "plain",
+   "quote": "booking-site --> fare-api"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "service-dependencies.md",
+   "line": 20,
+   "kind": "plain",
+   "quote": "notice-sender --> reservation-api"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "service-dependencies.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "crew-roster --> timetable-api"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "service-dependencies.md",
+   "line": 37,
+   "kind": "other side",
+   "quote": "reservation-api, booking-site, lane-allocator, crew-roster, position-listener"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "service-dependencies.md",
+   "line": 41,
+   "kind": "other side",
+   "quote": "reservation-api, booking-site"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "service-dependencies.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "reservation-api, timetable-api, fare-api"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "service-dependencies.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "| timetable-api |"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "service-dependencies.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "| nobody |"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "service-dependencies.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "| reservation-api |"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "service-dependencies.md",
+   "line": 55,
+   "kind": "other side",
+   "quote": "reservation-api and booking-site directly"
+  },
+  {
+   "fact_id": "berth-planner.owner",
+   "page": "services/berth-planner.md",
+   "line": 23,
+   "kind": "plain",
+   "quote": "Wheelhouse, `#wheelhouse`"
+  },
+  {
+   "fact_id": "booking-site.version",
+   "page": "services/booking-site.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "14.3.0"
+  },
+  {
+   "fact_id": "booking-site.endpoint.cancel",
+   "page": "services/booking-site.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "`DELETE /v1/trip-baskets/{basketId}`"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "services/booking-site.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "[fare-api](fare-api.md)"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "services/booking-site.md",
+   "line": 56,
+   "kind": "plain",
+   "quote": "the three backends"
+  },
+  {
+   "fact_id": "checkin-api.timeout.staging",
+   "page": "services/checkin-api.md",
+   "line": 43,
+   "kind": "plain",
+   "quote": "16 s in staging"
+  },
+  {
+   "fact_id": "checkin-api.retries",
+   "page": "services/checkin-api.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "up to 5 retries"
+  },
+  {
+   "fact_id": "crew-roster.version",
+   "page": "services/crew-roster.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "6.4.2"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "services/crew-roster.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "It calls [timetable-api](timetable-api.md)"
+  },
+  {
+   "fact_id": "crew-roster.retries",
+   "page": "services/crew-roster.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "does **not** retry"
+  },
+  {
+   "fact_id": "fare-api.endpoint.create",
+   "page": "services/fare-api.md",
+   "line": 35,
+   "kind": "plain",
+   "quote": "`POST /v2/fare-quotes`"
+  },
+  {
+   "fact_id": "fare-api.config_key",
+   "page": "services/fare-api.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "FARE_QUOTE_TIMEOUT_MS"
+  },
+  {
+   "fact_id": "booking-site.dependencies",
+   "page": "services/fare-api.md",
+   "line": 46,
+   "kind": "other side",
+   "quote": "[booking-site](booking-site.md) call it"
+  },
+  {
+   "fact_id": "lane-allocator.endpoint.read",
+   "page": "services/lane-allocator.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "`GET /v2/lane-assignments/{vehicleId}`"
+  },
+  {
+   "fact_id": "lane-allocator.timeout.production",
+   "page": "services/lane-allocator.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "25 s in production"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "services/notice-sender.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "Promenade, `#promenade`"
+  },
+  {
+   "fact_id": "notice-sender.owner",
+   "page": "services/notice-sender.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "this service belongs to Promenade"
+  },
+  {
+   "fact_id": "notice-sender.rate_limit",
+   "page": "services/notice-sender.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "700 requests per minute"
+  },
+  {
+   "fact_id": "crew-roster.dependencies",
+   "page": "services/notice-sender.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "None of our services calls it"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "services/notice-sender.md",
+   "line": 47,
+   "kind": "plain",
+   "quote": "It calls [reservation-api](reservation-api.md)"
+  },
+  {
+   "fact_id": "position-listener.timeout.production",
+   "page": "services/position-listener.md",
+   "line": 33,
+   "kind": "plain",
+   "quote": "90 s"
+  },
+  {
+   "fact_id": "reservation-api.memory_limit",
+   "page": "services/reservation-api.md",
+   "line": 30,
+   "kind": "plain",
+   "quote": "1536 MiB"
+  },
+  {
+   "fact_id": "reservation-api.timeout.production",
+   "page": "services/reservation-api.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "12 s in production"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "services/timetable-api.md",
+   "line": 19,
+   "kind": "other side",
+   "quote": "Five other services call it"
+  },
+  {
+   "fact_id": "timetable-api.port",
+   "page": "services/timetable-api.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "10110"
+  },
+  {
+   "fact_id": "timetable-api.port",
+   "page": "services/timetable-api.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": ":10110"
+  },
+  {
+   "fact_id": "timetable-api.rate_limit",
+   "page": "services/timetable-api.md",
+   "line": 41,
+   "kind": "plain",
+   "quote": "4800 requests per minute"
+  },
+  {
+   "fact_id": "notice-sender.dependencies",
+   "page": "services/timetable-api.md",
+   "line": 47,
+   "kind": "other side",
+   "quote": "Its callers are [reservation-api](reservation-api.md)"
+  },
+  {
+   "fact_id": "weighbridge-reader.memory_limit",
+   "page": "services/weighbridge-reader.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "192 MiB"
+  }
+ ]
+}

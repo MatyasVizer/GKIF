@@ -1,0 +1,530 @@
+{
+ "about": "Every line of the wiki that states an outdated value. Two readers (Sonnet 5.6, 2026-12-31) read every page independently against the list of changed facts; a line counts when both, or one and the older labels, have it. The quote stands on the line. kind: plain; contact (says whom to call); other side (called by).",
+ "lines": [
+  {
+   "fact_id": "sample-registration.endpoint.cancel",
+   "page": "api-reference.md",
+   "line": 31,
+   "kind": "plain",
+   "quote": "POST /v2/samples/{sampleId}/withdrawal"
+  },
+  {
+   "fact_id": "reference-ranges.port",
+   "page": "api-reference.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "5224"
+  },
+  {
+   "fact_id": "report-composer.endpoint.read",
+   "page": "api-reference.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "GET /v4/reports/{reportId}"
+  },
+  {
+   "fact_id": "courier-booking.endpoint.create",
+   "page": "api-reference.md",
+   "line": 45,
+   "kind": "plain",
+   "quote": "POST /v3/pickups"
+  },
+  {
+   "fact_id": "sample-registration.timeout.staging",
+   "page": "configuration.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "`24s`"
+  },
+  {
+   "fact_id": "analyser-bridge.timeout.production",
+   "page": "configuration.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "`120s`"
+  },
+  {
+   "fact_id": "review-queue.config_key",
+   "page": "configuration.md",
+   "line": 64,
+   "kind": "plain",
+   "quote": "REVIEW_STEP_TIMEOUT_MS"
+  },
+  {
+   "fact_id": "report-composer.timeout.production",
+   "page": "configuration.md",
+   "line": 66,
+   "kind": "plain",
+   "quote": "`65000`"
+  },
+  {
+   "fact_id": "courier-booking.timeout.production",
+   "page": "configuration.md",
+   "line": 68,
+   "kind": "plain",
+   "quote": "`28000`"
+  },
+  {
+   "fact_id": "sample-registration.endpoint.cancel",
+   "page": "faq.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "POST /v2/samples/{sampleId}/withdrawal"
+  },
+  {
+   "fact_id": "reference-ranges.port",
+   "page": "faq.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "5224"
+  },
+  {
+   "fact_id": "test-billing.retries",
+   "page": "faq.md",
+   "line": 64,
+   "kind": "plain",
+   "quote": "itself makes no retries"
+  },
+  {
+   "fact_id": "sample-registration.timeout.staging",
+   "page": "limits-and-timeouts.md",
+   "line": 51,
+   "kind": "plain",
+   "quote": "24 s"
+  },
+  {
+   "fact_id": "analyser-bridge.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 53,
+   "kind": "plain",
+   "quote": "120 s"
+  },
+  {
+   "fact_id": "report-composer.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 58,
+   "kind": "plain",
+   "quote": "65 s"
+  },
+  {
+   "fact_id": "test-billing.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "courier-booking.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "6"
+  },
+  {
+   "fact_id": "courier-booking.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "28 s"
+  },
+  {
+   "fact_id": "test-billing.retries",
+   "page": "limits-and-timeouts.md",
+   "line": 65,
+   "kind": "plain",
+   "quote": "Two services never retry"
+  },
+  {
+   "fact_id": "practice-portal.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 77,
+   "kind": "plain",
+   "quote": "2100"
+  },
+  {
+   "fact_id": "report-composer.rate_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 78,
+   "kind": "plain",
+   "quote": "420"
+  },
+  {
+   "fact_id": "tube-tracker.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 92,
+   "kind": "plain",
+   "quote": "480 MiB"
+  },
+  {
+   "fact_id": "result-store.memory_limit",
+   "page": "limits-and-timeouts.md",
+   "line": 94,
+   "kind": "plain",
+   "quote": "5120 MiB"
+  },
+  {
+   "fact_id": "report-composer.timeout.production",
+   "page": "limits-and-timeouts.md",
+   "line": 108,
+   "kind": "plain",
+   "quote": "65 s"
+  },
+  {
+   "fact_id": "tube-tracker.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "sample-registration"
+  },
+  {
+   "fact_id": "analyser-bridge.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "Specimen Desk"
+  },
+  {
+   "fact_id": "analyser-bridge.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 55,
+   "kind": "plain",
+   "quote": "2 min"
+  },
+  {
+   "fact_id": "practice-portal.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 59,
+   "kind": "plain",
+   "quote": "courier-booking"
+  },
+  {
+   "fact_id": "report-composer.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 60,
+   "kind": "plain",
+   "quote": "65 s"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "on-call-cheat-sheet.md",
+   "line": 61,
+   "kind": "plain",
+   "quote": "report-composer"
+  },
+  {
+   "fact_id": "courier-booking.timeout.production",
+   "page": "on-call-cheat-sheet.md",
+   "line": 62,
+   "kind": "plain",
+   "quote": "28 s"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "on-call-cheat-sheet.md",
+   "line": 63,
+   "kind": "plain",
+   "quote": "Site Logistics"
+  },
+  {
+   "fact_id": "analyser-bridge.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 18,
+   "kind": "plain",
+   "quote": "[analyser-bridge](services/analyser-bridge.md)"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "[reagent-stock](services/reagent-stock.md)"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "ownership-and-contacts.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "the other two services to Site Logistics"
+  },
+  {
+   "fact_id": "analyser-bridge.owner",
+   "page": "platform-overview.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "Specimen Desk"
+  },
+  {
+   "fact_id": "reference-ranges.port",
+   "page": "platform-overview.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "5224"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "platform-overview.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "Site Logistics"
+  },
+  {
+   "fact_id": "sample-registration.version",
+   "page": "releases.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "7.3.1"
+  },
+  {
+   "fact_id": "test-billing.version",
+   "page": "releases.md",
+   "line": 54,
+   "kind": "plain",
+   "quote": "2026.11.1"
+  },
+  {
+   "fact_id": "tube-tracker.dependencies",
+   "page": "service-dependencies.md",
+   "line": 19,
+   "kind": "plain",
+   "quote": "sample-registration"
+  },
+  {
+   "fact_id": "tube-tracker.dependencies",
+   "page": "service-dependencies.md",
+   "line": 20,
+   "kind": "other side",
+   "quote": "instruments"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "service-dependencies.md",
+   "line": 21,
+   "kind": "other side",
+   "quote": "sample-registration, analyser-bridge, review-queue, report-composer"
+  },
+  {
+   "fact_id": "practice-portal.dependencies",
+   "page": "service-dependencies.md",
+   "line": 24,
+   "kind": "plain",
+   "quote": "courier-booking"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "service-dependencies.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "report-composer"
+  },
+  {
+   "fact_id": "practice-portal.dependencies",
+   "page": "service-dependencies.md",
+   "line": 27,
+   "kind": "other side",
+   "quote": "practice-portal"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "service-dependencies.md",
+   "line": 45,
+   "kind": "other side",
+   "quote": "Four services call it directly."
+  },
+  {
+   "fact_id": "analyser-bridge.owner",
+   "page": "services/analyser-bridge.md",
+   "line": 25,
+   "kind": "plain",
+   "quote": "Specimen Desk (`specimen-desk`)"
+  },
+  {
+   "fact_id": "analyser-bridge.timeout.production",
+   "page": "services/analyser-bridge.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "120 s in production"
+  },
+  {
+   "fact_id": "analyser-bridge.owner",
+   "page": "services/analyser-bridge.md",
+   "line": 67,
+   "kind": "contact",
+   "quote": "call Specimen Desk"
+  },
+  {
+   "fact_id": "courier-booking.endpoint.create",
+   "page": "services/courier-booking.md",
+   "line": 32,
+   "kind": "plain",
+   "quote": "POST /v3/pickups"
+  },
+  {
+   "fact_id": "courier-booking.timeout.production",
+   "page": "services/courier-booking.md",
+   "line": 42,
+   "kind": "plain",
+   "quote": "28 s in production"
+  },
+  {
+   "fact_id": "courier-booking.retries",
+   "page": "services/courier-booking.md",
+   "line": 46,
+   "kind": "plain",
+   "quote": "6, then the error is logged"
+  },
+  {
+   "fact_id": "practice-portal.dependencies",
+   "page": "services/courier-booking.md",
+   "line": 50,
+   "kind": "other side",
+   "quote": "It is called by [practice-portal](practice-portal.md)."
+  },
+  {
+   "fact_id": "practice-portal.rate_limit",
+   "page": "services/practice-portal.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "2100 requests per minute"
+  },
+  {
+   "fact_id": "practice-portal.dependencies",
+   "page": "services/practice-portal.md",
+   "line": 57,
+   "kind": "plain",
+   "quote": "[courier-booking](courier-booking.md)"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "services/reagent-stock.md",
+   "line": 22,
+   "kind": "plain",
+   "quote": "Site Logistics (`site-logistics`)"
+  },
+  {
+   "fact_id": "reagent-stock.owner",
+   "page": "services/reagent-stock.md",
+   "line": 57,
+   "kind": "contact",
+   "quote": "call Site Logistics"
+  },
+  {
+   "fact_id": "reference-ranges.port",
+   "page": "services/reference-ranges.md",
+   "line": 27,
+   "kind": "plain",
+   "quote": "5224"
+  },
+  {
+   "fact_id": "reference-ranges.port",
+   "page": "services/reference-ranges.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "5224"
+  },
+  {
+   "fact_id": "report-composer.endpoint.read",
+   "page": "services/report-composer.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "GET /v4/reports/{reportId}"
+  },
+  {
+   "fact_id": "report-composer.timeout.production",
+   "page": "services/report-composer.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "65 s in production"
+  },
+  {
+   "fact_id": "report-composer.rate_limit",
+   "page": "services/report-composer.md",
+   "line": 49,
+   "kind": "plain",
+   "quote": "420 requests per minute"
+  },
+  {
+   "fact_id": "result-store.memory_limit",
+   "page": "services/result-store.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "5120 MiB"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "services/result-store.md",
+   "line": 56,
+   "kind": "other side",
+   "quote": "It is called by [sample-registration](sample-registration.md), [analyser-bridge](analyser-bridge.md), [review-queue](review-queue.md) and [report-composer](report-composer.md)"
+  },
+  {
+   "fact_id": "review-queue.config_key",
+   "page": "services/review-queue.md",
+   "line": 36,
+   "kind": "plain",
+   "quote": "REVIEW_STEP_TIMEOUT_MS"
+  },
+  {
+   "fact_id": "sample-registration.version",
+   "page": "services/sample-registration.md",
+   "line": 29,
+   "kind": "plain",
+   "quote": "7.3.1"
+  },
+  {
+   "fact_id": "sample-registration.endpoint.cancel",
+   "page": "services/sample-registration.md",
+   "line": 38,
+   "kind": "plain",
+   "quote": "POST /v2/samples/{sampleId}/withdrawal"
+  },
+  {
+   "fact_id": "sample-registration.endpoint.cancel",
+   "page": "services/sample-registration.md",
+   "line": 40,
+   "kind": "plain",
+   "quote": "withdrawal is the way to undo a registration"
+  },
+  {
+   "fact_id": "sample-registration.timeout.staging",
+   "page": "services/sample-registration.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "24 s in staging"
+  },
+  {
+   "fact_id": "test-billing.version",
+   "page": "services/test-billing.md",
+   "line": 26,
+   "kind": "plain",
+   "quote": "2026.11.1"
+  },
+  {
+   "fact_id": "test-billing.retries",
+   "page": "services/test-billing.md",
+   "line": 48,
+   "kind": "plain",
+   "quote": "none"
+  },
+  {
+   "fact_id": "test-billing.dependencies",
+   "page": "services/test-billing.md",
+   "line": 52,
+   "kind": "plain",
+   "quote": "It calls [report-composer](report-composer.md)."
+  },
+  {
+   "fact_id": "tube-tracker.memory_limit",
+   "page": "services/tube-tracker.md",
+   "line": 37,
+   "kind": "plain",
+   "quote": "480 MiB"
+  },
+  {
+   "fact_id": "tube-tracker.dependencies",
+   "page": "services/tube-tracker.md",
+   "line": 44,
+   "kind": "plain",
+   "quote": "It calls [sample-registration](sample-registration.md)."
+  }
+ ]
+}
