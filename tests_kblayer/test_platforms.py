@@ -141,7 +141,7 @@ class CaseTest(TempCase):
             with self.subTest(spelling):
                 with mock.patch.object(store, "ignores_case", lambda folder: True):
                     self.assertEqual(api._resolve(conn, spelling).path, decomposed)
-                if not (root / composed).exists():     # a system that keeps the two apart
+                if not store.ignores_case(str(root)):     # here the two are different names
                     target = api._resolve(conn, spelling)
                     self.assertNotEqual(target.path, decomposed)
 
@@ -257,6 +257,14 @@ class LinkedFolderTest(TempCase):
 
 @POSIX
 class PrivateStateTest(TempCase):
+    def setUp(self) -> None:
+        super().setUp()
+        probe = self.tmp / "probe"
+        probe.write_bytes(b"")
+        probe.chmod(0o600)
+        if stat.S_IMODE(probe.stat().st_mode) != 0o600:
+            self.skipTest("this file system does not keep permissions, such as a Windows drive mounted into Linux")
+
     def test_the_state_and_its_copies_are_for_the_owner_alone(self):
         previous = os.umask(0o022)
         self.addCleanup(os.umask, previous)
@@ -314,6 +322,8 @@ class BadNameTest(TempCase):
         root = self.make_root("app", {"a.md": "x"})
         with open(os.path.join(os.fsencode(root), b"bad\xff.md"), "wb") as handle:
             handle.write(b"x")
+        if b"bad\xff.md" not in os.listdir(os.fsencode(root)):
+            self.skipTest("this file system rewrites such a name")
         done = pipeline.run(self.state, [root])
         self.assertTrue(done["ok"])
         states = dict(self.index().execute("SELECT path, state FROM item"))
