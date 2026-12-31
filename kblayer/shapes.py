@@ -47,7 +47,7 @@ def level(detail: dict) -> int:
     """``display`` of a finding: 1 certain, 2 to check, 0 nothing to look at."""
     reason = detail.get("hidden_because")
     if not reason:
-        return 1
+        return 2 if detail.get("to_check") else 1
     return 0 if reason in QUIET or reason == c.SHOWN_ELSEWHERE or reason == c.atoms.LOOSE_NOTATION else 2
 
 

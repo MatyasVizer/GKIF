@@ -461,3 +461,16 @@ Tests: `tests_kblayer/test_shapes.py`, invented names only. Not measured on any 
 - **Values.** Brackets behind a name, budgets and "gives up after", "Prod / Staging" with "10 s / 25 s", retries in words, values inside a remedy.
 - **Settings.** A key that no source holds, where the service has one key of that kind: certain when a word of the name or the value shows that it is the same, else to check.
 - **Not covered.** Teams of which a page only writes a plain word; a list under a team heading that is a table or a paragraph; "not retried" about some calls only; rate columns without a time unit; endpoints implied in other words.
+
+## Relations between services (2026-12-31, `relations.py`)
+
+What pages say about who calls whom, beside "Calls: a, b". `conformance.py` calls it; the findings keep the detector `conformance.dependencies`.
+
+- **Two levels.** `display = 1` is certain. `display = 2` is **to check**: the detail holds `to_check`, one sentence that says why. It is not counted under `shown`; `run` counts it under `to_check`. A finding with `hidden_because` stays `display = 0`.
+- **Shapes.** Called-by columns, labels, sentences and bulleted lists; "no service calls it"; a number of callers. A service's own list in prose or under "Dependencies", "Calls", "Neighbours"; "it calls nobody". "Then check" columns and "check a and b". Columns of address keys (`OSMUND_ADDR`). Tables with several services in a cell, rows that continue the row above, "Caller | Callee". Mermaid, DOT, PlantUML, sequence diagrams, arrows in text.
+- **Certain.** A caller or call that the sources show and a list lacks. A listed caller or call that the sources do not show, only when the sources hold the caller's calls (at least one plain address or a declared list of its own).
+- **To check.** Among others: a sentence in running text, a list of services to check, "upstream" without "downstream", "consumers" and "clients", a dashed arrow, a drawing that does not hold the called service, a row for several services, a call that only one environment shows while the page names none.
+- **Open lists** ("such as", "mainly", "among others", "for example" and the like) miss nothing. Names that they do hold are still checked, except in sentences that `_NOT_PRESENT` leaves out ("for example").
+- **Changed behaviour.** Differences that were hidden because the files do not agree on whom a service calls, or because of a doubt about its calls, are now to check. An address that several services load stays hidden.
+- **Not read.** "A is a caller of B", "B receives requests from A", `graph` (undirected) in DOT, `C4`/Structurizr blocks on pages, images, ASCII boxes, arrows that span lines, arrows between nodes that name no known service.
+- **Not measured.** Only tests on invented services; no run on an estate.
