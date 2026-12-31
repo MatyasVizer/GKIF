@@ -80,7 +80,7 @@ Every one of the 72 agents with the layer handed in its conclusions: 277 from So
 
 Trying the questions on the layer first, without an agent, showed where it would have lost against a plain search:
 
-- 16 of 82 questions about error codes and forbidden callers found no passage with the answer. Now 1.
+- 16 of 82 questions about error codes and forbidden callers found no line with the answer. Now none.
 - No way to compare one fact across services. Added: `kb_facts` with `*`.
 - Lists of outdated pages left out pages whose difference another stage had shown.
 - Writing the trace took 1.5 of the 1.8 seconds of an answer on a hard disk. Now an answer takes 0.3 to 0.5 seconds, and about one second for a table of 88 services.

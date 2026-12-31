@@ -42,7 +42,7 @@ Each question was put to `find` once, word for word.
 | Questions | Measure | Before | After |
 |---|---|---|---|
 | 395 facts the layer holds (with a reader) | the answer leads with the right fact | 356 | 383 |
-| 82 questions of kinds that have no fact sheet comparison (error codes, forbidden callers, company rules) | no passage among ten holds the answer | 16 | 1 |
+| 82 questions of kinds that are not compared (error codes, forbidden callers, company rules) | no line of the result holds the answer | 16 | 0 |
 
 Two kinds of question had no answer at all and were found only by asking them: which services meet a condition ("6 or more copies in production"), and the complete list of pages that state an outdated value, which left out pages whose difference another stage had already shown. Both are repaired.
 
