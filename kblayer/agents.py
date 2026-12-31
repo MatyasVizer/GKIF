@@ -36,6 +36,16 @@ BLOCK = "\n".join((
 ))
 
 
+def passed_over(project_dir: Path) -> str:
+    """Why Claude Code would not see the block, or ''. It reads ``AGENTS.md`` only where no ``CLAUDE.md`` stands
+    (its documentation, read on 2026-12-31). The file is the project's own, so a person is told and nothing is changed."""
+    own = [path for name in ("CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md") if (path := project_dir / name).is_file()]
+    if not own or any("@AGENTS.md" in path.read_text(encoding="utf-8", errors="replace") for path in own):
+        return ""
+    return (f"Claude Code reads {own[0].relative_to(project_dir).as_posix()} and passes over AGENTS.md in this project. "
+            "Add the line @AGENTS.md to that file.")
+
+
 def server_check(command: str, args: list[str], cwd: Path) -> tuple[bool, str]:
     """Start the server as a client does, shake hands, list the tools and call ``kb_status`` once."""
     messages = (
