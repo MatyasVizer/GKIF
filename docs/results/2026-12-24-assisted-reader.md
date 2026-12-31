@@ -131,3 +131,9 @@ Everything here was looked at while rules were written, so it shows that nothing
 - **Public data (track H):** the alert figures of all four tables are the same as those committed.
 - **Saved answers of the agents** (gates 4 and 5), scored again: identical.
 - **Scan times** on one machine, two scans at a time: `podinfo` 22 s, `opentelemetry-demo` 27 s, `train-ticket` 38 s. About a third to a half of it goes into finding values in text (`atoms`).
+
+### The labels were incomplete (found on 2026-12-31, evening)
+
+Every figure of detection in this note, in the tables above as well as in the corrections, counts statements that `experiments/label.py` marked outdated. That script passes over whole classes of statements: "called by" lists, on-call sheets, lists of services per team, diagrams, retries in words. Two independent readers found 574 outdated lines on estates A to H, where the labels hold 309 statements. **The detection figures here are therefore too good.** With the code of 2026-12-31, before the repair that followed, and a reader's lines, 60 of 77 lines were found on estate H, 56 of 74 on G and 55 of 79 on F.
+
+Not affected: the answers of the agents, the share of false findings (each was judged against the sources), and what `kb_facts` holds. The full account, the repair and the present figures: [what is missed](2026-12-31-what-is-missed.md).

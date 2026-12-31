@@ -7,7 +7,7 @@ GitHub Copilot, Claude Code and Codex search a knowledge base by trial: they lis
 `kblayer`, the current work in this repository, is mounted onto the folders you have. The same agent then searches through it:
 
 - **Retrieval.** One question gives the values the source files state, each with file, line and quoted text, for one service or compared across all.
-- **Fact checking.** Pages are compared with the code, configuration and specifications they describe, by fixed rules. Where a page says something else, the agent and you are told.
+- **Fact checking.** Pages are compared with the code, configuration and specifications they describe, by fixed rules. Every value on a page is marked: it agrees with a source, differs, is to check, or was not checked. The agent and you are told which.
 - **A record.** Each question, what was served for it, and what the agent concluded from which lines is kept, and each conclusion is checked against the lines it cites. `kblayer trace --steps` prints the whole investigation.
 
 It is **the same for every agent**: one command adds an MCP server and a short text of instructions, which Copilot and Claude Code both read. It is **local** (Python 3.12 and its standard library, no service, no model inside), runs on **Windows, Linux and macOS** (tested on all three with every push; not yet used by a person on a Mac), and is **read-only** towards your folders.
@@ -43,7 +43,7 @@ Each row was run twice with the same counts. Wiki against wiki with layer: exact
 
 - **An agent that can read the source files does as well as one with the layer.** At this size the layer adds a record and a list of what is outdated, not better answers. That it helps on an estate too large to search has not been measured.
 - **Its findings on real repositories are unproven.** In the same test the layer showed five differences in a real public repository, and all five were judged false. The causes are repaired. It now shows no difference in ten public repositories, so it has not yet found a real error in one either.
-- **The quality gate asks for under 10% false findings at the upper end of the interval.** The result was 6 of 64, upper bound 17.7%.
+- **The quality gate is not passed.** It asks for under 10% false findings at the upper end of the interval; the result was 6 of 64, upper bound 17.7%. It also asks that 83% of outdated statements are found. That was reported as met (42 of 43), but the labels were incomplete: against the full key the layer of that week found 60 of 77 (78%). The gate has not been run again since the repair.
 - **It used to miss a lot, and said nothing.** Until 2026-12-31 it passed over 141 of 574 outdated lines on the eight known companies, 251 without a reader; earlier figures of this project (306 of 309 caught) were wrong, because the labels had the same blind spots as the layer. Every line is now compared, given to check, or listed as not checked: 0 of 574 pass unnoticed. **On a company no rule was made for: 1 of 75** (it finds 64, gives 8 to check and lists 2). The price is that 36% of the values there are listed as not checked. [What is missed](docs/results/2026-12-31-what-is-missed.md).
 - **Without a reader it finds little in formats it does not know.** On that company the fixed rules alone find 11 of 75 outdated lines, list 58 as not checked, pass over 6, and can answer 1 of 50 questions about facts. Let a model read the files once. [Where performance is lost](docs/results/2026-12-31-where-it-is-lost.md) goes through it stage by stage.
 - **One family of models** wrote the companies, read the files, answered and judged. No worker was blind to the project.
@@ -111,7 +111,7 @@ The files still have to be read once. Your agent can do that: the layer hands it
 
 1. **Scan.** The text of code, configuration, specifications and documents is stored with its digest. What was skipped is listed.
 2. **Read.** Fixed rules read the formats they know. For the rest a reader (a model, an agent or a person) proposes facts that point at a file, a line and a quote. The layer keeps a proposal only when that text stands there. It cannot check that the reader understood it.
-3. **Compare.** Fixed rules bring together statements about the same service, kind of fact and environment. Doubtful differences are recorded and not shown.
+3. **Compare.** Fixed rules bring together statements about the same service, kind of fact and environment. A difference that is only probable is given as one to check, with the reason, and a value that could not be compared is listed as not checked.
 4. **Serve.** An agent asks for the facts of a service, or gets a note when it opens a page that differs. Each value says what it rests on.
 5. **Conclude.** Before it answers, the agent hands in what it concluded and the lines that show it. The layer checks that the lines exist, hold the value and are not known to be outdated. It does not judge the reasoning.
 6. **Trace.** Every question, everything that was served and every conclusion is kept in a chain of digests, so a later change to the record is noticed. `kblayer trace --steps --session last` prints the investigation step by step. What an agent opens by itself is recorded only in Claude Code, through the hooks.
@@ -119,7 +119,7 @@ The files still have to be read once. Your agent can do that: the layer hands it
 | Tool for the agent | What it answers |
 |---|---|
 | `kb_facts` | What the source files say about a service, or one kind of fact across all services, and which pages differ |
-| `kb_check` | Whether a page or some of its lines differ from their source |
+| `kb_check` | Which values of a page, or of some of its lines, agree with a source, differ, are to check or were not checked |
 | `kb_find` | Where a name, endpoint, key or error is described |
 | `kb_evidence` | Both sides of a difference, quoted |
 | `kb_conclude` | Whether the lines an agent cites hold what it concluded; kept in the record |
@@ -127,7 +127,7 @@ The files still have to be read once. Your agent can do that: the layer hands it
 | `kb_read_next`, `kb_read_submit` | The next unread file, and a check of what the agent found in it |
 | `kb_status` | How much was scanned, and when |
 
-It compares pages with sources for owners, versions, ports, time limits, retries, rate and body limits, memory, replicas, calls, endpoints and settings. For error codes and for who must not call a service it gives the places but compares nothing. Company rules are found as text only. A page without a note is unverified, not right.
+It compares pages with sources for owners, versions, ports, time limits, retries, rate and body limits, memory, replicas, calls, endpoints and settings. For error codes and for who must not call a service it gives the places but compares nothing. Company rules are found as text only. A page without a note is unverified, not right. `kblayer unchecked` lists what is open.
 
 Tried in live sessions of Claude Code. GitHub Copilot reads the same two files by its documentation; no live session has been run ([issue 12](https://github.com/MatyasVizer/GKIF/issues/12)).
 
@@ -141,7 +141,7 @@ Open work is in the [issues](https://github.com/MatyasVizer/GKIF/issues), groupe
 |---|---|
 | `kblayer/` | The layer. Its rules are in [CONTRACT.md](kblayer/CONTRACT.md) |
 | `tests_kblayer/` | Its tests: `py -3.12 -m unittest discover -s tests_kblayer -t .` (two to four minutes) |
-| `experiments/` | Eight invented companies and the [measuring kit](experiments/README.md) |
+| `experiments/` | Nine invented companies, one of them held out, and the [measuring kit](experiments/README.md) |
 | `bench/` | The benchmark on public data: [runbook](bench/RUNBOOK.md), rules and results |
 | `docs/` | Guides, results and the [state of the project](docs/STATE.md); start at [docs/README.md](docs/README.md) |
 | `gkif/`, `tests/`, `examples/`, `benchmarks/` | The earlier prototype, version 0.3.0. Frozen |

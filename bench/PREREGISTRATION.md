@@ -380,3 +380,12 @@ No test was run. `experiments/detector_eval.py` undercounted in two cases: a pas
 - **False findings:** the reviewers' verdicts stand. Of the findings on G that count as true by the labels now, two in the small-model state and three in the mid-model state had been given to the reviewer before; they were not judged again.
 - `detector_eval.py` was outside the freeze digest and listed by its own digest in deviation 29 (`26751405…`). Results of later attempts are measured with the corrected script.
 - `README.md` and `docs/` of the repository were rewritten the same day. Links in this file to `docs/planning/` lead to notes that are not published.
+
+### 2026-12-31, the labels behind detection were incomplete
+
+No attempt was run. The detection figures of all five attempts count statements that `experiments/label.py` marks outdated. That script does not see whole classes of statements ("called by" lists, on-call sheets, lists of services per team, diagrams, retries in words), which the layer did not compare either, so its misses did not show.
+
+- **A new key.** `experiments/estate*/outdated_lines.json`: two workers read every wiki page independently of each other, of the layer and of the labels; a line counts when both have it. 574 lines on estates A to H, where the labels hold 309 statements. No person has checked it.
+- **What it says about the gate.** By the rule as registered, on the labels, the fifth attempt passed on detection (42 of 43) and failed on the false share; the gate stays **not passed**. Against the new key, the code of 2026-12-31 before the repair (newer than freeze 8) found 60 of 77 lines on estate H (78%), 56 of 74 on G and 55 of 79 on F, with a reader. 83% would not have been reached.
+- **Later attempts** measure detection with `experiments/recall.py` against such a key. A line counts as found when a difference about that fact is shown on it (`shown`); `to check` and `not checked` are reported beside it and do not count. The number of lines that pass unnoticed is reported as well.
+- **Estate I** was written on 2026-12-31 for a later attempt. During the repair its totals were read several times, never which lines were missed. An attempt that uses it must say so, or use a new estate.

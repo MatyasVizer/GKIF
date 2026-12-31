@@ -1,6 +1,6 @@
 # Experiment kit
 
-Does it change an agent's answers when a layer tells it which wiki values match their source? This folder holds eight fictional estates, a way to let a wiki about one age, frozen questions, and scorers. Python 3.12, standard library only. Run everything from the repository root.
+Does it change an agent's answers when a layer tells it which wiki values match their source? This folder holds nine fictional estates (eight used for development, one held out), a way to let a wiki about one age, frozen questions, and scorers. Python 3.12, standard library only. Run everything from the repository root.
 
 ## Two commands that answer the main questions
 
@@ -16,7 +16,7 @@ Give each brief under `briefs/<told|plain|quick>/<alone|layer>/` to a fresh agen
 py -3.12 -m experiments.headtohead score --work <the same folder> --decisions experiments/headtohead_runs/decisions-sonnet.json
 ```
 
-**Did a change make the layer worse?** Needs no model and takes three to four minutes; GitHub runs it on every push:
+**Does it miss anything, and did a change make it worse?** Needs no model and takes three to four minutes; GitHub runs it on every push. It fails when an outdated line of a page passes unnoticed:
 
 ```
 py -3.12 -m experiments.regression
@@ -87,5 +87,5 @@ The scripts work on `experiments/estate` unless `--estate experiments/estate_b` 
 - Agents under test are told where to look. They are not sandboxed. `workspace.py` keeps the ledger out of sight, but an agent that ignores its instructions could find it. Check the files it lists and, if available, its tool log.
 - Arm L tests the command-line tools, not notes attached at read time. Arms T and D put all notes in the instructions, which is not how the product delivers them, and which makes them hard to overlook.
 - Perfect notes point to the source line. A gain in arm T may come from finding the source faster and not from the warning.
-- The labeller reads English only and knows the wording its author thought of. It recognises "ledger service" and "marrow-ledger" but not "the ledger". An old value stated beside a name or key word it does not know is not seen, so a fact can be labelled `correct` because another page has it right. The random check of `correct` labels is there to find this.
+- The labeller reads English only and knows the wording its author thought of. It recognises "ledger service" and "marrow-ledger" but not "the ledger". An old value stated beside a name or key word it does not know is not seen, so a fact can be labelled `correct` because another page has it right. The random check of `correct` labels is there to find this. It did not find how much this was: two independent readers found 574 outdated lines where the labels had 309 statements ([note](../docs/results/2026-12-31-what-is-missed.md)).
 - The author of the kit knew what the product detects.

@@ -63,7 +63,9 @@ What it costs:
 
 Questions about facts answered by `kb_facts`: 395 of 398 with a reader and 365 with rules on the known companies, as before; on the unseen company 49 of 50 with a reader and **1 of 50 with rules only**.
 
-On eight public repositories no difference is shown, as before. Three lines are given to check; all three look correct as they stand `[judgement]`.
+On ten public repositories no difference is shown, as before. Five lines are given to check: three in `podinfo`, which look correct as they stand, and two in `opentelemetry-demo`, whose reasons are weak `[judgement]`. None of these repositories was read by a model for this.
+
+**The gate of phase 0.** It asks that 83% of the outdated statements are found. The fifth attempt reported 42 of 43 on estate H, by the old labels. Counted against the new key, the code of 2026-12-31 before this repair, which is newer than that of the attempt, found 60 of 77 lines there: 78%, 95% interval 67 to 86. On estate G it was 56 of 74 and on F 55 of 79, each with a reader. So the reported pass on detection does not hold for all outdated lines. The gate has not been run again.
 
 ## What this means
 
