@@ -63,7 +63,7 @@ On eight public repositories the repaired rules show no difference that was not 
 
 ## Limits
 
-- **These estates were used for the repair.** The people who wrote the readers of formats (Sonnet 5.6 workers) were not allowed to open them, but the list of formats came from the misses. How the rules do on formats nobody has listed is not known. A held-out estate is needed for a claim ([issue 1](https://github.com/MatyasVizer/GKIF/issues/1)).
+- **These estates were used for the repair.** The Sonnet 5.6 workers that wrote the readers of formats were not allowed to open them, but the list of formats came from the misses. How the rules do on formats nobody has listed is not known. A held-out estate is needed for a claim ([issue 1](https://github.com/MatyasVizer/GKIF/issues/1)).
 - **The labels are not complete.** While preparing [the comparison with an agent alone](2026-12-31-agent-alone-or-with-the-layer.md) eight of sixteen lists of outdated pages turned out to miss a page. Statements the labels pass over count here as neither caught nor missed.
 - "On lines the labels call correct" is an upper bound of false findings, not a count of them: a line can hold two values.
 
