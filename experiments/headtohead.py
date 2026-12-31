@@ -79,7 +79,7 @@ ABSENT = {
 #: services in one cell). Found by reading every line of the wikis that names the service, before the arm with the layer
 #: had run. The second list holds pages that show it only from the side of another service: naming them is not an error.
 PAGES_READ = {
-    "yarrick.dependencies": (["services/yarrick.md"], ["configuration.md", "limits-and-timeouts.md", "services/mossop.md"]),
+    "yarrick.dependencies": (["services/yarrick.md"], ["api-reference.md", "configuration.md", "limits-and-timeouts.md", "services/mossop.md"]),
     "reagent-stock.owner": (["on-call-cheat-sheet.md", "ownership-and-contacts.md"], []),
     "crew-roster.dependencies": (["services/crew-roster.md"], ["services/notice-sender.md"]),
     "credit-watch.memory_limit": (["services/credit-watch.md"], []),
@@ -297,13 +297,15 @@ def _mount(work: Path) -> dict:
         _run("-m", "kblayer", "read-import", "--state", state, "--reader", reader, together)
     scan = json.loads(_run("-m", "kblayer", "scan", *roots, "--state", state))
     (place / "tools").mkdir()
+    # A copy, so that work on the layer does not change it while the agents run.
+    shutil.copytree(REPO / "kblayer", work / "app" / "kblayer", ignore=shutil.ignore_patterns("__pycache__"))
     return {"roots": len(roots), "scan_ok": scan.get("ok")}
 
 
 def _tool(work: Path, folder: Path, script: str, session: str) -> str:
     """Write the command of one agent, which names its session in the trace, and return the text about it."""
     name = f"tools/{script}{session[-4:] if session.startswith('quick') else ''}.py"
-    (folder / name).write_text(WRAPPER.format(name=name, repo=REPO.as_posix(), state=(work / "state").resolve().as_posix(),
+    (folder / name).write_text(WRAPPER.format(name=name, repo=(work / "app").resolve().as_posix(), state=(work / "state").resolve().as_posix(),
                                               recorded=RECORDED, session=session), encoding="utf-8")
     return tool_text(f"py -3.12 {name}")
 
