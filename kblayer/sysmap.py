@@ -1543,11 +1543,24 @@ def _environment_entries(node: yamlite.Node | None) -> Iterator[tuple[str, str |
         yield from _compose_environment(node)
 
 
+def _profile_of(document: yamlite.Node) -> str:
+    """The environment of a Spring document that counts for one profile only, or ''."""
+    node = document.get("spring")
+    for names in (("config", "activate", "on-profile"), ("profiles",)):
+        found = node
+        for name in names:
+            found = found.get(name) if found is not None and found.kind == "map" else None
+        if found is not None and found.kind == "scalar" and not found.is_null:
+            return environment_word(found.text.strip()) or ""
+    return ""
+
+
 def _read_nested_settings(holder: NodeKey, document: yamlite.Node, file: _File, facts: _Facts,
                           detector: str) -> None:
     """Plain values at nested keys, under their dotted name (``server.port``)."""
     pending = [("", document)]
     count = 0
+    profile = _profile_of(document)
     while pending:
         prefix, node = pending.pop(0)
         for key, value in node.entries:
@@ -1557,6 +1570,8 @@ def _read_nested_settings(holder: NodeKey, document: yamlite.Node, file: _File, 
             elif value.kind == "scalar" and not value.is_null and value.style not in ("literal", "folded"):
                 if re.search(r"[._-]|[a-z][A-Z]", name) and " " not in name:
                     facts.config(holder, name, value.text, file, key.line, detector)
+                    if profile:
+                        facts.scopes[file.root_id, file.path, key.line] = frozenset({profile})
                     count += 1
         if count > MAX_NESTED_KEYS:
             facts.refuse(file, f"more than {MAX_NESTED_KEYS} settings; the rest is not read")

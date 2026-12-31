@@ -361,6 +361,15 @@ class MoreStatementsTest(ConformanceCase):
                 self.assertEqual(self.shown(f"- **{label}:** 9 s"), [])
         self.assertEqual(self.shown("- **Error budget:** 5 s"), [])
 
+    def test_sections_of_a_spring_file_are_environments(self):
+        section = "---\nspring:\n  config:\n    activate:\n      on-profile: {}\nshop-orders:\n  saveTimeoutSeconds: {}\n"
+        files = {"shop-orders/src/main/resources/application.yml":
+                 "spring:\n  application:\n    name: shop-orders\n" + section.format("production", 38) + section.format("staging", 70)}
+        line = "- **Time budget:** {} in production, {} in staging (`saveTimeoutSeconds`)."
+        found, = self.shown(line.format("24 s", "70 s"), files=files)
+        self.assertIn("the page says 24 s; the source says 38", found)
+        self.assertEqual(self.shown(line.format("38 s", "70 s"), files=files), [])
+
     def test_no_retries_in_other_words(self):
         for body in ("shop-orders never retries.", "shop-orders makes no retries.",
                      "shop-orders does not retry by itself."):
