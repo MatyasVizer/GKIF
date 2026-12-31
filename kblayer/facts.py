@@ -38,6 +38,51 @@ KINDS = (
     ("setting", "settings", r"settings?|config(?:uration)?(?:[ _-]keys?)?|keys?"),
 )
 _TITLES = {name: title for name, title, _ in KINDS}
+#: Who the asker is in "how do I ...".
+_ASKER = r"(?:i|we|one|you|a client)"
+#: What a question says when it asks for a kind without using its name. Every gap is bounded.
+#: A phrase is taken out of the text before the words of ``KINDS`` are looked for, so that
+#: "who do I call about" asks for the owner and not for the calls.
+_PHRASES = tuple((kind, re.compile(rf"(?<![\w-])(?:{words})(?![\w-])")) for kind, words in (
+    ("owner", rf"(?:who|whom) (?:do|should|can|would|must) {_ASKER} (?:call|ask|contact|page|phone|ping|reach|tell)(?: about)?"
+              r"|who(?:m)? to (?:call|ask|contact|page|reach)|who(?:'s| is)? on[ -]call|on[ -]call|who handles|point of contact"),
+    ("callers", r"(?:which|what)(?: other)?(?: services?| apps?)? (?:calls?|uses?|depends? (?:up)?on) §"
+                r"|who (?:uses|depends (?:up)?on)"),
+    ("calls", r"depend(?:s|ed|ing)? (?:up)?on|talks? to"),
+    ("timeout", r"time budget|(?:max(?:imum)?|longest) wait(?:ing)?(?: time)?|wait(?:s)? (?:at most|for at most|no longer than)"
+                r"|after (?:what|how much) time|after how (?:long|many (?:milli)?seconds|many minutes)|how much time"
+                r"|giv(?:e|es|ing) up(?: after| on)?|gave up|cut(?:s|ting)?[ -]?off|abort(?:s|ed|ing)?|abandon(?:s|ed)?"),
+    ("retries", r"how often (?:does|do|will|can|is|are) (?:[\w'§-]+ ){0,4}?(?:try|tries|tried|retry|retries|retried|attempt(?:s|ed)?)"
+                r"(?: again)?|(?:tries|try|tried) again|retried|retrying|re-?attempts?|how many (?:times|attempts)"),
+    ("rate", r"how many (?:requests|calls)(?: (?:a|each|every|per) (?:second|minute|hour))?"
+             r"|(?:requests|calls) (?:a|each|every|per) (?:second|minute|hour)|throttl(?:e|es|ed|ing)"),
+    ("body", r"(?:largest|biggest|max(?:imum)?) (?:[\w-]+ )?(?:upload|request body|payload|request size)(?: size)?"
+             r"|upload (?:size|limit)|how (?:large|big) (?:[\w'§-]+ ){0,3}?(?:uploads?|requests?|body|payloads?)"),
+    ("replicas", r"how many pods"),
+    ("version", r"image tag"),
+    ("endpoints", r"(?:which|what) (?:http )?(?:method|verb|path|url)|http (?:method|verb)"
+                  rf"|(?:do|does) {_ASKER} call|how (?:do|does|can|would|should) {_ASKER} (?:create|fetch|read|get|retrieve|cancel|delete|withdraw|list)"),
+))
+#: A question for the name under which something is set.
+_ASKS_KEY = re.compile(
+    r"(?<![\w-])(?:under (?:what|which) name"
+    r"|(?:what|which) (?:is the )?(?:name of the )?(?:(?:config(?:uration)?|environment|env) )?"
+    r"(?:key|variable|var|setting|option|parameter|property)"
+    r"|name of the (?:(?:config(?:uration)?|environment|env) )?(?:key|variable|setting)"
+    r"|(?:key|variable|setting|property) (?:that )?(?:holds|sets|controls|configures))(?![\w-])")
+#: The kinds whose value stands under a key.
+_KEYED = ("version", "port", "timeout", "retries", "rate", "body", "memory", "replicas")
+#: What a question wants done with an item, the more telling words first.
+_ACTIONS = tuple((action, re.compile(rf"(?<![\w-])(?:{words})(?![\w-])")) for action, words in (
+    ("cancel", r"cancel(?:s|led|ling)?|delete[sd]?|withdraws?|remove[sd]?|revoke[sd]?"),
+    ("create", r"creates?|add(?:s)?|submits?|make(?:s)? a new|post a new"),
+    ("list", r"list(?:s)?"),
+    ("read", r"fetch(?:es)?|read(?:s)?|get(?:s)?|retrieves?|look(?:s)? up|view(?:s)?"),
+))
+_CANCEL_PATH = re.compile(r"cancel|delete|withdraw|remove|revoke", re.I)
+_QUESTION = re.compile(
+    r"\s*(?:(?:what|which|who|whom|where|when|why|how|does|do|is|are|can|could|will|would|describe|explain)\b"
+    r"|(?:tell|show|give) me\b|(?:under|with|after|at|in|for|to) (?:what|which|whom)\b)", re.I)
 #: Kinds that are given only when they are asked for.
 ON_REQUEST = ("callers", "setting")
 #: The names under which ``conformance`` knows the kinds that are values.
@@ -79,6 +124,9 @@ class Question:
     environment: str = ""
     is_plain: bool = False              # nothing but the service, a kind and an environment
     key: str = ""                       # a configuration key of the service
+    wants_key: bool = False             # asks under which name a value is set
+    action: str = ""                    # what is to be done through an endpoint: see ``_ACTIONS``
+    mentioned: int | None = None        # the service that a sentence names only by an ordinary word
 
 
 def kinds_of(text: str) -> tuple[str, ...]:
@@ -87,45 +135,108 @@ def kinds_of(text: str) -> tuple[str, ...]:
     return tuple(name for name, title, words in KINDS if flat in (name, title) or re.fullmatch(words, flat))
 
 
-def understand(known: conformance._Map, text: str) -> Question:
-    """The service, kinds and environment that a query names."""
+def understand(known: conformance._Map, text: str, aliases: dict[str, set[int]] | None = None) -> Question:
+    """The service, kinds and environment that a query names.
+
+    ``aliases``: other names of services, from the titles of pages. One counts only where the
+    text says "... service" or "... app".
+    """
     plain = conformance._plain(text).strip()
     whole = known.names.exactly(plain.strip(" ?.!,:;'\""))
     if whole is not None:
         return Question(whole, is_plain=True)
     names = known.names.find(plain)
-    services = tuple(dict.fromkeys(name.service for name in names))
+    found = [(name.start, name.end, name.service) for name in names]
+    called = _by_alias(plain, aliases or {}, found)
+    found = sorted(found + called)
+    services = tuple(dict.fromkeys(service for _, _, service in found))
     rest = plain
-    for name in reversed(names):
-        rest = rest[:name.start] + " \n " + rest[name.end:]
-    rest, kinds = rest.lower(), []
-    for kind, _, words in sorted(KINDS, key=lambda entry: -max(map(len, entry[2].split("|")))):
-        if re.search(rf"(?<![\w-])(?:{words})(?![\w-])", rest):
-            kinds.append(kind)
-    if "callers" in kinds and re.search(r"(?<!\w)(?:called by|who calls|callers?|upstream)", rest):
+    for start, end, _ in reversed(found):
+        rest = rest[:start] + " § " + rest[end:]
+    rest = " ".join(rest.lower().split())
+    wants_key = _ASKS_KEY.search(rest) is not None
+    action = next((action for action, pattern in _ACTIONS if pattern.search(rest)), "")
+    kinds, rest = _kinds_in(rest)
+    if "callers" in kinds and re.search(r"(?<!\w)(?:called by|who calls|callers?|upstream)", plain.lower()):
         kinds = [kind for kind in kinds if kind not in ("calls", "owner")]
-    exact = [kind for kind in kinds if kind not in ("timeout", "rate", "body", "memory")
-             or not re.search(r"(?<![\w-])limits?(?![\w-])", rest)
-             or re.search(rf"(?<![\w-])(?:{_without_limit(kind)})(?![\w-])", rest)]
-    kinds = exact or kinds
-    for _, _, words in KINDS:
-        rest = re.sub(rf"(?<![\w-])(?:{words})(?![\w-])", " ", rest)
+    if wants_key:
+        kinds = [kind for kind in kinds if kind in _KEYED] or ["setting"]
+    if "endpoints" not in kinds:
+        action = ""
     left, environment = [], ""
     for word in re.findall(r"[\w.-]+", rest):
+        word = word.strip(".-")
         if sysmap.environment_word(word):
             environment = environment or sysmap.environment_word(word)
-        elif word not in _FILLER:
+        elif word and word not in _FILLER:
             left.append(word)
     if len(services) != 1:
         return Question(None, services, _in_order(kinds), environment)
+    service = services[0]
     is_plain, held = not left, {sysmap.key_words(conformance._last_part(fact.key))
-                                for fact in known.values.get(services[0], ())}
+                                for fact in known.values.get(service, ())}
     key = next((word for word in left if "_" in (words := sysmap.key_words(conformance._last_part(word))) and words in held), "")
     if key:
-        return Question(services[0], (), ("setting",), environment, len(left) == 1, key)
-    if not is_plain and not kinds and not any(name.is_strong for name in names):
-        return Question(None, services, _in_order(kinds), environment)     # an ordinary word in a sentence
-    return Question(services[0], (), _in_order(kinds), environment, is_plain)
+        return Question(service, (), ("setting",), environment, len(left) == 1, key)
+    if not is_plain and not kinds and not called and not any(name.is_strong for name in names):
+        return Question(None, services, (), environment, mentioned=service)     # an ordinary word in a sentence
+    return Question(service, (), _in_order(kinds), environment, is_plain,
+                    wants_key=wants_key and kinds != ["setting"], action=action)
+
+
+def _kinds_in(rest: str) -> tuple[list[str], str]:
+    """The kinds that a lower-case text asks for, and the text without the words that ask."""
+    by_phrase = []
+    for kind, pattern in _PHRASES:
+        if pattern.search(rest):
+            by_phrase.append(kind)
+            rest = pattern.sub(" § " if " §" in pattern.pattern else " ", rest)
+    kinds = list(by_phrase)
+    for kind, _, words in sorted(KINDS, key=lambda entry: -max(map(len, entry[2].split("|")))):
+        if kind not in kinds and re.search(rf"(?<![\w-])(?:{words})(?![\w-])", rest):
+            kinds.append(kind)
+    exact = [kind for kind in kinds if kind in by_phrase or kind not in ("timeout", "rate", "body", "memory")
+             or not re.search(r"(?<![\w-])limits?(?![\w-])", rest)
+             or re.search(rf"(?<![\w-])(?:{_without_limit(kind)})(?![\w-])", rest)]
+    for _, _, words in KINDS:
+        rest = re.sub(rf"(?<![\w-])(?:{words})(?![\w-])", " ", rest)
+    return exact or kinds, rest
+
+
+def _by_alias(plain: str, aliases: dict[str, set[int]], named: list[tuple]) -> list[tuple[int, int, int]]:
+    """Places where the text says another name of a service before "service" or "app"."""
+    if not aliases:
+        return []
+    names = "|".join("[-_ ]+".join(map(re.escape, alias.split())) for alias in sorted(aliases, key=lambda a: (-len(a), a)))
+    found = []
+    for match in re.finditer(rf"(?<![\w-])({names})(?=[ -](?:service|app)(?![\w-]))", plain, re.I):
+        if any(start < match.end() and match.start() < end for start, end, _ in named):
+            continue
+        alias = " ".join(re.split(r"[-_ ]+", match[1].lower()))
+        found += [(match.start(), match.end(), service) for service in sorted(aliases.get(alias, ()))]
+    return found
+
+
+def asks(text: str) -> bool:
+    """Whether a query is worded as a question."""
+    return text.rstrip().endswith("?") or _QUESTION.match(text) is not None
+
+
+def _fit_of(action: str, endpoint: str) -> int:
+    """How far an endpoint is from what is to be done: 0 fits."""
+    method, _, path = endpoint.partition(" ")
+    method, last = method.upper(), path.rstrip("/").rsplit("/", 1)[-1]
+    one_item = last.startswith(("{", ":", "<"))
+    cancels = _CANCEL_PATH.search(path) is not None
+    if action == "create":
+        return (1 if one_item or cancels else 0) if method == "POST" else 2
+    if action == "read":
+        return (0 if one_item else 1) if method == "GET" else 2
+    if action == "list":
+        return 0 if method == "GET" and not one_item else 2
+    if action == "cancel":
+        return 0 if method == "DELETE" or method in ("POST", "PUT", "PATCH") and cancels else 2
+    return 0
 
 
 def _without_limit(kind: str) -> str:
@@ -206,6 +317,39 @@ class Sheet:
 
     def name(self, service: int) -> str:
         return self.known.nodes[service]["name"]
+
+    def titles(self) -> Iterable[tuple[int, str, str, int | None]]:
+        """(root, path, title, service or None) of every captured page with a heading."""
+        rows = self.conn.execute(
+            "SELECT i.root_id, i.path, p.heading_path, MIN(p.ord) FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
+            " JOIN passage p ON p.doc_text_id = d.doc_text_id WHERE i.scan_id = ? AND i.state = 'captured' AND i.kind = 'doc'"
+            " AND p.heading_path <> '' GROUP BY i.root_id, i.path", (self.scan_id,))
+        for root_id, path, headings, _ in rows:
+            title = headings.split(" > ")[0]
+            yield root_id, path, title, conformance._title_service(self.known, title, "", path)
+
+    def aliases(self, text: str) -> dict[str, set[int]]:
+        """Other names of services: what the title of a service's page says beside the name."""
+        if not re.search(r"(?<![\w])(?:service|app)(?![\w])", text, re.I):
+            return {}                           # no other name can count: see ``understand``
+        found: dict[str, set[int]] = defaultdict(set)
+        for _, _, title, service in self.titles():
+            if service is None:
+                continue
+            rest = conformance._plain(title)
+            for name in reversed(self.known.names.find(rest)):
+                rest = rest[:name.start] + " " + rest[name.end:]
+            words = [word for word in re.findall(r"\w+", rest.lower()) if word not in ("the", "a", "an", "service", "app")]
+            if len(words) > 1:                  # one word is too ordinary to be a name
+                found[" ".join(words)].add(service)
+        return found
+
+    def key_at(self, service: int, fact: conformance._Fact) -> str:
+        """The name of the setting on the line of a fact, or ''."""
+        place = fact.root_id, fact.path, fact.line
+        key = fact.written or next((other.key for other in self.known.values.get(service, ())
+                                    if (other.root_id, other.path, other.line) == place), "")
+        return conformance._last_part(key) if key else ""
 
     # ---- one place
 
@@ -407,8 +551,8 @@ class Sheet:
             return bool(group.unsure), text.split(" ", 1)[-1], text
         return (bool(group.unsure), not declared, group.label.lower() if kind in _BY_KEY else "", rank, -len(group.places), text)
 
-    def entry(self, kind: str, group: _Group, service: int) -> dict:
-        """One value with its best place."""
+    def entry(self, kind: str, group: _Group, service: int, with_key: bool = False) -> dict:
+        """One value with its best place; ``with_key`` names the setting also where the kind alone would not."""
         own = self.known.names
 
         def rank(fact: conformance._Fact) -> tuple:
@@ -428,8 +572,9 @@ class Sheet:
         if stated:
             names = [_ENVIRONMENT_NAMES.get(e, e) for e in stated]
             made["environment"] = ", ".join(names + (["not stated"] if "" in group.environments else []))
-        if group.label:
-            made["label"] = verdicts.one_line(group.label, 100)
+        label = group.label or (self.key_at(service, best) if with_key else "")
+        if label:
+            made["label"] = verdicts.one_line(label, 100)
         made["at"] = self.at(*place)
         text = self._text_at(best)
         if text:
@@ -591,13 +736,7 @@ class Sheet:
         for norm, service in by_norm.items():
             if words & set(norm.split("-")):
                 found.setdefault(service, {"service": self.name(service), "because": "a common word"})
-        titles = self.conn.execute(
-            "SELECT i.root_id, i.path, p.heading_path, MIN(p.ord) FROM item i JOIN doc_text d ON d.sha256 = i.sha256"
-            " JOIN passage p ON p.doc_text_id = d.doc_text_id WHERE i.scan_id = ? AND i.state = 'captured' AND i.kind = 'doc'"
-            " AND p.heading_path <> '' GROUP BY i.root_id, i.path", (self.scan_id,)) if words else ()
-        for root_id, path, headings, _ in titles:
-            title = headings.split(" > ")[0]
-            service = conformance._title_service(self.known, title, "", path)
+        for root_id, path, title, service in self.titles() if words else ():
             if service is not None and words <= set(re.findall(r"\w+", title.lower())):
                 found[service] = {"service": self.name(service), "because": "title of a page",
                                   "title": verdicts.one_line(title, 100), "at": self.at(root_id, path, 0)}
@@ -617,7 +756,7 @@ def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None
            size: Callable[[dict], int], head: dict) -> dict:
     """The result of ``api.facts`` on top of ``head``, at most ``cap`` characters by ``size``."""
     known, text = sheet.known, " ".join(verdicts.strip_controls(subject).split())
-    question = understand(known, text)
+    question = understand(known, text, sheet.aliases(text))
     if environment and not (wanted := sysmap.environment_word(environment)):
         wanted = environment.strip().lower()
     elif not environment:
@@ -627,6 +766,7 @@ def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None
     service = question.service
     kinds, key = question.kinds, question.key
     if kind:
+        question = replace(question, wants_key=False, action="")
         kinds, key = kinds_of(kind), ""
         if not kinds:
             kinds, key = ("setting",), kind
@@ -634,15 +774,15 @@ def answer(sheet: Sheet, subject: str, kind: str | None, environment: str | None
     if wanted:
         result["environment"] = _ENVIRONMENT_NAMES.get(wanted, wanted)
         result["about_environment"] = "Values that name no environment are given too; they may hold for all."
-    return _fill(sheet, result, service, kinds, key, wanted, cap, size)
+    return _fill(sheet, result, service, kinds, key, wanted, cap, size, question)
 
 
 def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key: str, environment: str,
-          cap: int, size: Callable[[dict], int]) -> dict:
+          cap: int, size: Callable[[dict], int], question: Question) -> dict:
     """Add the facts, and cut from the end what does not fit."""
     asked = kinds or tuple(name for name, _, _ in KINDS if name not in ON_REQUEST)
     pages = sheet.pages(service)
-    blocks, nothing, only_pages = [], [], []
+    blocks, nothing, only_pages, silent = [], [], [], []
     if not kinds and pages.get("setting"):
         asked += ("setting",)                   # only the settings about which a page says something else
     for kind in asked:
@@ -661,11 +801,15 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
         if not groups and not (differing and not key):
             if kinds or kind != "forbidden":    # few files say it, so its absence is no news
                 nothing.append(_nothing(kind, others, key))
+                if kinds:
+                    silent.append((kind, others))
                 claims = [] if key or others else sheet.only_on_pages(service, kind, environment)
                 if claims:
                     only_pages.append({"kind": _TITLES[kind], "pages": claims})
             continue
-        block: dict = {"kind": _TITLES[kind], "sources": [sheet.entry(kind, group, service) for group in groups]}
+        if question.action and kind == "endpoints":
+            groups = sorted(groups, key=lambda group: _fit_of(question.action, group.facts[0].text))
+        block: dict = {"kind": _TITLES[kind], "sources": [sheet.entry(kind, group, service, question.wants_key) for group in groups]}
         remark = sheet.remark(kind, groups, service)
         if remark:
             block["about"] = remark
@@ -674,6 +818,8 @@ def _fill(sheet: Sheet, result: dict, service: int, kinds: tuple[str, ...], key:
             if len(differing) > MAX_PAGES:
                 block["more_pages_that_differ"] = len(differing) - MAX_PAGES
         blocks.append((kind, block))
+    if silent:
+        result["no_source"] = _no_source(sheet.name(service), silent, key)
     result["facts"] = [block for _, block in blocks]
     if nothing:
         result["not_found"] = nothing
@@ -692,6 +838,20 @@ def _nothing(kind: str, others: set[str], key: str) -> str:
     if others:
         return f"{title} (only for {', '.join(sorted(_ENVIRONMENT_NAMES.get(e, e) for e in others))})"
     return title
+
+
+_ASKED_AS = {"calls": "what it calls", "callers": "who calls it", "forbidden": "what it must not call",
+             "endpoints": "an endpoint", "setting": "a setting"}
+
+
+def _no_source(name: str, silent: list[tuple[str, set[str]]], key: str) -> str:
+    """One line about what was asked and is in no source."""
+    things = [f"a setting named {verdicts.show_name(key)}" if key else _ASKED_AS.get(kind) or f"the {_TITLES[kind]}"
+              for kind, _ in silent]
+    others = sorted({_ENVIRONMENT_NAMES.get(e, e) for _, found in silent for e in found})
+    elsewhere = f" It is stated only for {', '.join(others)}." if others else ""
+    return (f"For {verdicts.show_name(name)}, no source file read so far states {' or '.join(things)}"
+            f"{' for this environment' if others else ''}.{elsewhere}")
 
 
 def _make_compact(block: dict) -> None:
@@ -724,6 +884,14 @@ def _fit(sheet: Sheet, result: dict, blocks: list[tuple[str, dict]], service: in
     for _, block in blocks:
         for entry in block["sources"]:
             sheet.shorten(entry)
+    if size(result) <= cap:
+        return result
+    for kind, block in blocks:                  # a list of calls is worth more whole than explained
+        if kind in ("calls", "callers"):
+            for entry in block["sources"]:
+                for name in ("text", "rests_on", "same_in_other_places"):
+                    entry.pop(name, None)
+            block["grounds_left_out"] = True
     if size(result) <= cap:
         return result
     result["truncated"] = True
@@ -794,16 +962,56 @@ def _other_subject(sheet: Sheet, text: str, question: Question, cap: int, size: 
 
 
 def lead(sheet: Sheet, query: str, cap: int, size: Callable[[dict], int]) -> dict | None:
-    """The part of a fact sheet that a search query asks for, or None when it asks for something else."""
-    question = understand(sheet.known, query)
+    """The part of a fact sheet that a search query asks for, or None when it asks for something else.
+
+    A question that names one service and no kind of fact gets a short sheet of that service.
+    """
+    question = understand(sheet.known, query, sheet.aliases(query))
     if question.service is None or not (question.is_plain or question.kinds):
-        return None
+        service = question.service if question.service is not None else question.mentioned
+        return _short_sheet(sheet, service, question.environment, cap, size) if service is not None and asks(query) else None
     result = {"service": sheet.name(question.service), "meaning": MEANING}
     if question.environment:
         result["environment"] = _ENVIRONMENT_NAMES.get(question.environment, question.environment)
-    filled = _fill(sheet, result, question.service, question.kinds, question.key, question.environment, cap, size)
+    filled = _fill(sheet, result, question.service, question.kinds, question.key, question.environment, cap, size, question)
     if not filled["facts"] and not question.kinds:
         return None
     filled.pop("on_request", None)
     filled["all_facts"] = commands(sheet.name(question.service))
     return filled
+
+
+#: The kinds of a short sheet, and what it keeps of an entry.
+_SHORT_KINDS = ("owner", "version", "port", "timeout", "calls")
+_SHORT_FIELDS = ("value", "environment", "label", "at", "used_at", "unsure")
+
+
+def _short_sheet(sheet: Sheet, service: int, environment: str, cap: int, size: Callable[[dict], int]) -> dict | None:
+    """Owner, version, port, time limits, calls and the number of pages that differ."""
+    blocks, nothing = [], []
+    for kind in _SHORT_KINDS:
+        groups, _ = sheet.groups(service, kind, environment)
+        if not groups:
+            nothing.append(_TITLES[kind])
+            continue
+        entries = [sheet.entry(kind, group, service) for group in groups]
+        block = {"kind": _TITLES[kind], "sources": [{k: v for k, v in e.items() if k in _SHORT_FIELDS} for e in entries]}
+        if remark := sheet.remark(kind, groups, service):
+            block["about"] = remark
+        blocks.append(block)
+    if not blocks:
+        return None
+    pages = {entry["at"].rsplit(":", 1)[0] for entries in sheet.pages(service).values() for entry in entries}
+    result = {"service": sheet.name(service), "meaning": MEANING, "facts": blocks, "not_found": nothing,
+              "number_of_pages_that_differ": len(pages), "all_facts": commands(sheet.name(service))}
+    # Values of the other kinds go before calls, so that the list of calls stays whole.
+    while size(result) > cap:
+        longest = max((b for b in blocks if b["kind"] != _TITLES["calls"]), key=lambda b: len(b["sources"]), default=None)
+        if longest is None or len(longest["sources"]) == 1:
+            longest = max(blocks, key=lambda b: len(b["sources"]))
+        if len(longest["sources"]) == 1:
+            blocks.pop()
+        else:
+            longest["sources"].pop()
+            longest["values_left_out"] = longest.get("values_left_out", 0) + 1
+    return result

@@ -362,3 +362,15 @@ readings.outcomes(conn, import_id) -> list[dict]
 - **Top of a repository (`sysmap._declare_package`).** Where at least two folders of a repository are workloads, its top manifest (`go.mod`, `package.json` and the like) names the repository and makes no service, unless a workload or a folder has that name too. Files that belong to no folder of a service are then held by the repository. Folders that are not deployed on their own are no evidence: they may be parts of one application.
 - **`application.yaml` (`generic.harvest`).** A settings file (`sysmap.SETTINGS_FILE`) is no list of services by its file name. Its first keys are often those of a framework. A key inside it such as `services:` still counts, and so does a file named `applications.yaml`.
 - **Flags of an example command (`compare._is_flag`).** `--rate=10` in a code block of a page is recorded and not shown as a difference over an inferred link. Over a declared link it is compared as before.
+
+## Questions in words (2026-12-31, `facts.py`)
+
+`api.find` and `api.facts` read a question in plain words by fixed rules (`facts.understand`). Nothing is guessed: a text that names no known service, or several, gets no single answer.
+
+- **Words for a kind (`_PHRASES`).** For example "after what time", "time budget", "max wait", "gives up", "cut off" (time limit); "who do I call about", "on call" (owner); "how often does it try again" (retries); "largest upload" (body); "how many requests per minute" (rate); "depend on" (calls); "which method", "how do I create" (endpoints). A phrase is taken out before the single words are looked for, so "who do I call" is no question about calls.
+- **Name of a setting.** "Under what name is ... set", "which key / variable / setting holds ..." give the values of the kind, each with `label` (the key, where the file has one) and `at`. Without a kind word the settings are given.
+- **Endpoints.** When the text says to create, fetch, cancel or list, the endpoints whose method and path fit come first. All stay in the answer.
+- **`no_source`.** One line for a kind that was asked for and that no source file read so far states.
+- **Short sheet.** A question (it ends with "?" or begins like one) that names one service and no kind gets, in `find`: owner, version, port, time limits, calls and `number_of_pages_that_differ`, within 3,500 characters. A sentence that is no question stays as before. A service whose name is an ordinary word gets the short sheet also when the word is used in its ordinary sense.
+- **Other names.** What the title of a service's page says beside the name ("Letter desk (name)", two words or more) counts when the text writes "service" or "app" after it. A name that two services share names both.
+- **Calls.** Before values of a list of calls are left out, their quoted lines and grounds go (`grounds_left_out`).
