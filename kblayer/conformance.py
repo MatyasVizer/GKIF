@@ -132,7 +132,7 @@ _VALUE_WORDS: dict[str, tuple[tuple[str, ...], frozenset[str]]] = {
 }
 #: Configuration keys (in the form of ``sysmap.key_words``) that hold these values.
 _VALUE_KEYS = {
-    "timeout": re.compile(r"(?:^|_)(?:TIMEOUT|DEADLINE|TIME_LIMIT)(?:_[A-Z]+)?$"),
+    "timeout": re.compile(r"(?:^|_)(?:TIMEOUT|DEADLINE|TIME_LIMIT)(?:_IN)?(?:_[A-Z]+)?$"),
     "retries": re.compile(
         r"(?:^|_)(?:(?:MAX_)?RETR(?:Y|IES)(?:_(?:COUNT|LIMIT|MAX))?|MAX_RETRY_COUNT)$"),
     "rate": re.compile(
@@ -140,9 +140,9 @@ _VALUE_KEYS = {
         r"|_RP[SMH])?$|(?:^|_)(?:MAX_)?RP[SM](?:_LIMIT)?$"),
     "max_body": re.compile(
         r"(?:^|_)(?:MAX_(?:REQUEST_)?(?:BODY|PAYLOAD|REQUEST)(?:_SIZE)?(?:_LIMIT)?"
-        r"|(?:BODY|PAYLOAD)(?:_SIZE)?_(?:LIMIT|MAX)|(?:MAX_)?CLIENT_MAX_BODY_SIZE)(?:_BYTES|_KB|_MB)?$"),
+        r"|(?:BODY|PAYLOAD)(?:_SIZE)?_(?:LIMIT|MAX)|(?:MAX_)?CLIENT_MAX_BODY_SIZE)(?:_BYTES|_KB|_MB|_KIB|_MIB|_GIB|_GB)?$"),
     "replicas": re.compile(r"^(?:REPLICAS|REPLICA_COUNT)$"),
-    "memory_limit": re.compile(r"(?:^|_)MEMORY_LIMIT(?:_BYTES|_MB)?$"),
+    "memory_limit": re.compile(r"(?:^|_)MEMORY_LIMIT(?:_BYTES|_MB|_MIB|_GIB|_GB)?$"),
 }
 #: Keys that limit something else than the service's own requests.
 _OTHER_SUBJECT = re.compile(
@@ -160,14 +160,47 @@ _KEY_UNITS = (
     (re.compile(r"_BYTES$"), "bytes"),
     (re.compile(r"_KB$"), "KB"),
     (re.compile(r"_MB$"), "MB"),
+    (re.compile(r"_GB$"), "GB"),
+    (re.compile(r"_KIB$"), "KiB"),
+    (re.compile(r"_MIB$"), "MiB"),
+    (re.compile(r"_GIB$"), "GiB"),
 )
+#: A unit in brackets at the end of a label or column head: "Timeout (ms)", "Rate (per minute)".
+_HEAD_UNIT = re.compile(
+    r"\(\s*(?:in\s+)?(?P<unit>ms|milliseconds|s|sec|seconds|min|minutes|KB|MB|GB|KiB|MiB|GiB|bytes"
+    r"|per (?:second|minute|hour)|rps|rpm)\s*\)[\s*`:]*$", re.I)
+_DURATION_UNITS = frozenset("ms milliseconds s sec seconds min minutes".split())
+_SIZE_UNITS = frozenset("kb mb gb kib mib gib bytes".split())
+#: "`desk.maxTries` = 3" or "`desk.maxTries = 3`" at the start of a line or cell, perhaps with a remark.
+_ASSIGNMENT = re.compile(
+    r"[ \t]*(?:(?:[-*+]|\d{1,3}[.)])[ \t]+)?"
+    r"(?:`(?P<k1>[A-Za-z][\w.:-]{0,80})[ \t]*=[ \t]*(?P<v1>[^`\n|]{1,40})`"
+    r"|`(?P<k2>[A-Za-z][\w.:-]{0,80})`[ \t]*=[ \t]*`?(?P<v2>[^\s;,()|`]{1,40}"
+    r"(?:[ \t](?:ms|s|seconds?|minutes?|[KMG]i?B)\b)?)`?)")
+#: A key in brackets at the end of a value.
+_KEY_REMARK = re.compile(r"\(\s{0,4}[\w.:-]{0,60}?(?:[a-z][A-Z]|[_.:])[\w.:-]{0,60}\s{0,4}\)[\s.]{0,4}$")
+_METHOD_HEAD = re.compile(r"(?:http )?(?:method|verb)")
+_PATH_HEAD = re.compile(r"path|route|endpoint|url path")
+_CALLER_HEAD = re.compile(r"caller|calling service")
+_CALLEE_HEAD = re.compile(r"callee|callee service|called service|downstream(?: service)?")
+#: "Caller timeout", "callee's limit", "its limit".
+_SIDE_LABEL = re.compile(r"(?:(?P<side>caller|callee)(?:['\u2019]s|s)?|(?P<own>its|their))(?: own)? (?P<rest>.+)")
+#: Who else may be said not to retry.
+_OTHER_RETRIER = re.compile(
+    r"\b(?:you|callers?|clients?|consumers?|users?|operators?|sdk|library|driver|gateway|proxy)\b[^.;,]{0,30}$", re.I)
+#: A sentence behind a list of calls that speaks of another relation.
+_AFTER_LIST = re.compile(r"\b(?:not|never|no|nobody|nothing|calls? it|called by|callers?)\b", re.I)
+#: Words by which a page says that it takes a version from the API description.
+_FROM_SPEC = re.compile(r"\b(?:api description|openapi|swagger|info\.version|api specification)\b", re.I)
+#: Versions that an API description often keeps whatever is released.
+_PLACEHOLDER_VERSION = re.compile(r"0(?:\.\d+)*|1(?:\.0)*")
 
 _NUMBER_WORDS = {word: str(number) for number, word in enumerate(
     "zero one two three four five six seven eight nine ten".split())}
 _NUMBER = rf"\d+|{'|'.join(_NUMBER_WORDS)}"
 _NO_RETRY = re.compile(
     r"\b(?:(?:does not|doesn't|never|do not)\s+retr(?:y|ies)|no\s+retries|without\s+retries)\b"
-    r"(?=\s*(?:[.;,:)]|$))", re.I)
+    r"(?=(?:\s+(?:by itself|on its own|itself|automatically|of its own))?\s*(?:[.;,:)]|$))", re.I)
 _RETRY_COUNT = re.compile(
     rf"\bretr(?:y|ies)\s+(?:up\s+to\s+|at\s+most\s+)?(?P<n>{_NUMBER})\s+times\b"
     rf"|\b(?P<m>{_NUMBER})\s+retries\b"
@@ -443,6 +476,18 @@ class _Map:
                 return True
         return False
 
+    def held_key(self, key: str, service: int) -> str:
+        """The key of the sources that a page writes with another separator or a prefix: ``Desk:maxTries``."""
+        if key in self.key_holders:
+            return key
+        words = sysmap.key_words(key)
+        name = sysmap.key_words(self.nodes[service]["name"])
+        for held in sorted({fact.key for fact in self.values[service]}):
+            other = sysmap.key_words(held)
+            if words == other or f"{name}_{other}" == words or f"{name}_{words}" == other:
+                return held
+        return key
+
     def is_own_file(self, service: int, path: str) -> bool:
         """Whether a folder or the name of a file is called like the service."""
         return any(self.names.exactly(part) == service for part in [*path.split("/")[:-1], path.rsplit("/", 1)[-1].split(".")[0]])
@@ -567,10 +612,11 @@ class _Map:
             elif kind == "setting" and (not value or "_" not in sysmap.key_words(row["key"])
                                         or (service, row["root_id"], row["path"], row["line"]) in read_already):
                 continue                        # a key of one word ("port") is no name of a setting
+            doubt = "" if kind == "port" and _in_server_block(row["doubt"], row["key"], row["path"]) else row["doubt"]
             fact = _Fact(value, norm, row["root_id"], row["path"], row["line"],
                          row["key"] if kind == "setting" else
                          kind if kind not in ("owner", "port", "dependency", "endpoint") else "", node_id,
-                         row["origin"], row["doubt"], row["witness"], row["key"],
+                         row["origin"], doubt, row["witness"], row["key"],
                          _environment_set(row["environment"]), row["reading"])
             {"owner": self.owners, "port": self.ports, "dependency": self.dependencies,
              "endpoint": self.endpoints, "setting": self.values}.get(
@@ -615,6 +661,17 @@ def _last_part(key: str) -> str:
 def _key_parts(key: str) -> list[str]:
     """The words of a key without the names it stands under: RETRY, WAIT, MS."""
     return sysmap.key_words(_last_part(key)).split("_")
+
+
+def _in_server_block(doubt: str, key: str, path: str) -> bool:
+    """Whether a port is doubted only for standing in the server block of a well known framework."""
+    match = re.fullmatch(r'it stands under "(kestrel|play|quarkus)", which may be something else', doubt)
+    if match is None:
+        return False
+    name, wanted = path.rsplit("/", 1)[-1].lower(), _last_part(key).lower()
+    if match[1] == "kestrel":
+        return wanted == "url" and name.startswith("appsettings")
+    return wanted == "port" and name.startswith("application")
 
 
 def _environment_set(text: str) -> frozenset[str]:
@@ -801,6 +858,8 @@ class _Statement:
     reader: str = ""                    # who read the page
     doubt: str = ""                     # why no finding that rests on it is shown
     named: tuple[int, ...] = ()         # reader's list of calls: the other services its lines name
+    unit: str = ""                      # value check: the unit that the label or column head gives
+    context: str = ""                   # value check of a version: the line it stands on
 
 
 @dataclass
@@ -838,7 +897,8 @@ class _PassageReader:
             found += self._endpoints(0, len(self.plain), self.place.title_service, "title")
         else:
             for start, end in self._sentences():
-                found += self._labelled_line(start, end) or self._sentence(start, end)
+                found += self._assigned(start, end, self.place.title_service, "title") \
+                    or self._labelled_line(start, end) or self._sentence(start, end)
         return found
 
     def column_head(self, position: int) -> str:
@@ -872,6 +932,39 @@ class _PassageReader:
             if service is not None and match[3] not in ("80", "443"):
                 yield self._statement("port", service, "address", "port", *match.span(3))
 
+    def _assigned(self, start: int, end: int, service: int | None, how: str) -> list[_Statement]:
+        """"`key` = value" where the key is one of the sources. Empty for anything else."""
+        match = _ASSIGNMENT.match(self.text, start, end)
+        if match is None:
+            return []
+        first = "1" if match["k1"] else "2"
+        key = match["k" + first]
+        tail = self.plain[match.end():end].partition("\n")[0]
+        remark = re.split(r"[;.(]", tail, maxsplit=1)[0]
+        if tail.strip() and tail.lstrip()[0] not in ";,.(" and not (
+                tail.lstrip().startswith("in ") and compare.environments(remark)):
+            return []
+        if _NOT_PRESENT.search(self.plain, start, end) \
+                or _OWN_MACHINE.search(self.place.heading_path.rsplit(" > ", 1)[-1]):
+            return []                       # or a value for one's own machine
+        named = self.known.names.exactly(re.split(r"[.:]", key)[0]) if re.search(r"[.:]", key) else None
+        if named is not None:
+            if how == "table row" and named != service:
+                return []
+            service, how = named, "key"
+        held = key if service is None else self.known.held_key(key, service)
+        holders = self.known.key_holders.get(held, ())
+        if not holders or service is None and len(holders) != 1 \
+                or service is not None and len(holders) > 1 and service not in holders:
+            return []
+        if len(holders) == 1:
+            if service is not None and service not in holders:
+                return []
+            service, how = next(iter(holders)), "key"
+        a, b = match.span("v" + first)
+        return [self._statement("value", service, how, held, a, b, compare.environments(remark),
+                                kind="key", key=held)]
+
     # ---- tables
 
     def _table(self) -> Iterator[_Statement]:
@@ -883,6 +976,13 @@ class _PassageReader:
         heads = _cells(*lines[0])
         header = [_words(self.plain[a:b]) for a, b in heads]
         rows = [cells for cells in (_cells(*line) for line in lines[2:]) if len(cells) > 1]
+        units = [match["unit"] if (match := _HEAD_UNIT.search(self.plain[a:b])) else "" for a, b in heads]
+        yield from self._split_endpoints(header, rows)
+        sides = self._call_sides(header)
+        if sides:
+            for cells in rows:
+                yield from self._call_row(header, units, cells, *sides)
+            return
         turned = self._services_of_columns(heads)
         if turned:
             for cells in rows:
@@ -897,7 +997,7 @@ class _PassageReader:
                 parts = [cells[a:b] for cells in rows if len(cells) > a + 1]
                 owners = self._owner_columns(header[a:b], parts, 0)
                 for cells in parts:
-                    yield from self._row(header[a:b], cells, 0, owners)
+                    yield from self._row(header[a:b], cells, 0, owners, units[a:b])
             return
         owners = self._owner_columns(header, rows, service_column)
         above: int | None = None
@@ -912,7 +1012,72 @@ class _PassageReader:
             services = {name.service for name in names}
             clear = _leftover(self.plain[slice(*cells[column])], cells[column][0], names) == ""
             above = next(iter(services)) if len(services) == 1 and clear else None
-            yield from self._row(header, cells, service_column, owners)
+            yield from self._row(header, cells, service_column, owners, units)
+
+    def _one_service(self, start: int, end: int) -> int | None:
+        """The service of a cell that holds one certain service name and nothing else."""
+        names = self.known.names.find(self.plain, start, end)
+        services = {name.service for name in names}
+        if len(services) != 1 or _leftover(self.plain[start:end], start, names) \
+                or not any(name.is_strong for name in names):
+            return None
+        return services.pop()
+
+    def _split_endpoints(self, header: list[str], rows: list[list[tuple[int, int]]]) -> Iterator[_Statement]:
+        """"| Service | Method | Path |": an empty service cell means the service above."""
+        method = next((i for i, name in enumerate(header) if _METHOD_HEAD.fullmatch(name)), None)
+        path = next((i for i, name in enumerate(header) if _PATH_HEAD.fullmatch(name)), None)
+        if method is None or path is None:
+            return
+        column = next((i for i, name in enumerate(header) if _SERVICE_HEADER.fullmatch(name)), None)
+        above: int | None = None
+        for cells in rows:
+            if len(cells) <= max(method, path, column or 0):
+                continue
+            service, how = self.place.title_service, "title"
+            if column is not None:
+                if self.plain[slice(*cells[column])].strip():
+                    above = self._one_service(*cells[column])
+                service, how = above, "table row"
+            verb = self.plain[slice(*cells[method])].strip()
+            written = self.plain[slice(*cells[path])]
+            target = written.strip()
+            if service is None or not re.fullmatch(r"GET|POST|PUT|PATCH|DELETE|HEAD", verb) \
+                    or not re.fullmatch(r"/\S+", target):
+                continue
+            begin = cells[path][0] + len(written) - len(written.lstrip())
+            line = self.plain[self.plain.rfind("\n", 0, begin) + 1:].partition("\n")[0]
+            yield _Statement("endpoint", service, how, "endpoint", f"{verb} {target}", begin, begin + len(target),
+                             self.heading_environments, is_complete=not _denies(line, verb, target))
+
+    @staticmethod
+    def _call_sides(header: list[str]) -> tuple[int, int] | None:
+        """The columns of caller and callee, when another column says whose value it holds."""
+        caller = next((i for i, name in enumerate(header) if _CALLER_HEAD.fullmatch(name)), None)
+        callee = next((i for i, name in enumerate(header) if _CALLEE_HEAD.fullmatch(name)), None)
+        if caller is None or callee is None or caller > callee \
+                or not any(_SIDE_LABEL.fullmatch(name) for name in header):
+            return None
+        return caller, callee
+
+    def _call_row(self, header: list[str], units: list[str], cells: list[tuple[int, int]],
+                  caller: int, callee: int) -> Iterator[_Statement]:
+        """"| caller | its limit | callee | its limit |". A column that names no side states nothing."""
+        for index, cell in enumerate(cells[:len(header)]):
+            match = _SIDE_LABEL.fullmatch(header[index])
+            if match is None or index in (caller, callee) or len(cells) <= callee:
+                continue
+            side = match["side"] or ("callee" if index > callee else "caller" if index > caller else "")
+            service = self._one_service(*cells[{"caller": caller, "callee": callee}[side]]) if side else None
+            if service is None:
+                continue
+            rest = match["rest"]
+            if rest == "limit" and _single_atom(self.plain[slice(*cell)], ("duration",)):
+                rest = "timeout"
+            if rest == "limit" and units[index].lower() in _DURATION_UNITS:
+                rest = "timeout"
+            if _value_kind(rest):
+                yield from self._cell(rest, *cell, service, "table row", (), units[index])
 
     def _services_of_columns(self, heads: list[tuple[int, int]]) -> dict[int, int]:
         """Column -> service for a turned table, where every head but the first is a service."""
@@ -949,7 +1114,8 @@ class _PassageReader:
         return filled if len(filled) == 1 else set()
 
     def _row(self, header: list[str], cells: list[tuple[int, int]], service_column: int,
-             owners: set[int]) -> Iterator[_Statement]:
+             owners: set[int], units: list[str]) -> Iterator[_Statement]:
+        units = units + [""] * (len(cells) - len(units))
         column = service_column if service_column < len(cells) else 0
         names = self.known.names.find(self.plain, *cells[column])
         services = sorted({name.service for name in names})
@@ -965,8 +1131,9 @@ class _PassageReader:
                 yield from self._unknown_keys(*cells[index], self.place.title_service, "title")
                 environments = compare.environments(labels[index])
                 if not _DEFAULT_LABEL.search(labels[index]):
-                    yield from self._cell(label, *cells[index], self.place.title_service, "title",
-                                          environments)
+                    assigned = self._assigned(*cells[index], self.place.title_service, "title")
+                    yield from assigned or self._cell(label, *cells[index], self.place.title_service, "title",
+                                                      environments, units[index])
             return
         yield from self._owner_of_row(labels, cells, column, services, owners)
         text = self.plain[slice(*cells[column])]
@@ -983,11 +1150,12 @@ class _PassageReader:
         for index, cell in enumerate(cells):
             if index == column or index in owners:
                 continue
-            if on_other_page and _value_kind(_split_label(labels[index])[0]):
+            if on_other_page and _kind_of(_split_label(labels[index])[0], units[index]):
                 # On the page of a caller, "timeout" may be the caller's for this neighbour.
                 self._skip("the row is about another service than the title", "value", cell[0])
             else:
-                yield from self._cell(labels[index], *cell, services[0], "table row", ())
+                assigned = [] if on_other_page else self._assigned(*cell, services[0], "table row")
+                yield from assigned or self._cell(labels[index], *cell, services[0], "table row", (), units[index])
 
     def _skip_row(self, labels: list[str], cells: list[tuple[int, int]], column: int) -> None:
         for index, label in enumerate(labels[:len(cells)]):
@@ -1029,9 +1197,11 @@ class _PassageReader:
     # ---- labelled values
 
     def _cell(self, label: str, start: int, end: int, service: int | None, how: str,
-              environments: Iterable[str]) -> Iterator[_Statement]:
+              environments: Iterable[str], unit: str = "") -> Iterator[_Statement]:
         """A value with a label: a table cell, or the rest of a ``Label: value`` line."""
         name, stated = _split_label(label)
+        if not unit and (match := _HEAD_UNIT.search(label)):
+            unit = match["unit"]
         if name.endswith("s") and self.known.teams.is_owner_label(name[:-1]):
             name = name[:-1]
         environments = set(environments) | stated
@@ -1046,7 +1216,8 @@ class _PassageReader:
             if self.known.names.find(self.plain, start, end):
                 self._skip("another relation (not allowed, or called by)", "dependencies", start)
             return
-        check = "owner" if self.known.teams.is_owner_label(name) else _check_of(name)
+        check = "owner" if self.known.teams.is_owner_label(name) else \
+            _check_of(name) or ("value" if _kind_of(name, unit) else None)
         if check is None:
             yield from self._endpoints(start, end, service, how)
             return
@@ -1059,9 +1230,26 @@ class _PassageReader:
                 yield self._statement("port", service, how, name, start + match.start(),
                                       start + match.end(), environments)
         else:
-            kind = _value_kind(name) if check == "value" else ""
+            kind = _kind_of(name, unit) if check == "value" else ""
+            held = self._key_beside(start, end, service, kind)
+            if held:
+                yield from self._key_value(held, start, end, service, how, environments)
+                return
+            line = self.plain[self.plain.rfind("\n", 0, start) + 1:].partition("\n")[0]
+            context = line if kind == "version" else ""
             for a, b, stated in self._by_environment(start, end, environments, check):
-                yield self._statement(check, service, how, name, a, b, stated, kind=kind)
+                yield self._statement(check, service, how, name, a, b, stated, kind=kind, unit=unit,
+                                      context=context)
+
+    def _key_beside(self, start: int, end: int, service: int, kind: str) -> str:
+        """The key of the service that a value names in brackets: "24 s (`saveTimeoutSeconds`)"."""
+        pattern = _VALUE_KEYS.get(kind)
+        if pattern is None:
+            return ""
+        named = {word for found in re.findall(r"\(\s*([A-Za-z][\w.:-]*\w)\s*\)", self.plain[start:end])
+                 if (word := self.known.held_key(found, service))
+                 and service in self.known.key_holders.get(word, ()) and pattern.search(sysmap.key_words(word))}
+        return named.pop() if len(named) == 1 else ""
 
     def _by_environment(self, start: int, end: int, environments: set[str],
                         check: str = "value") -> Iterator[tuple[int, int, set[str]]]:
@@ -1105,6 +1293,12 @@ class _PassageReader:
         if _FORBIDDEN_HEADING.search(self.place.heading_path):
             self._skip("under a heading about what is not allowed", "dependencies", start)
             return
+        listed = self.known.names.find(self.plain, start, end)
+        other = max((match.start() for match in _AFTER_LIST.finditer(self.plain, start, end)), default=0)
+        if listed and other:
+            for match in re.compile(r"[.;](?=\s)").finditer(self.plain, listed[0].end, other):
+                end = match.start()             # "... and osmund. It must not call thornby."
+                break
         text = self.plain[start:end]
         names = self.known.names.find(self.plain, start, end)
         leftover = _leftover(text, start, names)
@@ -1126,6 +1320,7 @@ class _PassageReader:
             self._skip("no single service", "value", start)
         elif not self.known.names.find(self.plain, start, end):     # an address is a port check
             for a, b, stated in self._by_environment(start, end, environments):
+                b = a + len(_KEY_REMARK.sub("", self.plain[a:b]).rstrip())         # "(`theKey`)."
                 yield self._statement("value", service, how, key, a, b, stated, kind="key", key=key)
 
     def _endpoints(self, start: int, end: int, service: int | None,
@@ -1250,7 +1445,8 @@ class _PassageReader:
             if team:
                 yield "owner", "", *team.span()
         for match in _NO_RETRY.finditer(self.plain, start, end):
-            yield "value", "retries", *match.span()
+            if not self._is_advice(start, match):
+                yield "value", "retries", *match.span()
         for pattern, kind in ((_RETRY_COUNT, "retries"), (_REPLICA_COUNT, "replicas"),
                               (_TIMEOUT_VALUE, "timeout"), (_RATE_VALUE, "requests_per_"),
                               (_MEMORY_VALUE, "memory_limit"), (_BODY_VALUE, "max_body"),
@@ -1259,6 +1455,18 @@ class _PassageReader:
                 found = match.groupdict()
                 group = next(name for name in ("n", "m", "o") if found.get(name))
                 yield "value", kind + (found.get("p") or "").lower(), *match.span(group)
+
+    def _is_advice(self, start: int, match: re.Match[str]) -> bool:
+        """Whether "do not retry" tells a person what to do, or the sentence is about who calls."""
+        before = self.plain[start:match.start()].rstrip()
+        if _OTHER_RETRIER.search(before):
+            return True
+        words = " ".join(match.group().lower().split())
+        if not (words.startswith("do not") or words == "never retry"):
+            return False
+        if re.search(r"\b(?:we|they|services)$", before, re.I):
+            return False
+        return not any(name.end >= start + len(before) for name in self.known.names.find(self.plain, start, match.start()))
 
     def _called_services(self, start: int, end: int) -> Iterator[_Statement]:
         """"<service> calls a, b and c". Prose need not be complete, so only extras count."""
@@ -1342,7 +1550,8 @@ def _leftover(text: str, offset: int, names: list[_Name]) -> str:
 
 def _value_kind(label: str) -> str:
     """The kind of value a label names. Every word of the label must be accounted for."""
-    text = re.sub(r"\btime[ -](?:out|limit)s?\b", "timeout", label)
+    text = re.sub(r"\b(?:time[ -](?:out|limit|budget)s?|max(?:imum)? wait(?:ing)?(?: time)?|patience"
+                  r"|gives up after)\b", "timeout", label)
     text = re.sub(r"\b(timeout|deadline|version|release)s\b", r"\1", text)
     text = re.sub(r"\b(\w+) (?=\1\b)", "", text)
     for kind, (names, beside) in _VALUE_WORDS.items():
@@ -1351,6 +1560,12 @@ def _value_kind(label: str) -> str:
         if named and words <= beside | {word for name in named for word in name.split()}:
             return kind
     return ""
+
+
+def _kind_of(name: str, unit: str) -> str:
+    """``_value_kind``, and "Rate (per minute)", whose unit says what kind of rate it is."""
+    period = unit.lower().startswith(("per ", "rp"))
+    return _value_kind(name) or ("rate" if period and name in ("rate", "limit", "request rate", "throttle") else "")
 
 
 def _is_about_time(heading: str) -> bool:
@@ -1681,11 +1896,27 @@ class _Judge:
             pass
         elif len({atom.norm for _, atom in own or pairs}) > 1:
             hidden = "the manifests give several values"
-        elif not own:
+        elif not own and not self._version_from_spec(statement, pairs):
             hidden = "only the API description gives a version"
         here, there = (_with_noun(statement.kind, side) for side in (stated[0], atom))
         return [_Difference(here, fact, there, stated[0].type, stated[0].norm, atom.norm,
                             stated[0].unit, hidden)]
+
+    def _version_from_spec(self, statement: _Statement, pairs: list[tuple[_Fact, Atom]]) -> bool:
+        """Whether a difference from the version of an API description is shown.
+
+        It is when the page says that it takes the version from there, or when nothing else gives the
+        service a version, the description lies in the service's own folder and its number is not
+        one that descriptions commonly never change.
+        """
+        if _FROM_SPEC.search(statement.context):
+            return True
+        if any(fact.key == "version" for fact in self.known.settings[statement.service]) \
+                or any("VERSION" in (words := sysmap.key_words(fact.key).split("_")) and "API" not in words
+                       for fact in self.known.values[statement.service]):
+            return False
+        return all(self.known.is_own_file(statement.service, fact.path)
+                   and not _PLACEHOLDER_VERSION.fullmatch(atom.norm) for fact, atom in pairs)
 
     @staticmethod
     def _weigh_values(pairs: list[tuple[_Fact, Atom]],
@@ -1813,7 +2044,7 @@ def _single_atom(text: str, types: tuple[str, ...]) -> Atom | None:
 
 
 def _key_unit(key: str) -> str:
-    return next((unit for pattern, unit in _KEY_UNITS if pattern.search(key.upper())), "")
+    return next((unit for pattern, unit in _KEY_UNITS if pattern.search(sysmap.key_words(key))), "")
 
 
 def _period(name: str) -> str:
@@ -1841,11 +2072,22 @@ def _rate_atoms(text: str, period: str) -> list[Atom]:
 def _stated_atoms(statement: _Statement, fact: _Fact) -> list[Atom]:
     """The value of the document's side; more than one when it is given in several units."""
     raw = " ".join(statement.raw.split())
+    unit = statement.unit
     if statement.kind == "rate":
-        return _rate_atoms(raw, _period(statement.label))
+        return _rate_atoms(raw, _period(unit) or _period(statement.label))
+    if statement.kind in ("timeout", "max_body", "memory_limit") \
+            and unit.lower() in (_DURATION_UNITS if statement.kind == "timeout" else _SIZE_UNITS):
+        bare = " ".join(word for word in raw.split()
+                        if word not in ("in", "on", "for") and not compare.environments(word))
+        if re.fullmatch(r"\d+(?:\.\d+)?", bare):
+            raw = f"{bare} {unit}"
     if statement.kind == "version":
-        found = {match[1] for match in _VERSION_NUMBER.finditer(raw)}
-        return [Atom("version", raw, version, "", 0, len(raw)) for version in found] \
+        # "11.2.4 (.NET 9.0)": what stands in brackets is something else.
+        outside = re.sub(r"\([^)]*\)", " ", raw)
+        found = {match[1] for match in _VERSION_NUMBER.finditer(outside)} \
+            or {match[1] for match in _VERSION_NUMBER.finditer(raw)}
+        shown = outside.strip(" *.") if _VERSION_NUMBER.search(outside) else raw
+        return [Atom("version", shown, version, "", 0, len(shown)) for version in found] \
             if len(found) == 1 else []
     if statement.kind in ("timeout", "max_body", "memory_limit"):
         kind = "duration" if statement.kind == "timeout" else "size"
@@ -2250,7 +2492,7 @@ class _AddedStatements:
     def _setting(self, reading: readings.Reading, reader: _PassageReader, common: dict) -> _Statement | None:
         """A key with its value, or a key that no source holds any more."""
         key, common = reading.key, {**common, "label": reading.key}
-        key = self._held_key(key, common["service"])
+        key = self.known.held_key(key, common["service"])
         holders = self.known.key_holders.get(key, ())
         if holders:
             if len(holders) == 1 and not self._stands_on_line(common["service"], common["start"], reader):
@@ -2281,18 +2523,6 @@ class _AddedStatements:
         stop = reader.plain.find("\n", start)
         return any(name.service == service for name in self.known.names.find(
             reader.plain, begin, len(reader.plain) if stop < 0 else stop))
-
-    def _held_key(self, key: str, service: int) -> str:
-        """The key of the sources that a page writes with another separator or a prefix: ``Desk:maxTries``."""
-        if key in self.known.key_holders:
-            return key
-        words = sysmap.key_words(key)
-        name = sysmap.key_words(self.known.nodes[service]["name"])
-        for held in sorted({fact.key for fact in self.known.values[service]}):
-            other = sysmap.key_words(held)
-            if words == other or f"{name}_{other}" == words or f"{name}_{words}" == other:
-                return held
-        return key
 
     def _one_list(self, statements: list[_Statement], complete: bool, reader: _PassageReader) -> _Statement:
         """The calls that a line, or a list that the reader calls complete, states for one service.
