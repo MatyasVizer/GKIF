@@ -74,6 +74,18 @@ class EveryLineTest(AccountCase):
     def wiki_root(self) -> int:
         return self.conn.execute("SELECT root_id FROM root WHERE label = 'wiki'").fetchone()[0]
 
+    def test_what_the_sources_do_not_know_is_named(self):
+        """An owner, a caller or a setting that no source holds is where "not checked" is needed most."""
+        body = ("# Things\n\n| Service | Squad | Is called by | Notes |\n|---|---|---|---|\n| shop-orders | Zebra | the tills | busy in May |\n\n"
+                "- Owner: Zebra\n\nAll three callers wait for it.\n\nPrices come from the pricing service.\n\nRaise `order-save-patience` first.\n")
+        self.scan({"unknown.md": HEAD + body})
+        entries = {(entry["value"], entry["kind"]): entry["state"] for entry in account.rows_of_page(self.conn, self.wiki_root(), "unknown.md")}
+        for wanted in (("Zebra", "owner"), ("the tills", "calls"), ("All three callers", "calls"), ("the pricing service", "calls"),
+                       ("order-save-patience", "setting")):
+            with self.subTest(wanted):
+                self.assertEqual(entries.get(wanted), "not checked", entries)
+        self.assertNotIn("busy in May", {value for value, _ in entries})
+
     def test_a_list_that_lacks_a_known_call_does_not_agree(self):
         files = {"shop-orders/settings.toml": '[default.services]\nshop-mail = "http://shop-mail:80"\nshop-ledger = "http://shop-ledger:80"\n'}
         self.scan({"list.md": HEAD + "# Order service (shop-orders)\n\nIt calls shop-mail and the outside agency.\n"}, files=files)

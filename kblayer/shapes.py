@@ -20,7 +20,7 @@ from kblayer import compare, conformance as c, sysmap
 
 #: Words of a team's name that do not tell teams apart.
 GENERIC_TEAM_WORDS = frozenset(
-    "eng engineering team teams squad crew guild tribe dev developers help support oncall on call".split())
+    "sq eng engineering team teams squad crew guild tribe dev developers help support oncall on call".split())
 _SUFFIX = r"(?:[-_ ](?:eng|engineering|team|squad|crew|guild|tribe|help|support|oncall|on-call))"
 #: Team names that only a page writes, in forms that can be nothing else.
 _PAGE_TEAM = re.compile(
@@ -83,7 +83,7 @@ class Roster:
         names = "|".join("[-_ ]".join(map(re.escape, name.split("-")))
                          for name in sorted(self.cores, key=lambda n: (-len(n), n)))
         self.pattern = re.compile(
-            rf"(?<![\w/.-])(?P<pre>@[\w.-]+/|#|team[-_ ])?(?P<core>{names})(?![A-Za-z0-9])"
+            rf"(?<![\w/.-])(?P<pre>@[\w.-]+/|#|(?:team|squad|sq|crew|guild|tribe)[-_ ])?(?P<core>{names})(?![A-Za-z0-9])"
             rf"(?P<post>{_SUFFIX}{{0,2}})(?P<mail>@[\w.-]*\w)?(?![\w-])", re.I) if names else None
 
     def find(self, plain: str, start: int = 0, end: int | None = None,

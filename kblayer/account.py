@@ -90,6 +90,16 @@ _CALLING = re.compile(r"\b(?:call(?:s|ed|er|ers|ing)?|depend\w*|uses?|used by|up
 _SAYS_RETRIES = re.compile(r"\bretr(?:y|ies|ied|ying)\b", re.I)
 _SAYS_ENDPOINT = re.compile(r"(?-i:\b(?:DELETE|PUT|PATCH|POST)\b)(?!\s+/)|\b(?:can|cannot|may|must)\s+(?:not\s+)?(?:only\s+)?be\s+(?:deleted|cancelled|removed|withdrawn|undone)\b"
                             r"|\bto\s+(?:undo|cancel|delete|withdraw)\b", re.I)
+#: "All three callers", "two services call it", "the three backends": other services without their names.
+_COUNTS_SERVICES = re.compile(
+    r"\b(?:(?:all\s+)?(?:two|three|four|five|six|seven|eight|nine|ten|\d{1,2})|all|both)\s+(?:(?:of|other|the|our|more|[a-z]+-[a-z]+)\s+){0,2}"
+    r"(?:services|programs|apps|callers|backends|neighbours|neighbors|consumers|clients|upstreams|dependencies)\b", re.I)
+#: "the pricing service", "from the pricing and catalogue services": everyday names that the sources need not know.
+_SERVICE_IN_WORDS = re.compile(r"\bthe\s+(?:[\w-]+\s+){1,4}(?:services?|apps?)\b", re.I)
+#: A setting written as code in small letters: `stock-count-timeout`.
+_MARKED_NAME = re.compile(r"`([a-z][a-z0-9]*(?:[-_][a-z0-9]+){1,6})`")
+_NOTHING = re.compile(r"[\s\u2013\u2014-]*|n/?a|none|nobody|nothing|-", re.I)
+_LABELLED = re.compile(r"^\s*(?:[-*+]\s+)?(?P<label>[A-Z][\w '/-]{1,40}?)\s*:\s+(?P<rest>\S.*)$")
 #: Lines that only lead to other pages.
 _LEADS_ON = re.compile(r"^\W*(?:see(?: also)?|more(?: in| on| about)?|related|back to|read|next|previous)\b", re.I)
 _CODE_COLUMN = re.compile(r"\b(?:code|status|http)\b", re.I)
@@ -259,6 +269,7 @@ def write(conn: sqlite3.Connection, scan_id: int | None, known, notes: dict, pas
         noted = notes.get((place.root_id, place.path, place.start_line), {})
         entries = _entries(passage, place, known, tokens, noted, history)
         _overlay(conn, place.body_hash, passage.text, entries)
+        _several(passage, known, entries)
         for entry in entries:
             offset = passage.lines.of(entry["start"])
             entry.update(root_id=place.root_id, root=place.root, path=place.path, body_hash=place.body_hash,
@@ -357,6 +368,8 @@ def _mentions(passage: _Passage, place, known, made: dict, title: str, history: 
             subject = names[0].service      # the service that the row is about
         else:
             subject = own if own is not None else names[0].service if names and here else None
+        subject_name = title or (known.nodes[subject]["name"] if subject is not None else "")
+        _unknown(passage, begin, end, made, subject_name, history)
         texts = known.nodes
         for name in names:
             span = (name.start, name.end)
@@ -365,15 +378,68 @@ def _mentions(passage: _Passage, place, known, made: dict, title: str, history: 
                 continue
             made[span] = _entry(*span, passage.plain[span[0]:span[1]], texts[subject]["name"] if subject is not None else "",
                                 "calls", NOT_CHECKED, history or MENTION)
-        subject_name = title or (texts[subject]["name"] if subject is not None else "")
         for team in known.roster.find(passage.plain, begin, end):
             if not any(a < team.end() and team.start() < b for a, b in made):
                 made[team.span()] = _entry(*team.span(), team.group(), subject_name, "owner", NOT_CHECKED, history or MENTION)
-        for kind, pattern in (("retries", _SAYS_RETRIES), ("endpoints", _SAYS_ENDPOINT)):
+        nothing_yet = not any(span[0] < end and begin < span[1] for span in made)
+        for kind, pattern in (("retries", _SAYS_RETRIES), ("endpoints", _SAYS_ENDPOINT), ("calls", _COUNTS_SERVICES),
+                              *((("calls", _SERVICE_IN_WORDS),) if nothing_yet and passage.kind != "table" else ())):
             match = pattern.search(passage.plain, begin, end)
-            if match and not any(entry["kind"] == kind for entry in here.values()) \
+            if match and (kind == "calls" or not any(entry["kind"] == kind for entry in here.values())) \
                     and not any(a < match.end() and match.start() < b for a, b in made):
                 made[match.span()] = _entry(*match.span(), match.group(), subject_name, kind, NOT_CHECKED, history or MENTION)
+
+
+def _unknown(passage: _Passage, begin: int, end: int, made: dict, service: str, history: str) -> None:
+    """What stands where a value belongs and is nothing that the sources know: a team, a caller, a setting.
+
+    Of all lines these need the word "not checked" most: the sources may not have been read far enough.
+    """
+    def add(start: int, stop: int, kind: str) -> None:
+        if passage.plain[start:stop].strip() and not any(a < stop and start < b for a, b in made):
+            made[start, stop] = _entry(start, stop, passage.plain[start:stop], service, kind, NOT_CHECKED, history or NO_SOURCE)
+
+    for match in _MARKED_NAME.finditer(passage.text, begin, min(len(passage.text), end)):
+        if passage.plain[match.start(1):match.end(1)] == match[1] and not _FILE_NAME.search(match[1]):
+            add(*match.span(1), "setting")
+    if passage.kind == "table":
+        position = begin
+        for part in passage.plain[begin:end].split("|"):
+            start, stop = position + len(part) - len(part.lstrip()), position + len(part.rstrip())
+            position += len(part) + 1
+            if stop - start < 2 or stop - start > 80 or _NOTHING.fullmatch(part.strip()):
+                continue
+            head = passage.column_head(start)
+            if _OWNING.search(head):
+                add(start, stop, "owner")
+            elif _CALLING.search(head):
+                add(start, stop, "calls")
+    elif match := _LABELLED.match(passage.plain[begin:end]):
+        kind = "owner" if _OWNING.search(match["label"]) else "calls" if _CALLING.search(match["label"]) else ""
+        if kind and not _NOTHING.fullmatch(match["rest"].strip(" .")):
+            add(begin + match.start("rest"), min(begin + match.end("rest"), begin + match.start("rest") + 80), kind)
+
+
+def _several(passage: _Passage, known, entries: list[dict]) -> None:
+    """A row for several services with several values in a cell: which belongs to which was not compared."""
+    if known is None or passage.kind != "table":
+        return
+    for entry in entries:
+        if entry["state"] != AGREES or entry["finding_id"] or entry["service"] and entry["kind"]:
+            continue
+        begin = passage.plain.rfind("\n", 0, entry["start"]) + 1
+        cells = passage.line_of(entry["start"]).split("|")
+        if any(len({name.service for name in known.names.find(cell, 0, len(cell))}) > 1 for cell in cells) \
+                and any("," in cell and a <= entry["start"] < b for cell, a, b in _cells_of(cells, begin)):
+            entry.update(state=NOT_CHECKED, reason="the row holds values of several services", source="")
+
+
+def _cells_of(cells: list[str], begin: int) -> list[tuple[str, int, int]]:
+    found = []
+    for cell in cells:
+        found.append((cell, begin, begin + len(cell)))
+        begin += len(cell) + 1
+    return found
 
 
 def _equals(text: str, compared: Atom | None) -> bool:
