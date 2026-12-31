@@ -60,7 +60,8 @@ def measure(estate: str, with_reader: bool, work: Path) -> dict:
     outcomes = lines["outcomes"]
     return {"outdated": lines["outdated"], "warned": outcomes["shown"], "to_check": outcomes["to check"],
             "not_checked": outcomes["not checked"], "unnoticed": lines["unnoticed"], "false_warned": lines["false_shown"],
-            "false_to_check": lines["false_to_check"], "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
+            "false_to_check": lines["false_to_check"], "values": sum(lines["account"].values()),
+            "open_values": lines["account"].get("not checked", 0), "questions": sum(facts["all"].values()) - facts["all"]["not a kind"],
             "answered": facts["all"]["right"] + facts["all"]["offered"], "wrong": facts["all"]["wrong"],
             "find_leads": asked.get("facts", 0), "others": stages["retrieval"]["other_questions"],
             "unreached": stages["retrieval"]["other_unreached"]}
@@ -80,7 +81,7 @@ def compare(results: dict[str, dict], floors: dict[str, dict]) -> list[str]:
 
 
 def table(results: dict[str, dict]) -> str:
-    head = ("Estate", "Outdated lines", "Warned of", "To check", "Said to be unchecked", "Unnoticed", "False warnings", "Falsely to check",
+    head = ("Estate", "Outdated lines", "Warned of", "To check", "Said to be unchecked", "Unnoticed", "False warnings", "Falsely to check", "Values not checked",
             "Facts answered", "Wrong", "find leads with it", "Other kinds not reached")
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for mode in ("rules", "reader"):
@@ -90,7 +91,7 @@ def table(results: dict[str, dict]) -> str:
         total = {key: sum(row[key] for row in rows.values()) for key in next(iter(rows.values()))}
         for name, row in [*rows.items(), (f"all, {mode}", total)]:
             lines.append(f"| {name} | {row['outdated']} | {row['warned']} | {row['to_check']} | {row['not_checked']} | {row['unnoticed']} "
-                         f"| {row['false_warned']} | {row['false_to_check']} | {row['answered']}/{row['questions']} | {row['wrong']} "
+                         f"| {row['false_warned']} | {row['false_to_check']} | {row['open_values']}/{row['values']} | {row['answered']}/{row['questions']} | {row['wrong']} "
                          f"| {row['find_leads']} | {row['unreached']}/{row['others']} |")
     return "\n".join(lines)
 

@@ -8,9 +8,9 @@ fact of the key exactly one of these holds, the first that applies:
 
     shown         a certain difference about this fact is shown on this line
     to check      a probable difference about this fact is given on this line, marked as one to look at
-    not checked   the layer says of a value on this line that it was not checked
+    not checked   the layer says of this value that it was not checked
     other fact    something else on the line is flagged, this fact is not mentioned
-    reassured     the layer says that the values of this line agree with their source
+    reassured     the layer says that this value agrees with a source
     silent        nothing at all is said about the line
 
 The last three are failures: nobody who relies on the layer would look at the line. The first three are not
@@ -78,14 +78,28 @@ def differences(conn: sqlite3.Connection, root: str) -> dict[tuple[str, int], li
     return found
 
 
-def says(conn: sqlite3.Connection, root: str, page: str, line: int) -> tuple[str, dict]:
-    """What ``check`` answers for one line: ('not checked' | 'reassured' | 'silent', the entry)."""
-    entry = api.check(conn, [{"path": f"{root}/{page}", "lines": str(line)}])["items"][0]
-    if entry.get("not_checked"):
-        return "not checked", entry
-    if entry.get("verdict") == "VALUES_MATCH_SOURCE":
-        return "reassured", entry
-    return "silent", entry
+def has_account(conn: sqlite3.Connection) -> bool:
+    return conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'account'").fetchone() is not None
+
+
+def accounted(conn: sqlite3.Connection, root: str, line: dict) -> str:
+    """What the layer says of the outdated value itself: 'not checked', 'reassured', or 'silent'.
+
+    Another value on the line that is said to be unchecked does not count. For a list of calls the list is the value.
+    """
+    if not has_account(conn):
+        entry = api.check(conn, [{"path": f"{root}/{line['page']}", "lines": str(line["line"])}])["items"][0]
+        return "reassured" if entry.get("verdict") == "VALUES_MATCH_SOURCE" else "silent"
+    rows = conn.execute("SELECT value, kind, service, state FROM account WHERE root = ? AND path = ? AND line <= ? AND end_line >= ?",
+                        (root, line["page"], line["line"], line["line"])).fetchall()
+    kind, quote = line["fact_id"].partition(".")[2], _plain(line["quote"])
+    if kind in CALLS:
+        states = [row["state"] for row in rows if row["kind"] == "calls" and (row["service"] or _plain(row["value"]) in quote)]
+    else:
+        states = [row["state"] for row in rows if (value := _plain(row["value"])) and (value in quote or quote in value)]
+    if "not checked" in states:
+        return "not checked"
+    return "reassured" if "agrees" in states else "silent"
 
 
 def measure(state: Path, estate: Path, root: str = "wiki") -> dict:
@@ -102,7 +116,7 @@ def measure(state: Path, estate: Path, root: str = "wiki") -> dict:
             elif mine:
                 outcome = "to check"
             else:
-                outcome, _ = says(conn, root, line["page"], line["line"])
+                outcome = accounted(conn, root, line)
                 if outcome == "silent" and here:
                     outcome = "other fact"
             counts["certain" if line["kind"] == "plain" else "contact or other side"][outcome] += 1
@@ -112,6 +126,8 @@ def measure(state: Path, estate: Path, root: str = "wiki") -> dict:
         alarms = [{"page": page, "line": number, "level": "shown" if any(one["display"] == 1 for one in ones) else "to check",
                    "about": [f"{one['service']} {one['check']}: {one['value']}" for one in ones][:3]}
                   for (page, number), ones in sorted(found.items()) if (page, number) not in places]
+        account = dict(conn.execute("SELECT state, COUNT(*) FROM account WHERE root = ? GROUP BY state", (root,)).fetchall()) \
+            if has_account(conn) else {}
         flagged = {level: sum(any(one["display"] == number for one in ones) for ones in found.values()) for level, number in (("shown", 1), ("to check", 2))}
     finally:
         conn.close()
@@ -120,7 +136,7 @@ def measure(state: Path, estate: Path, root: str = "wiki") -> dict:
             "by_kind": {name: {one: count[one] for one in STATES if count[one]} for name, count in counts.items()},
             "unnoticed": sum(total[name] for name in FAILURES), "lines_flagged": flagged,
             "false_shown": sum(one["level"] == "shown" for one in alarms), "false_to_check": sum(one["level"] == "to check" for one in alarms),
-            "missed": rows, "false_alarms": alarms}
+            "account": account, "missed": rows, "false_alarms": alarms}
 
 
 def main() -> int:
