@@ -186,7 +186,7 @@ class SubjectTest(FactsCase):
         self.assertIn("Nothing was guessed", result["message"])
         self.assertEqual(result["nearest"], [{"service": "marblewick", "because": "similar name"}])
         self.assertEqual(result["known_services"], ["marblewick", "thornby"])
-        [near] = self.ask("crate office")["nearest"]
+        [near] = self.ask("crate")["nearest"]
         self.assertEqual((near["service"], near["because"]), ("marblewick", "title of a page"))
         self.assertEqual(self.ask("marblewick and thornby")["services"], ["marblewick", "thornby"])
 
@@ -364,18 +364,37 @@ class WordsTest(QuestionCase):
         self.quill()
         for query in ("What is the time budget for one piece of work?", "who do I call about it?",
                       "After what time does the harbour service abort a job?", "max wait of quillfin and thornby",
-                      "Which key holds the retry count of quillfin or ostrel?", "the letter desk: how long may a request take",
+                      "Which key holds the retry count of quillfin or ostrel?",
                       "no crate found near quillfin yesterday", "What should I know?"):
             with self.subTest(query):
                 self.assertNotIn("service_facts", api.find(self.conn, query))
-        self.assertNotIn("facts", self.ask("letter desk"))
         self.assertEqual(self.ask("the letter desk service")["service"], "quillfin")
+
+    def test_the_name_that_a_title_sets_apart_and_that_it_is_said(self):
+        self.quill()
+        for query in ("the letter desk: how long may a request take", "What is the time limit of the letter desk?"):
+            with self.subTest(query):
+                found = self.led(query)
+                self.assertEqual(found["service"], "quillfin")
+                self.assertIn('"Letter desk (quillfin)"', found["understood_from"])
+        self.assertEqual(self.ask("letter desk")["service"], "quillfin")
+        self.assertNotIn("understood_from", self.ask("quillfin"))
+        self.assertNotIn("facts", self.ask("letter"))
+        self.assertNotIn("facts", self.ask("desk letter"))
+
+    def test_a_title_that_says_what_the_page_is_names_nothing(self):
+        for title in ("quillfin: release notes", "quillfin, on call guide", "How quillfin sorts letters", "Letters and parcels of quillfin"):
+            with self.subTest(title):
+                self.build({"services/quillfin/settings.toml": QUILL_SETTINGS}, {"services/quillfin.md": f"# {title}\n"})
+                other = title.replace("quillfin", "").strip(" :,")
+                self.assertNotIn("facts", self.ask(other))
 
     def test_another_name_that_two_services_share_names_neither(self):
         self.build({"services/quillfin/settings.toml": QUILL_SETTINGS, "services/pennant/settings.toml": "[default]\nport = 7500\n"},
                    {"services/quillfin.md": QUILL_PAGE, "services/pennant.md": "# Letter desk (pennant)\n"})
         self.assertNotIn("service_facts", api.find(self.conn, "What is the time limit of the letter desk service?"))
         self.assertCountEqual(self.ask("letter desk service")["services"], ["pennant", "quillfin"])
+        self.assertCountEqual(self.ask("letter desk")["services"], ["pennant", "quillfin"])
 
 
 class ServedTest(FactsCase):
