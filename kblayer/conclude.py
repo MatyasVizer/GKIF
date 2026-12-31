@@ -2,7 +2,8 @@
 
 ``kb_conclude`` and ``kblayer conclude`` come here through ``api.conclude``. No model is called.
 For each conclusion: does every cited place exist in the last scan, is the quote on those lines,
-does the value stand on them, was the file served to the agent earlier in this session, and does
+does the value stand on them (as written, as another writing
+of it, or as the layer read that line; a value of several parts part by part), was the file served to the agent earlier in this session, and does
 the layer hold a shown difference from a source, or a later version, for those lines. Paths,
 lines, quotes and statuses are resolved as ``api.check`` resolves them.
 
@@ -18,6 +19,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from dataclasses import dataclass
 from typing import Any
 
 from kblayer import api, atoms, compare, coverage, redact, store, trace, verdicts
@@ -46,8 +48,15 @@ MAX_SHOWN_REASON = 260
 def run(conn: sqlite3.Connection, trace_conn: sqlite3.Connection, session_id: str, arguments: dict) -> dict:
     """Check the conclusions of one call. ``arguments`` fit ``mcp_server.CONCLUDE_SCHEMA``."""
     served = _Served(conn, trace_conn, session_id, arguments["question"])
-    checked = [_conclusion(conn, served, number, given)
+    reading = _Reading(conn)
+    checked = [_conclusion(conn, served, reading, number, given)
                for number, given in enumerate(arguments["conclusions"], 1)]
+    for conclusion in checked:
+        for place in conclusion["evidence"]:
+            for working in ("place", "first", "last"):
+                place.pop(working, None)
+            for difference in place["differences"]:
+                difference.pop("place", None)
     question, kept = _clean(arguments["question"]), trace.queries_kept()
     record = {
         "question": question if kept else "",
@@ -94,37 +103,27 @@ def _shown(conclusion: dict) -> dict:
 
 # --------------------------------------------------------------------------- one conclusion
 
-def _conclusion(conn: sqlite3.Connection, served: "_Served", number: int, given: dict) -> dict:
+def _conclusion(conn: sqlite3.Connection, served: "_Served", reading: "_Reading", number: int, given: dict) -> dict:
     value = given.get("value")
-    places = [_place(conn, served, item, value) for item in given.get("evidence") or []]
+    places = [_place(conn, served, item) for item in given.get("evidence") or []]
     entry: dict = {"n": number, "claim": _clean(given["claim"]), "evidence": places}
     if value is not None:
         entry["value"] = _clean(value)
-    reasons: list[str] = []
-    sources: list[dict] = []
-
     missing = [p for p in places if not p["found"]]
-    reasons += [f"{p['path']} {p['lines']}: {p['problem']}" for p in missing]
     found = [p for p in places if p["found"]]
-    holding = [p for p in found if p.get("value_found")]
+    reasons = [f"{p['path']} {p['lines']}: {p['problem']}" for p in missing]
 
-    # A difference does not count against a claim that already states the source's value and cites a clean place for it.
-    differing = [p for p in found if p["differences"]]
-    clean = [p for p in holding if not p["differences"]]
-    against: list[dict] = []
-    for place in differing:
-        for difference in place["differences"]:
-            if value is not None and clean and difference.get("value") and _states(value, difference["value"]):
-                reasons.append(f"{place['path']} {place['lines']} differs from its source; your value is the source's")
-                continue
-            if value is not None and place.get("value_found") and _about_another_value(value, difference):
-                reasons.append(f"{place['path']} {place['lines']} also differs from its source about another value: "
-                               f"{difference['text']}")
-                continue
-            against.append(difference)
-            reasons.append(f"{place['path']} {place['lines']}: {difference['text']}")
-            if difference.get("path") and difference not in sources:
-                sources.append({k: difference[k] for k in ("path", "line", "value", "kind") if difference.get(k)})
+    absent: list[str] = []
+    notes: list[str] = []
+    if value is not None and found:
+        absent, notes = _check_value(reading, value, found)
+    for place in found:
+        span = place.pop("span")
+        shown = span.lines[place.pop("holding")] if "holding" in place else span.segment
+        place["excerpt"] = verdicts.one_line(redact.redact(shown, "code", span.path).text, MAX_EXCERPT)
+
+    against, differences, sources = _differences(value, found)
+    reasons += differences
 
     if not places:
         support = NO_EVIDENCE
@@ -133,13 +132,15 @@ def _conclusion(conn: sqlite3.Connection, served: "_Served", number: int, given:
         support = NOT_FOUND
     elif against:
         support = DIFFERS
-    elif value is not None and not holding:
+    elif absent:
         support = VALUE_MISSING
-        reasons.append("the value does not stand on the cited lines")
+        shown_parts = ", ".join(f"'{verdicts.one_line(part, 60)}'" for part in absent)
+        reasons.insert(0, f"not found on the cited lines: {shown_parts}")
         reasons += [f"{p['path']} {p['lines']} reads: {p['excerpt']}" for p in found if p.get("excerpt")][:2]
     else:
         support = SUPPORTED
 
+    reasons += notes
     for place in found:
         reasons += [f"{place['path']} {place['lines']}: {note}" for note in place["notes"]]
         if not place["served_in"]:
@@ -154,6 +155,43 @@ def _conclusion(conn: sqlite3.Connection, served: "_Served", number: int, given:
     if advice:
         entry["what_to_do"] = advice
     return entry
+
+
+def _differences(value: str | None, found: list[dict]) -> tuple[list[dict], list[str], list[dict]]:
+    """(differences that count against the claim, what to say about all of them, their sources).
+
+    A shown difference counts against a claim that gives the page's value as the answer, or that
+    cannot be told apart from one. It does not count against a claim that also gives the source's
+    value, such as "30 s; the page says 60 s", nor, without a value, against one that cites the
+    source's line beside the page, nor against a value that is about something else.
+    """
+    parts = [value, *_parts_of(value)] if value is not None else []
+    against: list[dict] = []
+    reasons: list[str] = []
+    sources: list[dict] = []
+    for place in found:
+        for difference in place["differences"]:
+            where = f"{place['path']} {place['lines']}"
+            source, page = difference.get("value"), difference.get("page_value")
+            if value is None:
+                excused = any(other is not place and other["place"] == difference.get("place")
+                              and other["first"] <= difference.get("line", 0) <= other["last"] for other in found)
+                said = "the source's line is cited beside it"
+            elif source and any(_states(part, source) for part in parts):
+                excused, said = True, "your value gives the source's"
+            elif page and not any(_states(part, page) for part in parts):
+                excused, said = True, "about a value that yours does not state"
+            else:
+                excused, said = False, ""
+            if excused:
+                reasons.append(f"{where} differs from its source ({said}): {difference['text']}")
+            else:
+                against.append(difference)
+                reasons.append(f"{where}: {difference['text']}")
+            short = {k: difference[k] for k in ("path", "line", "value", "kind") if difference.get(k)}
+            if difference.get("path") and short not in sources:
+                sources.append(short)
+    return against, reasons, sources
 
 
 def not_served(hooked: bool) -> str:
@@ -184,7 +222,23 @@ def _advice(support: str, against: list[dict]) -> str:
 
 # --------------------------------------------------------------------------- one cited place
 
-def _place(conn: sqlite3.Connection, served: "_Served", item: dict, value: str | None) -> dict:
+@dataclass(frozen=True)
+class _Span:
+    """The cited lines in the text of the scanned file."""
+
+    target: Any             # what ``api._resolve`` made of the path
+    text: str
+    lines: list[str]
+    segment: str
+    start: int              # offsets of the segment in the text
+    end: int
+
+    @property
+    def path(self) -> str:
+        return self.target.path
+
+
+def _place(conn: sqlite3.Connection, served: "_Served", item: dict) -> dict:
     """What is at one cited place. The path, the lines and the quote are read as ``check`` reads them."""
     given, asked = str(item["path"]), str(item["lines"])
     place: dict = {"path": verdicts.one_line(given, 300), "lines": asked, "found": False,
@@ -218,17 +272,11 @@ def _place(conn: sqlite3.Connection, served: "_Served", item: dict, value: str |
         if problem:
             place["problem"] = problem
             return place
-    place["found"] = True
+    place.update(found=True, place=[target.root_id, target.path], first=first, last=last,
+                 span=_Span(target, text, held, segment, start, start + len(segment)))
 
     if api._read_current(conn, target).state == "changed":
         place["notes"].append("the file changed since the scan; the scanned text was checked")
-    if value is not None:
-        holding = _value_line(text, value, start, start + len(segment))
-        place["value_found"] = holding is not None
-    else:
-        holding = None
-    shown = held[holding] if holding is not None else segment
-    place["excerpt"] = verdicts.one_line(redact.redact(shown, "code", target.path).text, MAX_EXCERPT)
 
     entry = api._check_one(conn, {"path": given, "lines": asked}, api.MAX_REASONS_OF_ONE)
     for reason in entry.get("reasons", []):
@@ -274,6 +322,7 @@ def _difference(conn: sqlite3.Connection, reason: dict) -> dict:
     if at.get("path") and at.get("line"):
         found["path"] = verdicts.show_path(conn, at.get("root", ""), at["path"])
         found["line"] = at["line"]
+        found["place"] = [at.get("root_id"), at["path"]]
         found["kind"] = "declared" if detail.get("basis") == "declared" else "probable"
         raw = (detail.get("right") or {}).get("raw")
         if raw:
@@ -307,18 +356,33 @@ def _literal(value: str, text: str) -> bool:
 
 
 def _states(value: str, other: str) -> bool:
-    """Whether two written values are the same value."""
-    one, two = _one_value(value), _one_value(other)
-    if one is not None and two is not None:
-        return atoms.same_value(one, two)
-    return _flat(value) == _flat(other)
+    """Whether a written value states another one; words beside it are passed over."""
+    one, two = _atom_of(value), _atom_of(other)
+    if one is None or two is None:
+        return _flat(value) == _flat(other)
+    if atoms.same_value(one, two):
+        return True
+    bare = "" in (one.unit, two.unit) and "number" in (one.type, two.type)
+    return bare and _digits(one.raw) == _digits(two.raw) != ""
 
 
-def _about_another_value(value: str, difference: dict) -> bool:
-    """True only when the claim's value and the differing value of the page are of different types, such as a count
-    and a time limit. In every doubt the difference counts against the claim."""
-    one, page = _one_value(value), _one_value(difference.get("page_value", ""))
-    return one is not None and page is not None and (one.type, one.unit) != (page.type, page.unit)
+def _atom_of(text: str) -> atoms.Atom | None:
+    """The one typed value in a text, words beside it passed over; None for none or several."""
+    found = [atom for atom in atoms.extract(text) if atom.type not in compare.MARKER_TYPES and atom.type != "identifier"]
+    return compare.in_common_unit(text, found[0]) if len(found) == 1 else None
+
+
+def _digits(raw: str) -> str:
+    found = re.search(r"\d[\d,.]*", raw)
+    return found[0].rstrip(".,").replace(",", "") if found else ""
+
+
+#: Where a value of several parts is split; "1,400" and "1,5 GB" stay whole.
+_SPLIT = re.compile(r"\s*(?:;|(?<!\d),|,(?!\d)|\band\b)\s*", re.IGNORECASE)
+
+
+def _parts_of(value: str) -> list[str]:
+    return [part.strip() for part in _SPLIT.split(value) if part.strip()] or [value]
 
 
 def _value_line(text: str, value: str, start: int, end: int) -> int | None:
@@ -338,6 +402,206 @@ def _value_line(text: str, value: str, start: int, end: int) -> int | None:
         if _literal(value, line):
             return first + number
     return first if _literal(value, text[start:end]) else None
+
+
+# --------------------------------------------------------------------------- every part of the value
+
+_ENDPOINT = re.compile(r"(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(/\S*?)[.]?", re.IGNORECASE)
+#: Units of atoms that only name what is counted.
+_COUNTED = ("", "retry", "replica", "request", "time")
+
+
+def _check_value(reading: "_Reading", value: str, found: list[dict]) -> tuple[list[str], list[str]]:
+    """(the parts of the value that no cited place states, how the others were found where that needs saying).
+
+    The whole value is looked for first. Failing that, it is split at commas, semicolons and "and",
+    and every part has to stand in at least one cited place. Each place that states one is marked.
+    """
+    parts = [value]
+    if not any(_holds(reading, value, place) is not None for place in found):
+        parts = _parts_of(value)
+    absent, notes = [], []
+    for part in parts:
+        answers = [(place, note) for place in found if (note := _holds(reading, part, place)) is not None]
+        if not answers:
+            answers = [(place, note) for place, note in _words_and_value(reading, part, found)]
+        if not answers:
+            said = reading.said_of_a_page(part, found)
+            if said:
+                notes.append(said)
+            else:
+                absent.append(part)
+            continue
+        for place, _ in answers:
+            span = place["span"]
+            line = _value_line(span.text, part, span.start, span.end)
+            if line is None:
+                atom = _atom_of(part)
+                line = None if atom is None else _value_line(span.text, atom.raw, span.start, span.end)
+            if line is not None:
+                place.setdefault("holding", line)
+        place, note = min(answers, key=lambda answer: bool(answer[1]))     # a plain finding says nothing
+        if note:
+            notes.append(f"{place['path']} {place['lines']}: {note}")
+    return absent, notes
+
+
+def _holds(reading: "_Reading", part: str, place: dict) -> str | None:
+    """None when the place does not state the part; else what has to be said about how it does ('' for plain)."""
+    span = place["span"]
+    if _value_line(span.text, part, span.start, span.end) is not None:
+        return ""
+    if _states_endpoint(part, span):
+        return ""
+    for line, kind, shown, atom in reading.facts(place):
+        if _equals(part, shown, atom):
+            return f"the layer read line {line} as {shown} ({kind})"
+    if reading.belongs(part, place):
+        return f"'{part}' is the service this file belongs to"
+    return _bare_number(reading, part, place)
+
+
+def _equals(part: str, shown: str, fact: atoms.Atom | None) -> bool:
+    """Whether a part of the claim is a fact as ``kb_facts`` shows it."""
+    if _flat(part) == _flat(shown):
+        return True
+    wanted, held = _one_value(part), fact or _one_value(shown)
+    if wanted is None or held is None:
+        return False
+    if atoms.same_value(wanted, held):
+        return True
+    if wanted.type == held.type == "number" and wanted.unit in _COUNTED:
+        counted = held.unit in _COUNTED or (wanted.unit == "request" and held.unit.startswith("request/"))
+        return counted and wanted.norm == held.norm
+    return False
+
+
+def _states_endpoint(part: str, span: "_Span") -> bool:
+    """"POST /v2/quotes" against ``post("/v2/quotes")``, ``MapPost(...)`` or a path with ``post:`` below it."""
+    asked = _ENDPOINT.fullmatch(part.strip(" `'\""))
+    if not asked:
+        return False
+    method, path = asked[1], asked[2]
+    wanted = re.compile(rf"(?<![\w/{{}}-]){re.escape(path)}(?![\w/{{}}-])")
+    verb = re.compile(rf"(?<![a-z])(?:map|http)?{method}(?:mapping)?\s*[(\"':\]]", re.IGNORECASE)
+    lines = span.segment.split("\n")
+    for number, line in enumerate(lines):
+        if not wanted.search(line):
+            continue
+        for below, other in enumerate(lines[number:]):
+            if below and re.match(r"\s*[\"']?/", other):     # the next path of a description
+                break
+            if verb.search(other):
+                return True
+    return False
+
+
+def _bare_number(reading: "_Reading", part: str, place: dict) -> str | None:
+    """The claimed number stands on a line of which the layer read nothing, and the line gives it no unit."""
+    wanted = _one_value(part)
+    if wanted is None or not (wanted.unit or wanted.type != "number"):
+        return None
+    span, number = place["span"], _digits(wanted.raw)
+    read = {line for line, *_ in reading.facts(place)}
+    for atom in atoms.extract(span.text):
+        if span.start <= atom.start < span.end and atom.type == "number" and not atom.unit and atom.norm == number \
+                and span.text.count("\n", 0, atom.start) + 1 not in read:
+            return "the number stands there; its unit is not written on the line"
+    return None
+
+
+def _words_and_value(reading: "_Reading", part: str, found: list[dict]) -> list[tuple[dict, str]]:
+    """A part such as "site 5 MiB" or "quillfin 6": the value in it, in a place of the service it names."""
+    atom = _atom_of(part)
+    if atom is None or atom.raw.strip() == part.strip():
+        return []
+    words = part.replace(atom.raw, " ")
+    services = reading.named(words)
+    places = [p for p in found if services and reading.services_of(p) & services] or found
+    answers = []
+    for place in places:
+        note = _holds(reading, atom.raw, place)
+        if note is not None:
+            answers.append((place, note or f"'{atom.raw}' stands there; the words beside it in '{part}' were not checked"))
+    return answers
+
+
+class _Reading:
+    """What the layer read in the sources, for the lines a conclusion cites. Loaded when first needed."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self.conn = conn
+        self._sheet: Any = None
+        self._facts: dict[tuple, list[tuple[int, str, str, int, atoms.Atom | None]]] | None = None
+
+    def sheet(self) -> Any:
+        from kblayer import facts
+
+        if self._sheet is None and facts.has_map(self.conn):
+            self._sheet = facts.Sheet(self.conn)
+        return self._sheet
+
+    def _all(self) -> dict:
+        from kblayer import conformance, facts
+
+        if self._facts is None:
+            self._facts = {}
+            sheet = self.sheet()
+            kinds = ("owner", *facts._VALUES, "port", "calls", "endpoints", "setting")
+            for service in sorted(set(sheet.known.group.values())) if sheet else ():
+                for kind in kinds:
+                    for fact in sheet.facts_of(service, kind):
+                        atom = None
+                        if kind in facts._VALUES:
+                            try:
+                                atom = conformance._fact_atom(facts._VALUES[kind], fact)
+                            except ValueError:
+                                pass
+                        self._facts.setdefault((fact.root_id, fact.path), []).append(
+                            (fact.line, kind, sheet._value(kind, fact)[0], service, atom))
+        return self._facts
+
+    def facts(self, place: dict) -> list[tuple[int, str, str, atoms.Atom | None]]:
+        """(line, kind, value as shown, typed value) of the facts on the cited lines."""
+        return [(line, kind, shown, atom) for line, kind, shown, _, atom in self._all().get(tuple(place["place"]), ())
+                if place["first"] <= line <= place["last"]]
+
+    def named(self, words: str) -> set[int]:
+        sheet = self.sheet()
+        return {name.service for name in sheet.known.names.find(words)} if sheet else set()
+
+    def services_of(self, place: dict) -> set[int]:
+        """The services that a cited file or the facts on its cited lines belong to."""
+        sheet = self.sheet()
+        if not sheet:
+            return set()
+        key = tuple(place["place"])
+        found = {service for line, _, _, service, _ in self._all().get(key, ()) if place["first"] <= line <= place["last"]}
+        return found | {service for service in set(sheet.known.group.values())
+                        if key in sheet.own_files(service) or key in sheet.own_pages(service)}
+
+    def belongs(self, part: str, place: dict) -> bool:
+        """The part is nothing but the name of a service, and the cited file is that service's."""
+        sheet = self.sheet()
+        service = sheet.known.names.exactly(part.strip(" `'\"")) if sheet else None
+        return service is not None and service in self.services_of(place)
+
+    def said_of_a_page(self, part: str, found: list[dict]) -> str:
+        """"the page says 60 s" beside a cited source line: a page does differ from that line with this value."""
+        atom = _atom_of(part)
+        if atom is None or atom.raw.strip() == part.strip():
+            return ""
+        rows = self.conn.execute(
+            "SELECT detail_json FROM finding WHERE type IN ('value_differs', 'stale') AND display = 1 AND scan_id = ?",
+            (store.latest_scan_id(self.conn),))
+        for (text,) in rows:
+            detail = json.loads(text)
+            at, page = detail.get("right_at") or {}, (detail.get("left") or {}).get("raw")
+            if page and _states(part, page) and any(
+                    place["place"] == [at.get("root_id"), at.get("path")] and place["first"] <= at.get("line", 0) <= place["last"]
+                    for place in found):
+                return f"'{part}': a page that differs from the cited line says so"
+        return ""
 
 
 # --------------------------------------------------------------------------- what was served before

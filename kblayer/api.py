@@ -289,14 +289,33 @@ def _resolve_relative(conn: sqlite3.Connection, scan_id: int | None, path: str) 
                 known = _known_path(conn, scan_id, root["root_id"], path[len(root["label"]) + 1:])
                 if known is not None:
                     found.append(_Target(root["root_id"], root["label"], known))
-    found = found or folders
+    found = found or _by_tail(conn, scan_id, roots, path) or folders
     if len(found) == 1:
         return found[0]
     if found:
         labels = ", ".join(verdicts.one_line(t.root, 40) for t in found[:5])
+        spelled = " or ".join(verdicts.one_line(f"{t.root}/{t.path}", 120) for t in found[:2])
         return _Target(path=path, problem=f"Not checked: the path exists in several roots "
-                                          f"({labels}); give an absolute path")
+                                          f"({labels}); write it as {spelled}, or give an absolute path")
     return _Target(path=path, problem="Not checked: no such path in the latest scan of any root")
+
+
+def _by_tail(conn: sqlite3.Connection, scan_id: int | None, roots: list[sqlite3.Row], path: str) -> list[_Target]:
+    """A path written from a folder above a root, such as ``repos/<root folder>/file``.
+
+    Every tail that starts with a root's folder name is tried. It counts only when all of them
+    together lead to one captured file.
+    """
+    parts = path.split("/")
+    found: dict[tuple[int, str], _Target] = {}
+    for root in roots:
+        folder = _fold(root["path"].rstrip("/").rsplit("/", 1)[-1])
+        for start, part in enumerate(parts[:-1]):
+            if _fold(part) == folder:
+                known = _known_path(conn, scan_id, root["root_id"], "/".join(parts[start + 1:]))
+                if known is not None:
+                    found[root["root_id"], known] = _Target(root["root_id"], root["label"], known)
+    return list(found.values()) if len(found) == 1 else []
 
 
 def _resolve(conn: sqlite3.Connection, path: str) -> _Target:
