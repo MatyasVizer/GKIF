@@ -400,7 +400,7 @@ class Sheet:
     def aliases(self, text: str) -> dict[str, set[int]]:
         """Other names of services: what the title of a service's page says beside the name.
 
-        A title that sets the other name apart, as in "Solano, the app backend" or "Letter desk (fenwright)", gives
+        A title that sets the other name apart, as in "Quillfin, the app backend" or "Letter desk (osmund)", gives
         it whole, under a key that ends with ``WHOLE``.
         """
         short = re.search(r"(?<![\w])(?:service|app)(?![\w])", text, re.I) is not None
