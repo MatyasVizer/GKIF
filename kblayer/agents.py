@@ -23,8 +23,8 @@ BLOCK = "\n".join((
     "## Facts about services (kblayer MCP server)",
     "",
     "- Search the knowledge base through this layer first: `kb_facts` (service, kind, environment) for a value, limit, "
-    "owner, address, version, endpoint or call of a service, `kb_find` for anything else, such as a question in words or "
-    "an error line.",
+    "owner, address, version, endpoint or call of a service (service `*` with a kind compares all services), `kb_find` for "
+    "anything else, such as a question in words or an error line.",
     "- Open or search files yourself only for what these do not answer.",
     "- Before you rely on a page, use `kb_check`.",
     "- Answer with the source's value and its file and line, and say when a page differs.",
